@@ -1,0 +1,9 @@
+LET doc = DOCUMENT('https://www.spicesinc.com/t-list-of-spices.aspx')
+
+FOR type in ['#Spices', '#Herbs', '#Weirdies']
+    FOR s in ELEMENTS(doc, type)
+        LET title = ELEMENT(s, 'p > strong').innerText
+
+        RETURN {
+            title: title,
+        }
