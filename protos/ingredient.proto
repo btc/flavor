@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+message List {
+    repeated Ingredient ingredients = 1;
+}
+
+message Ingredient {
+  int32 id = 1;
+  bool is_spice = 2;
+  string title_original = 3;
+  string title_normalized = 4;
+  repeated int32 assocs = 5;
+  repeated string assocs_raw = 6;
+  repeated string affinities = 7;
+}
