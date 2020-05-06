@@ -2,7 +2,7 @@
 
 
 | :leaf: |
-|---|
+|:-:|
 | [Python Entrypoint][py] |
 | [Swift macOS Entrypoint][swift] |
 
