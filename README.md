@@ -1,10 +1,11 @@
 ![alt text][motivation]
 
 
-| :leaf: |
+| :leaves: |
 |:-:|
 | [Python Entrypoint][py] |
 | [Swift macOS Entrypoint][swift] |
+| :fallen_leaf: |
 
 [py]: dataprep/scrape.py
 [swift]: macapp/flavordb/AppDelegate.swift
