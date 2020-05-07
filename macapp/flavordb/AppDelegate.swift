@@ -7,18 +7,16 @@
 //
 
 import Cocoa
-import SwiftUI
+import AppKit
 
-@NSApplicationMain
 class AppDelegate: NSObject, NSApplicationDelegate {
-
+    
     var window: NSWindow!
-
-
+    let vc = RootViewController()
+    
+    
     func applicationDidFinishLaunching(_ aNotification: Notification) {
-        // Create the SwiftUI view that provides the window contents.
-        let contentView = ContentView()
-
+        
         let w = 1000
         let h = Int(Double(w) / GoldenRatio)
         // Create the window and set the content view. 
@@ -27,15 +25,13 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
             backing: .buffered, defer: false)
         window.center()
+        window.backgroundColor = .blue
         window.setFrameAutosaveName("Main Window")
-        window.contentView = NSHostingView(rootView: contentView)
+        window.contentViewController = RootViewController()
         window.makeKeyAndOrderFront(nil)
     }
-
+    
     func applicationWillTerminate(_ aNotification: Notification) {
         // Insert code here to tear down your application
     }
-
-
 }
-
