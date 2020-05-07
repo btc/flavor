@@ -9,7 +9,7 @@ message Ingredient {
   bool is_spice = 2;
   string title_original = 3;
   string title_normalized = 4;
-  repeated int32 assocs = 5;
+  repeated int32 assocs_ids = 5;
   repeated string assocs_raw = 6;
   repeated string affinities = 7;
 }

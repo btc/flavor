@@ -196,7 +196,7 @@ def export_protodata(dest):
         ing.title_normalized = g.title_norm
         ing.affinities.extend(g.affinities_strings)
         ing.assocs_raw.extend(g.assocs_strings)
-        ing.assocs_by_id.extend(g.assocs_by_id)
+        ing.assocs_ids.extend(g.assocs_by_id)
         # TODO export raw html
     blob = l.SerializeToString()
     with open(dest, "wb") as f:
