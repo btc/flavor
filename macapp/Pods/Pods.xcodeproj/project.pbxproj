@@ -1,0 +1,766 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 50;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		2F90C5C00EFAC60DA7D425A9302BA7B2 /* Pods-flavordb-flavordbUITests-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = 61168A86D559B9122F1BC196093873E8 /* Pods-flavordb-flavordbUITests-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		6B4585203F870F7F37CFADDBB24537C8 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F940C819049CFF8741C0F5E3E075E607 /* Cocoa.framework */; };
+		7C8373E4419D7867922B8EA3E7150A98 /* Pods-flavordbTests-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = D79999B7BE6F9FF97002DEC9E1EF940E /* Pods-flavordbTests-dummy.m */; };
+		929614D4F317F95B2BED3A8512BEFB47 /* Pods-flavordb-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = C26DED0FE8737E376D466F840C3EC53E /* Pods-flavordb-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		97AEF859D7A5AE8E67F533217CEFC82A /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F940C819049CFF8741C0F5E3E075E607 /* Cocoa.framework */; };
+		B415035BF43E7DBD0744C8DEAE5BC24D /* Pods-flavordb-flavordbUITests-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 5F4E119FED2FF68462D69A8DA8B4F910 /* Pods-flavordb-flavordbUITests-dummy.m */; };
+		D7A47735F1618E0E6B9871C4FE3CE4D3 /* Pods-flavordbTests-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = CCF6EC55B465C7BCC206E5E90C64DDF5 /* Pods-flavordbTests-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		E867581CA77A9E4E63F2FEE1F5D412D3 /* Pods-flavordb-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 617BFA55F2815A910763792A1EF43494 /* Pods-flavordb-dummy.m */; };
+		FA3DB4622EE059C7D2D3F6ED33DE4605 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F940C819049CFF8741C0F5E3E075E607 /* Cocoa.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		AB028C95C784FCB750B0513F189C15AD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C4E60A96A05874593F2CD345675C1E7C;
+			remoteInfo = "Pods-flavordb";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		154E6E520465302934A07FEE1D8A1F9A /* Pods-flavordb.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-flavordb.release.xcconfig"; sourceTree = "<group>"; };
+		291476E83B8952B6F312AEE31C39A753 /* Pods-flavordb.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-flavordb.debug.xcconfig"; sourceTree = "<group>"; };
+		35506A7897FCBF07BD1D0D29F266670B /* Pods-flavordb-flavordbUITests-acknowledgements.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-flavordb-flavordbUITests-acknowledgements.plist"; sourceTree = "<group>"; };
+		4664C7701B2EA13F94F61DDEAC0C83AA /* Pods-flavordbTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-flavordbTests.release.xcconfig"; sourceTree = "<group>"; };
+		56859C344052DB51CC0BB6082CA169FA /* Pods-flavordb-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-flavordb-acknowledgements.markdown"; sourceTree = "<group>"; };
+		5A2A0446DB0484A2FED2FC7F8AE5316E /* Pods_flavordb.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = Pods_flavordb.framework; path = "Pods-flavordb.framework"; sourceTree = BUILT_PRODUCTS_DIR; };
+		5AEF82FEB9BFC135433BD4E9A6FC29EF /* Pods-flavordb.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = "Pods-flavordb.modulemap"; sourceTree = "<group>"; };
+		5F4E119FED2FF68462D69A8DA8B4F910 /* Pods-flavordb-flavordbUITests-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Pods-flavordb-flavordbUITests-dummy.m"; sourceTree = "<group>"; };
+		61168A86D559B9122F1BC196093873E8 /* Pods-flavordb-flavordbUITests-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Pods-flavordb-flavordbUITests-umbrella.h"; sourceTree = "<group>"; };
+		617BFA55F2815A910763792A1EF43494 /* Pods-flavordb-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Pods-flavordb-dummy.m"; sourceTree = "<group>"; };
+		75EFFEC310784AA10502D8914A08702C /* Pods-flavordbTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-flavordbTests.debug.xcconfig"; sourceTree = "<group>"; };
+		86176CBDE034241AE9A4BB10DC0E506B /* Pods-flavordb-flavordbUITests-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-flavordb-flavordbUITests-Info.plist"; sourceTree = "<group>"; };
+		90F9365F07584A7C14C617C8FC53B1D6 /* Pods_flavordb_flavordbUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = Pods_flavordb_flavordbUITests.framework; path = "Pods-flavordb-flavordbUITests.framework"; sourceTree = BUILT_PRODUCTS_DIR; };
+		91B158E92558787344DBE4EB3E963D09 /* Pods_flavordbTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = Pods_flavordbTests.framework; path = "Pods-flavordbTests.framework"; sourceTree = BUILT_PRODUCTS_DIR; };
+		9D940727FF8FB9C785EB98E56350EF41 /* Podfile */ = {isa = PBXFileReference; explicitFileType = text.script.ruby; includeInIndex = 1; indentWidth = 2; lastKnownFileType = text; name = Podfile; path = ../Podfile; sourceTree = SOURCE_ROOT; tabWidth = 2; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
+		9ED950FD4F7ED7A1F38A0E4B4B0B73D4 /* Pods-flavordb-flavordbUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-flavordb-flavordbUITests.release.xcconfig"; sourceTree = "<group>"; };
+		A4B3B234F47DC1740FF213AE5AEE64F8 /* Pods-flavordb-flavordbUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-flavordb-flavordbUITests.debug.xcconfig"; sourceTree = "<group>"; };
+		B776E338AD5CEC9E2C2E327FDBC5810E /* Pods-flavordb-flavordbUITests.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = "Pods-flavordb-flavordbUITests.modulemap"; sourceTree = "<group>"; };
+		BA84801A9E3CD056F6293F9FDE5C8D25 /* Pods-flavordbTests-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-flavordbTests-Info.plist"; sourceTree = "<group>"; };
+		BBE11D80602DD0523D074E06B1BBD39F /* Pods-flavordbTests-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-flavordbTests-acknowledgements.markdown"; sourceTree = "<group>"; };
+		C26DED0FE8737E376D466F840C3EC53E /* Pods-flavordb-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Pods-flavordb-umbrella.h"; sourceTree = "<group>"; };
+		C85CF7CE22BDADCF82DDA1E56D9D4A77 /* Pods-flavordb-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-flavordb-Info.plist"; sourceTree = "<group>"; };
+		CCF6EC55B465C7BCC206E5E90C64DDF5 /* Pods-flavordbTests-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Pods-flavordbTests-umbrella.h"; sourceTree = "<group>"; };
+		CF211C3ABE89ECC1D8EC9208081AD4A6 /* Pods-flavordbTests.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = "Pods-flavordbTests.modulemap"; sourceTree = "<group>"; };
+		D79999B7BE6F9FF97002DEC9E1EF940E /* Pods-flavordbTests-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Pods-flavordbTests-dummy.m"; sourceTree = "<group>"; };
+		D9234433A0CF1CFB5BA04E6E4D265CFA /* Pods-flavordbTests-acknowledgements.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-flavordbTests-acknowledgements.plist"; sourceTree = "<group>"; };
+		E5A1FCF94176A0DDA49B1304447A6BCD /* Pods-flavordb-flavordbUITests-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-flavordb-flavordbUITests-acknowledgements.markdown"; sourceTree = "<group>"; };
+		F87E43796A5DCCBA3EAA571C233F812E /* Pods-flavordb-acknowledgements.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-flavordb-acknowledgements.plist"; sourceTree = "<group>"; };
+		F940C819049CFF8741C0F5E3E075E607 /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.14.sdk/System/Library/Frameworks/Cocoa.framework; sourceTree = DEVELOPER_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		01319892EDD6512A78D28DA34582AEC5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FA3DB4622EE059C7D2D3F6ED33DE4605 /* Cocoa.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5945D8F796B180E994852B5D852A28CA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				97AEF859D7A5AE8E67F533217CEFC82A /* Cocoa.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FBDB2413C14EEC59CA367C706CFA9D64 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6B4585203F870F7F37CFADDBB24537C8 /* Cocoa.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		56C47B31E424B8AC2ABB75A15052510A /* Pods-flavordbTests */ = {
+			isa = PBXGroup;
+			children = (
+				CF211C3ABE89ECC1D8EC9208081AD4A6 /* Pods-flavordbTests.modulemap */,
+				BBE11D80602DD0523D074E06B1BBD39F /* Pods-flavordbTests-acknowledgements.markdown */,
+				D9234433A0CF1CFB5BA04E6E4D265CFA /* Pods-flavordbTests-acknowledgements.plist */,
+				D79999B7BE6F9FF97002DEC9E1EF940E /* Pods-flavordbTests-dummy.m */,
+				BA84801A9E3CD056F6293F9FDE5C8D25 /* Pods-flavordbTests-Info.plist */,
+				CCF6EC55B465C7BCC206E5E90C64DDF5 /* Pods-flavordbTests-umbrella.h */,
+				75EFFEC310784AA10502D8914A08702C /* Pods-flavordbTests.debug.xcconfig */,
+				4664C7701B2EA13F94F61DDEAC0C83AA /* Pods-flavordbTests.release.xcconfig */,
+			);
+			name = "Pods-flavordbTests";
+			path = "Target Support Files/Pods-flavordbTests";
+			sourceTree = "<group>";
+		};
+		63C01FB721495D6438024C2DE5E508F5 /* Pods-flavordb */ = {
+			isa = PBXGroup;
+			children = (
+				5AEF82FEB9BFC135433BD4E9A6FC29EF /* Pods-flavordb.modulemap */,
+				56859C344052DB51CC0BB6082CA169FA /* Pods-flavordb-acknowledgements.markdown */,
+				F87E43796A5DCCBA3EAA571C233F812E /* Pods-flavordb-acknowledgements.plist */,
+				617BFA55F2815A910763792A1EF43494 /* Pods-flavordb-dummy.m */,
+				C85CF7CE22BDADCF82DDA1E56D9D4A77 /* Pods-flavordb-Info.plist */,
+				C26DED0FE8737E376D466F840C3EC53E /* Pods-flavordb-umbrella.h */,
+				291476E83B8952B6F312AEE31C39A753 /* Pods-flavordb.debug.xcconfig */,
+				154E6E520465302934A07FEE1D8A1F9A /* Pods-flavordb.release.xcconfig */,
+			);
+			name = "Pods-flavordb";
+			path = "Target Support Files/Pods-flavordb";
+			sourceTree = "<group>";
+		};
+		BA56116BA90ACB16AD9C87E1F2855E2E /* Pods-flavordb-flavordbUITests */ = {
+			isa = PBXGroup;
+			children = (
+				B776E338AD5CEC9E2C2E327FDBC5810E /* Pods-flavordb-flavordbUITests.modulemap */,
+				E5A1FCF94176A0DDA49B1304447A6BCD /* Pods-flavordb-flavordbUITests-acknowledgements.markdown */,
+				35506A7897FCBF07BD1D0D29F266670B /* Pods-flavordb-flavordbUITests-acknowledgements.plist */,
+				5F4E119FED2FF68462D69A8DA8B4F910 /* Pods-flavordb-flavordbUITests-dummy.m */,
+				86176CBDE034241AE9A4BB10DC0E506B /* Pods-flavordb-flavordbUITests-Info.plist */,
+				61168A86D559B9122F1BC196093873E8 /* Pods-flavordb-flavordbUITests-umbrella.h */,
+				A4B3B234F47DC1740FF213AE5AEE64F8 /* Pods-flavordb-flavordbUITests.debug.xcconfig */,
+				9ED950FD4F7ED7A1F38A0E4B4B0B73D4 /* Pods-flavordb-flavordbUITests.release.xcconfig */,
+			);
+			name = "Pods-flavordb-flavordbUITests";
+			path = "Target Support Files/Pods-flavordb-flavordbUITests";
+			sourceTree = "<group>";
+		};
+		CBD43E0947D94E318A0ED1350CFF29ED /* OS X */ = {
+			isa = PBXGroup;
+			children = (
+				F940C819049CFF8741C0F5E3E075E607 /* Cocoa.framework */,
+			);
+			name = "OS X";
+			sourceTree = "<group>";
+		};
+		CF1408CF629C7361332E53B88F7BD30C = {
+			isa = PBXGroup;
+			children = (
+				9D940727FF8FB9C785EB98E56350EF41 /* Podfile */,
+				E0A1E60606E0BF6E2E10F1F01350DFE8 /* Frameworks */,
+				F5F1BF53CBD3BE88D6B57C5DBF00FBAB /* Products */,
+				F1DC24F8CBEF32530C89262CB147B5F3 /* Targets Support Files */,
+			);
+			sourceTree = "<group>";
+		};
+		E0A1E60606E0BF6E2E10F1F01350DFE8 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				CBD43E0947D94E318A0ED1350CFF29ED /* OS X */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		F1DC24F8CBEF32530C89262CB147B5F3 /* Targets Support Files */ = {
+			isa = PBXGroup;
+			children = (
+				63C01FB721495D6438024C2DE5E508F5 /* Pods-flavordb */,
+				BA56116BA90ACB16AD9C87E1F2855E2E /* Pods-flavordb-flavordbUITests */,
+				56C47B31E424B8AC2ABB75A15052510A /* Pods-flavordbTests */,
+			);
+			name = "Targets Support Files";
+			sourceTree = "<group>";
+		};
+		F5F1BF53CBD3BE88D6B57C5DBF00FBAB /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5A2A0446DB0484A2FED2FC7F8AE5316E /* Pods_flavordb.framework */,
+				90F9365F07584A7C14C617C8FC53B1D6 /* Pods_flavordb_flavordbUITests.framework */,
+				91B158E92558787344DBE4EB3E963D09 /* Pods_flavordbTests.framework */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXHeadersBuildPhase section */
+		0599B768398C1C391DAF20F2DA2AEDC9 /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2F90C5C00EFAC60DA7D425A9302BA7B2 /* Pods-flavordb-flavordbUITests-umbrella.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		45AF127B70DC168F6778824B946803EA /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D7A47735F1618E0E6B9871C4FE3CE4D3 /* Pods-flavordbTests-umbrella.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B1E09C3CC90111F0531EDA5FE6CF4F95 /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				929614D4F317F95B2BED3A8512BEFB47 /* Pods-flavordb-umbrella.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXHeadersBuildPhase section */
+
+/* Begin PBXNativeTarget section */
+		475BABA86F0881D54504A6BDB40F3A2F /* Pods-flavordbTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A4A6B452882B8CFF447BADDE3F401A0A /* Build configuration list for PBXNativeTarget "Pods-flavordbTests" */;
+			buildPhases = (
+				45AF127B70DC168F6778824B946803EA /* Headers */,
+				9672D40E2E896D94D9FEC02A70270FB8 /* Sources */,
+				01319892EDD6512A78D28DA34582AEC5 /* Frameworks */,
+				D132A73A923E14F10A437632A4EFD648 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				532ABB42263DDEF1E29FA1081C1B78A3 /* PBXTargetDependency */,
+			);
+			name = "Pods-flavordbTests";
+			productName = "Pods-flavordbTests";
+			productReference = 91B158E92558787344DBE4EB3E963D09 /* Pods_flavordbTests.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+		C4E60A96A05874593F2CD345675C1E7C /* Pods-flavordb */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C34C8161C7BC509F2BAFA41ECC937D4E /* Build configuration list for PBXNativeTarget "Pods-flavordb" */;
+			buildPhases = (
+				B1E09C3CC90111F0531EDA5FE6CF4F95 /* Headers */,
+				9B836E85EBE023C9EED5F25777EA6E33 /* Sources */,
+				5945D8F796B180E994852B5D852A28CA /* Frameworks */,
+				DA9F6739ED1FBB246C32BAED0DB577BA /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Pods-flavordb";
+			productName = "Pods-flavordb";
+			productReference = 5A2A0446DB0484A2FED2FC7F8AE5316E /* Pods_flavordb.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+		F599A31ABCA96B56D7CFECCB9993F8F2 /* Pods-flavordb-flavordbUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 025632B46417AAB90A75859EFBE07FBA /* Build configuration list for PBXNativeTarget "Pods-flavordb-flavordbUITests" */;
+			buildPhases = (
+				0599B768398C1C391DAF20F2DA2AEDC9 /* Headers */,
+				D9881F98E7ACB0B71FCF21DC7820F536 /* Sources */,
+				FBDB2413C14EEC59CA367C706CFA9D64 /* Frameworks */,
+				8B4D1E2CA29393548F6454026B7CB3CB /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Pods-flavordb-flavordbUITests";
+			productName = "Pods-flavordb-flavordbUITests";
+			productReference = 90F9365F07584A7C14C617C8FC53B1D6 /* Pods_flavordb_flavordbUITests.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		BFDFE7DC352907FC980B868725387E98 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1100;
+				LastUpgradeCheck = 1100;
+			};
+			buildConfigurationList = 4821239608C13582E20E6DA73FD5F1F9 /* Build configuration list for PBXProject "Pods" */;
+			compatibilityVersion = "Xcode 9.3";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = CF1408CF629C7361332E53B88F7BD30C;
+			productRefGroup = F5F1BF53CBD3BE88D6B57C5DBF00FBAB /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C4E60A96A05874593F2CD345675C1E7C /* Pods-flavordb */,
+				F599A31ABCA96B56D7CFECCB9993F8F2 /* Pods-flavordb-flavordbUITests */,
+				475BABA86F0881D54504A6BDB40F3A2F /* Pods-flavordbTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		8B4D1E2CA29393548F6454026B7CB3CB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D132A73A923E14F10A437632A4EFD648 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DA9F6739ED1FBB246C32BAED0DB577BA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		9672D40E2E896D94D9FEC02A70270FB8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7C8373E4419D7867922B8EA3E7150A98 /* Pods-flavordbTests-dummy.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9B836E85EBE023C9EED5F25777EA6E33 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E867581CA77A9E4E63F2FEE1F5D412D3 /* Pods-flavordb-dummy.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D9881F98E7ACB0B71FCF21DC7820F536 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B415035BF43E7DBD0744C8DEAE5BC24D /* Pods-flavordb-flavordbUITests-dummy.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		532ABB42263DDEF1E29FA1081C1B78A3 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = "Pods-flavordb";
+			target = C4E60A96A05874593F2CD345675C1E7C /* Pods-flavordb */;
+			targetProxy = AB028C95C784FCB750B0513F189C15AD /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0253CCDEE11BB2E876CF8C6EBDC6E1A8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"POD_CONFIGURATION_RELEASE=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 10.15;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRIP_INSTALLED_PRODUCT = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				SYMROOT = "${SRCROOT}/../build";
+			};
+			name = Release;
+		};
+		0B1D0B867FD3E6ADC16C7F0486107637 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4664C7701B2EA13F94F61DDEAC0C83AA /* Pods-flavordbTests.release.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_IDENTITY = "";
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				FRAMEWORK_VERSION = A;
+				INFOPLIST_FILE = "Target Support Files/Pods-flavordbTests/Pods-flavordbTests-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACH_O_TYPE = staticlib;
+				MACOSX_DEPLOYMENT_TARGET = 10.15;
+				MODULEMAP_FILE = "Target Support Files/Pods-flavordbTests/Pods-flavordbTests.modulemap";
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOLFLAGS = "";
+				PODS_ROOT = "$(SRCROOT)";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Release;
+		};
+		2290A15ACE36E73A1BB5FD8680F197B7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 291476E83B8952B6F312AEE31C39A753 /* Pods-flavordb.debug.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_IDENTITY = "";
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				FRAMEWORK_VERSION = A;
+				INFOPLIST_FILE = "Target Support Files/Pods-flavordb/Pods-flavordb-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACH_O_TYPE = staticlib;
+				MACOSX_DEPLOYMENT_TARGET = 10.15;
+				MODULEMAP_FILE = "Target Support Files/Pods-flavordb/Pods-flavordb.modulemap";
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOLFLAGS = "";
+				PODS_ROOT = "$(SRCROOT)";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Debug;
+		};
+		5640304241584B85B7C24DDAA27A8E1C /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 154E6E520465302934A07FEE1D8A1F9A /* Pods-flavordb.release.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_IDENTITY = "";
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				FRAMEWORK_VERSION = A;
+				INFOPLIST_FILE = "Target Support Files/Pods-flavordb/Pods-flavordb-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACH_O_TYPE = staticlib;
+				MACOSX_DEPLOYMENT_TARGET = 10.15;
+				MODULEMAP_FILE = "Target Support Files/Pods-flavordb/Pods-flavordb.modulemap";
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOLFLAGS = "";
+				PODS_ROOT = "$(SRCROOT)";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Release;
+		};
+		6DC6BBF7D2A721A4E91A75A28EEB8E83 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"POD_CONFIGURATION_DEBUG=1",
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 10.15;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRIP_INSTALLED_PRODUCT = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				SYMROOT = "${SRCROOT}/../build";
+			};
+			name = Debug;
+		};
+		AF3F00A89593529554DDFC05451F389D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A4B3B234F47DC1740FF213AE5AEE64F8 /* Pods-flavordb-flavordbUITests.debug.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_IDENTITY = "";
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				FRAMEWORK_VERSION = A;
+				INFOPLIST_FILE = "Target Support Files/Pods-flavordb-flavordbUITests/Pods-flavordb-flavordbUITests-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACH_O_TYPE = staticlib;
+				MACOSX_DEPLOYMENT_TARGET = 10.15;
+				MODULEMAP_FILE = "Target Support Files/Pods-flavordb-flavordbUITests/Pods-flavordb-flavordbUITests.modulemap";
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOLFLAGS = "";
+				PODS_ROOT = "$(SRCROOT)";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Debug;
+		};
+		BC4599D83AAE7A656ABF1E90E4FA0ED3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 75EFFEC310784AA10502D8914A08702C /* Pods-flavordbTests.debug.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_IDENTITY = "";
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				FRAMEWORK_VERSION = A;
+				INFOPLIST_FILE = "Target Support Files/Pods-flavordbTests/Pods-flavordbTests-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACH_O_TYPE = staticlib;
+				MACOSX_DEPLOYMENT_TARGET = 10.15;
+				MODULEMAP_FILE = "Target Support Files/Pods-flavordbTests/Pods-flavordbTests.modulemap";
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOLFLAGS = "";
+				PODS_ROOT = "$(SRCROOT)";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Debug;
+		};
+		C94AE9D27D7553E37384B9D5C80799EB /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9ED950FD4F7ED7A1F38A0E4B4B0B73D4 /* Pods-flavordb-flavordbUITests.release.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_IDENTITY = "";
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				FRAMEWORK_VERSION = A;
+				INFOPLIST_FILE = "Target Support Files/Pods-flavordb-flavordbUITests/Pods-flavordb-flavordbUITests-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACH_O_TYPE = staticlib;
+				MACOSX_DEPLOYMENT_TARGET = 10.15;
+				MODULEMAP_FILE = "Target Support Files/Pods-flavordb-flavordbUITests/Pods-flavordb-flavordbUITests.modulemap";
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOLFLAGS = "";
+				PODS_ROOT = "$(SRCROOT)";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		025632B46417AAB90A75859EFBE07FBA /* Build configuration list for PBXNativeTarget "Pods-flavordb-flavordbUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AF3F00A89593529554DDFC05451F389D /* Debug */,
+				C94AE9D27D7553E37384B9D5C80799EB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4821239608C13582E20E6DA73FD5F1F9 /* Build configuration list for PBXProject "Pods" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6DC6BBF7D2A721A4E91A75A28EEB8E83 /* Debug */,
+				0253CCDEE11BB2E876CF8C6EBDC6E1A8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A4A6B452882B8CFF447BADDE3F401A0A /* Build configuration list for PBXNativeTarget "Pods-flavordbTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BC4599D83AAE7A656ABF1E90E4FA0ED3 /* Debug */,
+				0B1D0B867FD3E6ADC16C7F0486107637 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C34C8161C7BC509F2BAFA41ECC937D4E /* Build configuration list for PBXNativeTarget "Pods-flavordb" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2290A15ACE36E73A1BB5FD8680F197B7 /* Debug */,
+				5640304241584B85B7C24DDAA27A8E1C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = BFDFE7DC352907FC980B868725387E98 /* Project object */;
+}
