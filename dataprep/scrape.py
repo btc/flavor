@@ -21,13 +21,13 @@ class DB:
     def __init__(self):
 
         self.ingredients = sorted(self._load_ingredients(), key=lambda x: x.title)
-        self.ings_by_id = {}
+        self.id_to_ingredient = {}
 
         for i, g in enumerate(self.ingredients):
             g.id = i + 1
 
         for g in self.ingredients:
-            self.ings_by_id[g.id] = g
+            self.id_to_ingredient[g.id] = g
 
         self.storage = RamStorage()
         self.idx = self.storage.create_index(DB.WhooshSchema)
@@ -41,7 +41,7 @@ class DB:
         with self.idx.searcher() as s:
             q = FuzzyTerm("title", item, maxdist=2)
             results = s.search(q, limit=limit)
-            ret = [self.ings_by_id[r["ident"]] for r in results]
+            ret = [self.id_to_ingredient[r["ident"]] for r in results]
             if limit == 1:
                 if len(ret) > 0:
                     return ret[0]
