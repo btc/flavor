@@ -1,6 +1,15 @@
-compile:
+compile_protos:
 	protoc --proto_path=protos \
 		--python_out=./dataprep \
 		--mypy_out=./dataprep \
 		--swift_out=./macapp/flavordb \
 		./protos/ingredient.proto
+
+generate_food_dataset:
+	poetry run python ./dataprep/scrape.py
+
+install_py_deps:
+	poetry install
+
+print_food_dataset_size:
+	@du -h ./ingredients.protodata
