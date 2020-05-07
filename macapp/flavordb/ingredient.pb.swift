@@ -44,7 +44,7 @@ struct Ingredient {
 
   var titleNormalized: String = String()
 
-  var assocs: [Int32] = []
+  var assocsIds: [Int32] = []
 
   var assocsRaw: [String] = []
 
@@ -93,7 +93,7 @@ extension Ingredient: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementatio
     2: .standard(proto: "is_spice"),
     3: .standard(proto: "title_original"),
     4: .standard(proto: "title_normalized"),
-    5: .same(proto: "assocs"),
+    5: .standard(proto: "assocs_ids"),
     6: .standard(proto: "assocs_raw"),
     7: .same(proto: "affinities"),
   ]
@@ -105,7 +105,7 @@ extension Ingredient: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementatio
       case 2: try decoder.decodeSingularBoolField(value: &self.isSpice)
       case 3: try decoder.decodeSingularStringField(value: &self.titleOriginal)
       case 4: try decoder.decodeSingularStringField(value: &self.titleNormalized)
-      case 5: try decoder.decodeRepeatedInt32Field(value: &self.assocs)
+      case 5: try decoder.decodeRepeatedInt32Field(value: &self.assocsIds)
       case 6: try decoder.decodeRepeatedStringField(value: &self.assocsRaw)
       case 7: try decoder.decodeRepeatedStringField(value: &self.affinities)
       default: break
@@ -126,8 +126,8 @@ extension Ingredient: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementatio
     if !self.titleNormalized.isEmpty {
       try visitor.visitSingularStringField(value: self.titleNormalized, fieldNumber: 4)
     }
-    if !self.assocs.isEmpty {
-      try visitor.visitPackedInt32Field(value: self.assocs, fieldNumber: 5)
+    if !self.assocsIds.isEmpty {
+      try visitor.visitPackedInt32Field(value: self.assocsIds, fieldNumber: 5)
     }
     if !self.assocsRaw.isEmpty {
       try visitor.visitRepeatedStringField(value: self.assocsRaw, fieldNumber: 6)
@@ -143,7 +143,7 @@ extension Ingredient: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementatio
     if lhs.isSpice != rhs.isSpice {return false}
     if lhs.titleOriginal != rhs.titleOriginal {return false}
     if lhs.titleNormalized != rhs.titleNormalized {return false}
-    if lhs.assocs != rhs.assocs {return false}
+    if lhs.assocsIds != rhs.assocsIds {return false}
     if lhs.assocsRaw != rhs.assocsRaw {return false}
     if lhs.affinities != rhs.affinities {return false}
     if lhs.unknownFields != rhs.unknownFields {return false}
