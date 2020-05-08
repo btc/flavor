@@ -16,6 +16,9 @@
 		6B86327D2461ABFD000566F9 /* flavordbTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B86327C2461ABFD000566F9 /* flavordbTests.swift */; };
 		6B8632882461ABFD000566F9 /* flavordbUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B8632872461ABFD000566F9 /* flavordbUITests.swift */; };
 		6B8632962461B86A000566F9 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B8632952461B86A000566F9 /* Constants.swift */; };
+		6BA370CA24651E7900860E23 /* ingredient.pb.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BA370C924651E7900860E23 /* ingredient.pb.swift */; };
+		6BA370CC24651E9700860E23 /* SwiftProtobuf.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6BA370CB24651E9700860E23 /* SwiftProtobuf.framework */; };
+		6BA370CD24651E9700860E23 /* SwiftProtobuf.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 6BA370CB24651E9700860E23 /* SwiftProtobuf.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		6F5D125B0679F70B65AA24B6 /* Pods_flavordb_flavordbUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2DAFDE837E1B2C3AC661741D /* Pods_flavordb_flavordbUITests.framework */; };
 		79A8810A341F3337F9D2669B /* Pods_flavordbTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1AE8201CB01DBDBDE1DB1BCD /* Pods_flavordbTests.framework */; };
 		9787F84506491244DA513C2C /* Pods_flavordb.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DC56B37E507DE4F2EC27996D /* Pods_flavordb.framework */; };
@@ -38,6 +41,20 @@
 		};
 /* End PBXContainerItemProxy section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+		6BA370CE24651E9700860E23 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				6BA370CD24651E9700860E23 /* SwiftProtobuf.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		1AE8201CB01DBDBDE1DB1BCD /* Pods_flavordbTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_flavordbTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		20D0B90F2260674BBB45930F /* Pods-flavordbTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-flavordbTests.release.xcconfig"; path = "Target Support Files/Pods-flavordbTests/Pods-flavordbTests.release.xcconfig"; sourceTree = "<group>"; };
@@ -59,6 +76,8 @@
 		6B8632872461ABFD000566F9 /* flavordbUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = flavordbUITests.swift; sourceTree = "<group>"; };
 		6B8632892461ABFD000566F9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		6B8632952461B86A000566F9 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
+		6BA370C924651E7900860E23 /* ingredient.pb.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ingredient.pb.swift; sourceTree = "<group>"; };
+		6BA370CB24651E9700860E23 /* SwiftProtobuf.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftProtobuf.framework; path = Carthage/Build/Mac/SwiftProtobuf.framework; sourceTree = "<group>"; };
 		B8990C1DB75DD40CDCF04B65 /* Pods-flavordbTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-flavordbTests.debug.xcconfig"; path = "Target Support Files/Pods-flavordbTests/Pods-flavordbTests.debug.xcconfig"; sourceTree = "<group>"; };
 		C788C7F6F28B1CC5D5869300 /* Pods-flavordb.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-flavordb.debug.xcconfig"; path = "Target Support Files/Pods-flavordb/Pods-flavordb.debug.xcconfig"; sourceTree = "<group>"; };
 		C8BF2AB9F03189B3078155C7 /* Pods-flavordb-flavordbUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-flavordb-flavordbUITests.debug.xcconfig"; path = "Target Support Files/Pods-flavordb-flavordbUITests/Pods-flavordb-flavordbUITests.debug.xcconfig"; sourceTree = "<group>"; };
@@ -72,6 +91,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				9787F84506491244DA513C2C /* Pods_flavordb.framework in Frameworks */,
+				6BA370CC24651E9700860E23 /* SwiftProtobuf.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -110,6 +130,7 @@
 		52810C6754FE87AEDFF87E05 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				6BA370CB24651E9700860E23 /* SwiftProtobuf.framework */,
 				DC56B37E507DE4F2EC27996D /* Pods_flavordb.framework */,
 				2DAFDE837E1B2C3AC661741D /* Pods_flavordb_flavordbUITests.framework */,
 				1AE8201CB01DBDBDE1DB1BCD /* Pods_flavordbTests.framework */,
@@ -145,6 +166,7 @@
 				6B4DA2D92463FC3A00645D82 /* main.swift */,
 				6B8632662461ABFC000566F9 /* AppDelegate.swift */,
 				6B4DA2D52463D97C00645D82 /* RootViewController.swift */,
+				6BA370C924651E7900860E23 /* ingredient.pb.swift */,
 				6B8632682461ABFC000566F9 /* ContentView.swift */,
 				6B8632952461B86A000566F9 /* Constants.swift */,
 				6B86326A2461ABFD000566F9 /* Assets.xcassets */,
@@ -192,6 +214,7 @@
 				6B86325F2461ABFC000566F9 /* Sources */,
 				6B8632602461ABFC000566F9 /* Frameworks */,
 				6B8632612461ABFC000566F9 /* Resources */,
+				6BA370CE24651E9700860E23 /* Embed Frameworks */,
 			);
 			buildRules = (
 			);
@@ -388,6 +411,7 @@
 				6B8632692461ABFC000566F9 /* ContentView.swift in Sources */,
 				6B8632672461ABFC000566F9 /* AppDelegate.swift in Sources */,
 				6B8632962461B86A000566F9 /* Constants.swift in Sources */,
+				6BA370CA24651E7900860E23 /* ingredient.pb.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -542,12 +566,17 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = flavordb/flavordb.entitlements;
+				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"flavordb/Preview Content\"";
 				DEVELOPMENT_TEAM = 976H852GCK;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Carthage/Build/Mac",
+				);
 				INFOPLIST_FILE = flavordb/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -566,12 +595,17 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = flavordb/flavordb.entitlements;
+				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"flavordb/Preview Content\"";
 				DEVELOPMENT_TEAM = 976H852GCK;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Carthage/Build/Mac",
+				);
 				INFOPLIST_FILE = flavordb/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
