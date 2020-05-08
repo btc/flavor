@@ -34,16 +34,16 @@
 		35506A7897FCBF07BD1D0D29F266670B /* Pods-flavordb-flavordbUITests-acknowledgements.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-flavordb-flavordbUITests-acknowledgements.plist"; sourceTree = "<group>"; };
 		4664C7701B2EA13F94F61DDEAC0C83AA /* Pods-flavordbTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-flavordbTests.release.xcconfig"; sourceTree = "<group>"; };
 		56859C344052DB51CC0BB6082CA169FA /* Pods-flavordb-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-flavordb-acknowledgements.markdown"; sourceTree = "<group>"; };
-		5A2A0446DB0484A2FED2FC7F8AE5316E /* Pods_flavordb.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = Pods_flavordb.framework; path = "Pods-flavordb.framework"; sourceTree = BUILT_PRODUCTS_DIR; };
+		5A2A0446DB0484A2FED2FC7F8AE5316E /* Pods_flavordb.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_flavordb.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		5AEF82FEB9BFC135433BD4E9A6FC29EF /* Pods-flavordb.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = "Pods-flavordb.modulemap"; sourceTree = "<group>"; };
 		5F4E119FED2FF68462D69A8DA8B4F910 /* Pods-flavordb-flavordbUITests-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Pods-flavordb-flavordbUITests-dummy.m"; sourceTree = "<group>"; };
 		61168A86D559B9122F1BC196093873E8 /* Pods-flavordb-flavordbUITests-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Pods-flavordb-flavordbUITests-umbrella.h"; sourceTree = "<group>"; };
 		617BFA55F2815A910763792A1EF43494 /* Pods-flavordb-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Pods-flavordb-dummy.m"; sourceTree = "<group>"; };
 		75EFFEC310784AA10502D8914A08702C /* Pods-flavordbTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-flavordbTests.debug.xcconfig"; sourceTree = "<group>"; };
 		86176CBDE034241AE9A4BB10DC0E506B /* Pods-flavordb-flavordbUITests-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-flavordb-flavordbUITests-Info.plist"; sourceTree = "<group>"; };
-		90F9365F07584A7C14C617C8FC53B1D6 /* Pods_flavordb_flavordbUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = Pods_flavordb_flavordbUITests.framework; path = "Pods-flavordb-flavordbUITests.framework"; sourceTree = BUILT_PRODUCTS_DIR; };
-		91B158E92558787344DBE4EB3E963D09 /* Pods_flavordbTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = Pods_flavordbTests.framework; path = "Pods-flavordbTests.framework"; sourceTree = BUILT_PRODUCTS_DIR; };
-		9D940727FF8FB9C785EB98E56350EF41 /* Podfile */ = {isa = PBXFileReference; explicitFileType = text.script.ruby; includeInIndex = 1; indentWidth = 2; lastKnownFileType = text; name = Podfile; path = ../Podfile; sourceTree = SOURCE_ROOT; tabWidth = 2; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
+		90F9365F07584A7C14C617C8FC53B1D6 /* Pods_flavordb_flavordbUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_flavordb_flavordbUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		91B158E92558787344DBE4EB3E963D09 /* Pods_flavordbTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_flavordbTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		9D940727FF8FB9C785EB98E56350EF41 /* Podfile */ = {isa = PBXFileReference; explicitFileType = text.script.ruby; includeInIndex = 1; indentWidth = 2; name = Podfile; path = ../Podfile; sourceTree = SOURCE_ROOT; tabWidth = 2; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
 		9ED950FD4F7ED7A1F38A0E4B4B0B73D4 /* Pods-flavordb-flavordbUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-flavordb-flavordbUITests.release.xcconfig"; sourceTree = "<group>"; };
 		A4B3B234F47DC1740FF213AE5AEE64F8 /* Pods-flavordb-flavordbUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-flavordb-flavordbUITests.debug.xcconfig"; sourceTree = "<group>"; };
 		B776E338AD5CEC9E2C2E327FDBC5810E /* Pods-flavordb-flavordbUITests.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = "Pods-flavordb-flavordbUITests.modulemap"; sourceTree = "<group>"; };
@@ -274,7 +274,7 @@
 			isa = PBXProject;
 			attributes = {
 				LastSwiftUpdateCheck = 1100;
-				LastUpgradeCheck = 1100;
+				LastUpgradeCheck = 1140;
 			};
 			buildConfigurationList = 4821239608C13582E20E6DA73FD5F1F9 /* Build configuration list for PBXProject "Pods" */;
 			compatibilityVersion = "Xcode 9.3";
@@ -422,7 +422,6 @@
 			baseConfigurationReference = 4664C7701B2EA13F94F61DDEAC0C83AA /* Pods-flavordbTests.release.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
-				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_IDENTITY = "";
 				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
@@ -462,7 +461,6 @@
 			baseConfigurationReference = 291476E83B8952B6F312AEE31C39A753 /* Pods-flavordb.debug.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
-				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_IDENTITY = "";
 				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
@@ -502,7 +500,6 @@
 			baseConfigurationReference = 154E6E520465302934A07FEE1D8A1F9A /* Pods-flavordb.release.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
-				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_IDENTITY = "";
 				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
@@ -606,7 +603,6 @@
 			baseConfigurationReference = A4B3B234F47DC1740FF213AE5AEE64F8 /* Pods-flavordb-flavordbUITests.debug.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
-				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_IDENTITY = "";
 				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
@@ -646,7 +642,6 @@
 			baseConfigurationReference = 75EFFEC310784AA10502D8914A08702C /* Pods-flavordbTests.debug.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
-				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_IDENTITY = "";
 				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
@@ -686,7 +681,6 @@
 			baseConfigurationReference = 9ED950FD4F7ED7A1F38A0E4B4B0B73D4 /* Pods-flavordb-flavordbUITests.release.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
-				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_IDENTITY = "";
 				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
