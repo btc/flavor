@@ -2,9 +2,6 @@
 <Workspace
    version = "1.0">
    <FileRef
-      location = "group:/Users/btc/Projects/src/flavordb/macapp/flavordb/main.swift">
-   </FileRef>
-   <FileRef
       location = "group:flavordb.xcodeproj">
    </FileRef>
    <FileRef
