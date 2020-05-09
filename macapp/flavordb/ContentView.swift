@@ -66,9 +66,8 @@ struct ContentView: View {
                     }
                     
                     VStack {
-                        List {
-                            Text("chive")
-                        }
+                        Text("chive")
+
                     }
                     .tabItem {
                         Text("Combinations")
