@@ -10,7 +10,7 @@ import Cocoa
 import AppKit
 
 class AppDelegate: NSObject, NSApplicationDelegate {
-
+    
     let window: NSWindow = {
         let wi = 1000
         let h = Int(Double(wi) / GoldenRatio)
@@ -24,12 +24,15 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         w.setFrameAutosaveName("Main Window")
         return w
     }()
-
+    
+    let store = Store()
+    
     func applicationDidFinishLaunching(_ aNotification: Notification) {
-        window.contentViewController = RootViewController()
+        
+        window.contentViewController = RootViewController(store: store)
         window.makeKeyAndOrderFront(nil)
     }
-
+    
     func applicationWillTerminate(_ aNotification: Notification) {
         // Insert code here to tear down your application
     }

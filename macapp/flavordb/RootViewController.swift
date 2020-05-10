@@ -11,6 +11,17 @@ import AppKit
 
 class RootViewController: NSViewController {
 
+    let store: Store
+    
+    init(store: Store) {
+        self.store = store
+        super.init(nibName: nil, bundle: nil)
+    }
+    
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+    
     override func loadView() {
         let view = NSView(frame: NSMakeRect(0,0,100,100))
         view.wantsLayer = true
