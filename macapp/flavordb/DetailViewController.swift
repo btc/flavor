@@ -25,14 +25,16 @@ class DetailViewController: NSViewController {
     
     override func loadView() {
         view = NSView()
+        view.wantsLayer = true
+        view.layer?.backgroundColor = .white
     }
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         // Do view setup here.
     }
+    
     override func viewDidLayout() {
         super.viewDidLayout()
-        
-        
     }
 }
