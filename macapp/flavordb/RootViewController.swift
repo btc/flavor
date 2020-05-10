@@ -10,11 +10,14 @@ import Foundation
 import AppKit
 
 class RootViewController: NSViewController {
-
+    
     let store: Store
+    
+    let searchVC: SearchViewController
     
     init(store: Store) {
         self.store = store
+        searchVC = SearchViewController(store: store)
         super.init(nibName: nil, bundle: nil)
     }
     
@@ -31,8 +34,15 @@ class RootViewController: NSViewController {
         view.layer?.borderColor = NSColor.red.cgColor
         self.view = view
     }
+    
     override func viewDidLoad() {
         super.viewDidLoad()
-        print("hi!")
+        addChild(searchVC)
+        view.addSubview(searchVC.view)
+    }
+    
+    override func viewDidLayout() {
+        super.viewDidLayout()
+        searchVC.view.frame = view.bounds
     }
 }
