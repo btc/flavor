@@ -13,21 +13,35 @@ let TextyHeightDefault: CGFloat = 36
 let Pad: CGFloat = 10
 
 
-func take(
-    _ numer: CGFloat,
-    of denom: CGFloat,
-    wrt edge: CGRectEdge,
-    from r: CGRect) ->(CGRect, CGRect) {
-    
-    var dim = r.height
-    if [.minXEdge, .maxXEdge].contains(edge) {
-        dim = r.width
-    }
-    return r.divided(atDistance: dim * numer / denom, from: edge)
-}
+
 
 extension CGRect {
     func minus(width w: CGFloat) -> CGRect {
         return self.insetBy(dx: w/2, dy: 0).offsetBy(dx: -w/2, dy: 0)
+    }
+    
+    func minus(height h: CGFloat) -> CGRect {
+        return self.insetBy(dx: 0, dy: h/2).offsetBy(dx: 0, dy: -h/2)
+    }
+    
+    func divided(
+        _ numer: CGFloat,
+        of denom: CGFloat,
+        wrt edge: CGRectEdge,
+        withPadding p: CGFloat = 0) ->(CGRect, CGRect) {
+        
+     
+        let isVertical = [.minXEdge, .maxXEdge].contains(edge)
+        var dim = height
+        if isVertical {
+            dim = width
+        }
+        let (s, r) = divided(
+            atDistance: (dim * numer / denom) - p/2,
+            from: edge)
+        let rem = isVertical
+            ? r.offsetBy(dx: p, dy: 0).minus(width: p)
+            : r.offsetBy(dx: 0, dy: p).minus(height: p)
+        return (s, rem)
     }
 }

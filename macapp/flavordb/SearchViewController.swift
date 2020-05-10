@@ -43,7 +43,7 @@ class SearchViewController: NSViewController, NSTableViewDelegate {
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
-   
+    
     override func loadView() {
         view = NSView()
     }
@@ -54,12 +54,13 @@ class SearchViewController: NSViewController, NSTableViewDelegate {
         results.delegate = self
         results.dataSource = self
         results.addTableColumn({
-            let n = "ingredient"
+            let n = "🍃"
             let col = NSTableColumn(
                 identifier: NSUserInterfaceItemIdentifier(rawValue: n))
-            col.title = n
+            col.title = n // TODO hide title of column
             return col
-        }())
+            }())
+        results.headerView = nil
         scroll.documentView = results
         view.addSubview(scroll)
         
@@ -71,13 +72,13 @@ class SearchViewController: NSViewController, NSTableViewDelegate {
         super.viewDidLayout()
         
         let b = view.bounds
-        let pad: CGFloat = 18.0
         
         field.sizeToFit() // to discover ideal height, will be discared upon setting of frame
         let fieldHeight = field.frame.height
-        field.frame = NSMakeRect(0 + pad, b.height - fieldHeight - pad, b.width - 2 * pad, fieldHeight)
         
-        scroll.frame = NSMakeRect(0, 0, b.width, b.height - 2 * pad - fieldHeight)
+        field.frame = NSMakeRect(0, b.height - fieldHeight, b.width, fieldHeight)
+        
+        scroll.frame = NSMakeRect(0, 0, b.width, b.height - fieldHeight - Pad)
         
         results.frame = scroll.bounds
     }
