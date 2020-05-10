@@ -12,14 +12,13 @@ import AppKit
 class AppDelegate: NSObject, NSApplicationDelegate {
     
     let window: NSWindow = {
-        let wi = 1000
-        let h = Int(Double(wi) / GoldenRatio)
         // NB(btc): for some reason this setting of the size has no effect
         let w = NSWindow(
-            contentRect: NSRect(x: 0, y: 0, width: wi, height: h),
+            contentRect: .zero, // NB: contentViewController takes responsibility
             styleMask: [.titled, .closable, .miniaturizable, .resizable],
             backing: .buffered, defer: false)
         w.center()
+        w.titleVisibility = .hidden
         w.backgroundColor = .lightGray
         w.setFrameAutosaveName("Main Window")
         return w

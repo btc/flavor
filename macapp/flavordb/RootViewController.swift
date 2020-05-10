@@ -23,7 +23,9 @@ class RootViewController: NSViewController {
     }
     
     override func loadView() {
-        let view = NSView(frame: NSMakeRect(0,0,100,100))
+        let wi: CGFloat = 1000
+        let h = CGFloat(wi / GoldenRatio)
+        let view = NSView(frame: NSMakeRect(0,0,wi,h))
         view.wantsLayer = true
         view.layer?.borderWidth = 2
         view.layer?.borderColor = NSColor.red.cgColor
