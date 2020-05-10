@@ -51,10 +51,6 @@ class SearchViewController: NSViewController, NSTableViewDelegate {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        view.wantsLayer = true
-        view.layer?.borderWidth = 2
-        view.layer?.borderColor = NSColor.blue.cgColor
-        
         results.delegate = self
         results.dataSource = self
         results.addTableColumn({
