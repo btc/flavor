@@ -7,16 +7,20 @@
 //
 
 import Cocoa
+import Combine
 
 class SearchViewController: NSViewController, NSTableViewDelegate {
     
     let store: Store
+    
+    // TODO: idea: pressing enter should load the top search result into the detail view
     
     let field: NSSearchField = {
         let v = NSSearchField()
         v.isSelectable = true
         return v
     }()
+    var fieldSub: AnyCancellable?
     
     let results: NSTableView = {
         let v = NSTableView()
@@ -33,7 +37,7 @@ class SearchViewController: NSViewController, NSTableViewDelegate {
             results.reloadData()
         }
     }
-    
+        
     init(store: Store) {
         self.store = store
         
@@ -64,8 +68,13 @@ class SearchViewController: NSViewController, NSTableViewDelegate {
         scroll.documentView = results
         view.addSubview(scroll)
         
-        field.delegate = self
         view.addSubview(field)
+        fieldSub = NotificationCenter.default
+            .publisher(for: NSControl.textDidChangeNotification, object: field)
+            .map( { ($0.object as! NSSearchField).stringValue } )
+            .map( { self.store.search($0) } )
+            .receive(on: RunLoop.main) // because we update UI
+            .assign(to: \SearchViewController.contents, on: self)
     }
     
     override func viewDidLayout() {
@@ -82,11 +91,10 @@ class SearchViewController: NSViewController, NSTableViewDelegate {
         
         results.frame = scroll.bounds
     }
-}
-
-extension SearchViewController: NSSearchFieldDelegate {
-    func controlTextDidChange(_ obj: Notification) {
-        contents = store.search(field.stringValue)
+    
+    override func viewDidAppear() {
+        super.viewDidAppear()
+        field.window?.makeFirstResponder(field)
     }
 }
 
