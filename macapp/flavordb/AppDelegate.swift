@@ -17,7 +17,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         // NB(btc): for some reason this setting of the size has no effect
         let w = NSWindow(
             contentRect: NSRect(x: 0, y: 0, width: wi, height: h),
-            styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
+            styleMask: [.titled, .closable, .miniaturizable, .resizable],
             backing: .buffered, defer: false)
         w.center()
         w.backgroundColor = .lightGray
