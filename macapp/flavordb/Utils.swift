@@ -25,3 +25,9 @@ func take(
     }
     return r.divided(atDistance: dim * numer / denom, from: edge)
 }
+
+extension CGRect {
+    func minus(width w: CGFloat) -> CGRect {
+        return self.insetBy(dx: w/2, dy: 0).offsetBy(dx: -w/2, dy: 0)
+    }
+}
