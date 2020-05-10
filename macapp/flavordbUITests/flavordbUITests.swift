@@ -10,6 +10,8 @@ import XCTest
 
 class flavordbUITests: XCTestCase {
 
+    let skipUITests = true
+    
     override func setUpWithError() throws {
         // Put setup code here. This method is called before the invocation of each test method in the class.
 
@@ -24,6 +26,7 @@ class flavordbUITests: XCTestCase {
     }
 
     func testExample() throws {
+        try XCTSkipIf(skipUITests)
         // UI tests must launch the application that they test.
         let app = XCUIApplication()
         app.launch()
@@ -33,6 +36,7 @@ class flavordbUITests: XCTestCase {
     }
 
     func testLaunchPerformance() throws {
+        try XCTSkipIf(skipUITests)
         if #available(macOS 10.15, iOS 13.0, tvOS 13.0, *) {
             // This measures how long it takes to launch your application.
             measure(metrics: [XCTOSSignpostMetric.applicationLaunch]) {

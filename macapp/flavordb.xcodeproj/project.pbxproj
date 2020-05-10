@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 50;
+	objectVersion = 52;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -22,6 +22,7 @@
 		6BA370D52467782700860E23 /* ingredients.protodata in Copy Protobuf Data */ = {isa = PBXBuildFile; fileRef = 6BA370D42467782700860E23 /* ingredients.protodata */; };
 		6BA370D724677B7700860E23 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BA370D624677B7700860E23 /* Store.swift */; };
 		6BA370D924677E8B00860E23 /* SearchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BA370D824677E8B00860E23 /* SearchViewController.swift */; };
+		6BA370DF2467BF6400860E23 /* DFSearchKit in Frameworks */ = {isa = PBXBuildFile; productRef = 6BA370DE2467BF6400860E23 /* DFSearchKit */; };
 		6F5D125B0679F70B65AA24B6 /* Pods_flavordb_flavordbUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2DAFDE837E1B2C3AC661741D /* Pods_flavordb_flavordbUITests.framework */; };
 		79A8810A341F3337F9D2669B /* Pods_flavordbTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1AE8201CB01DBDBDE1DB1BCD /* Pods_flavordbTests.framework */; };
 		9787F84506491244DA513C2C /* Pods_flavordb.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DC56B37E507DE4F2EC27996D /* Pods_flavordb.framework */; };
@@ -109,6 +110,7 @@
 			files = (
 				9787F84506491244DA513C2C /* Pods_flavordb.framework in Frameworks */,
 				6BA370CC24651E9700860E23 /* SwiftProtobuf.framework in Frameworks */,
+				6BA370DF2467BF6400860E23 /* DFSearchKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -242,6 +244,9 @@
 			dependencies = (
 			);
 			name = flavordb;
+			packageProductDependencies = (
+				6BA370DE2467BF6400860E23 /* DFSearchKit */,
+			);
 			productName = flavordb;
 			productReference = 6B8632632461ABFC000566F9 /* flavordb.app */;
 			productType = "com.apple.product-type.application";
@@ -316,6 +321,9 @@
 				Base,
 			);
 			mainGroup = 6B86325A2461ABFC000566F9;
+			packageReferences = (
+				6BA370DD2467BF6400860E23 /* XCRemoteSwiftPackageReference "DFSearchKit" */,
+			);
 			productRefGroup = 6B8632642461ABFC000566F9 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -769,6 +777,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		6BA370DD2467BF6400860E23 /* XCRemoteSwiftPackageReference "DFSearchKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/dagronf/DFSearchKit";
+			requirement = {
+				branch = master;
+				kind = branch;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		6BA370DE2467BF6400860E23 /* DFSearchKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6BA370DD2467BF6400860E23 /* XCRemoteSwiftPackageReference "DFSearchKit" */;
+			productName = DFSearchKit;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 6B86325B2461ABFC000566F9 /* Project object */;
 }
