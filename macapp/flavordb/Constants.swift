@@ -8,5 +8,5 @@
 
 import Foundation
 
-let GoldenRatio = 1.61803398875
-let TextyHeightDefault :CGFloat = 36
+let GoldenRatio: CGFloat = 1.61803398875
+let TextyHeightDefault: CGFloat = 36
