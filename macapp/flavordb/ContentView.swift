@@ -11,7 +11,7 @@ import SwiftUI
 struct ContentView: View {
     @State private var starred : Bool = false
     @State private var commits : Bool = false
-
+    
     var body: some View {
         GeometryReader { g in
             HSplitView {
@@ -35,7 +35,7 @@ struct ContentView: View {
                         
                     }
                     if self.commits {
-
+                        
                         // saved combinations
                         Text("Commits")
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -55,6 +55,7 @@ struct ContentView: View {
                 
                 TabView {
                     VStack {
+                        
                         Text("Search field")
                             .frame(maxWidth: .infinity, maxHeight: TextyHeightDefault).border(Color.yellow, width: 2)
                         Text("Results")
@@ -67,13 +68,23 @@ struct ContentView: View {
                     
                     VStack {
                         Text("chive")
-
+                        
                     }
                     .tabItem {
                         Text("Combinations")
                     }
                 }
                 .frame(idealWidth: g.size.width * 3 / 4)
+                
+                VStack {
+                    
+             
+                    Text("Detail View")
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    
+                }
+                .border(Color.green, width: 2)
+                .frame(idealWidth: g.size.width / 4)
             }
         }
     }
