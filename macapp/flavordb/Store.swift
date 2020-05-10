@@ -11,7 +11,7 @@ import DFSearchKit
 
 class Store: NSObject {
     
-    let index: DFSearchIndex
+    let searchIndex: DFSearchIndex
     
     var urlToProto = Dictionary<String, Ingredient>()
     
@@ -29,18 +29,18 @@ class Store: NSObject {
     fileprivate func populateDB() {
         for p in protos.ingredients {
             let s = p.titleOriginal
-            guard index.add(textURL: url(forID: p.id), text: s, canReplace: false) else {
+            guard searchIndex.add(textURL: url(forID: p.id), text: s, canReplace: false) else {
                 fatalError()
             }
         }
-        index.flush()
+        searchIndex.flush()
         for p in protos.ingredients {
             urlToProto[url(forID: p.id)] = p
         }
     }
     
     override init() {
-        index = DFSearchIndex.Memory()!
+        searchIndex = DFSearchIndex.Memory()!
         super.init()
         populateDB()
     }
@@ -50,7 +50,7 @@ class Store: NSObject {
     }
     
     func search(_ query: String) -> [Ingredient] {
-        let r = index.search("*\(query)*",
+        let r = searchIndex.search("*\(query)*",
             limit: 1000,
             timeout: .infinity,
             options: SKSearchOptions(kSKSearchOptionDefault))
