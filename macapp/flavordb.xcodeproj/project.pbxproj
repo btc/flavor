@@ -17,8 +17,6 @@
 		6B8632882461ABFD000566F9 /* flavordbUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B8632872461ABFD000566F9 /* flavordbUITests.swift */; };
 		6B8632962461B86A000566F9 /* Utils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B8632952461B86A000566F9 /* Utils.swift */; };
 		6BA370CA24651E7900860E23 /* ingredient.pb.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BA370C924651E7900860E23 /* ingredient.pb.swift */; };
-		6BA370CC24651E9700860E23 /* SwiftProtobuf.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6BA370CB24651E9700860E23 /* SwiftProtobuf.framework */; };
-		6BA370CD24651E9700860E23 /* SwiftProtobuf.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 6BA370CB24651E9700860E23 /* SwiftProtobuf.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		6BA370D52467782700860E23 /* ingredients.protodata in Copy Protobuf Data */ = {isa = PBXBuildFile; fileRef = 6BA370D42467782700860E23 /* ingredients.protodata */; };
 		6BA370D724677B7700860E23 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BA370D624677B7700860E23 /* Store.swift */; };
 		6BA370D924677E8B00860E23 /* SearchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BA370D824677E8B00860E23 /* SearchViewController.swift */; };
@@ -27,6 +25,7 @@
 		6BA370E52467E5C500860E23 /* IngredientListingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BA370E42467E5C500860E23 /* IngredientListingView.swift */; };
 		6BA370E72467E73E00860E23 /* IngredientListingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BA370E62467E73E00860E23 /* IngredientListingViewController.swift */; };
 		6BA370E92468788300860E23 /* DetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BA370E82468788300860E23 /* DetailViewController.swift */; };
+		6BA370EC246886D600860E23 /* SwiftProtobuf in Frameworks */ = {isa = PBXBuildFile; productRef = 6BA370EB246886D600860E23 /* SwiftProtobuf */; };
 		6F5D125B0679F70B65AA24B6 /* Pods_flavordb_flavordbUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2DAFDE837E1B2C3AC661741D /* Pods_flavordb_flavordbUITests.framework */; };
 		79A8810A341F3337F9D2669B /* Pods_flavordbTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1AE8201CB01DBDBDE1DB1BCD /* Pods_flavordbTests.framework */; };
 		9787F84506491244DA513C2C /* Pods_flavordb.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DC56B37E507DE4F2EC27996D /* Pods_flavordb.framework */; };
@@ -50,17 +49,6 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
-		6BA370CE24651E9700860E23 /* Embed Frameworks */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "";
-			dstSubfolderSpec = 10;
-			files = (
-				6BA370CD24651E9700860E23 /* SwiftProtobuf.framework in Embed Frameworks */,
-			);
-			name = "Embed Frameworks";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		6BA370D1246777D600860E23 /* Copy Protobuf Data */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
@@ -117,8 +105,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				9787F84506491244DA513C2C /* Pods_flavordb.framework in Frameworks */,
-				6BA370CC24651E9700860E23 /* SwiftProtobuf.framework in Frameworks */,
 				6BA370DF2467BF6400860E23 /* DFSearchKit in Frameworks */,
+				6BA370EC246886D600860E23 /* SwiftProtobuf in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -248,7 +236,6 @@
 				6B86325F2461ABFC000566F9 /* Sources */,
 				6B8632602461ABFC000566F9 /* Frameworks */,
 				6B8632612461ABFC000566F9 /* Resources */,
-				6BA370CE24651E9700860E23 /* Embed Frameworks */,
 				6BA370D1246777D600860E23 /* Copy Protobuf Data */,
 			);
 			buildRules = (
@@ -258,6 +245,7 @@
 			name = flavordb;
 			packageProductDependencies = (
 				6BA370DE2467BF6400860E23 /* DFSearchKit */,
+				6BA370EB246886D600860E23 /* SwiftProtobuf */,
 			);
 			productName = flavordb;
 			productReference = 6B8632632461ABFC000566F9 /* flavordb.app */;
@@ -335,6 +323,7 @@
 			mainGroup = 6B86325A2461ABFC000566F9;
 			packageReferences = (
 				6BA370DD2467BF6400860E23 /* XCRemoteSwiftPackageReference "DFSearchKit" */,
+				6BA370EA246886D600860E23 /* XCRemoteSwiftPackageReference "swift-protobuf" */,
 			);
 			productRefGroup = 6B8632642461ABFC000566F9 /* Products */;
 			projectDirPath = "";
@@ -803,6 +792,14 @@
 				kind = branch;
 			};
 		};
+		6BA370EA246886D600860E23 /* XCRemoteSwiftPackageReference "swift-protobuf" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/apple/swift-protobuf";
+			requirement = {
+				kind = exactVersion;
+				version = 1.8.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -810,6 +807,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 6BA370DD2467BF6400860E23 /* XCRemoteSwiftPackageReference "DFSearchKit" */;
 			productName = DFSearchKit;
+		};
+		6BA370EB246886D600860E23 /* SwiftProtobuf */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6BA370EA246886D600860E23 /* XCRemoteSwiftPackageReference "swift-protobuf" */;
+			productName = SwiftProtobuf;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
