@@ -116,4 +116,14 @@ extension SearchViewController: NSTableViewDataSource {
         // TODO replace with linkable view which displays whether the item is in the inventory
         return contents[row].titleOriginal
     }
+    
+    // NB: a temporary implementation of inventory
+    func tableViewSelectionDidChange(_ notification: Notification) {
+        let i = results.selectedRow
+        guard i >= 0 else {
+            return
+        }
+        let g = contents[i]
+        store.addToInventory(ingredientWithID: g.id)
+    }
 }

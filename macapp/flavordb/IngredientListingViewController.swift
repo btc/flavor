@@ -7,12 +7,15 @@
 //
 
 import Cocoa
+import Combine
 
 class IngredientListingViewController: NSViewController {
     let store: Store
 
     let scroll: NSScrollView
     let table: NSTableView
+    
+    var sub: AnyCancellable?
     
     init(store: Store) {
         self.store = store
@@ -45,6 +48,10 @@ class IngredientListingViewController: NSViewController {
         scroll.documentView = table
         
         view.addSubview(scroll)
+        
+        sub = store.$inventory
+            .receive(on: RunLoop.main)
+            .sink(receiveValue: { _ in self.table.reloadData() })
     }
     
     override func viewDidLayout() {
@@ -58,11 +65,11 @@ class IngredientListingViewController: NSViewController {
 
 extension IngredientListingViewController: NSTableViewDataSource {
     func numberOfRows(in tableView: NSTableView) -> Int {
-        return store.protos.ingredients.count
+        return store.inventory.count
     }
     
     func tableView(_ tableView: NSTableView, objectValueFor tableColumn: NSTableColumn?, row: Int) -> Any? {
         // TODO replace with rich inventory item view
-        return store.protos.ingredients[row].titleNormalized
+        return store.inventory[row].titleNormalized
     }
 }
