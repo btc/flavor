@@ -144,6 +144,12 @@ def filtered_assocs(assocs):
     return ret
 
 
+def remove_imgtag(s):
+    pat = "<img[^>]+>"
+    s = re.sub(pat, "", s)
+    return s
+
+
 class Ingredient:
     def __init__(self, sel):
         self.sel = sel
@@ -155,7 +161,12 @@ class Ingredient:
 
     @cached_property
     def raw_html(self):
-        return self.sel.extract()
+        s = self.sel.extract()
+        s = remove_imgtag(s)
+        if s.find("<img") != -1:
+            print(s)
+            None[1]
+        return s
 
     @cached_property
     def title_norm(self):
