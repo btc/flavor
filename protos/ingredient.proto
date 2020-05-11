@@ -12,4 +12,5 @@ message Ingredient {
   repeated int32 assocs_ids = 5;
   repeated string assocs_raw = 6;
   repeated string affinities = 7;
+  string raw_html = 8;
 }
