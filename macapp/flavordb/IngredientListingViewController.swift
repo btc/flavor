@@ -28,6 +28,8 @@ class IngredientListingViewController: NSViewController, NSTableViewDataSource, 
         self.store = store
         heading = NSTextField(labelWithString: name)
         scroll = NSScrollView()
+        
+        // TODO try view-based: https://github.com/eonil/CocoaProgrammaticHowtoCollection/blob/2a2611cc751a1a7784570efae57e86adf40c29bb/ComponentUsages/NSTableViewExample/main.swift
         table = NSTableView()
         
         super.init(nibName: nil, bundle: nil)

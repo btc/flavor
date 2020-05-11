@@ -9,6 +9,8 @@
 import Cocoa
 import Combine
 
+// TODO while focused on table, pressing escape moves focuses search field
+
 class SearchViewController: NSViewController, NSTableViewDelegate {
     
     let store: Store
@@ -23,6 +25,7 @@ class SearchViewController: NSViewController, NSTableViewDelegate {
     var fieldSub: AnyCancellable?
     
     let results: NSTableView = {
+        // TODO try view-based: https://github.com/eonil/CocoaProgrammaticHowtoCollection/blob/2a2611cc751a1a7784570efae57e86adf40c29bb/ComponentUsages/NSTableViewExample/main.swift
         let v = NSTableView()
         return v
     }()
