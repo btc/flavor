@@ -81,7 +81,7 @@ class SearchViewController: NSViewController, NSTableViewDelegate {
         
         field.frame = NSMakeRect(0, b.height - fieldHeight, b.width, fieldHeight)
         
-        scroll.frame = NSMakeRect(0, 0, b.width, b.height - fieldHeight - Pad)
+        scroll.frame = NSMakeRect(0, 0, b.width, b.height - fieldHeight - DefaultPadding)
         
         results.frame = scroll.bounds
     }

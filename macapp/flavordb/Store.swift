@@ -27,9 +27,24 @@ class Store: NSObject {
     }()
     
     @Published
-    var inventory = [Ingredient]() // NB: O(n) inserts in this iteration
+    private(set) var inventory = [Ingredient]() // NB: O(n) inserts in this iteration
+        
     @Published
-    var selected: Ingredient?
+    private(set) var history = [Ingredient]() {
+        didSet {
+            print("hi")
+        }
+    }
+    
+    @Published
+    var selected: Ingredient? {
+        didSet(prev) {
+            guard let s = selected else {
+                return
+            }
+            history.insert(s, at: 0)
+        }
+    }
     
     fileprivate func populateDB() {
         for p in protos.ingredients {

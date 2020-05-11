@@ -10,7 +10,7 @@ import Foundation
 
 let GoldenRatio: CGFloat = 1.61803398875
 let TextyHeightDefault: CGFloat = 36
-let Pad: CGFloat = 10
+let DefaultPadding: CGFloat = 10
 
 extension CGRect {
     func minus(width w: CGFloat) -> CGRect {
@@ -27,7 +27,6 @@ extension CGRect {
         wrt edge: CGRectEdge,
         withPadding p: CGFloat = 0) ->(CGRect, CGRect) {
         
-     
         let isVertical = [.minXEdge, .maxXEdge].contains(edge)
         var dim = height
         if isVertical {
