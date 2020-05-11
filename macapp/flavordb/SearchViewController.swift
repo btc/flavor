@@ -17,14 +17,14 @@ class SearchViewController: NSViewController, NSTableViewDelegate {
     
     // TODO: idea: pressing enter should load the top search result into the detail view
     
-    let field: NSSearchField = {
+    let searchField: NSSearchField = {
         let v = NSSearchField()
         v.isSelectable = true
         return v
     }()
     var fieldSub: AnyCancellable?
     
-    let results: NSTableView = {
+    let table: NSTableView = {
         // TODO try view-based: https://github.com/eonil/CocoaProgrammaticHowtoCollection/blob/2a2611cc751a1a7784570efae57e86adf40c29bb/ComponentUsages/NSTableViewExample/main.swift
         let v = NSTableView()
         return v
@@ -35,9 +35,9 @@ class SearchViewController: NSViewController, NSTableViewDelegate {
         return v
     }()
     
-    var contents = [Ingredient]() {
+    var results = [Ingredient]() {
         didSet {
-            results.reloadData()
+            table.reloadData()
         }
     }
         
@@ -58,20 +58,20 @@ class SearchViewController: NSViewController, NSTableViewDelegate {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        results.delegate = self
-        results.dataSource = self
-        results.addTableColumn({
+        table.delegate = self
+        table.dataSource = self
+        table.addTableColumn({
             let n = "🍃"
             let col = NSTableColumn(
                 identifier: NSUserInterfaceItemIdentifier(rawValue: n))
             col.title = n // TODO hide title of column
             return col
             }())
-        results.headerView = nil
-        scroll.documentView = results
+        table.headerView = nil
+        scroll.documentView = table
         view.addSubview(scroll)
         
-        view.addSubview(field)
+        view.addSubview(searchField)
     }
     
     override func viewDidLayout() {
@@ -79,26 +79,24 @@ class SearchViewController: NSViewController, NSTableViewDelegate {
         
         let b = view.bounds
         
-        field.sizeToFit() // to discover ideal height, will be discared upon setting of frame
-        let fieldHeight = field.frame.height
+        searchField.sizeToFit() // to discover ideal height, will be discared upon setting of frame
+        let fieldHeight = searchField.frame.height
         
-        field.frame = NSMakeRect(0, b.height - fieldHeight, b.width, fieldHeight)
+        searchField.frame = NSMakeRect(0, b.height - fieldHeight, b.width, fieldHeight)
         
         scroll.frame = NSMakeRect(0, 0, b.width, b.height - fieldHeight - DefaultPadding)
-        
-        results.frame = scroll.bounds
     }
     
     override func viewWillAppear() {
         super.viewWillAppear()
         fieldSub = NotificationCenter.default
-            .publisher(for: NSControl.textDidChangeNotification, object: field)
+            .publisher(for: NSControl.textDidChangeNotification, object: searchField)
             .map(\.object)
             .map({ ($0 as! NSSearchField) })
             .map(\.stringValue)
             .map({ self.store.search($0) } )
             .receive(on: RunLoop.main) // because we update UI
-            .assign(to: \SearchViewController.contents, on: self)
+            .assign(to: \SearchViewController.results, on: self)
     }
     
     override func viewWillDisappear() {
@@ -108,26 +106,26 @@ class SearchViewController: NSViewController, NSTableViewDelegate {
     
     override func viewDidAppear() {
         super.viewDidAppear()
-        field.window?.makeFirstResponder(field)
+        searchField.window?.makeFirstResponder(searchField)
     }
 }
 
 extension SearchViewController: NSTableViewDataSource {
     func numberOfRows(in tableView: NSTableView) -> Int {
-        return contents.count
+        return results.count
     }
     
     func tableView(_ tableView: NSTableView, objectValueFor tableColumn: NSTableColumn?, row: Int) -> Any? {
         // TODO replace with linkable view which displays whether the item is in the inventory
-        return contents[row].titleOriginal
+        return results[row].titleOriginal
     }
     
     func tableViewSelectionDidChange(_ notification: Notification) {
-        let i = results.selectedRow
+        let i = table.selectedRow
         guard i >= 0 else {
             return
         }
-        let g = contents[i]
+        let g = results[i]
         store.selected = g
     }
 }
