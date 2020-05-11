@@ -9,19 +9,31 @@
 import Cocoa
 import Combine
 
-class IngredientListingViewController: NSViewController {
-    let store: Store
-
+class IngredientListingViewController: NSViewController, NSTableViewDataSource {
+    
+    var ingredients = [Ingredient]() {
+        didSet {
+            table.reloadData()
+        }
+    }
+    
+    let heading: NSTextField
     let scroll: NSScrollView
     let table: NSTableView
     
     var sub: AnyCancellable?
     
-    init(store: Store) {
-        self.store = store
+    init(_ name: String, publisher p: Published<[Ingredient]>.Publisher) {
+        
+        heading = NSTextField(labelWithString: name)
         scroll = NSScrollView()
         table = NSTableView()
+        
         super.init(nibName: nil, bundle: nil)
+        
+        sub = p
+            .receive(on: RunLoop.main)
+            .assign(to: \.ingredients, on: self)
     }
     
     required init?(coder: NSCoder) {
@@ -34,6 +46,8 @@ class IngredientListingViewController: NSViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        
+        heading.textColor = .white
         
         table.headerView = nil
         table.dataSource = self
@@ -48,28 +62,27 @@ class IngredientListingViewController: NSViewController {
         scroll.documentView = table
         
         view.addSubview(scroll)
-        
-        sub = store.$inventory
-            .receive(on: RunLoop.main)
-            .sink(receiveValue: { _ in self.table.reloadData() })
+        view.addSubview(heading)
     }
     
     override func viewDidLayout() {
         super.viewDidLayout()
+
+        heading.sizeToFit()
         
         scroll.frame = view.bounds
-        // NB: don't set table.frame. that'd be a bug.
+            .minus(height: heading.frame.height + DefaultPadding)
+        heading.frame = view.bounds
+            .minus(height: scroll.frame.height)
+            .offsetBy(dx: 0, dy: scroll.frame.height)
     }
-}
-
-
-extension IngredientListingViewController: NSTableViewDataSource {
+    
     func numberOfRows(in tableView: NSTableView) -> Int {
-        return store.inventory.count
+        return ingredients.count
     }
     
     func tableView(_ tableView: NSTableView, objectValueFor tableColumn: NSTableColumn?, row: Int) -> Any? {
         // TODO replace with rich inventory item view
-        return store.inventory[row].titleNormalized
+        return ingredients[row].titleNormalized
     }
 }

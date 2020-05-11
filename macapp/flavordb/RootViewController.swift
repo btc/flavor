@@ -40,8 +40,8 @@ class RootViewController: NSViewController {
         let h = CGFloat(w / GoldenRatio)
         let view = NSView(frame: NSMakeRect(0, 0, w, h))
         view.wantsLayer = true
-        view.layer?.backgroundColor = NSColor(red: 0.13, green: 0.75, blue: 0.42, alpha: 0.3).cgColor
-        
+        view.layer?.backgroundColor = CGColor(red: 0.40, green: 0.54, blue: 0.14, alpha: 1.00)
+
         self.view = view
     }
     
@@ -58,13 +58,13 @@ class RootViewController: NSViewController {
     override func viewDidLayout() {
         super.viewDidLayout()
         
-        let b = view.bounds.insetBy(dx: Pad, dy: Pad) // for whole group
+        let b = view.bounds.insetBy(dx: DefaultPadding, dy: DefaultPadding) // for whole group
         
-        let (listingsRect, rem) = b.divided(1, of: 5, wrt: .minXEdge, withPadding: Pad)
+        let (listingsRect, rem) = b.divided(1, of: 5, wrt: .minXEdge, withPadding: DefaultPadding)
         
         listings.view.frame = listingsRect
         
-        let (search, detail) = rem.divided(1, of: 2, wrt: .minXEdge, withPadding: Pad)
+        let (search, detail) = rem.divided(1, of: 2, wrt: .minXEdge, withPadding: DefaultPadding)
         searchVC.view.frame = search
         detailVC.view.frame = detail
     }

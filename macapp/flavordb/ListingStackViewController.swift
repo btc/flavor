@@ -14,20 +14,14 @@ class ListingStackViewController: NSViewController {
     
     let stack: NSStackView
     
-    let inventory: IngredientListingViewController // top one, doesnt respond to scrolling
-    let starred: IngredientListingViewController // bottom one, doesnt respond to scrolling
-    
-    let scroll: NSScrollView
-    let table: NSTableView
-    
-    
+    let inventory: IngredientListingViewController
+    let history: IngredientListingViewController
+
     init(store: Store) {
         self.store = store
         stack = NSStackView()
-        scroll = NSScrollView()
-        table = NSTableView()
-        inventory = IngredientListingViewController(store: store)
-        starred = IngredientListingViewController(store: store)
+        inventory = IngredientListingViewController("Inventory", publisher: store.$inventory)
+        history = IngredientListingViewController("History", publisher: store.$history)
         super.init(nibName: nil, bundle: nil)
     }
     
@@ -41,27 +35,12 @@ class ListingStackViewController: NSViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        
-        // SCROLL / RAW
-        
-        table.headerView = nil
-        table.dataSource = self
-        table.addTableColumn({
-            let n = "ingredient"
-            let col = NSTableColumn(
-                identifier: NSUserInterfaceItemIdentifier(rawValue: n))
-            return col
-            }())
-        scroll.documentView = table
-        stack.addSubview(scroll)
-        
-        // COMPOSITE / EXTRACTED
-        
+                
         addChild(inventory)
         stack.addSubview(inventory.view)
         
-        addChild(starred)
-        stack.addSubview(starred.view)
+        addChild(history)
+        stack.addSubview(history.view)
         
         // STACK
         
@@ -74,9 +53,9 @@ class ListingStackViewController: NSViewController {
         let b = view.bounds
         stack.frame = b
         
-        let d = stack.bounds.divided(atDistance: stack.bounds.height / 2, from: .minYEdge)
-        scroll.frame = d.slice
-        inventory.view.frame = d.remainder
+        let (his, inv) = stack.bounds.divided(1, of: 2, wrt: .minYEdge, withPadding: DefaultPadding)
+        inventory.view.frame = inv // above
+        history.view.frame = his // beneath
     }
 }
 
