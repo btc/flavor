@@ -34,9 +34,8 @@ class Store: NSObject {
             }
         }
         searchIndex.flush()
-        for p in protos.ingredients {
-            urlToProto[url(forID: p.id)] = p
-        }
+        
+        protos.ingredients.forEach({ p in urlToProto[url(forID: p.id)] = p })
     }
     
     override init() {
@@ -54,14 +53,6 @@ class Store: NSObject {
             limit: 1000,
             timeout: .infinity,
             options: SKSearchOptions(kSKSearchOptionDefault))
-        var response = [Ingredient]()
-        
-        for result in r {
-            guard let p = urlToProto[result.url.absoluteString] else {
-                fatalError()
-            }
-            response.append(p)
-        }
-        return response
+        return r.map({ urlToProto[$0.url.absoluteString]! })
     }
 }
