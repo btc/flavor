@@ -28,6 +28,8 @@ class Store: NSObject {
     
     @Published
     var inventory = [Ingredient]() // NB: O(n) inserts in this iteration
+    @Published
+    var selected: Ingredient?
     
     fileprivate func populateDB() {
         for p in protos.ingredients {
