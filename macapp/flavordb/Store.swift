@@ -42,6 +42,10 @@ class Store: NSObject {
             guard let s = selected else {
                 return
             }
+            
+            if let i = history.firstIndex(where: { $0.id == s.id }) {
+                history.remove(at: i)
+            }
             history.insert(s, at: 0)
         }
     }

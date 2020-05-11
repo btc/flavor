@@ -20,8 +20,12 @@ class ListingStackViewController: NSViewController {
     init(store: Store) {
         self.store = store
         stack = NSStackView()
-        inventory = IngredientListingViewController("Inventory", publisher: store.$inventory)
-        history = IngredientListingViewController("History", publisher: store.$history)
+        inventory = IngredientListingViewController("Inventory",
+                                                    store: store,
+                                                    publisher: store.$inventory)
+        history = IngredientListingViewController("History",
+                                                  store: store,
+                                                  publisher: store.$history)
         super.init(nibName: nil, bundle: nil)
     }
     

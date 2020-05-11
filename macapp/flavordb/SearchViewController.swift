@@ -119,15 +119,12 @@ extension SearchViewController: NSTableViewDataSource {
         return contents[row].titleOriginal
     }
     
-    // NB: a temporary implementation of inventory
     func tableViewSelectionDidChange(_ notification: Notification) {
         let i = results.selectedRow
         guard i >= 0 else {
             return
         }
         let g = contents[i]
-        store.addToInventory(ingredientWithID: g.id)
-        
         store.selected = g
     }
 }
