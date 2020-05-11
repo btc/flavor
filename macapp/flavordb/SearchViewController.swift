@@ -69,12 +69,6 @@ class SearchViewController: NSViewController, NSTableViewDelegate {
         view.addSubview(scroll)
         
         view.addSubview(field)
-        fieldSub = NotificationCenter.default
-            .publisher(for: NSControl.textDidChangeNotification, object: field)
-            .map( { ($0.object as! NSSearchField).stringValue } )
-            .map( { self.store.search($0) } )
-            .receive(on: RunLoop.main) // because we update UI
-            .assign(to: \SearchViewController.contents, on: self)
     }
     
     override func viewDidLayout() {
@@ -90,6 +84,21 @@ class SearchViewController: NSViewController, NSTableViewDelegate {
         scroll.frame = NSMakeRect(0, 0, b.width, b.height - fieldHeight - Pad)
         
         results.frame = scroll.bounds
+    }
+    
+    override func viewWillAppear() {
+        super.viewWillAppear()
+        fieldSub = NotificationCenter.default
+            .publisher(for: NSControl.textDidChangeNotification, object: field)
+            .map( { ($0.object as! NSSearchField).stringValue } )
+            .map( { self.store.search($0) } )
+            .receive(on: RunLoop.main) // because we update UI
+            .assign(to: \SearchViewController.contents, on: self)
+    }
+    
+    override func viewWillDisappear() {
+        super.viewWillDisappear()
+        fieldSub?.cancel()
     }
     
     override func viewDidAppear() {
