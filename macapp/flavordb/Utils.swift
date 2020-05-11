@@ -28,12 +28,14 @@ extension CGRect {
         withPadding p: CGFloat = 0) ->(CGRect, CGRect) {
         
         let isVertical = [.minXEdge, .maxXEdge].contains(edge)
-        var dim = height
-        if isVertical {
-            dim = width
+        let isMax = [.maxXEdge, .maxYEdge].contains(edge)
+        if isMax {
+           // fatalError("not implemented")
         }
+        let dim = isVertical ? width : height
+        let padCorrect = isMax ? -1.0 : 1.0
         let (s, r) = divided(
-            atDistance: (dim * numer / denom) - p/2,
+            atDistance: (dim * numer / denom) - (p*CGFloat(padCorrect))/2,
             from: edge)
         let rem = isVertical
             ? r.offsetBy(dx: p, dy: 0).minus(width: p)
