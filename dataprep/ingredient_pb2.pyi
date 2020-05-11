@@ -64,6 +64,7 @@ class Ingredient(google___protobuf___message___Message):
     assocs_ids = ... # type: google___protobuf___internal___containers___RepeatedScalarFieldContainer[builtin___int]
     assocs_raw = ... # type: google___protobuf___internal___containers___RepeatedScalarFieldContainer[typing___Text]
     affinities = ... # type: google___protobuf___internal___containers___RepeatedScalarFieldContainer[typing___Text]
+    raw_html = ... # type: typing___Text
 
     def __init__(self,
         *,
@@ -74,6 +75,7 @@ class Ingredient(google___protobuf___message___Message):
         assocs_ids : typing___Optional[typing___Iterable[builtin___int]] = None,
         assocs_raw : typing___Optional[typing___Iterable[typing___Text]] = None,
         affinities : typing___Optional[typing___Iterable[typing___Text]] = None,
+        raw_html : typing___Optional[typing___Text] = None,
         ) -> None: ...
     if sys.version_info >= (3,):
         @classmethod
@@ -83,5 +85,5 @@ class Ingredient(google___protobuf___message___Message):
         def FromString(cls, s: typing___Union[builtin___bytes, builtin___buffer, builtin___unicode]) -> Ingredient: ...
     def MergeFrom(self, other_msg: google___protobuf___message___Message) -> None: ...
     def CopyFrom(self, other_msg: google___protobuf___message___Message) -> None: ...
-    def ClearField(self, field_name: typing_extensions___Literal[u"affinities",b"affinities",u"assocs_ids",b"assocs_ids",u"assocs_raw",b"assocs_raw",u"id",b"id",u"is_spice",b"is_spice",u"title_normalized",b"title_normalized",u"title_original",b"title_original"]) -> None: ...
+    def ClearField(self, field_name: typing_extensions___Literal[u"affinities",b"affinities",u"assocs_ids",b"assocs_ids",u"assocs_raw",b"assocs_raw",u"id",b"id",u"is_spice",b"is_spice",u"raw_html",b"raw_html",u"title_normalized",b"title_normalized",u"title_original",b"title_original"]) -> None: ...
 global___Ingredient = Ingredient

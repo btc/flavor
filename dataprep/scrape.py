@@ -12,6 +12,8 @@ from whoosh.filedb.filestore import RamStorage
 from whoosh.query import FuzzyTerm
 from whoosh.fields import SchemaClass, TEXT, NUMERIC
 
+this_dir = os.path.dirname(__file__)
+
 
 class DB:
     class WhooshSchema(SchemaClass):
@@ -64,7 +66,7 @@ class DB:
 
     def _load_ingredients(self):
         ingredients = []
-        for root, dirs, files in os.walk("./book/OEBPS"):
+        for root, dirs, files in os.walk(os.path.join(this_dir, "./book/OEBPS")):
             for name in files:
                 if not name.endswith("xhtml"):
                     continue
@@ -152,6 +154,10 @@ class Ingredient:
         return self.sel.css(".recipe-title span.b1::text").get()
 
     @cached_property
+    def raw_html(self):
+        return self.sel.extract()
+
+    @cached_property
     def title_norm(self):
         m = re.match("([^\(]+) \(", self.title)
         if m is not None:
@@ -194,14 +200,14 @@ def export_protodata(dest):
         ing.id = g.id
         ing.title_original = g.title
         ing.title_normalized = g.title_norm
+        ing.raw_html = g.raw_html
         ing.affinities.extend(g.affinities_strings)
         ing.assocs_raw.extend(g.assocs_strings)
         ing.assocs_ids.extend(g.assocs_by_id)
-        # TODO export raw html
     blob = l.SerializeToString()
     with open(dest, "wb") as f:
         f.write(blob)
 
 
 if __name__ == "__main__":
-    export_protodata("../ingredients.protodata")
+    export_protodata(os.path.join(this_dir, "../ingredients.protodata"))
