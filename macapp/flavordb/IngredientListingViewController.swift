@@ -9,13 +9,14 @@
 import Cocoa
 import Combine
 
-class IngredientListingViewController: NSViewController, NSTableViewDataSource {
+class IngredientListingViewController: NSViewController, NSTableViewDataSource, NSTableViewDelegate {
     
     var ingredients = [Ingredient]() {
         didSet {
             table.reloadData()
         }
     }
+    let store: Store
     
     let heading: NSTextField
     let scroll: NSScrollView
@@ -23,8 +24,8 @@ class IngredientListingViewController: NSViewController, NSTableViewDataSource {
     
     var sub: AnyCancellable?
     
-    init(_ name: String, publisher p: Published<[Ingredient]>.Publisher) {
-        
+    init(_ name: String, store: Store, publisher p: Published<[Ingredient]>.Publisher) {
+        self.store = store
         heading = NSTextField(labelWithString: name)
         scroll = NSScrollView()
         table = NSTableView()
@@ -51,6 +52,7 @@ class IngredientListingViewController: NSViewController, NSTableViewDataSource {
         
         table.headerView = nil
         table.dataSource = self
+        table.delegate = self
         table.gridColor = .lightGray
         table.gridStyleMask = .solidHorizontalGridLineMask
         table.addTableColumn({
@@ -84,5 +86,16 @@ class IngredientListingViewController: NSViewController, NSTableViewDataSource {
     func tableView(_ tableView: NSTableView, objectValueFor tableColumn: NSTableColumn?, row: Int) -> Any? {
         // TODO replace with rich inventory item view
         return ingredients[row].titleNormalized
+    }
+    
+    func tableViewSelectionDidChange(_ notification: Notification) {
+        let i = table.selectedRow
+        guard i >= 0 else {
+            return
+        }
+        let g = ingredients[i]
+        
+        table.deselectRow(i)
+        store.selected = g
     }
 }
