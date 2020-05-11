@@ -10,6 +10,7 @@ import Cocoa
 import Combine
 
 // TODO while focused on table, pressing escape moves focuses search field
+// TODO down arrow moves to results/table
 
 class SearchViewController: NSViewController, NSTableViewDelegate {
     
@@ -72,6 +73,9 @@ class SearchViewController: NSViewController, NSTableViewDelegate {
         view.addSubview(scroll)
         
         view.addSubview(searchField)
+
+        // initially, display all ingredients
+        results = store.protos.ingredients
     }
     
     override func viewDidLayout() {
