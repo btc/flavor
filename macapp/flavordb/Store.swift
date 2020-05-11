@@ -11,9 +11,9 @@ import DFSearchKit
 
 class Store: NSObject {
     
-    let searchIndex: DFSearchIndex
+    private let searchIndex: DFSearchIndex
     
-    var urlToProto = Dictionary<String, Ingredient>()
+    private var urlToProto = Dictionary<String, Ingredient>()
     
     let protos: List = {
         let protodata = Bundle.main.url(forResource: "ingredients", withExtension: "protodata")!
@@ -25,6 +25,9 @@ class Store: NSObject {
             fatalError()
         }
     }()
+    
+    @Published
+    var inventory = [Ingredient]() // NB: O(n) inserts in this iteration
     
     fileprivate func populateDB() {
         for p in protos.ingredients {
@@ -54,5 +57,17 @@ class Store: NSObject {
             timeout: .infinity,
             options: SKSearchOptions(kSKSearchOptionDefault))
         return r.map({ urlToProto[$0.url.absoluteString]! })
+    }
+    
+    func addToInventory(ingredientWithID id: Int32) {
+        let u = url(forID: id)
+        guard let g = urlToProto[u] else {
+            fatalError()
+        }
+        if inventory.contains(where: { $0.id == g.id }) {
+            return
+        }
+        inventory.append(g)
+        inventory.sort(by: { a, b in a.titleNormalized < b.titleNormalized })
     }
 }
