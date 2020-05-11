@@ -50,6 +50,8 @@ struct Ingredient {
 
   var affinities: [String] = []
 
+  var rawHtml: String = String()
+
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
   init() {}
@@ -96,6 +98,7 @@ extension Ingredient: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementatio
     5: .standard(proto: "assocs_ids"),
     6: .standard(proto: "assocs_raw"),
     7: .same(proto: "affinities"),
+    8: .standard(proto: "raw_html"),
   ]
 
   mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
@@ -108,6 +111,7 @@ extension Ingredient: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementatio
       case 5: try decoder.decodeRepeatedInt32Field(value: &self.assocsIds)
       case 6: try decoder.decodeRepeatedStringField(value: &self.assocsRaw)
       case 7: try decoder.decodeRepeatedStringField(value: &self.affinities)
+      case 8: try decoder.decodeSingularStringField(value: &self.rawHtml)
       default: break
       }
     }
@@ -135,6 +139,9 @@ extension Ingredient: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementatio
     if !self.affinities.isEmpty {
       try visitor.visitRepeatedStringField(value: self.affinities, fieldNumber: 7)
     }
+    if !self.rawHtml.isEmpty {
+      try visitor.visitSingularStringField(value: self.rawHtml, fieldNumber: 8)
+    }
     try unknownFields.traverse(visitor: &visitor)
   }
 
@@ -146,6 +153,7 @@ extension Ingredient: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementatio
     if lhs.assocsIds != rhs.assocsIds {return false}
     if lhs.assocsRaw != rhs.assocsRaw {return false}
     if lhs.affinities != rhs.affinities {return false}
+    if lhs.rawHtml != rhs.rawHtml {return false}
     if lhs.unknownFields != rhs.unknownFields {return false}
     return true
   }
