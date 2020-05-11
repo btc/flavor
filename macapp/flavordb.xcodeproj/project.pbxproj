@@ -181,24 +181,19 @@
 		6B8632652461ABFC000566F9 /* flavordb */ = {
 			isa = PBXGroup;
 			children = (
-				6BA370D624677B7700860E23 /* Store.swift */,
-				6B4DA2D92463FC3A00645D82 /* main.swift */,
 				6B8632662461ABFC000566F9 /* AppDelegate.swift */,
+				6B8632682461ABFC000566F9 /* ContentView.swift */,
+				6BA370E82468788300860E23 /* DetailViewController.swift */,
+				6BA370C924651E7900860E23 /* ingredient.pb.swift */,
 				6BA370E42467E5C500860E23 /* IngredientListingView.swift */,
 				6BA370E62467E73E00860E23 /* IngredientListingViewController.swift */,
 				6BA370E22467DF6700860E23 /* ListingStackViewController.swift */,
+				6B4DA2D92463FC3A00645D82 /* main.swift */,
 				6B4DA2D52463D97C00645D82 /* RootViewController.swift */,
-				6BA370E82468788300860E23 /* DetailViewController.swift */,
 				6BA370D824677E8B00860E23 /* SearchViewController.swift */,
-				6BA370C924651E7900860E23 /* ingredient.pb.swift */,
-				6B8632682461ABFC000566F9 /* ContentView.swift */,
+				6BA370D624677B7700860E23 /* Store.swift */,
 				6B8632952461B86A000566F9 /* Utils.swift */,
-				6B86326A2461ABFD000566F9 /* Assets.xcassets */,
-				6BA370D42467782700860E23 /* ingredients.protodata */,
-				6BA370ED2468F8E100860E23 /* stylesheet.css */,
-				6B8632722461ABFD000566F9 /* Info.plist */,
-				6B8632732461ABFD000566F9 /* flavordb.entitlements */,
-				6B86326C2461ABFD000566F9 /* Preview Content */,
+				6BA370EF2469099F00860E23 /* Misc */,
 			);
 			path = flavordb;
 			sourceTree = "<group>";
@@ -227,6 +222,19 @@
 				6B8632892461ABFD000566F9 /* Info.plist */,
 			);
 			path = flavordbUITests;
+			sourceTree = "<group>";
+		};
+		6BA370EF2469099F00860E23 /* Misc */ = {
+			isa = PBXGroup;
+			children = (
+				6BA370ED2468F8E100860E23 /* stylesheet.css */,
+				6B86326C2461ABFD000566F9 /* Preview Content */,
+				6B86326A2461ABFD000566F9 /* Assets.xcassets */,
+				6B8632732461ABFD000566F9 /* flavordb.entitlements */,
+				6B8632722461ABFD000566F9 /* Info.plist */,
+				6BA370D42467782700860E23 /* ingredients.protodata */,
+			);
+			name = Misc;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
