@@ -75,6 +75,9 @@ class Store: NSObject {
     }
     
     func search(_ query: String) -> [Ingredient] {
+        if query.isEmpty {
+            return protos.ingredients
+        }
         let r = searchIndex.search("*\(query)*",
             limit: 1000,
             timeout: .infinity,
