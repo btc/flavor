@@ -90,8 +90,10 @@ class SearchViewController: NSViewController, NSTableViewDelegate {
         super.viewWillAppear()
         fieldSub = NotificationCenter.default
             .publisher(for: NSControl.textDidChangeNotification, object: field)
-            .map( { ($0.object as! NSSearchField).stringValue } )
-            .map( { self.store.search($0) } )
+            .map(\.object)
+            .map({ ($0 as! NSSearchField) })
+            .map(\.stringValue)
+            .map({ self.store.search($0) } )
             .receive(on: RunLoop.main) // because we update UI
             .assign(to: \SearchViewController.contents, on: self)
     }
@@ -125,5 +127,7 @@ extension SearchViewController: NSTableViewDataSource {
         }
         let g = contents[i]
         store.addToInventory(ingredientWithID: g.id)
+        
+        store.selected = g
     }
 }

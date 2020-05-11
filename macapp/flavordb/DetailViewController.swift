@@ -7,11 +7,16 @@
 //
 
 import Cocoa
+import Combine
+import WebKit
 
 class DetailViewController: NSViewController {
     
     let store: Store
+
+    var webview: WKWebView!
     
+    var selectionSub: AnyCancellable?
     
     init(store: Store) {
         self.store = store
@@ -24,14 +29,22 @@ class DetailViewController: NSViewController {
     }
     
     override func loadView() {
-        view = NSView()
-        view.wantsLayer = true
-        view.layer?.backgroundColor = .white
+        let webConfiguration = WKWebViewConfiguration()
+        webview = WKWebView(frame: .zero, configuration: webConfiguration)
+        view = webview
     }
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        // Do view setup here.
+        
+        // css will be injected to provide helpful formatting
+        let css = "<link rel=\"stylesheet\" type=\"text/css\" href=\"stylesheet.css\" />"
+        let url = Bundle.main.resourceURL ?? nil // enables the webview to locate the css
+        let load: (Ingredient) -> Void = { self.webview.loadHTMLString("<html>\(css)\($0.rawHtml)</html>", baseURL: url) }
+        selectionSub = store.$selected
+            .receive(on: RunLoop.main)
+            .compactMap( { $0 })
+            .sink(receiveValue: load)
     }
     
     override func viewDidLayout() {

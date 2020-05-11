@@ -26,6 +26,7 @@
 		6BA370E72467E73E00860E23 /* IngredientListingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BA370E62467E73E00860E23 /* IngredientListingViewController.swift */; };
 		6BA370E92468788300860E23 /* DetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BA370E82468788300860E23 /* DetailViewController.swift */; };
 		6BA370EC246886D600860E23 /* SwiftProtobuf in Frameworks */ = {isa = PBXBuildFile; productRef = 6BA370EB246886D600860E23 /* SwiftProtobuf */; };
+		6BA370EE2468F8E100860E23 /* stylesheet.css in Copy Protobuf Data */ = {isa = PBXBuildFile; fileRef = 6BA370ED2468F8E100860E23 /* stylesheet.css */; };
 		6F5D125B0679F70B65AA24B6 /* Pods_flavordb_flavordbUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2DAFDE837E1B2C3AC661741D /* Pods_flavordb_flavordbUITests.framework */; };
 		79A8810A341F3337F9D2669B /* Pods_flavordbTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1AE8201CB01DBDBDE1DB1BCD /* Pods_flavordbTests.framework */; };
 		9787F84506491244DA513C2C /* Pods_flavordb.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DC56B37E507DE4F2EC27996D /* Pods_flavordb.framework */; };
@@ -55,6 +56,7 @@
 			dstPath = "";
 			dstSubfolderSpec = 7;
 			files = (
+				6BA370EE2468F8E100860E23 /* stylesheet.css in Copy Protobuf Data */,
 				6BA370D52467782700860E23 /* ingredients.protodata in Copy Protobuf Data */,
 			);
 			name = "Copy Protobuf Data";
@@ -92,6 +94,7 @@
 		6BA370E42467E5C500860E23 /* IngredientListingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IngredientListingView.swift; sourceTree = "<group>"; };
 		6BA370E62467E73E00860E23 /* IngredientListingViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IngredientListingViewController.swift; sourceTree = "<group>"; };
 		6BA370E82468788300860E23 /* DetailViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailViewController.swift; sourceTree = "<group>"; };
+		6BA370ED2468F8E100860E23 /* stylesheet.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = stylesheet.css; sourceTree = "<group>"; };
 		B8990C1DB75DD40CDCF04B65 /* Pods-flavordbTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-flavordbTests.debug.xcconfig"; path = "Target Support Files/Pods-flavordbTests/Pods-flavordbTests.debug.xcconfig"; sourceTree = "<group>"; };
 		C788C7F6F28B1CC5D5869300 /* Pods-flavordb.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-flavordb.debug.xcconfig"; path = "Target Support Files/Pods-flavordb/Pods-flavordb.debug.xcconfig"; sourceTree = "<group>"; };
 		C8BF2AB9F03189B3078155C7 /* Pods-flavordb-flavordbUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-flavordb-flavordbUITests.debug.xcconfig"; path = "Target Support Files/Pods-flavordb-flavordbUITests/Pods-flavordb-flavordbUITests.debug.xcconfig"; sourceTree = "<group>"; };
@@ -192,6 +195,7 @@
 				6B8632952461B86A000566F9 /* Utils.swift */,
 				6B86326A2461ABFD000566F9 /* Assets.xcassets */,
 				6BA370D42467782700860E23 /* ingredients.protodata */,
+				6BA370ED2468F8E100860E23 /* stylesheet.css */,
 				6B8632722461ABFD000566F9 /* Info.plist */,
 				6B8632732461ABFD000566F9 /* flavordb.entitlements */,
 				6B86326C2461ABFD000566F9 /* Preview Content */,
