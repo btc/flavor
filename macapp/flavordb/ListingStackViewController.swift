@@ -14,18 +14,19 @@ class ListingStackViewController: NSViewController {
     
     let stack: NSStackView
     
-    let inventory: IngredientListingViewController
+    let activeListing: DynamicListingViewController
     let history: IngredientListingViewController
-
+    
     init(store: Store) {
         self.store = store
         stack = NSStackView()
-        inventory = IngredientListingViewController("Inventory",
-                                                    store: store,
-                                                    publisher: store.$inventory)
-        history = IngredientListingViewController("History",
-                                                  store: store,
-                                                  publisher: store.$history)
+        activeListing = DynamicListingViewController("Inventory",
+                                                     store: store,
+                                                     publisher: store.$inventory)
+        history = HistoryViewController("History",
+                                        store: store,
+                                        publisher: store.$history
+        )
         super.init(nibName: nil, bundle: nil)
     }
     
@@ -39,9 +40,9 @@ class ListingStackViewController: NSViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-                
-        addChild(inventory)
-        stack.addSubview(inventory.view)
+        
+        addChild(activeListing)
+        stack.addSubview(activeListing.view)
         
         addChild(history)
         stack.addSubview(history.view)
@@ -58,7 +59,7 @@ class ListingStackViewController: NSViewController {
         stack.frame = b
         
         let (his, inv) = stack.bounds.divided(1, of: 2, wrt: .minYEdge, withPadding: DefaultPadding)
-        inventory.view.frame = inv // above
+        activeListing.view.frame = inv // above
         history.view.frame = his // beneath
     }
 }
