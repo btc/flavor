@@ -9,6 +9,10 @@
 import Foundation
 import AppKit
 
+// TODO try to use NSSplitViewController
+// https://github.com/eonil/CocoaProgrammaticHowtoCollection/blob/2a2611cc751a1a7784570efae57e86adf40c29bb/ComponentUsages/SplitViewExample/ExampleApplicationController.swift
+
+
 class RootViewController: NSViewController {
     
     let store: Store

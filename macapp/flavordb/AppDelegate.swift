@@ -9,6 +9,12 @@
 import Cocoa
 import AppKit
 
+
+// TODO try Autolayout with https://github.com/SnapKit/SnapKit
+
+// TODO try to make a menu to get Ctrl+N for new list, etc
+// https://github.com/eonil/CocoaProgrammaticHowtoCollection/blob/2a2611cc751a1a7784570efae57e86adf40c29bb/ComponentUsages/ApplicationMenu/main.swift
+
 class AppDelegate: NSObject, NSApplicationDelegate {
     
     let window: NSWindow = {

@@ -9,6 +9,9 @@
 import Cocoa
 import Combine
 
+// TODO consider using a more robust menu for viewing lists:
+// https://github.com/Perspx/PXSourceList
+
 class DynamicListingViewController: IngredientListingViewController, NSMenuDelegate {
     
     let popup = NSPopUpButton()
