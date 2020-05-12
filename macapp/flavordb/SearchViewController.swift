@@ -11,6 +11,8 @@ import Combine
 
 // TODO while focused on table, pressing escape moves focuses search field
 // TODO down arrow moves to results/table
+// TODO from search field, tab moves to results
+// TODO in results `i` toggles in inventory from [absent -> in stock -> out of stock -> in stock]
 
 class SearchViewController: NSViewController, NSTableViewDelegate {
     
@@ -131,5 +133,11 @@ extension SearchViewController: NSTableViewDataSource {
         }
         let g = results[i]
         store.selected = g
+
+        // must deselect. otherwise, a subtle bug:
+        // when results modified, selection remains.
+        // so, `selectionDidChange` is not triggered if user attempts
+        // to select a search result in the position as the previous selection
+        table.deselectAll(nil)
     }
 }

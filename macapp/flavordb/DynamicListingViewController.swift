@@ -49,8 +49,6 @@ class DynamicListingViewController: IngredientListingViewController, NSMenuDeleg
         
         popup.frame = popupF
         button.frame = buttonF
-        
-        print(b.minX, popupF.minX)
     }
     
     @objc func popupChanged() {
