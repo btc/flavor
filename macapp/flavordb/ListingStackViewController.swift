@@ -14,8 +14,8 @@ class ListingStackViewController: NSViewController {
     
     let stack: NSStackView
     
-    let activeListing: DynamicListingViewController
-    let history: IngredientListingViewController
+    let activeListing: NSViewController
+    let history: NSViewController
     
     init(store: Store) {
         self.store = store
@@ -61,16 +61,5 @@ class ListingStackViewController: NSViewController {
         let (his, inv) = stack.bounds.divided(1, of: 2, wrt: .minYEdge, withPadding: DefaultPadding)
         activeListing.view.frame = inv // above
         history.view.frame = his // beneath
-    }
-}
-
-extension ListingStackViewController: NSTableViewDataSource {
-    func numberOfRows(in tableView: NSTableView) -> Int {
-        return store.protos.ingredients.count
-    }
-    
-    func tableView(_ tableView: NSTableView, objectValueFor tableColumn: NSTableColumn?, row: Int) -> Any? {
-        // TODO replace with rich inventory item view
-        return store.protos.ingredients[row].titleNormalized
     }
 }
