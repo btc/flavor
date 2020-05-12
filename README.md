@@ -7,6 +7,8 @@
 
 ![alt text][motivation]
 
+- [ ] scrape nutrient concentration from html image, enrich proto
+
 [py]: dataprep/scrape.py
 [swift]: macapp/flavordb/AppDelegate.swift
 [motivation]: docs/motivation.png
