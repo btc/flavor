@@ -9,34 +9,21 @@
 import Cocoa
 import Combine
 
-class IngredientListingViewController: NSViewController, NSTableViewDataSource, NSTableViewDelegate {
-    
-    var ingredients = [Ingredient]() {
-        didSet {
-            table.reloadData()
-        }
-    }
+class IngredientListingViewController: NSViewController  {
+
     let store: Store
     
     let heading: NSTextField
-    let scroll: NSScrollView
-    let table: NSTableView
+    let list: IngredientListingView
     
     var sub: AnyCancellable?
     
     init(_ name: String, store: Store, publisher p: Published<[Ingredient]>.Publisher) {
         self.store = store
         heading = NSTextField(labelWithString: name)
-        scroll = NSScrollView()
-        
-        // TODO try view-based: https://github.com/eonil/CocoaProgrammaticHowtoCollection/blob/2a2611cc751a1a7784570efae57e86adf40c29bb/ComponentUsages/NSTableViewExample/main.swift
-        table = NSTableView()
-        
+        list = IngredientListingView(publisher: p.eraseToAnyPublisher(), titleKeyPath: \.titleNormalized)
+        list.delegate = store
         super.init(nibName: nil, bundle: nil)
-        
-        sub = p
-            .receive(on: RunLoop.main)
-            .assign(to: \.ingredients, on: self)
     }
     
     required init?(coder: NSCoder) {
@@ -51,21 +38,8 @@ class IngredientListingViewController: NSViewController, NSTableViewDataSource, 
         super.viewDidLoad()
         
         heading.textColor = .white
-        
-        table.headerView = nil
-        table.dataSource = self
-        table.delegate = self
-        table.gridColor = .lightGray
-        table.gridStyleMask = .solidHorizontalGridLineMask
-        table.addTableColumn({
-            let n = "ingredient"
-            let col = NSTableColumn(
-                identifier: NSUserInterfaceItemIdentifier(rawValue: n))
-            return col
-            }())
-        scroll.documentView = table
-        
-        view.addSubview(scroll)
+
+        view.addSubview(list)
         view.addSubview(heading)
     }
     
@@ -74,30 +48,10 @@ class IngredientListingViewController: NSViewController, NSTableViewDataSource, 
 
         heading.sizeToFit()
         
-        scroll.frame = view.bounds
+        list.frame = view.bounds
             .minus(height: heading.frame.height + DefaultPadding)
         heading.frame = view.bounds
-            .minus(height: scroll.frame.height)
-            .offsetBy(dx: 0, dy: scroll.frame.height)
-    }
-    
-    func numberOfRows(in tableView: NSTableView) -> Int {
-        return ingredients.count
-    }
-    
-    func tableView(_ tableView: NSTableView, objectValueFor tableColumn: NSTableColumn?, row: Int) -> Any? {
-        // TODO replace with rich inventory item view
-        return ingredients[row].titleNormalized
-    }
-    
-    func tableViewSelectionDidChange(_ notification: Notification) {
-        let i = table.selectedRow
-        guard i >= 0 else {
-            return
-        }
-        let g = ingredients[i]
-        
-        table.deselectRow(i)
-        store.selected = g
+            .minus(height: list.frame.height)
+            .offsetBy(dx: 0, dy: list.frame.height)
     }
 }

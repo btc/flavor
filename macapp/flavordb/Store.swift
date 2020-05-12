@@ -32,11 +32,7 @@ class Store: NSObject {
     private(set) var inventory = [Ingredient]() // NB: O(n) inserts in this iteration
         
     @Published
-    private(set) var history = [Ingredient]() {
-        didSet {
-            print("hi")
-        }
-    }
+    private(set) var history = [Ingredient]()
     
     @Published
     var selected: Ingredient? {
@@ -95,5 +91,11 @@ class Store: NSObject {
         }
         inventory.append(g)
         inventory.sort(by: { a, b in a.titleNormalized < b.titleNormalized })
+    }
+}
+
+extension Store: IngredientSelectionDelegate {
+    func didSelect(ingredient: Ingredient) {
+        selected = ingredient
     }
 }
