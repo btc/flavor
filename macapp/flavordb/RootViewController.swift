@@ -64,11 +64,11 @@ class RootViewController: NSViewController {
         
         let b = view.bounds.insetBy(dx: DefaultPadding, dy: DefaultPadding) // for whole group
         
-        let (listingsRect, rem) = b.divided(1, of: 5, wrt: .minXEdge, withPadding: DefaultPadding)
+        let (listingsRect, rem) = b.divided(1, of: 6, wrt: .minXEdge, withPadding: DefaultPadding)
         
         listings.view.frame = listingsRect
         
-        let (search, detail) = rem.divided(1, of: 2, wrt: .minXEdge, withPadding: DefaultPadding)
+        let (search, detail) = rem.divided(1, of: 5, wrt: .minXEdge, withPadding: DefaultPadding)
         searchVC.view.frame = search
         detailVC.view.frame = detail
     }
