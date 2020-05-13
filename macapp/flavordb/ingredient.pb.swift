@@ -19,6 +19,46 @@ fileprivate struct _GeneratedWithProtocGenSwiftVersion: SwiftProtobuf.ProtobufAP
   typealias Version = _2
 }
 
+enum ListEntryState: SwiftProtobuf.Enum {
+  typealias RawValue = Int
+  case available // = 0
+  case outOfStock // = 1
+  case UNRECOGNIZED(Int)
+
+  init() {
+    self = .available
+  }
+
+  init?(rawValue: Int) {
+    switch rawValue {
+    case 0: self = .available
+    case 1: self = .outOfStock
+    default: self = .UNRECOGNIZED(rawValue)
+    }
+  }
+
+  var rawValue: Int {
+    switch self {
+    case .available: return 0
+    case .outOfStock: return 1
+    case .UNRECOGNIZED(let i): return i
+    }
+  }
+
+}
+
+#if swift(>=4.2)
+
+extension ListEntryState: CaseIterable {
+  // The compiler won't synthesize support with the UNRECOGNIZED case.
+  static var allCases: [ListEntryState] = [
+    .available,
+    .outOfStock,
+  ]
+}
+
+#endif  // swift(>=4.2)
+
 struct TransferContainer {
   // SwiftProtobuf.Message conformance is added in an extension below. See the
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
@@ -36,7 +76,7 @@ struct Ingredient {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  var id: Int32 = 0
+  var id: Int64 = 0
 
   var isSpice: Bool = false
 
@@ -57,63 +97,14 @@ struct Ingredient {
   init() {}
 }
 
-struct List {
-  // SwiftProtobuf.Message conformance is added in an extension below. See the
-  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
-  // methods supported on all messages.
+// MARK: - Code below here is support for the SwiftProtobuf runtime.
 
-  var id: Int32 = 0
-
-  var name: String = String()
-
-  var entries: Dictionary<Int32,List.EntryState> = [:]
-
-  var unknownFields = SwiftProtobuf.UnknownStorage()
-
-  enum EntryState: SwiftProtobuf.Enum {
-    typealias RawValue = Int
-    case available // = 0
-    case outOfStock // = 1
-    case UNRECOGNIZED(Int)
-
-    init() {
-      self = .available
-    }
-
-    init?(rawValue: Int) {
-      switch rawValue {
-      case 0: self = .available
-      case 1: self = .outOfStock
-      default: self = .UNRECOGNIZED(rawValue)
-      }
-    }
-
-    var rawValue: Int {
-      switch self {
-      case .available: return 0
-      case .outOfStock: return 1
-      case .UNRECOGNIZED(let i): return i
-      }
-    }
-
-  }
-
-  init() {}
-}
-
-#if swift(>=4.2)
-
-extension List.EntryState: CaseIterable {
-  // The compiler won't synthesize support with the UNRECOGNIZED case.
-  static var allCases: [List.EntryState] = [
-    .available,
-    .outOfStock,
+extension ListEntryState: SwiftProtobuf._ProtoNameProviding {
+  static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
+    0: .same(proto: "AVAILABLE"),
+    1: .same(proto: "OUT_OF_STOCK"),
   ]
 }
-
-#endif  // swift(>=4.2)
-
-// MARK: - Code below here is support for the SwiftProtobuf runtime.
 
 extension TransferContainer: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
   static let protoMessageName: String = "TransferContainer"
@@ -160,7 +151,7 @@ extension Ingredient: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementatio
   mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
     while let fieldNumber = try decoder.nextFieldNumber() {
       switch fieldNumber {
-      case 1: try decoder.decodeSingularInt32Field(value: &self.id)
+      case 1: try decoder.decodeSingularInt64Field(value: &self.id)
       case 2: try decoder.decodeSingularBoolField(value: &self.isSpice)
       case 3: try decoder.decodeSingularStringField(value: &self.titleOriginal)
       case 4: try decoder.decodeSingularStringField(value: &self.titleNormalized)
@@ -175,7 +166,7 @@ extension Ingredient: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementatio
 
   func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
     if self.id != 0 {
-      try visitor.visitSingularInt32Field(value: self.id, fieldNumber: 1)
+      try visitor.visitSingularInt64Field(value: self.id, fieldNumber: 1)
     }
     if self.isSpice != false {
       try visitor.visitSingularBoolField(value: self.isSpice, fieldNumber: 2)
@@ -213,52 +204,4 @@ extension Ingredient: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementatio
     if lhs.unknownFields != rhs.unknownFields {return false}
     return true
   }
-}
-
-extension List: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
-  static let protoMessageName: String = "List"
-  static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
-    1: .same(proto: "id"),
-    2: .same(proto: "name"),
-    3: .same(proto: "entries"),
-  ]
-
-  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
-    while let fieldNumber = try decoder.nextFieldNumber() {
-      switch fieldNumber {
-      case 1: try decoder.decodeSingularInt32Field(value: &self.id)
-      case 2: try decoder.decodeSingularStringField(value: &self.name)
-      case 3: try decoder.decodeMapField(fieldType: SwiftProtobuf._ProtobufEnumMap<SwiftProtobuf.ProtobufInt32,List.EntryState>.self, value: &self.entries)
-      default: break
-      }
-    }
-  }
-
-  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
-    if self.id != 0 {
-      try visitor.visitSingularInt32Field(value: self.id, fieldNumber: 1)
-    }
-    if !self.name.isEmpty {
-      try visitor.visitSingularStringField(value: self.name, fieldNumber: 2)
-    }
-    if !self.entries.isEmpty {
-      try visitor.visitMapField(fieldType: SwiftProtobuf._ProtobufEnumMap<SwiftProtobuf.ProtobufInt32,List.EntryState>.self, value: self.entries, fieldNumber: 3)
-    }
-    try unknownFields.traverse(visitor: &visitor)
-  }
-
-  static func ==(lhs: List, rhs: List) -> Bool {
-    if lhs.id != rhs.id {return false}
-    if lhs.name != rhs.name {return false}
-    if lhs.entries != rhs.entries {return false}
-    if lhs.unknownFields != rhs.unknownFields {return false}
-    return true
-  }
-}
-
-extension List.EntryState: SwiftProtobuf._ProtoNameProviding {
-  static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
-    0: .same(proto: "AVAILABLE"),
-    1: .same(proto: "OUT_OF_STOCK"),
-  ]
 }

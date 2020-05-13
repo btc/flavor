@@ -61,5 +61,6 @@ func makeMainMenu() -> NSMenu {
 }
 
 NSApplication.shared.mainMenu = makeMainMenu() // b4 setting delegate
-NSApplication.shared.delegate = AppDelegate()
+let d = AppDelegate()
+NSApplication.shared.delegate = d
 NSApplication.shared.run()

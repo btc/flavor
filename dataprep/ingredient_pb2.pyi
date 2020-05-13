@@ -17,8 +17,6 @@ from google.protobuf.message import (
 from typing import (
     Iterable as typing___Iterable,
     List as typing___List,
-    Mapping as typing___Mapping,
-    MutableMapping as typing___MutableMapping,
     Optional as typing___Optional,
     Text as typing___Text,
     Tuple as typing___Tuple,
@@ -40,6 +38,24 @@ if sys.version_info < (3,):
     builtin___buffer = buffer
     builtin___unicode = unicode
 
+
+class ListEntryState(builtin___int):
+    DESCRIPTOR: google___protobuf___descriptor___EnumDescriptor = ...
+    @classmethod
+    def Name(cls, number: builtin___int) -> builtin___str: ...
+    @classmethod
+    def Value(cls, name: builtin___str) -> 'ListEntryState': ...
+    @classmethod
+    def keys(cls) -> typing___List[builtin___str]: ...
+    @classmethod
+    def values(cls) -> typing___List['ListEntryState']: ...
+    @classmethod
+    def items(cls) -> typing___List[typing___Tuple[builtin___str, 'ListEntryState']]: ...
+    AVAILABLE = typing___cast('ListEntryState', 0)
+    OUT_OF_STOCK = typing___cast('ListEntryState', 1)
+AVAILABLE = typing___cast('ListEntryState', 0)
+OUT_OF_STOCK = typing___cast('ListEntryState', 1)
+global___ListEntryState = ListEntryState
 
 class TransferContainer(google___protobuf___message___Message):
     DESCRIPTOR: google___protobuf___descriptor___Descriptor = ...
@@ -94,67 +110,3 @@ class Ingredient(google___protobuf___message___Message):
     def CopyFrom(self, other_msg: google___protobuf___message___Message) -> None: ...
     def ClearField(self, field_name: typing_extensions___Literal[u"affinities",b"affinities",u"assocs_ids",b"assocs_ids",u"assocs_raw",b"assocs_raw",u"id",b"id",u"is_spice",b"is_spice",u"raw_html",b"raw_html",u"title_normalized",b"title_normalized",u"title_original",b"title_original"]) -> None: ...
 global___Ingredient = Ingredient
-
-class List(google___protobuf___message___Message):
-    DESCRIPTOR: google___protobuf___descriptor___Descriptor = ...
-    class EntryState(builtin___int):
-        DESCRIPTOR: google___protobuf___descriptor___EnumDescriptor = ...
-        @classmethod
-        def Name(cls, number: builtin___int) -> builtin___str: ...
-        @classmethod
-        def Value(cls, name: builtin___str) -> 'List.EntryState': ...
-        @classmethod
-        def keys(cls) -> typing___List[builtin___str]: ...
-        @classmethod
-        def values(cls) -> typing___List['List.EntryState']: ...
-        @classmethod
-        def items(cls) -> typing___List[typing___Tuple[builtin___str, 'List.EntryState']]: ...
-        AVAILABLE = typing___cast('List.EntryState', 0)
-        OUT_OF_STOCK = typing___cast('List.EntryState', 1)
-    AVAILABLE = typing___cast('List.EntryState', 0)
-    OUT_OF_STOCK = typing___cast('List.EntryState', 1)
-    global___EntryState = EntryState
-
-    class EntriesEntry(google___protobuf___message___Message):
-        DESCRIPTOR: google___protobuf___descriptor___Descriptor = ...
-        key = ... # type: builtin___int
-        value = ... # type: global___List.EntryState
-
-        def __init__(self,
-            *,
-            key : typing___Optional[builtin___int] = None,
-            value : typing___Optional[global___List.EntryState] = None,
-            ) -> None: ...
-        if sys.version_info >= (3,):
-            @classmethod
-            def FromString(cls, s: builtin___bytes) -> List.EntriesEntry: ...
-        else:
-            @classmethod
-            def FromString(cls, s: typing___Union[builtin___bytes, builtin___buffer, builtin___unicode]) -> List.EntriesEntry: ...
-        def MergeFrom(self, other_msg: google___protobuf___message___Message) -> None: ...
-        def CopyFrom(self, other_msg: google___protobuf___message___Message) -> None: ...
-        def ClearField(self, field_name: typing_extensions___Literal[u"key",b"key",u"value",b"value"]) -> None: ...
-    global___EntriesEntry = EntriesEntry
-
-    id = ... # type: builtin___int
-    name = ... # type: typing___Text
-
-    @property
-    def entries(self) -> typing___MutableMapping[builtin___int, global___List.EntryState]: ...
-
-    def __init__(self,
-        *,
-        id : typing___Optional[builtin___int] = None,
-        name : typing___Optional[typing___Text] = None,
-        entries : typing___Optional[typing___Mapping[builtin___int, global___List.EntryState]] = None,
-        ) -> None: ...
-    if sys.version_info >= (3,):
-        @classmethod
-        def FromString(cls, s: builtin___bytes) -> List: ...
-    else:
-        @classmethod
-        def FromString(cls, s: typing___Union[builtin___bytes, builtin___buffer, builtin___unicode]) -> List: ...
-    def MergeFrom(self, other_msg: google___protobuf___message___Message) -> None: ...
-    def CopyFrom(self, other_msg: google___protobuf___message___Message) -> None: ...
-    def ClearField(self, field_name: typing_extensions___Literal[u"entries",b"entries",u"id",b"id",u"name",b"name"]) -> None: ...
-global___List = List
