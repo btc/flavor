@@ -1,0 +1,25 @@
+{
+  "object": {
+    "pins": [
+      {
+        "package": "DFSearchKit",
+        "repositoryURL": "https://github.com/dagronf/DFSearchKit",
+        "state": {
+          "branch": "master",
+          "revision": "ba6aa87ec39f9de144dd1b031a3568c26531fd36",
+          "version": null
+        }
+      },
+      {
+        "package": "SwiftProtobuf",
+        "repositoryURL": "https://github.com/apple/swift-protobuf",
+        "state": {
+          "branch": null,
+          "revision": "7790acf0a81d08429cb20375bf42a8c7d279c5fe",
+          "version": "1.8.0"
+        }
+      }
+    ]
+  },
+  "version": 1
+}
