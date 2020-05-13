@@ -34,16 +34,22 @@ class DB {
         static let updated_at = Expression<Date>("updated_at")
     }
 
-    private let db: Connection
+    struct IngredientsFTS {
+        static let table = VirtualTable("ings_fts")
+        static let id = Expression<Int64>("id")
+        static let titleOriginal = Expression<String>("title_original")
+    }
 
-    static func open(path: String) throws -> DB  {
+    private var db: Connection!
+
+    static func open(path: String, ingredients: [Ingredient] = [Ingredient]()) throws -> DB  {
         let conn = try Connection(path)
         try conn.execute("PRAGMA foreign_keys = ON;")
 
         let migrations = SQLiteMigrationManager(
             db: conn,
             migrations: [
-                InitialMigration(),
+                InitialMigration(ingredients: ingredients),
             ],
             bundle: Bundle.main)
 
@@ -59,6 +65,10 @@ class DB {
 
     private init(sqlite: Connection) {
         self.db = sqlite
+    }
+
+    func close() {
+        db = nil
     }
 
     func createList(named name: String) throws -> Int64 {
@@ -142,15 +152,49 @@ class DB {
         return try db.scalar(DB.Entries.table.filter(p).count).datatypeValue
     }
 
+    func search(query: String) throws -> [Int64] {
+        let q = IngredientsFTS.table
+            .filter(DB.IngredientsFTS.table.match(query))
+            .select(IngredientsFTS.id)
+        return try db.prepare(q).map {
+            try $0.get(IngredientsFTS.id)
+        }
+    }
+
     fileprivate struct InitialMigration: Migration {
         var version: Int64 = 1
+
+        let ingredients: [Ingredient]
+
+        init(ingredients: [Ingredient]) {
+            self.ingredients = ingredients
+        }
 
         func migrateDatabase(_ db: Connection) throws {
 
             try db.run(List.table.create { t in
                 t.column(List.id, primaryKey: .autoincrement)
-                t.column(List.name, unique: true, check: List.name != "")
+                t.column(List.name,
+                         unique: true,
+                         check: List.name != "")
             })
+
+            if ingredients.count > 0 {
+                let config = FTS4Config()
+                    .languageId("en")
+                    .tokenizer(.Porter)
+                    .order(.asc).prefix([1,2,3,4,5])
+                    .column(IngredientsFTS.titleOriginal)
+                    .column(IngredientsFTS.id, [.unindexed])
+                try db.run(IngredientsFTS.table.create(.FTS4(config)))
+                for g in ingredients {
+                    try db.run(IngredientsFTS.table.insert(
+                        IngredientsFTS.titleOriginal <- g.titleOriginal,
+                        IngredientsFTS.id <- g.id
+                    ))
+                }
+            }
+
             try db.run(Entries.table.create { t in
 
                 t.column(Entries.ingredient_id)
