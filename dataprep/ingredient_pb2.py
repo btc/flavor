@@ -18,21 +18,43 @@ DESCRIPTOR = _descriptor.FileDescriptor(
   package='',
   syntax='proto3',
   serialized_options=None,
-  serialized_pb=b'\n\x10ingredient.proto\"(\n\x04List\x12 \n\x0bingredients\x18\x01 \x03(\x0b\x32\x0b.Ingredient\"\xaa\x01\n\nIngredient\x12\n\n\x02id\x18\x01 \x01(\x05\x12\x10\n\x08is_spice\x18\x02 \x01(\x08\x12\x16\n\x0etitle_original\x18\x03 \x01(\t\x12\x18\n\x10title_normalized\x18\x04 \x01(\t\x12\x12\n\nassocs_ids\x18\x05 \x03(\x05\x12\x12\n\nassocs_raw\x18\x06 \x03(\t\x12\x12\n\naffinities\x18\x07 \x03(\t\x12\x10\n\x08raw_html\x18\x08 \x01(\tb\x06proto3'
+  serialized_pb=b'\n\x10ingredient.proto\"5\n\x11TransferContainer\x12 \n\x0bingredients\x18\x01 \x03(\x0b\x32\x0b.Ingredient\"\xaa\x01\n\nIngredient\x12\n\n\x02id\x18\x01 \x01(\x05\x12\x10\n\x08is_spice\x18\x02 \x01(\x08\x12\x16\n\x0etitle_original\x18\x03 \x01(\t\x12\x18\n\x10title_normalized\x18\x04 \x01(\t\x12\x12\n\nassocs_ids\x18\x05 \x03(\x05\x12\x12\n\nassocs_raw\x18\x06 \x03(\t\x12\x12\n\naffinities\x18\x07 \x03(\t\x12\x10\n\x08raw_html\x18\x08 \x01(\t\"\xaa\x01\n\x04List\x12\n\n\x02id\x18\x01 \x01(\x05\x12\x0c\n\x04name\x18\x02 \x01(\t\x12\x1c\n\x07\x65ntries\x18\x03 \x03(\x0b\x32\x0b.List.Entry\x1aj\n\x05\x45ntry\x12\x15\n\ringredient_id\x18\x01 \x01(\x05\x12 \n\x05state\x18\x02 \x01(\x0e\x32\x11.List.Entry.State\"(\n\x05State\x12\r\n\tAVAILABLE\x10\x00\x12\x10\n\x0cOUT_OF_STOCK\x10\x01\x62\x06proto3'
 )
 
 
 
+_LIST_ENTRY_STATE = _descriptor.EnumDescriptor(
+  name='State',
+  full_name='List.Entry.State',
+  filename=None,
+  file=DESCRIPTOR,
+  values=[
+    _descriptor.EnumValueDescriptor(
+      name='AVAILABLE', index=0, number=0,
+      serialized_options=None,
+      type=None),
+    _descriptor.EnumValueDescriptor(
+      name='OUT_OF_STOCK', index=1, number=1,
+      serialized_options=None,
+      type=None),
+  ],
+  containing_type=None,
+  serialized_options=None,
+  serialized_start=379,
+  serialized_end=419,
+)
+_sym_db.RegisterEnumDescriptor(_LIST_ENTRY_STATE)
 
-_LIST = _descriptor.Descriptor(
-  name='List',
-  full_name='List',
+
+_TRANSFERCONTAINER = _descriptor.Descriptor(
+  name='TransferContainer',
+  full_name='TransferContainer',
   filename=None,
   file=DESCRIPTOR,
   containing_type=None,
   fields=[
     _descriptor.FieldDescriptor(
-      name='ingredients', full_name='List.ingredients', index=0,
+      name='ingredients', full_name='TransferContainer.ingredients', index=0,
       number=1, type=11, cpp_type=10, label=3,
       has_default_value=False, default_value=[],
       message_type=None, enum_type=None, containing_type=None,
@@ -51,7 +73,7 @@ _LIST = _descriptor.Descriptor(
   oneofs=[
   ],
   serialized_start=20,
-  serialized_end=60,
+  serialized_end=73,
 )
 
 
@@ -130,21 +152,109 @@ _INGREDIENT = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=63,
-  serialized_end=233,
+  serialized_start=76,
+  serialized_end=246,
 )
 
-_LIST.fields_by_name['ingredients'].message_type = _INGREDIENT
-DESCRIPTOR.message_types_by_name['List'] = _LIST
+
+_LIST_ENTRY = _descriptor.Descriptor(
+  name='Entry',
+  full_name='List.Entry',
+  filename=None,
+  file=DESCRIPTOR,
+  containing_type=None,
+  fields=[
+    _descriptor.FieldDescriptor(
+      name='ingredient_id', full_name='List.Entry.ingredient_id', index=0,
+      number=1, type=5, cpp_type=1, label=1,
+      has_default_value=False, default_value=0,
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR),
+    _descriptor.FieldDescriptor(
+      name='state', full_name='List.Entry.state', index=1,
+      number=2, type=14, cpp_type=8, label=1,
+      has_default_value=False, default_value=0,
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR),
+  ],
+  extensions=[
+  ],
+  nested_types=[],
+  enum_types=[
+    _LIST_ENTRY_STATE,
+  ],
+  serialized_options=None,
+  is_extendable=False,
+  syntax='proto3',
+  extension_ranges=[],
+  oneofs=[
+  ],
+  serialized_start=313,
+  serialized_end=419,
+)
+
+_LIST = _descriptor.Descriptor(
+  name='List',
+  full_name='List',
+  filename=None,
+  file=DESCRIPTOR,
+  containing_type=None,
+  fields=[
+    _descriptor.FieldDescriptor(
+      name='id', full_name='List.id', index=0,
+      number=1, type=5, cpp_type=1, label=1,
+      has_default_value=False, default_value=0,
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR),
+    _descriptor.FieldDescriptor(
+      name='name', full_name='List.name', index=1,
+      number=2, type=9, cpp_type=9, label=1,
+      has_default_value=False, default_value=b"".decode('utf-8'),
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR),
+    _descriptor.FieldDescriptor(
+      name='entries', full_name='List.entries', index=2,
+      number=3, type=11, cpp_type=10, label=3,
+      has_default_value=False, default_value=[],
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR),
+  ],
+  extensions=[
+  ],
+  nested_types=[_LIST_ENTRY, ],
+  enum_types=[
+  ],
+  serialized_options=None,
+  is_extendable=False,
+  syntax='proto3',
+  extension_ranges=[],
+  oneofs=[
+  ],
+  serialized_start=249,
+  serialized_end=419,
+)
+
+_TRANSFERCONTAINER.fields_by_name['ingredients'].message_type = _INGREDIENT
+_LIST_ENTRY.fields_by_name['state'].enum_type = _LIST_ENTRY_STATE
+_LIST_ENTRY.containing_type = _LIST
+_LIST_ENTRY_STATE.containing_type = _LIST_ENTRY
+_LIST.fields_by_name['entries'].message_type = _LIST_ENTRY
+DESCRIPTOR.message_types_by_name['TransferContainer'] = _TRANSFERCONTAINER
 DESCRIPTOR.message_types_by_name['Ingredient'] = _INGREDIENT
+DESCRIPTOR.message_types_by_name['List'] = _LIST
 _sym_db.RegisterFileDescriptor(DESCRIPTOR)
 
-List = _reflection.GeneratedProtocolMessageType('List', (_message.Message,), {
-  'DESCRIPTOR' : _LIST,
+TransferContainer = _reflection.GeneratedProtocolMessageType('TransferContainer', (_message.Message,), {
+  'DESCRIPTOR' : _TRANSFERCONTAINER,
   '__module__' : 'ingredient_pb2'
-  # @@protoc_insertion_point(class_scope:List)
+  # @@protoc_insertion_point(class_scope:TransferContainer)
   })
-_sym_db.RegisterMessage(List)
+_sym_db.RegisterMessage(TransferContainer)
 
 Ingredient = _reflection.GeneratedProtocolMessageType('Ingredient', (_message.Message,), {
   'DESCRIPTOR' : _INGREDIENT,
@@ -152,6 +262,21 @@ Ingredient = _reflection.GeneratedProtocolMessageType('Ingredient', (_message.Me
   # @@protoc_insertion_point(class_scope:Ingredient)
   })
 _sym_db.RegisterMessage(Ingredient)
+
+List = _reflection.GeneratedProtocolMessageType('List', (_message.Message,), {
+
+  'Entry' : _reflection.GeneratedProtocolMessageType('Entry', (_message.Message,), {
+    'DESCRIPTOR' : _LIST_ENTRY,
+    '__module__' : 'ingredient_pb2'
+    # @@protoc_insertion_point(class_scope:List.Entry)
+    })
+  ,
+  'DESCRIPTOR' : _LIST,
+  '__module__' : 'ingredient_pb2'
+  # @@protoc_insertion_point(class_scope:List)
+  })
+_sym_db.RegisterMessage(List)
+_sym_db.RegisterMessage(List.Entry)
 
 
 # @@protoc_insertion_point(module_scope)

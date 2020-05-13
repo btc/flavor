@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		6B4DA2D62463D97C00645D82 /* RootViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B4DA2D52463D97C00645D82 /* RootViewController.swift */; };
 		6B4DA2DA2463FC3A00645D82 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B4DA2D92463FC3A00645D82 /* main.swift */; };
+		6B73AEE0246B97B3006009A3 /* ingredient.proto in Sources */ = {isa = PBXBuildFile; fileRef = 6B73AEDF246B97B3006009A3 /* ingredient.proto */; };
 		6B8632672461ABFC000566F9 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B8632662461ABFC000566F9 /* AppDelegate.swift */; };
 		6B8632692461ABFC000566F9 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B8632682461ABFC000566F9 /* ContentView.swift */; };
 		6B86326B2461ABFD000566F9 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6B86326A2461ABFD000566F9 /* Assets.xcassets */; };
@@ -74,6 +75,7 @@
 		60D64348F6FEC0E28BFB1CB7 /* Pods-flavordb-flavordbUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-flavordb-flavordbUITests.release.xcconfig"; path = "Target Support Files/Pods-flavordb-flavordbUITests/Pods-flavordb-flavordbUITests.release.xcconfig"; sourceTree = "<group>"; };
 		6B4DA2D52463D97C00645D82 /* RootViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootViewController.swift; sourceTree = "<group>"; };
 		6B4DA2D92463FC3A00645D82 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = main.swift; path = /Users/btc/Projects/src/flavordb/macapp/flavordb/main.swift; sourceTree = "<absolute>"; };
+		6B73AEDF246B97B3006009A3 /* ingredient.proto */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.protobuf; name = ingredient.proto; path = ../../protos/ingredient.proto; sourceTree = "<group>"; };
 		6B8632632461ABFC000566F9 /* flavordb.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = flavordb.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		6B8632662461ABFC000566F9 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		6B8632682461ABFC000566F9 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -193,6 +195,7 @@
 				6BA370F22469359F00860E23 /* DynamicListingViewController.swift */,
 				6BA370F02469248E00860E23 /* HistoryViewController.swift */,
 				6BA370C924651E7900860E23 /* ingredient.pb.swift */,
+				6B73AEDF246B97B3006009A3 /* ingredient.proto */,
 				6BA370E42467E5C500860E23 /* IngredientListingView.swift */,
 				6BA370E62467E73E00860E23 /* IngredientListingViewController.swift */,
 				6BA370E22467DF6700860E23 /* ListingStackViewController.swift */,
@@ -468,6 +471,7 @@
 				6B8632692461ABFC000566F9 /* ContentView.swift in Sources */,
 				6BA370E72467E73E00860E23 /* IngredientListingViewController.swift in Sources */,
 				6B8632672461ABFC000566F9 /* AppDelegate.swift in Sources */,
+				6B73AEE0246B97B3006009A3 /* ingredient.proto in Sources */,
 				6BA370E32467DF6700860E23 /* ListingStackViewController.swift in Sources */,
 				6B8632962461B86A000566F9 /* Utils.swift in Sources */,
 				6BA370CA24651E7900860E23 /* ingredient.pb.swift in Sources */,

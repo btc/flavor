@@ -1,6 +1,6 @@
 syntax = "proto3";
 
-message List {
+message TransferContainer {
     repeated Ingredient ingredients = 1;
 }
 
@@ -13,4 +13,18 @@ message Ingredient {
   repeated string assocs_raw = 6;
   repeated string affinities = 7;
   string raw_html = 8;
+}
+
+message List {
+    message Entry {
+        enum State {
+            AVAILABLE = 0;
+            OUT_OF_STOCK = 1;
+        }
+        int32 ingredient_id = 1;
+        State state = 2;
+    }
+    int32 id = 1;
+    string name = 2;
+    repeated Entry entries = 3;
 }

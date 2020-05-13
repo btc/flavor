@@ -15,13 +15,13 @@ class Store: NSObject {
     
     private var urlToProto = Dictionary<String, Ingredient>()
     
-    let protos: List = {
+    let protos: TransferContainer = {
         let protodata = Bundle.main.url(
             forResource: "ingredients",
             withExtension: "protodata")!
         do {
             let blob = try Data(contentsOf: protodata)
-            let data = try List(serializedData: blob)
+            let data = try TransferContainer(serializedData: blob)
             return data
         } catch {
             fatalError("protos might be corrupt")

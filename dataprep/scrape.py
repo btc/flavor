@@ -205,7 +205,7 @@ def export_protodata(dest):
     db = DB()
     db._match_assocs()
 
-    l = ingredient_pb2.List()
+    l = ingredient_pb2.TransferContainer()
     for i, g in enumerate(db.ingredients):
         ing = l.ingredients.add()
         ing.id = g.id
