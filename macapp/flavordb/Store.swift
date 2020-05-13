@@ -9,12 +9,17 @@
 import Cocoa
 import DFSearchKit
 
+// TODO
+// try full text in sqlite
+// https://www.sqlite.org/fts5.html
+// https://github.com/stephencelis/SQLite.swift/blob/master/Documentation/Index.md#full-text-search
+
 class Store: NSObject {
     
     private let searchIndex: DFSearchIndex
     
     private var urlToProto = Dictionary<String, Ingredient>()
-    private var idToProto = Dictionary<Int32, Ingredient>()
+    private var idToProto = Dictionary<Int64, Ingredient>()
 
     
     let protos: TransferContainer = {
@@ -67,10 +72,9 @@ class Store: NSObject {
         searchIndex = DFSearchIndex.Memory()!
         super.init()
         populateDB()
-        loadInventory()
     }
     
-    private func url(forID id: Int32) -> String {
+    private func url(forID id: Int64) -> String {
         return "doc-url://\(id)"
     }
     
@@ -85,7 +89,7 @@ class Store: NSObject {
         return r.map({ urlToProto[$0.url.absoluteString]! })
     }
     
-    func addToInventory(ingredientWithID id: Int32) {
+    func addToInventory(ingredientWithID id: Int64) {
         guard let g = idToProto[id] else {
             fatalError()
         }
@@ -97,39 +101,16 @@ class Store: NSObject {
         inventory.sort(by: { a, b in a.titleNormalized < b.titleNormalized })
     }
 
-    private func loadInventory() -> List {
-        guard let data = try? Data(contentsOf: inventoryPath) else {
-            saveInventory(list: List())
-            return loadInventory()
-        }
-        guard let list = try? List(serializedData: data) else {
-            fatalError("protos might be corrupt")
-        }
-        return list
-    }
-
-    var inventoryPath: URL {
-        guard let u = FileManager.default.urls(
-            for: .documentDirectory,
-            in: .userDomainMask)
-            .first?
-            .appendingPathComponent("inventory.bin") else {
-                fatalError()
-        }
-        return u
-    }
-
-    private func clearInventory() {
-        try! FileManager.default.removeItem(at: inventoryPath)
-    }
-
-    private func saveInventory(list: List) {
-        guard let data = try? list.serializedData() else {
+    func removeFromInventory(ingredientWithID id: Int64) {
+        guard let g = idToProto[id] else {
             fatalError()
         }
-        guard (try? data.write(to: inventoryPath)) != nil else {
-            fatalError()
+
+        if inventory.contains(where: { $0.id == g.id }) {
+            return
         }
+        inventory.append(g)
+        inventory.sort(by: { a, b in a.titleNormalized < b.titleNormalized })
     }
 }
 

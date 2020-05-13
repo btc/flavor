@@ -5,7 +5,7 @@ message TransferContainer {
 }
 
 message Ingredient {
-    int32 id = 1;
+    int64 id = 1;
     bool is_spice = 2;
     string title_original = 3;
     string title_normalized = 4;
@@ -15,12 +15,7 @@ message Ingredient {
     string raw_html = 8;
 }
 
-message List {
-    enum EntryState {
-        AVAILABLE = 0;
-        OUT_OF_STOCK = 1;
-    }
-    int32 id = 1;
-    string name = 2;
-    map<int32, EntryState> entries = 3;
+enum ListEntryState {
+    AVAILABLE = 0;
+    OUT_OF_STOCK = 1;
 }
