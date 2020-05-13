@@ -17,6 +17,8 @@ from google.protobuf.message import (
 from typing import (
     Iterable as typing___Iterable,
     List as typing___List,
+    Mapping as typing___Mapping,
+    MutableMapping as typing___MutableMapping,
     Optional as typing___Optional,
     Text as typing___Text,
     Tuple as typing___Tuple,
@@ -95,56 +97,56 @@ global___Ingredient = Ingredient
 
 class List(google___protobuf___message___Message):
     DESCRIPTOR: google___protobuf___descriptor___Descriptor = ...
-    class Entry(google___protobuf___message___Message):
-        DESCRIPTOR: google___protobuf___descriptor___Descriptor = ...
-        class State(builtin___int):
-            DESCRIPTOR: google___protobuf___descriptor___EnumDescriptor = ...
-            @classmethod
-            def Name(cls, number: builtin___int) -> builtin___str: ...
-            @classmethod
-            def Value(cls, name: builtin___str) -> 'List.Entry.State': ...
-            @classmethod
-            def keys(cls) -> typing___List[builtin___str]: ...
-            @classmethod
-            def values(cls) -> typing___List['List.Entry.State']: ...
-            @classmethod
-            def items(cls) -> typing___List[typing___Tuple[builtin___str, 'List.Entry.State']]: ...
-            AVAILABLE = typing___cast('List.Entry.State', 0)
-            OUT_OF_STOCK = typing___cast('List.Entry.State', 1)
-        AVAILABLE = typing___cast('List.Entry.State', 0)
-        OUT_OF_STOCK = typing___cast('List.Entry.State', 1)
-        global___State = State
+    class EntryState(builtin___int):
+        DESCRIPTOR: google___protobuf___descriptor___EnumDescriptor = ...
+        @classmethod
+        def Name(cls, number: builtin___int) -> builtin___str: ...
+        @classmethod
+        def Value(cls, name: builtin___str) -> 'List.EntryState': ...
+        @classmethod
+        def keys(cls) -> typing___List[builtin___str]: ...
+        @classmethod
+        def values(cls) -> typing___List['List.EntryState']: ...
+        @classmethod
+        def items(cls) -> typing___List[typing___Tuple[builtin___str, 'List.EntryState']]: ...
+        AVAILABLE = typing___cast('List.EntryState', 0)
+        OUT_OF_STOCK = typing___cast('List.EntryState', 1)
+    AVAILABLE = typing___cast('List.EntryState', 0)
+    OUT_OF_STOCK = typing___cast('List.EntryState', 1)
+    global___EntryState = EntryState
 
-        ingredient_id = ... # type: builtin___int
-        state = ... # type: global___List.Entry.State
+    class EntriesEntry(google___protobuf___message___Message):
+        DESCRIPTOR: google___protobuf___descriptor___Descriptor = ...
+        key = ... # type: builtin___int
+        value = ... # type: global___List.EntryState
 
         def __init__(self,
             *,
-            ingredient_id : typing___Optional[builtin___int] = None,
-            state : typing___Optional[global___List.Entry.State] = None,
+            key : typing___Optional[builtin___int] = None,
+            value : typing___Optional[global___List.EntryState] = None,
             ) -> None: ...
         if sys.version_info >= (3,):
             @classmethod
-            def FromString(cls, s: builtin___bytes) -> List.Entry: ...
+            def FromString(cls, s: builtin___bytes) -> List.EntriesEntry: ...
         else:
             @classmethod
-            def FromString(cls, s: typing___Union[builtin___bytes, builtin___buffer, builtin___unicode]) -> List.Entry: ...
+            def FromString(cls, s: typing___Union[builtin___bytes, builtin___buffer, builtin___unicode]) -> List.EntriesEntry: ...
         def MergeFrom(self, other_msg: google___protobuf___message___Message) -> None: ...
         def CopyFrom(self, other_msg: google___protobuf___message___Message) -> None: ...
-        def ClearField(self, field_name: typing_extensions___Literal[u"ingredient_id",b"ingredient_id",u"state",b"state"]) -> None: ...
-    global___Entry = Entry
+        def ClearField(self, field_name: typing_extensions___Literal[u"key",b"key",u"value",b"value"]) -> None: ...
+    global___EntriesEntry = EntriesEntry
 
     id = ... # type: builtin___int
     name = ... # type: typing___Text
 
     @property
-    def entries(self) -> google___protobuf___internal___containers___RepeatedCompositeFieldContainer[global___List.Entry]: ...
+    def entries(self) -> typing___MutableMapping[builtin___int, global___List.EntryState]: ...
 
     def __init__(self,
         *,
         id : typing___Optional[builtin___int] = None,
         name : typing___Optional[typing___Text] = None,
-        entries : typing___Optional[typing___Iterable[global___List.Entry]] = None,
+        entries : typing___Optional[typing___Mapping[builtin___int, global___List.EntryState]] = None,
         ) -> None: ...
     if sys.version_info >= (3,):
         @classmethod

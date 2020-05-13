@@ -14,6 +14,8 @@ class Store: NSObject {
     private let searchIndex: DFSearchIndex
     
     private var urlToProto = Dictionary<String, Ingredient>()
+    private var idToProto = Dictionary<Int32, Ingredient>()
+
     
     let protos: TransferContainer = {
         let protodata = Bundle.main.url(
@@ -30,7 +32,7 @@ class Store: NSObject {
     
     @Published
     private(set) var inventory = [Ingredient]() // NB: O(n) inserts in this iteration
-        
+
     @Published
     private(set) var history = [Ingredient]()
     
@@ -58,12 +60,14 @@ class Store: NSObject {
         searchIndex.flush()
         
         protos.ingredients.forEach({ p in urlToProto[url(forID: p.id)] = p })
+        protos.ingredients.forEach({ p in idToProto[p.id] = p })
     }
     
     override init() {
         searchIndex = DFSearchIndex.Memory()!
         super.init()
         populateDB()
+        loadInventory()
     }
     
     private func url(forID id: Int32) -> String {
@@ -82,15 +86,50 @@ class Store: NSObject {
     }
     
     func addToInventory(ingredientWithID id: Int32) {
-        let u = url(forID: id)
-        guard let g = urlToProto[u] else {
+        guard let g = idToProto[id] else {
             fatalError()
         }
+        
         if inventory.contains(where: { $0.id == g.id }) {
             return
         }
         inventory.append(g)
         inventory.sort(by: { a, b in a.titleNormalized < b.titleNormalized })
+    }
+
+    private func loadInventory() -> List {
+        guard let data = try? Data(contentsOf: inventoryPath) else {
+            saveInventory(list: List())
+            return loadInventory()
+        }
+        guard let list = try? List(serializedData: data) else {
+            fatalError("protos might be corrupt")
+        }
+        return list
+    }
+
+    var inventoryPath: URL {
+        guard let u = FileManager.default.urls(
+            for: .documentDirectory,
+            in: .userDomainMask)
+            .first?
+            .appendingPathComponent("inventory.bin") else {
+                fatalError()
+        }
+        return u
+    }
+
+    private func clearInventory() {
+        try! FileManager.default.removeItem(at: inventoryPath)
+    }
+
+    private func saveInventory(list: List) {
+        guard let data = try? list.serializedData() else {
+            fatalError()
+        }
+        guard (try? data.write(to: inventoryPath)) != nil else {
+            fatalError()
+        }
     }
 }
 
