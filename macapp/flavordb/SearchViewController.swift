@@ -37,7 +37,7 @@ class SearchViewController: NSViewController {
             .map({ ($0 as! NSSearchField) })
             .map({ $0.stringValue })
             .map({ store.search($0) })
-            .merge(with: Just(store.protos.ingredients))
+            .merge(with: Just(store.protos.ingredients)) // initially, display all
             .eraseToAnyPublisher()
 
         list = IngredientListingView(publisher: p, titleKeyPath: \.titleOriginal)
