@@ -68,6 +68,13 @@ class DBTests: XCTestCase {
         XCTAssertThrowsError(try db.createList(named: same))
     }
 
+    func testListNamesNonEmptyEnforced() throws {
+        let (db, close) = try mktmpDB()
+        defer { close() }
+
+        XCTAssertThrowsError(try db.createList(named: ""))
+    }
+
     func testListDeletion() throws {
         let (db, close) = try mktmpDB()
         defer { close() }
@@ -169,7 +176,7 @@ class DBTests: XCTestCase {
         // updated even if no change of state
         try db.updateEntry(list: lid, ingredient: eid, state: state)
 
-        let updated = try db.getEntry(list: lid, ingredient: eid)?.get(DB.Entries.updated_at)
+        let updated = try db.getEntry(list: lid, ingredient: eid)!.get(DB.Entries.updated_at)
 
         XCTAssertNotEqual(date, updated)
     }

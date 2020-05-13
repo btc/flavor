@@ -38,7 +38,7 @@ class DB {
 
     static func open(path: String) throws -> DB  {
         let conn = try Connection(path)
-        try conn.execute("PRAGMA foreign_keys = ON;")  
+        try conn.execute("PRAGMA foreign_keys = ON;")
 
         let migrations = SQLiteMigrationManager(
             db: conn,
