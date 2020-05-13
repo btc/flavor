@@ -95,9 +95,10 @@ class DBTests: XCTestCase {
         defer { close() }
 
         let id = try db.createList(named: "inventory")
-        try db.addEntry(list: id, ingredient: 32)
+        let gid: Int64 = 1
+        try db.addEntry(list: id, ingredient: gid)
 
-        let entry = Array(try db.getEntries(list: id))[0]
+        let entry = try db.getEntry(list: id, ingredient: gid)!
 
         let expected = ListEntryState.available.rawValue.datatypeValue
         let got = try entry.get(DB.Entries.state)
@@ -112,7 +113,7 @@ class DBTests: XCTestCase {
         let id = try db.createList(named: "inventory")
         try db.addEntry(list: id, ingredient: 32)
 
-        let entries = Array(try db.getEntries(list: id))
+        let entries = Array(try db.allEntries(forList: id))
         XCTAssertEqual(1, entries.count)
         XCTAssertEqual(1, try db.entryCount(list: id))
     }
@@ -171,5 +172,25 @@ class DBTests: XCTestCase {
         let updated = try db.getEntry(list: lid, ingredient: eid)?.get(DB.Entries.updated_at)
 
         XCTAssertNotEqual(date, updated)
+    }
+
+    func testEntryCascadeOnListDelete() throws {
+        let (db, close) = try mktmpDB()
+        defer { close() }
+
+        XCTAssertEqual(0, try db.listCount())
+        let lid = try db.createList(named: "inventory")
+        XCTAssertEqual(1, try db.listCount())
+
+        XCTAssertEqual(0,  try db.entryCount(list: lid))
+        try db.addEntry(list: lid, ingredient: 1)
+        XCTAssertEqual(1,  try db.entryCount(list: lid))
+        try db.addEntry(list: lid, ingredient: 2)
+        XCTAssertEqual(2,  try db.entryCount(list: lid))
+
+        XCTAssertEqual(1, try db.listCount())
+        try db.delete(list: lid)
+        XCTAssertEqual(0, try db.listCount())
+        XCTAssertEqual(0,  try db.entryCount(list: lid))
     }
 }
