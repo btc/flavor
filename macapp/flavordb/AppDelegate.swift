@@ -9,6 +9,7 @@
 import Cocoa
 import AppKit
 
+// TODO try adding toolbar: https://github.com/eonil/CocoaProgrammaticHowtoCollection/blob/2a2611cc751a1a7784570efae57e86adf40c29bb/ComponentUsages/NSToolbar/main.swift
 
 // TODO try Autolayout with https://github.com/SnapKit/SnapKit
 
