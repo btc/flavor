@@ -8,6 +8,7 @@
 
 import Foundation
 
+let AppName = "flavorDB"
 let GoldenRatio: CGFloat = 1.61803398875
 let TextyHeightDefault: CGFloat = 36
 let DefaultPadding: CGFloat = 10
