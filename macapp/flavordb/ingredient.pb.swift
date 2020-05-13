@@ -66,50 +66,36 @@ struct List {
 
   var name: String = String()
 
-  var entries: [List.Entry] = []
+  var entries: Dictionary<Int32,List.EntryState> = [:]
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
-  struct Entry {
-    // SwiftProtobuf.Message conformance is added in an extension below. See the
-    // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
-    // methods supported on all messages.
+  enum EntryState: SwiftProtobuf.Enum {
+    typealias RawValue = Int
+    case available // = 0
+    case outOfStock // = 1
+    case UNRECOGNIZED(Int)
 
-    var ingredientID: Int32 = 0
-
-    var state: List.Entry.State = .available
-
-    var unknownFields = SwiftProtobuf.UnknownStorage()
-
-    enum State: SwiftProtobuf.Enum {
-      typealias RawValue = Int
-      case available // = 0
-      case outOfStock // = 1
-      case UNRECOGNIZED(Int)
-
-      init() {
-        self = .available
-      }
-
-      init?(rawValue: Int) {
-        switch rawValue {
-        case 0: self = .available
-        case 1: self = .outOfStock
-        default: self = .UNRECOGNIZED(rawValue)
-        }
-      }
-
-      var rawValue: Int {
-        switch self {
-        case .available: return 0
-        case .outOfStock: return 1
-        case .UNRECOGNIZED(let i): return i
-        }
-      }
-
+    init() {
+      self = .available
     }
 
-    init() {}
+    init?(rawValue: Int) {
+      switch rawValue {
+      case 0: self = .available
+      case 1: self = .outOfStock
+      default: self = .UNRECOGNIZED(rawValue)
+      }
+    }
+
+    var rawValue: Int {
+      switch self {
+      case .available: return 0
+      case .outOfStock: return 1
+      case .UNRECOGNIZED(let i): return i
+      }
+    }
+
   }
 
   init() {}
@@ -117,9 +103,9 @@ struct List {
 
 #if swift(>=4.2)
 
-extension List.Entry.State: CaseIterable {
+extension List.EntryState: CaseIterable {
   // The compiler won't synthesize support with the UNRECOGNIZED case.
-  static var allCases: [List.Entry.State] = [
+  static var allCases: [List.EntryState] = [
     .available,
     .outOfStock,
   ]
@@ -242,7 +228,7 @@ extension List: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase,
       switch fieldNumber {
       case 1: try decoder.decodeSingularInt32Field(value: &self.id)
       case 2: try decoder.decodeSingularStringField(value: &self.name)
-      case 3: try decoder.decodeRepeatedMessageField(value: &self.entries)
+      case 3: try decoder.decodeMapField(fieldType: SwiftProtobuf._ProtobufEnumMap<SwiftProtobuf.ProtobufInt32,List.EntryState>.self, value: &self.entries)
       default: break
       }
     }
@@ -256,7 +242,7 @@ extension List: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase,
       try visitor.visitSingularStringField(value: self.name, fieldNumber: 2)
     }
     if !self.entries.isEmpty {
-      try visitor.visitRepeatedMessageField(value: self.entries, fieldNumber: 3)
+      try visitor.visitMapField(fieldType: SwiftProtobuf._ProtobufEnumMap<SwiftProtobuf.ProtobufInt32,List.EntryState>.self, value: self.entries, fieldNumber: 3)
     }
     try unknownFields.traverse(visitor: &visitor)
   }
@@ -270,42 +256,7 @@ extension List: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase,
   }
 }
 
-extension List.Entry: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
-  static let protoMessageName: String = List.protoMessageName + ".Entry"
-  static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
-    1: .standard(proto: "ingredient_id"),
-    2: .same(proto: "state"),
-  ]
-
-  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
-    while let fieldNumber = try decoder.nextFieldNumber() {
-      switch fieldNumber {
-      case 1: try decoder.decodeSingularInt32Field(value: &self.ingredientID)
-      case 2: try decoder.decodeSingularEnumField(value: &self.state)
-      default: break
-      }
-    }
-  }
-
-  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
-    if self.ingredientID != 0 {
-      try visitor.visitSingularInt32Field(value: self.ingredientID, fieldNumber: 1)
-    }
-    if self.state != .available {
-      try visitor.visitSingularEnumField(value: self.state, fieldNumber: 2)
-    }
-    try unknownFields.traverse(visitor: &visitor)
-  }
-
-  static func ==(lhs: List.Entry, rhs: List.Entry) -> Bool {
-    if lhs.ingredientID != rhs.ingredientID {return false}
-    if lhs.state != rhs.state {return false}
-    if lhs.unknownFields != rhs.unknownFields {return false}
-    return true
-  }
-}
-
-extension List.Entry.State: SwiftProtobuf._ProtoNameProviding {
+extension List.EntryState: SwiftProtobuf._ProtoNameProviding {
   static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
     0: .same(proto: "AVAILABLE"),
     1: .same(proto: "OUT_OF_STOCK"),

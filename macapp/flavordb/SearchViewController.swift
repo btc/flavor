@@ -22,7 +22,6 @@ class SearchViewController: NSViewController {
     
     let searchField: NSSearchField = {
         let v = NSSearchField()
-        v.isSelectable = true
         return v
     }()
 
