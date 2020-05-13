@@ -73,6 +73,7 @@ class DBTests: XCTestCase {
         defer { close() }
         let same = "1"
 
+        try XCTAssertEqual(0,  db.listCount())
         let id = try db.createList(named: same)
         XCTAssertEqual(1,  try db.listCount())
         try db.delete(list: id)
@@ -110,12 +111,11 @@ class DBTests: XCTestCase {
         let (db, close) = try mktmpDB()
         defer { close() }
 
-        let id = try db.createList(named: "inventory")
-        try db.addEntry(list: id, ingredient: 32)
+        let lid = try db.createList(named: "inventory")
 
-        let entries = Array(try db.allEntries(forList: id))
-        XCTAssertEqual(1, entries.count)
-        XCTAssertEqual(1, try db.entryCount(list: id))
+        XCTAssertEqual(0,  try db.entryCount(list: lid))
+        try db.addEntry(list: lid, ingredient: 32)
+        XCTAssertEqual(1,  try db.entryCount(list: lid))
     }
 
     func testEntryIngredientUniquenessEnforced() throws {
@@ -178,19 +178,12 @@ class DBTests: XCTestCase {
         let (db, close) = try mktmpDB()
         defer { close() }
 
-        XCTAssertEqual(0, try db.listCount())
         let lid = try db.createList(named: "inventory")
-        XCTAssertEqual(1, try db.listCount())
 
-        XCTAssertEqual(0,  try db.entryCount(list: lid))
         try db.addEntry(list: lid, ingredient: 1)
-        XCTAssertEqual(1,  try db.entryCount(list: lid))
         try db.addEntry(list: lid, ingredient: 2)
-        XCTAssertEqual(2,  try db.entryCount(list: lid))
 
-        XCTAssertEqual(1, try db.listCount())
         try db.delete(list: lid)
-        XCTAssertEqual(0, try db.listCount())
         XCTAssertEqual(0,  try db.entryCount(list: lid))
     }
 }
