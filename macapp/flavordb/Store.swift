@@ -20,7 +20,6 @@ class Store: NSObject {
     
     private var urlToProto = Dictionary<String, Ingredient>()
     private var idToProto = Dictionary<Int64, Ingredient>()
-
     
     let protos: TransferContainer = {
         let protodata = Bundle.main.url(

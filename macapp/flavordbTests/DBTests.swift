@@ -12,13 +12,18 @@ import XCTest
 class DBTests: XCTestCase {
 
 
-    func mktmpDB() throws -> (DB, () -> ()) {
+    func mktmpDB(ingredients: [Ingredient] = [Ingredient]()) throws -> (DB, () -> ()) {
         let filename = UUID().uuidString
         let url = FileManager.default
             .temporaryDirectory.absoluteURL
             .appendingPathComponent(filename)
-        let closer = { try! FileManager.default.removeItem(at: url) }
-        return (try DB.open(path: url.absoluteString), closer)
+        let db = try DB.open(path: url.absoluteString, ingredients: ingredients)
+        let closer = {
+            db.close()
+            try! FileManager.default.removeItem(at: url)
+
+        }
+        return (db, closer)
     }
 
     override func setUpWithError() throws {
@@ -192,5 +197,23 @@ class DBTests: XCTestCase {
 
         try db.delete(list: lid)
         XCTAssertEqual(0,  try db.entryCount(list: lid))
+    }
+
+    func testSearch() throws {
+        let s = Store()
+        let (db, close) = try mktmpDB(ingredients: s.protos.ingredients)
+        defer { close() }
+
+        let testCases = [
+            ("carrots", 1),
+            ("c*", 198),
+            ("bean black", 2),
+            ("black bean", 2),
+        ]
+        for c in testCases {
+            let m = try db.search(query: c.0)
+
+            XCTAssertEqual(c.1, m.count, c.0)
+        }
     }
 }
