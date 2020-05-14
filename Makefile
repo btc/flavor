@@ -4,20 +4,27 @@ sha_txt = ./codegen/output.shasum.txt
 compile_protos: install_py_deps
 	sh compile_protos.sh
 
-generate: install_py_deps compile_protos generate_food_dataset update_shasum generate_swift
+generate: install_py_deps compile_protos gen_json update_json_shasum gen_swift
 
-generate_swift:
+gen_swift:
 	cd codegen && ./swiftgen
+
+gen_json: build/generated
+	poetry run python ./dataprep/scrape.py $(json)
+	make print_json_size update_json_shasum
 
 update_shasum:
 	du -h $(json) > $(sha_txt)
 	shasum $(json) >> $(sha_txt)
 
-generate_food_dataset: install_py_deps
-	poetry run python ./dataprep/scrape.py
+print_json_size:
+	@du -h $(json)
+
+build/generated:
+	mkdir -p $@
 
 install_py_deps:
 	poetry install
 
-print_food_dataset_size:
-	@du -h ./ingredients.protodata
+clean:
+	rm -rf build
