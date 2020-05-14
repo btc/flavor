@@ -1,0 +1,7 @@
+input_dir: .
+output_dir: ../app/KitchenCommon/Sources/KitchenCommon
+json:
+  inputs: ../build/generated/ingredients.protodata.json
+  outputs:
+    - templatePath: protodata.stencil
+      output: ingredient.protodata.swift
