@@ -6,13 +6,12 @@
 //  Copyright © 2020 spanda. All rights reserved.
 //
 
-import Cocoa
-import DFSearchKit
+import Foundation
 
-// TODO
-// try full text in sqlite
-// https://www.sqlite.org/fts5.html
-// https://github.com/stephencelis/SQLite.swift/blob/master/Documentation/Index.md#full-text-search
+protocol Indexer {
+    func index(ingredients: [Ingredient]) throws
+    func search(query: String) throws -> [Int64]
+}
 
 class Store: NSObject {
     
@@ -100,46 +99,5 @@ class Store: NSObject {
 extension Store: IngredientSelectionDelegate {
     func didSelect(ingredient: Ingredient) {
         selected = ingredient
-    }
-}
-
-protocol Indexer {
-    func index(ingredients: [Ingredient]) throws
-    func search(query: String) throws -> [Int64]
-}
-
-class DFSearchIndexer: Indexer {
-
-    private let searchIndex: DFSearchIndex // TODO rename DF
-
-    var urlToID = Dictionary<String, Int64>()
-
-    init() {
-        searchIndex = DFSearchIndex.Memory()!
-    }
-
-    func index(ingredients: [Ingredient]) throws {
-        for p in ingredients {
-            let s = p.titleOriginal
-            guard searchIndex.add(textURL: url(forID: p.id), text: s, canReplace: false) else {
-                fatalError()
-            }
-        }
-        searchIndex.flush()
-        ingredients.forEach { p in
-            urlToID[url(forID: p.id)] = p.id
-        }
-    }
-
-    func search(query: String) throws -> [Int64] {
-        let r = searchIndex.search("*\(query)*",
-            limit: 1000,
-            timeout: .infinity,
-            options: SKSearchOptions(kSKSearchOptionDefault))
-        return r.map({ urlToID[$0.url.absoluteString]! })
-    }
-
-    private func url(forID id: Int64) -> String {
-        return "doc-url://\(id)"
     }
 }
