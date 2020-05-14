@@ -7,6 +7,7 @@
 //
 
 import Cocoa
+import KitchenCommon
 
 class ListingStackViewController: NSViewController {
     
@@ -22,10 +23,10 @@ class ListingStackViewController: NSViewController {
         stack = NSStackView()
         activeListing = DynamicListingViewController("Inventory",
                                                      store: store,
-                                                     publisher: store.$inventory)
+                                                     publisher: store.$inventory.eraseToAnyPublisher())
         history = HistoryViewController("History",
                                         store: store,
-                                        publisher: store.$history
+                                        publisher: store.$history.eraseToAnyPublisher()
         )
         super.init(nibName: nil, bundle: nil)
     }

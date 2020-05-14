@@ -7,7 +7,7 @@
 //
 
 import XCTest
-@testable import flavordb
+@testable import KitchenCommon
 
 class StoreTests: XCTestCase {
 
@@ -18,8 +18,9 @@ class StoreTests: XCTestCase {
     }
     
     func testInventoryAdd() throws {
-        let s = Store()
-        guard let g = s.protos.ingredients.first else {
+        let (s, close) = try makeTempStore()
+        defer { close() }
+        guard let g = Store.protos.ingredients.first else {
             XCTFail()
             return
         }
@@ -28,8 +29,11 @@ class StoreTests: XCTestCase {
     }
     
     func testStoreCreationLatency() throws {
+        var f = {}
         self.measure {
-            let _ = Store()
+            let (_, close) = try! makeTempStore()
+            f = close
         }
+        f()
     }
 }

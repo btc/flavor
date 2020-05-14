@@ -8,6 +8,7 @@
 
 import Cocoa
 import AppKit
+import KitchenCommon
 
 // TODO try adding toolbar: https://github.com/eonil/CocoaProgrammaticHowtoCollection/blob/2a2611cc751a1a7784570efae57e86adf40c29bb/ComponentUsages/NSToolbar/main.swift
 
@@ -34,7 +35,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     let store: Store = {
         // TODO cleaner initialization
         let url = try! dbPath()
-        let store = try! Store(db: url)
+        let searcher = DFSearchIndexer()
+        let store = try! Store(db: url, searcher: searcher)
         return store
     }()
 
