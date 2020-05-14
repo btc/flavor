@@ -11,7 +11,8 @@ gen_swift:
 
 gen_json: build/generated
 	poetry run python ./dataprep/scrape.py $(json)
-	make print_json_size update_json_shasum
+	make print_json_size
+	make update_json_shasum
 
 update_shasum:
 	du -h $(json) > $(sha_txt)
