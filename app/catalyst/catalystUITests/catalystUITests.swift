@@ -1,6 +1,6 @@
 //
-//  cookUITests.swift
-//  cookUITests
+//  catalystUITests.swift
+//  catalystUITests
 //
 //  Created by Brian Tiger Chow on 5/13/20.
 //  Copyright © 2020 spanda. All rights reserved.
@@ -8,7 +8,7 @@
 
 import XCTest
 
-class cookUITests: XCTestCase {
+class catalystUITests: XCTestCase {
 
     override func setUpWithError() throws {
         // Put setup code here. This method is called before the invocation of each test method in the class.
