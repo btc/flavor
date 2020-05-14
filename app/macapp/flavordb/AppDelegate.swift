@@ -19,7 +19,7 @@ import KitchenCommon
 
 class AppDelegate: NSObject, NSApplicationDelegate {
     
-    private let var dbPath: URL = try! FileManager.default.url(
+    static private let dbPath: URL = try! FileManager.default.url(
         for: .applicationSupportDirectory,
         in: .userDomainMask,
         appropriateFor: nil,
@@ -40,7 +40,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     let store: Store = {
         // TODO cleaner initialization
-        let url = try! dbPath()
+        let url = dbPath
         let searcher = DFSearchIndexer()
         let store = try! Store(db: url, searcher: searcher)
         return store
