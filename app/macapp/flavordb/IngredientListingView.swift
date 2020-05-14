@@ -97,6 +97,3 @@ extension IngredientListingView: NSTableViewDelegate, NSTableViewDataSource {
     }
 }
 
-protocol IngredientSelectionDelegate {
-    func didSelect(ingredient: Ingredient)
-}

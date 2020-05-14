@@ -19,17 +19,17 @@ fileprivate struct _GeneratedWithProtocGenSwiftVersion: SwiftProtobuf.ProtobufAP
   typealias Version = _2
 }
 
-enum ListEntryState: SwiftProtobuf.Enum {
-  typealias RawValue = Int
+public enum ListEntryState: SwiftProtobuf.Enum {
+  public typealias RawValue = Int
   case available // = 0
   case outOfStock // = 1
   case UNRECOGNIZED(Int)
 
-  init() {
+  public init() {
     self = .available
   }
 
-  init?(rawValue: Int) {
+  public init?(rawValue: Int) {
     switch rawValue {
     case 0: self = .available
     case 1: self = .outOfStock
@@ -37,7 +37,7 @@ enum ListEntryState: SwiftProtobuf.Enum {
     }
   }
 
-  var rawValue: Int {
+  public var rawValue: Int {
     switch self {
     case .available: return 0
     case .outOfStock: return 1
@@ -51,7 +51,7 @@ enum ListEntryState: SwiftProtobuf.Enum {
 
 extension ListEntryState: CaseIterable {
   // The compiler won't synthesize support with the UNRECOGNIZED case.
-  static var allCases: [ListEntryState] = [
+  public static var allCases: [ListEntryState] = [
     .available,
     .outOfStock,
   ]
@@ -59,60 +59,60 @@ extension ListEntryState: CaseIterable {
 
 #endif  // swift(>=4.2)
 
-struct TransferContainer {
+public struct TransferContainer {
   // SwiftProtobuf.Message conformance is added in an extension below. See the
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  var ingredients: [Ingredient] = []
+  public var ingredients: [Ingredient] = []
 
-  var unknownFields = SwiftProtobuf.UnknownStorage()
+  public var unknownFields = SwiftProtobuf.UnknownStorage()
 
-  init() {}
+  public init() {}
 }
 
-struct Ingredient {
+public struct Ingredient {
   // SwiftProtobuf.Message conformance is added in an extension below. See the
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  var id: Int64 = 0
+  public var id: Int64 = 0
 
-  var isSpice: Bool = false
+  public var isSpice: Bool = false
 
-  var titleOriginal: String = String()
+  public var titleOriginal: String = String()
 
-  var titleNormalized: String = String()
+  public var titleNormalized: String = String()
 
-  var assocsIds: [Int32] = []
+  public var assocsIds: [Int32] = []
 
-  var assocsRaw: [String] = []
+  public var assocsRaw: [String] = []
 
-  var affinities: [String] = []
+  public var affinities: [String] = []
 
-  var rawHtml: String = String()
+  public var rawHtml: String = String()
 
-  var unknownFields = SwiftProtobuf.UnknownStorage()
+  public var unknownFields = SwiftProtobuf.UnknownStorage()
 
-  init() {}
+  public init() {}
 }
 
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
 
 extension ListEntryState: SwiftProtobuf._ProtoNameProviding {
-  static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
+  public static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
     0: .same(proto: "AVAILABLE"),
     1: .same(proto: "OUT_OF_STOCK"),
   ]
 }
 
 extension TransferContainer: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
-  static let protoMessageName: String = "TransferContainer"
-  static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
+  public static let protoMessageName: String = "TransferContainer"
+  public static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
     1: .same(proto: "ingredients"),
   ]
 
-  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
+  public mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
     while let fieldNumber = try decoder.nextFieldNumber() {
       switch fieldNumber {
       case 1: try decoder.decodeRepeatedMessageField(value: &self.ingredients)
@@ -121,14 +121,14 @@ extension TransferContainer: SwiftProtobuf.Message, SwiftProtobuf._MessageImplem
     }
   }
 
-  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
+  public func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
     if !self.ingredients.isEmpty {
       try visitor.visitRepeatedMessageField(value: self.ingredients, fieldNumber: 1)
     }
     try unknownFields.traverse(visitor: &visitor)
   }
 
-  static func ==(lhs: TransferContainer, rhs: TransferContainer) -> Bool {
+  public static func ==(lhs: TransferContainer, rhs: TransferContainer) -> Bool {
     if lhs.ingredients != rhs.ingredients {return false}
     if lhs.unknownFields != rhs.unknownFields {return false}
     return true
@@ -136,8 +136,8 @@ extension TransferContainer: SwiftProtobuf.Message, SwiftProtobuf._MessageImplem
 }
 
 extension Ingredient: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
-  static let protoMessageName: String = "Ingredient"
-  static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
+  public static let protoMessageName: String = "Ingredient"
+  public static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
     1: .same(proto: "id"),
     2: .standard(proto: "is_spice"),
     3: .standard(proto: "title_original"),
@@ -148,7 +148,7 @@ extension Ingredient: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementatio
     8: .standard(proto: "raw_html"),
   ]
 
-  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
+  public mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
     while let fieldNumber = try decoder.nextFieldNumber() {
       switch fieldNumber {
       case 1: try decoder.decodeSingularInt64Field(value: &self.id)
@@ -164,7 +164,7 @@ extension Ingredient: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementatio
     }
   }
 
-  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
+  public func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
     if self.id != 0 {
       try visitor.visitSingularInt64Field(value: self.id, fieldNumber: 1)
     }
@@ -192,7 +192,7 @@ extension Ingredient: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementatio
     try unknownFields.traverse(visitor: &visitor)
   }
 
-  static func ==(lhs: Ingredient, rhs: Ingredient) -> Bool {
+  public static func ==(lhs: Ingredient, rhs: Ingredient) -> Bool {
     if lhs.id != rhs.id {return false}
     if lhs.isSpice != rhs.isSpice {return false}
     if lhs.titleOriginal != rhs.titleOriginal {return false}

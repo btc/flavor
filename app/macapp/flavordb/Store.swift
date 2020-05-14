@@ -7,10 +7,15 @@
 //
 
 import Foundation
+import KitchenCommon
 
 protocol Indexer {
     func index(ingredients: [Ingredient]) throws
     func search(query: String) throws -> [Int64]
+}
+
+protocol IngredientSelectionDelegate {
+    func didSelect(ingredient: Ingredient)
 }
 
 class Store: NSObject {

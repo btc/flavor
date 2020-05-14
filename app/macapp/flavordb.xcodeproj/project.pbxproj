@@ -37,6 +37,7 @@
 		6BA370F524693BB200860E23 /* CGRectTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BA370F424693BB100860E23 /* CGRectTests.swift */; };
 		6BA41EBF246C779200AD457D /* DBTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BA41EBE246C779200AD457D /* DBTests.swift */; };
 		6BA41EC1246CC4CD00AD457D /* DFSearcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BA41EC0246CC4CD00AD457D /* DFSearcher.swift */; };
+		6BB16EF2246CDCE700108C32 /* KitchenCommon in Frameworks */ = {isa = PBXBuildFile; productRef = 6BB16EF1246CDCE700108C32 /* KitchenCommon */; };
 		6F5D125B0679F70B65AA24B6 /* Pods_flavordb_flavordbUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2DAFDE837E1B2C3AC661741D /* Pods_flavordb_flavordbUITests.framework */; };
 		79A8810A341F3337F9D2669B /* Pods_flavordbTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1AE8201CB01DBDBDE1DB1BCD /* Pods_flavordbTests.framework */; };
 		9787F84506491244DA513C2C /* Pods_flavordb.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DC56B37E507DE4F2EC27996D /* Pods_flavordb.framework */; };
@@ -126,6 +127,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				6B73AEE5246C555F006009A3 /* SQLite in Frameworks */,
+				6BB16EF2246CDCE700108C32 /* KitchenCommon in Frameworks */,
 				6B73AEE8246C556B006009A3 /* SQLiteMigrationManager in Frameworks */,
 				9787F84506491244DA513C2C /* Pods_flavordb.framework in Frameworks */,
 				6BA370DF2467BF6400860E23 /* DFSearchKit in Frameworks */,
@@ -277,6 +279,7 @@
 				6B8632602461ABFC000566F9 /* Frameworks */,
 				6B8632612461ABFC000566F9 /* Resources */,
 				6BA370D1246777D600860E23 /* Copy Protobuf Data */,
+				6BB16EF0246CDC5A00108C32 /* Embed Frameworks */,
 			);
 			buildRules = (
 			);
@@ -288,6 +291,7 @@
 				6BA370EB246886D600860E23 /* SwiftProtobuf */,
 				6B73AEE4246C555F006009A3 /* SQLite */,
 				6B73AEE7246C556B006009A3 /* SQLiteMigrationManager */,
+				6BB16EF1246CDCE700108C32 /* KitchenCommon */,
 			);
 			productName = flavordb;
 			productReference = 6B8632632461ABFC000566F9 /* flavordb.app */;
@@ -890,6 +894,10 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 6BA370EA246886D600860E23 /* XCRemoteSwiftPackageReference "swift-protobuf" */;
 			productName = SwiftProtobuf;
+		};
+		6BB16EF1246CDCE700108C32 /* KitchenCommon */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = KitchenCommon;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
