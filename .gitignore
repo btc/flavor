@@ -1,5 +1,6 @@
 __pycache__
-ingredients.protodata
+ingredients.protodata.json
+**/ingredient.protodata.swift
 .venv
 
 xcuserdata/

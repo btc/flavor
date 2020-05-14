@@ -1,0 +1,13 @@
+// swiftlint:disable all
+
+import Foundation
+
+{% for file in files %}
+{% for doc in file.documents %}
+internal let Protos = try! TransferContainer(serializedData: Data(
+    base64Encoded: "{{doc.data.b64}}"
+    )!)
+{% endfor %}
+{% endfor %}
+
+// swiftlint:enable all

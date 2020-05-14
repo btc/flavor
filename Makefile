@@ -3,8 +3,8 @@ compile_protos: install_py_deps
 
 generate_food_dataset: install_py_deps
 	poetry run python ./dataprep/scrape.py
-	du -h ./ingredients.protodata > ingredients.shasum.txt
-	shasum ingredients.protodata >> ingredients.shasum.txt
+	du -h ./ingredients.protodata.json > ingredients.shasum.txt
+	shasum ingredients.protodata.json >> ingredients.shasum.txt
 
 install_py_deps:
 	poetry install

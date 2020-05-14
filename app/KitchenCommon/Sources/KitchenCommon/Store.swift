@@ -25,18 +25,7 @@ public class Store: NSObject {
     
     private var idToIng = Dictionary<Int64, Ingredient>()
     
-    static public let protos: TransferContainer = {
-        let protodata = Bundle.main.url(
-            forResource: "ingredients",
-            withExtension: "protodata")!
-        do {
-            let blob = try Data(contentsOf: protodata)
-            let data = try TransferContainer(serializedData: blob)
-            return data
-        } catch {
-            fatalError("protos might be corrupt")
-        }
-    }()
+    static public let protos: TransferContainer = Protos
     
     @Published
     public private(set) var inventory = [Ingredient]() // NB: O(n) inserts in this iteration

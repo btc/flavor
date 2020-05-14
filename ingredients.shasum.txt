@@ -1,2 +1,2 @@
-2.9M	./ingredients.protodata
-00fb539eadcedcf8536f730e0308679fdb7b980f  ingredients.protodata
+3.9M	./ingredients.protodata.json
+7848baa3ed8d3fba6df4d3bab5326835d0deb852  ingredients.protodata.json
