@@ -1,5 +1,6 @@
 from parsel import Selector
 import ingredient_pb2
+import sys
 import base64
 import json
 import re
@@ -14,6 +15,9 @@ from whoosh.query import FuzzyTerm
 from whoosh.fields import SchemaClass, TEXT, NUMERIC
 
 this_dir = os.path.dirname(__file__)
+
+book_path = os.path.join(this_dir, "./book/OEBPS")
+spices_path = os.path.join(this_dir, "./spices_raw.json")
 
 
 class DB:
@@ -54,7 +58,7 @@ class DB:
     @cached_property
     def spices(self):
         ret = set()
-        with open("./spices_raw.json", "r") as f:
+        with open(spices_path, "r") as f:
             raw = json.load(f)
             for category in raw:
                 concatd = category["title"]
@@ -67,7 +71,7 @@ class DB:
 
     def _load_ingredients(self):
         ingredients = []
-        for root, dirs, files in os.walk(os.path.join(this_dir, "./book/OEBPS")):
+        for root, dirs, files in os.walk(book_path):
             for name in files:
                 if not name.endswith("xhtml"):
                     continue
@@ -166,7 +170,6 @@ class Ingredient:
         s = remove_imgtag(s)
         if s.find("<img") != -1:
             print(s)
-            None[1]
         return s
 
     @cached_property
@@ -216,13 +219,19 @@ def export_protodata(dest):
         ing.affinities.extend(g.affinities_strings)
         ing.assocs_raw.extend(g.assocs_strings)
         ing.assocs_ids.extend(g.assocs_by_id)
+
     serialized = l.SerializeToString()
     encoded = base64.b64encode(serialized).decode()
     wrapped = {"b64": encoded}
     stringd = json.dumps(wrapped)
+
     with open(dest, "w") as f:
         f.write(stringd)
 
 
 if __name__ == "__main__":
-    export_protodata(os.path.join(this_dir, "../ingredients.protodata.json"))
+    output = sys.argv[-1]
+    if not output.endswith(".json"):
+        print("output must end with suffix: json")
+        sys.exit(1)
+    export_protodata(output)
