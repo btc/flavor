@@ -8,33 +8,24 @@
 
 import Foundation
 
-protocol Indexer {
+public protocol Indexer {
     func index(ingredients: [Ingredient]) throws
     func search(query: String) throws -> [Int64]
 }
 
-protocol IngredientSelectionDelegate {
+public protocol IngredientSelectionDelegate {
     func didSelect(ingredient: Ingredient)
 }
 
-class Store: NSObject {
+public class Store: NSObject {
 
+    private let searcher: Indexer
 
-    #if os(OSX)
-    private let searcher = DFSearchIndexer()
-    #else
-    private var searcher: Indexer {
-        get {
-            return db
-        }
-    }
-    #endif
-
-    private let db: DB
+    internal let db: DB
     
     private var idToIng = Dictionary<Int64, Ingredient>()
     
-    let protos: TransferContainer = {
+    static public let protos: TransferContainer = {
         let protodata = Bundle.main.url(
             forResource: "ingredients",
             withExtension: "protodata")!
@@ -48,13 +39,13 @@ class Store: NSObject {
     }()
     
     @Published
-    private(set) var inventory = [Ingredient]() // NB: O(n) inserts in this iteration
+    public private(set) var inventory = [Ingredient]() // NB: O(n) inserts in this iteration
 
     @Published
-    private(set) var history = [Ingredient]()
+    public private(set) var history = [Ingredient]()
     
     @Published
-    var selected: Ingredient? {
+    public var selected: Ingredient? {
         didSet(prev) {
             guard let s = selected else {
                 return
@@ -68,14 +59,20 @@ class Store: NSObject {
     }
     
     fileprivate func populateDB() {
-        try! searcher.index(ingredients: protos.ingredients)
-        protos.ingredients.forEach({ p in idToIng[p.id] = p })
+        try! searcher.index(ingredients: Store.protos.ingredients)
+        Store.protos.ingredients.forEach({ p in idToIng[p.id] = p })
     }
     
-    init(db: URL) throws {
-        self.db = try DB.open(path: db.absoluteString)
+    public init(db: URL, searcher: Indexer? = nil) throws {
+        let db = try DB.open(path: db.absoluteString)
+        self.db = db
+        self.searcher = searcher  ?? db
         super.init()
         populateDB()
+    }
+
+    public func close() {
+        db.close()
     }
 
     private func dbPath() -> URL {
@@ -87,9 +84,9 @@ class Store: NSObject {
             create: false).appendingPathComponent(dbName)
     }
 
-    func search(_ query: String) -> [Ingredient] {
+    public func search(_ query: String) -> [Ingredient] {
         if query.isEmpty {
-            return protos.ingredients
+            return Store.protos.ingredients
         }
         let r = try! searcher.search(query: query)
         return r.map({ idToIng[$0]! })
@@ -121,7 +118,7 @@ class Store: NSObject {
 }
 
 extension Store: IngredientSelectionDelegate {
-    func didSelect(ingredient: Ingredient) {
+    public func didSelect(ingredient: Ingredient) {
         selected = ingredient
     }
 }

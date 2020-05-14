@@ -8,6 +8,7 @@
 
 import Cocoa
 import Combine
+import KitchenCommon
 
 class IngredientListingViewController: NSViewController  {
 
@@ -18,7 +19,7 @@ class IngredientListingViewController: NSViewController  {
     
     var sub: AnyCancellable?
     
-    init(_ name: String, store: Store, publisher p: Published<[Ingredient]>.Publisher) {
+    init(_ name: String, store: Store, publisher p: AnyPublisher<Array<Ingredient>, Never>) {
         self.store = store
         heading = NSTextField(labelWithString: name)
         list = IngredientListingView(publisher: p.eraseToAnyPublisher(), titleKeyPath: \.titleNormalized)

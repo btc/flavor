@@ -8,23 +8,9 @@
 
 import Foundation
 import XCTest
-@testable import flavordb
+@testable import KitchenCommon
 
 class DBTests: XCTestCase {
-
-    func mktmpDB(ingredients: [Ingredient] = [Ingredient]()) throws -> (DB, () -> ()) {
-        let filename = UUID().uuidString
-        let url = FileManager.default
-            .temporaryDirectory.absoluteURL
-            .appendingPathComponent(filename)
-        let db = try DB.open(path: url.absoluteString, ingredients: ingredients)
-        let closer = {
-            db.close()
-            try! FileManager.default.removeItem(at: url)
-
-        }
-        return (db, closer)
-    }
 
     override func setUpWithError() throws {
     }
@@ -33,7 +19,7 @@ class DBTests: XCTestCase {
     }
 
     func testCreateList() throws {
-        let (db, close) = try mktmpDB()
+        let (db, close) = try makeTempDB()
         defer { close() }
         try XCTAssertEqual(0,  db.listCount())
         _ = try! db.createList(named: "test")
@@ -41,12 +27,12 @@ class DBTests: XCTestCase {
     }
 
     func testOpenDB() throws {
-        let (_, close) = try mktmpDB()
+        let (_, close) = try makeTempDB()
         close()
     }
 
     func testRenameList() throws {
-        let (db, close) = try mktmpDB()
+        let (db, close) = try makeTempDB()
         defer { close() }
 
         let id = try! db.createList(named: "1")
@@ -58,7 +44,7 @@ class DBTests: XCTestCase {
     }
 
     func testRetrieveAllLists() throws {
-        let (db, close) = try mktmpDB()
+        let (db, close) = try makeTempDB()
         defer { close() }
         let _ = try db.createList(named: "1")
         let _ = try db.createList(named: "2")
@@ -66,7 +52,7 @@ class DBTests: XCTestCase {
     }
 
     func testListNamesAreUnique() throws {
-        let (db, close) = try mktmpDB()
+        let (db, close) = try makeTempDB()
         defer { close() }
         let same = "1"
         let _ = try db.createList(named: same)
@@ -74,14 +60,14 @@ class DBTests: XCTestCase {
     }
 
     func testListNamesNonEmptyEnforced() throws {
-        let (db, close) = try mktmpDB()
+        let (db, close) = try makeTempDB()
         defer { close() }
 
         XCTAssertThrowsError(try db.createList(named: ""))
     }
 
     func testListDeletion() throws {
-        let (db, close) = try mktmpDB()
+        let (db, close) = try makeTempDB()
         defer { close() }
         let same = "1"
 
@@ -93,7 +79,7 @@ class DBTests: XCTestCase {
     }
 
     func testIDsAreNotReused() throws {
-        let (db, close) = try mktmpDB()
+        let (db, close) = try makeTempDB()
         defer { close() }
         let same = "1"
 
@@ -104,7 +90,7 @@ class DBTests: XCTestCase {
     }
 
     func testEntryDefaultsToAvailable() throws {
-        let (db, close) = try mktmpDB()
+        let (db, close) = try makeTempDB()
         defer { close() }
 
         let id = try db.createList(named: "inventory")
@@ -120,7 +106,7 @@ class DBTests: XCTestCase {
     }
 
     func testAddEntry() throws {
-        let (db, close) = try mktmpDB()
+        let (db, close) = try makeTempDB()
         defer { close() }
 
         let lid = try db.createList(named: "inventory")
@@ -131,7 +117,7 @@ class DBTests: XCTestCase {
     }
 
     func testEntryIngredientUniquenessEnforced() throws {
-        let (db, close) = try mktmpDB()
+        let (db, close) = try makeTempDB()
         defer { close() }
 
         let id = try db.createList(named: "inventory")
@@ -140,7 +126,7 @@ class DBTests: XCTestCase {
     }
 
     func testEntryUpdateState() throws {
-        let (db, close) = try mktmpDB()
+        let (db, close) = try makeTempDB()
         defer { close() }
 
         let lid = try db.createList(named: "inventory")
@@ -155,7 +141,7 @@ class DBTests: XCTestCase {
     }
 
     func testEntryDelete() throws {
-        let (db, close) = try mktmpDB()
+        let (db, close) = try makeTempDB()
         defer { close() }
 
         let lid = try db.createList(named: "inventory")
@@ -167,7 +153,7 @@ class DBTests: XCTestCase {
     }
 
     func testEntryUpdatedAtIsUpdated() throws {
-        let (db, close) = try mktmpDB()
+        let (db, close) = try makeTempDB()
         defer { close() }
 
         let lid = try db.createList(named: "inventory")
@@ -187,7 +173,7 @@ class DBTests: XCTestCase {
     }
 
     func testEntryCascadeOnListDelete() throws {
-        let (db, close) = try mktmpDB()
+        let (db, close) = try makeTempDB()
         defer { close() }
 
         let lid = try db.createList(named: "inventory")
@@ -200,30 +186,27 @@ class DBTests: XCTestCase {
     }
 
     func testIndexUsingSQLite() throws {
-        let s = Store()
-        let (db, close) = try mktmpDB()
+        let (db, close) = try makeTempDB()
         defer { close() }
 
         measure {
-            try! db.index(ingredients: s.protos.ingredients)
+            try! db.index(ingredients: Store.protos.ingredients)
         }
     }
 
-    func testIndexUsingDFSearcher() throws {
-        let s = Store()
-        let db = DFSearchIndexer()
-
+    func testIngredientSearchResults() throws {
+        let (s, close) = try makeTempStore()
+        defer { close() }
         self.measure {
-            try! db.index(ingredients: s.protos.ingredients)
+            XCTAssertEqual(s.search("carrots").count, 1)
         }
     }
 
     func testSearch() throws {
-        let s = Store()
-        let (db, close) = try mktmpDB()
+        let (db, close) = try makeTempDB()
         defer { close() }
 
-        try db.index(ingredients: s.protos.ingredients)
+        try db.index(ingredients: Store.protos.ingredients)
 
         let testCases = [
             ("carrots", 1),

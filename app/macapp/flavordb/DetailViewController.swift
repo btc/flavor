@@ -9,6 +9,7 @@
 import Cocoa
 import Combine
 import WebKit
+import KitchenCommon
 
 class DetailViewController: NSViewController {
     

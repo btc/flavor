@@ -1,4 +1,4 @@
-// swift-tools-version:5.3
+// swift-tools-version:5.2
 // The swift-tools-version declares the minimum version of Swift required to build this package.
 
 import PackageDescription
@@ -19,7 +19,6 @@ let package = Package(
         .package(url: "https://github.com/stephencelis/SQLite.swift.git", from: "0.12.0"),
         .package(url: "https://github.com/garriguv/SQLiteMigrationManager.swift.git", from: "0.7.0"),
         .package(name: "SwiftProtobuf", url: "https://github.com/apple/swift-protobuf", from: "1.8.0"),
-        .package(name: "DFSearchKit", url: "https://github.com/dagronf/DFSearchKit", .branch("master")),
 
     ],
     targets: [
@@ -31,14 +30,11 @@ let package = Package(
                 .product(name: "SQLiteMigrationManager", package: "SQLiteMigrationManager.swift"),
                 .product(name: "SQLite", package: "SQLite.swift"),
                 "SwiftProtobuf",
-                .product(name: "DFSearchKit", package: "DFSearchKit", condition: .when(platforms: [.macOS])),
-            ],
-            linkerSettings: [
-                .linkedFramework("SearchKit", .when(platforms: [.macOS])),
             ]
         ),
         .testTarget(
             name: "KitchenCommonTests",
-            dependencies: ["KitchenCommon"]),
+            dependencies: ["KitchenCommon"]
+        )
     ]
 )

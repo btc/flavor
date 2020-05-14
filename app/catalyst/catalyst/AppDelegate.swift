@@ -7,7 +7,6 @@
 //
 
 import UIKit
-import KitchenCommon
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {

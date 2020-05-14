@@ -11,7 +11,7 @@ import Cocoa
 import SQLiteMigrationManager
 import SQLite
 
-class DB: Indexer {
+public class DB: Indexer {
 
     struct List {
         static let table = Table("lists")
@@ -151,7 +151,7 @@ class DB: Indexer {
         return try db.scalar(DB.Entries.table.filter(p).count).datatypeValue
     }
 
-    func search(query: String) throws -> [Int64] {
+    public func search(query: String) throws -> [Int64] {
         let q = IngredientsFTS.table
             .where(
                 DB.IngredientsFTS.table.match("*\(query)*")
@@ -163,7 +163,7 @@ class DB: Indexer {
         }
     }
 
-    func index(ingredients: [Ingredient]) throws {
+    public func index(ingredients: [Ingredient]) throws {
 
         try db.run(IngredientsFTS.table.drop(ifExists: true))
 

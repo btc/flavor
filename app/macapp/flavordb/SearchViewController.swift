@@ -6,6 +6,7 @@
 //  Copyright © 2020 spanda. All rights reserved.
 //
 
+import KitchenCommon
 import Cocoa
 import Combine
 
