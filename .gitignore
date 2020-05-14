@@ -2,6 +2,8 @@ __pycache__
 ingredients.protodata
 .venv
 
+xcuserdata/
+
 # Ruby begin
 *.gem
 *.rbc
