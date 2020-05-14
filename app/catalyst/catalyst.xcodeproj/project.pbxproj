@@ -15,6 +15,7 @@
 		6B2CBFF0246CD582005817F9 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 6B2CBFEE246CD582005817F9 /* LaunchScreen.storyboard */; };
 		6B2CBFFB246CD583005817F9 /* catalystTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B2CBFFA246CD583005817F9 /* catalystTests.swift */; };
 		6B2CC006246CD583005817F9 /* catalystUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B2CC005246CD583005817F9 /* catalystUITests.swift */; };
+		6B6EDACE246DD96E00EC0892 /* KitchenCommon in Frameworks */ = {isa = PBXBuildFile; productRef = 6B6EDACD246DD96E00EC0892 /* KitchenCommon */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -57,6 +58,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				6B6EDACE246DD96E00EC0892 /* KitchenCommon in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -84,6 +86,7 @@
 				6B2CBFF9246CD583005817F9 /* catalystTests */,
 				6B2CC004246CD583005817F9 /* catalystUITests */,
 				6B2CBFE1246CD582005817F9 /* Products */,
+				6B6EDACA246DD93400EC0892 /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -155,6 +158,7 @@
 			);
 			name = catalyst;
 			packageProductDependencies = (
+				6B6EDACD246DD96E00EC0892 /* KitchenCommon */,
 			);
 			productName = catalyst;
 			productReference = 6B2CBFE0246CD582005817F9 /* catalyst.app */;
@@ -634,6 +638,13 @@
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		6B6EDACD246DD96E00EC0892 /* KitchenCommon */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = KitchenCommon;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 6B2CBFD8246CD582005817F9 /* Project object */;
 }
