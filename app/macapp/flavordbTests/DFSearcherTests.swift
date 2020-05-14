@@ -21,11 +21,10 @@ class DFSearcherTests: XCTestCase {
     }
 
     func testIndexUsingDFSearcher() throws {
-        let s = Store()
         let db = DFSearchIndexer()
 
         self.measure {
-            try! db.index(ingredients: s.protos.ingredients)
+            try! db.index(ingredients: Store.protos.ingredients)
         }
     }
 }
