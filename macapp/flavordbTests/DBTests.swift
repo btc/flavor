@@ -6,11 +6,11 @@
 //  Copyright © 2020 spanda. All rights reserved.
 //
 
+import Foundation
 import XCTest
 @testable import flavordb
 
 class DBTests: XCTestCase {
-
 
     func mktmpDB(ingredients: [Ingredient] = [Ingredient]()) throws -> (DB, () -> ()) {
         let filename = UUID().uuidString
@@ -199,10 +199,31 @@ class DBTests: XCTestCase {
         XCTAssertEqual(0,  try db.entryCount(list: lid))
     }
 
+    func testIndexUsingSQLite() throws {
+        let s = Store()
+        let (db, close) = try mktmpDB()
+        defer { close() }
+
+        measure {
+            try! db.index(ingredients: s.protos.ingredients)
+        }
+    }
+
+    func testIndexUsingDFSearcher() throws {
+        let s = Store()
+        let db = DFSearchIndexer()
+
+        self.measure {
+            try! db.index(ingredients: s.protos.ingredients)
+        }
+    }
+
     func testSearch() throws {
         let s = Store()
-        let (db, close) = try mktmpDB(ingredients: s.protos.ingredients)
+        let (db, close) = try mktmpDB()
         defer { close() }
+
+        try db.index(ingredients: s.protos.ingredients)
 
         let testCases = [
             ("carrots", 1),

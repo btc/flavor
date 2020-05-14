@@ -16,9 +16,8 @@ import DFSearchKit
 
 class Store: NSObject {
     
-    private let searchIndex: DFSearchIndex
+    private let searcher: Indexer
     
-    private var urlToProto = Dictionary<String, Ingredient>()
     private var idToProto = Dictionary<Int64, Ingredient>()
     
     let protos: TransferContainer = {
@@ -55,37 +54,22 @@ class Store: NSObject {
     }
     
     fileprivate func populateDB() {
-        for p in protos.ingredients {
-            let s = p.titleOriginal
-            guard searchIndex.add(textURL: url(forID: p.id), text: s, canReplace: false) else {
-                fatalError()
-            }
-        }
-        searchIndex.flush()
-        
-        protos.ingredients.forEach({ p in urlToProto[url(forID: p.id)] = p })
+        try! searcher.index(ingredients: protos.ingredients)
         protos.ingredients.forEach({ p in idToProto[p.id] = p })
     }
     
     override init() {
-        searchIndex = DFSearchIndex.Memory()!
+        searcher = DFSearchIndexer()
         super.init()
         populateDB()
     }
-    
-    private func url(forID id: Int64) -> String {
-        return "doc-url://\(id)"
-    }
-    
+
     func search(_ query: String) -> [Ingredient] {
         if query.isEmpty {
             return protos.ingredients
         }
-        let r = searchIndex.search("*\(query)*",
-            limit: 1000,
-            timeout: .infinity,
-            options: SKSearchOptions(kSKSearchOptionDefault))
-        return r.map({ urlToProto[$0.url.absoluteString]! })
+        let r = try! searcher.search(query: query)
+        return r.map({ idToProto[$0]! })
     }
     
     func addToInventory(ingredientWithID id: Int64) {
@@ -116,5 +100,46 @@ class Store: NSObject {
 extension Store: IngredientSelectionDelegate {
     func didSelect(ingredient: Ingredient) {
         selected = ingredient
+    }
+}
+
+protocol Indexer {
+    func index(ingredients: [Ingredient]) throws
+    func search(query: String) throws -> [Int64]
+}
+
+class DFSearchIndexer: Indexer {
+
+    private let searchIndex: DFSearchIndex // TODO rename DF
+
+    var urlToID = Dictionary<String, Int64>()
+
+    init() {
+        searchIndex = DFSearchIndex.Memory()!
+    }
+
+    func index(ingredients: [Ingredient]) throws {
+        for p in ingredients {
+            let s = p.titleOriginal
+            guard searchIndex.add(textURL: url(forID: p.id), text: s, canReplace: false) else {
+                fatalError()
+            }
+        }
+        searchIndex.flush()
+        ingredients.forEach { p in
+            urlToID[url(forID: p.id)] = p.id
+        }
+    }
+
+    func search(query: String) throws -> [Int64] {
+        let r = searchIndex.search("*\(query)*",
+            limit: 1000,
+            timeout: .infinity,
+            options: SKSearchOptions(kSKSearchOptionDefault))
+        return r.map({ urlToID[$0.url.absoluteString]! })
+    }
+
+    private func url(forID id: Int64) -> String {
+        return "doc-url://\(id)"
     }
 }

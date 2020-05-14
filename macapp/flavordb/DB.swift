@@ -12,7 +12,7 @@ import Cocoa
 import SQLiteMigrationManager
 import SQLite
 
-class DB {
+class DB: Indexer {
 
     struct List {
         static let table = Table("lists")
@@ -49,7 +49,7 @@ class DB {
         let migrations = SQLiteMigrationManager(
             db: conn,
             migrations: [
-                InitialMigration(ingredients: ingredients),
+                InitialMigration(),
             ],
             bundle: Bundle.main)
 
@@ -154,21 +154,44 @@ class DB {
 
     func search(query: String) throws -> [Int64] {
         let q = IngredientsFTS.table
-            .filter(DB.IngredientsFTS.table.match(query))
+            .where(
+                DB.IngredientsFTS.table.match("*\(query)*")
+            )
+            .order([IngredientsFTS.titleOriginal.asc])
             .select(IngredientsFTS.id)
         return try db.prepare(q).map {
             try $0.get(IngredientsFTS.id)
         }
     }
 
+    func index(ingredients: [Ingredient]) throws {
+
+        try db.run(IngredientsFTS.table.drop(ifExists: true))
+
+        if ingredients.count > 0 {
+
+            let config = FTS4Config()
+                .tokenizer(.Porter)
+                .order(.asc)
+                .prefix([1,2,3,4,5,6,7,8])
+                .column(IngredientsFTS.titleOriginal)
+                .column(IngredientsFTS.id, [.unindexed])
+
+            try db.run(IngredientsFTS.table.create(.FTS4(config)))
+
+            try db.transaction {
+                try ingredients.forEach {
+                    try db.run(IngredientsFTS.table.insert(
+                        IngredientsFTS.titleOriginal <- $0.titleOriginal,
+                        IngredientsFTS.id <- $0.id
+                    ))
+                }
+            }
+        }
+    }
+
     fileprivate struct InitialMigration: Migration {
         var version: Int64 = 1
-
-        let ingredients: [Ingredient]
-
-        init(ingredients: [Ingredient]) {
-            self.ingredients = ingredients
-        }
 
         func migrateDatabase(_ db: Connection) throws {
 
@@ -178,22 +201,6 @@ class DB {
                          unique: true,
                          check: List.name != "")
             })
-
-            if ingredients.count > 0 {
-                let config = FTS4Config()
-                    .languageId("en")
-                    .tokenizer(.Porter)
-                    .order(.asc).prefix([1,2,3,4,5])
-                    .column(IngredientsFTS.titleOriginal)
-                    .column(IngredientsFTS.id, [.unindexed])
-                try db.run(IngredientsFTS.table.create(.FTS4(config)))
-                for g in ingredients {
-                    try db.run(IngredientsFTS.table.insert(
-                        IngredientsFTS.titleOriginal <- g.titleOriginal,
-                        IngredientsFTS.id <- g.id
-                    ))
-                }
-            }
 
             try db.run(Entries.table.create { t in
 
@@ -214,6 +221,7 @@ class DB {
                     Entries.ingredient_id
                 )
             })
+            try db.run(Entries.table.createIndex(Entries.list_id))
         }
     }
 
