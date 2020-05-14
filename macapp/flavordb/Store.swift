@@ -14,10 +14,20 @@ protocol Indexer {
 }
 
 class Store: NSObject {
+
+    #if targetEnvironment(macCatalyst)
+    private var searcher: Indexer {
+        get {
+            return db
+        }
+    }
+    #else
+    private let searcher = DFSearchIndexer()
+    #endif
+
+    private let db: DB
     
-    private let searcher: Indexer
-    
-    private var idToProto = Dictionary<Int64, Ingredient>()
+    private var idToIng = Dictionary<Int64, Ingredient>()
     
     let protos: TransferContainer = {
         let protodata = Bundle.main.url(
@@ -54,13 +64,22 @@ class Store: NSObject {
     
     fileprivate func populateDB() {
         try! searcher.index(ingredients: protos.ingredients)
-        protos.ingredients.forEach({ p in idToProto[p.id] = p })
+        protos.ingredients.forEach({ p in idToIng[p.id] = p })
     }
     
-    override init() {
-        searcher = DFSearchIndexer()
+    init(db: URL) throws {
+        self.db = try DB.open(path: db.absoluteString)
         super.init()
         populateDB()
+    }
+
+    private func dbPath() -> URL {
+        let dbName = "db.sqlite"
+        return try! FileManager.default.url(
+            for: .applicationSupportDirectory,
+            in: .userDomainMask,
+            appropriateFor: nil,
+            create: false).appendingPathComponent(dbName)
     }
 
     func search(_ query: String) -> [Ingredient] {
@@ -68,11 +87,11 @@ class Store: NSObject {
             return protos.ingredients
         }
         let r = try! searcher.search(query: query)
-        return r.map({ idToProto[$0]! })
+        return r.map({ idToIng[$0]! })
     }
     
     func addToInventory(ingredientWithID id: Int64) {
-        guard let g = idToProto[id] else {
+        guard let g = idToIng[id] else {
             fatalError()
         }
         
@@ -84,7 +103,7 @@ class Store: NSObject {
     }
 
     func removeFromInventory(ingredientWithID id: Int64) {
-        guard let g = idToProto[id] else {
+        guard let g = idToIng[id] else {
             fatalError()
         }
 

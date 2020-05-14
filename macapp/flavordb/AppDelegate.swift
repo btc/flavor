@@ -30,16 +30,30 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         w.setFrameAutosaveName("Main Window")
         return w
     }()
-    
-    let store = Store()
-    
+
+    let store: Store = {
+        // TODO cleaner initialization
+        let url = try! dbPath()
+        let store = try! Store(db: url)
+        return store
+    }()
+
     func applicationDidFinishLaunching(_ aNotification: Notification) {
-        
+
         window.contentViewController = RootViewController(store: store)
         window.makeKeyAndOrderFront(nil)
     }
     
     func applicationWillTerminate(_ aNotification: Notification) {
         // Insert code here to tear down your application
+    }
+
+    private static func dbPath() throws -> URL {
+        let dbName = "db.sqlite"
+        return try FileManager.default.url(
+            for: .applicationSupportDirectory,
+            in: .userDomainMask,
+            appropriateFor: nil,
+            create: false).appendingPathComponent(dbName)
     }
 }
