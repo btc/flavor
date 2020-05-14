@@ -19,6 +19,12 @@ import KitchenCommon
 
 class AppDelegate: NSObject, NSApplicationDelegate {
     
+    private let var dbPath: URL = try! FileManager.default.url(
+        for: .applicationSupportDirectory,
+        in: .userDomainMask,
+        appropriateFor: nil,
+        create: false).appendingPathComponent("db.sqlite")
+
     let window: NSWindow = {
         // NB(btc): for some reason this setting of the size has no effect
         let w = NSWindow(
@@ -50,12 +56,5 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         // Insert code here to tear down your application
     }
 
-    private static func dbPath() throws -> URL {
-        let dbName = "db.sqlite"
-        return try FileManager.default.url(
-            for: .applicationSupportDirectory,
-            in: .userDomainMask,
-            appropriateFor: nil,
-            create: false).appendingPathComponent(dbName)
-    }
+
 }
