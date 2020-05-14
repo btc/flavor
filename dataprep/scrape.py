@@ -1,5 +1,6 @@
 from parsel import Selector
 import ingredient_pb2
+import base64
 import json
 import re
 import os
@@ -215,10 +216,13 @@ def export_protodata(dest):
         ing.affinities.extend(g.affinities_strings)
         ing.assocs_raw.extend(g.assocs_strings)
         ing.assocs_ids.extend(g.assocs_by_id)
-    blob = l.SerializeToString()
-    with open(dest, "wb") as f:
-        f.write(blob)
+    serialized = l.SerializeToString()
+    encoded = base64.b64encode(serialized).decode()
+    wrapped = {"b64": encoded}
+    stringd = json.dumps(wrapped)
+    with open(dest, "w") as f:
+        f.write(stringd)
 
 
 if __name__ == "__main__":
-    export_protodata(os.path.join(this_dir, "../ingredients.protodata"))
+    export_protodata(os.path.join(this_dir, "../ingredients.protodata.json"))

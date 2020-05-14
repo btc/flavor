@@ -1,0 +1,3 @@
+#! /bin/bash
+
+./vendor/swift/swiftgen-6.1.0/bin/swiftgen $@
