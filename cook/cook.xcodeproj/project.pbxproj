@@ -49,6 +49,7 @@
 		6BA41EEC246CCD3000AD457D /* cookUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = cookUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		6BA41EF0246CCD3000AD457D /* cookUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = cookUITests.swift; sourceTree = "<group>"; };
 		6BA41EF2246CCD3000AD457D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		6BA41EFE246CCD7400AD457D /* cook.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = cook.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -99,6 +100,7 @@
 		6BA41ECD246CCD2F00AD457D /* cook */ = {
 			isa = PBXGroup;
 			children = (
+				6BA41EFE246CCD7400AD457D /* cook.entitlements */,
 				6BA41ECE246CCD2F00AD457D /* AppDelegate.swift */,
 				6BA41ED0246CCD2F00AD457D /* SceneDelegate.swift */,
 				6BA41ED2246CCD2F00AD457D /* ContentView.swift */,
@@ -434,6 +436,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = cook/cook.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_ASSET_PATHS = "\"cook/Preview Content\"";
 				DEVELOPMENT_TEAM = 976H852GCK;
@@ -445,6 +448,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = spanda.cook;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTS_MACCATALYST = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -454,6 +458,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = cook/cook.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_ASSET_PATHS = "\"cook/Preview Content\"";
 				DEVELOPMENT_TEAM = 976H852GCK;
@@ -465,6 +470,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = spanda.cook;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTS_MACCATALYST = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
