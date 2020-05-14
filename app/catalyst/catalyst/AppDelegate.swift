@@ -1,6 +1,6 @@
 //
 //  AppDelegate.swift
-//  cook
+//  catalyst
 //
 //  Created by Brian Tiger Chow on 5/13/20.
 //  Copyright © 2020 spanda. All rights reserved.
