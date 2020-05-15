@@ -7,8 +7,8 @@ public func temporaryFilepath() throws -> URL {
         .appendingPathComponent(filename)
 }
 
-public func makeTempDB(ingredients: [Ingredient] = [Ingredient]()) throws -> (DB, () -> ()) {
-    let db = try DB.open(path: nil, ingredients: ingredients)
+public func makeTempDB(ingredients: [Ingredient] = [Ingredient]()) throws -> (SQL, () -> ()) {
+    let db = try SQL.open(path: nil, ingredients: ingredients)
     let closer = {
         db.close()
     }

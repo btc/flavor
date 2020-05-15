@@ -16,14 +16,14 @@ public protocol Indexer {
 
 public protocol IngredientActionDelegate {
     func didSelect(ingredient: Ingredient)
-    func updateEntry(list id: Int64, ingredient g: Int64, state: DB.Entries.State) throws
+    func updateEntry(list id: Int64, ingredient g: Int64, state: SQL.Entries.State) throws
 }
 
 public class Store: NSObject {
 
     private let searcher: Indexer
 
-    private let db: DB
+    private let db: SQL
     
     private var idToIng = Dictionary<Int64, Ingredient>()
     
@@ -58,12 +58,12 @@ public class Store: NSObject {
     }
     
     public init(db: URL? = nil, searcher: Indexer? = nil) throws {
-        let db = try DB.open(path: db?.absoluteString)
+        let db = try SQL.open(path: db?.absoluteString)
         self.db = db
         self.searcher = searcher ?? db
         super.init()
         populateDB()
-        listUpdates = try loadViewModel(forListWithID: DB.idOfInventoryList)
+        listUpdates = try loadViewModel(forListWithID: SQL.idOfInventoryList)
     }
 
     public func close() {
@@ -79,7 +79,7 @@ public class Store: NSObject {
     }
 
     public func publisher(
-        forList lid: Int64, ingredient gid: Int64) -> AnyPublisher<DB.Entries.State, Never> {
+        forList lid: Int64, ingredient gid: Int64) -> AnyPublisher<SQL.Entries.State, Never> {
 
         return publisher(forList: lid)
             .compactMap { $0.entries[gid] }
@@ -97,7 +97,7 @@ public class Store: NSObject {
     func loadViewModel(forListWithID id: Int64) throws -> ListViewModel {
 
 
-        guard let name = try db.get(list: id)?.get(DB.List.name) else {
+        guard let name = try db.get(list: id)?.get(SQL.List.name) else {
             fatalError("FIXME remove this crash")
         }
 
@@ -105,10 +105,10 @@ public class Store: NSObject {
         // it is possible to refine it while keeping the "public API"
         // of Combine publishers the same. :pp:
         let es = try db.allEntries(forList: id, includingRemoved: true)
-            .reduce(into: Dictionary<Int64, DB.Entries.State>()) { d, row in
-                let k = try! row.get(DB.Entries.ingredient_id)
-                let v = try! row.get(DB.Entries.state)
-                d[k] = DB.Entries.State(rawValue: v)
+            .reduce(into: Dictionary<Int64, SQL.Entries.State>()) { d, row in
+                let k = try! row.get(SQL.Entries.ingredient_id)
+                let v = try! row.get(SQL.Entries.state)
+                d[k] = SQL.Entries.State(rawValue: v)
         }
 
         inventory = es
@@ -121,7 +121,7 @@ public class Store: NSObject {
 }
 
 extension Store: IngredientActionDelegate {
-    public func updateEntry(list id: Int64, ingredient g: Int64, state: DB.Entries.State) throws {
+    public func updateEntry(list id: Int64, ingredient g: Int64, state: SQL.Entries.State) throws {
         selected = idToIng[g]
         try db.updateEntry(list: id, ingredient: g, state: state)
         listUpdates = try loadViewModel(forListWithID: id)

@@ -11,7 +11,7 @@ import Cocoa
 import SQLiteMigrationManager
 import SQLite
 
-public class DB: Indexer {
+public class SQL: Indexer {
 
     enum DBError: Error {
         case cannotDeleteInventory
@@ -54,18 +54,18 @@ public class DB: Indexer {
 
     private var db: Connection!
 
-    static func open(path: String? = nil, ingredients: [Ingredient] = [Ingredient]()) throws -> DB  {
+    static func open(path: String? = nil, ingredients: [Ingredient] = [Ingredient]()) throws -> SQL  {
         let location: Connection.Location = path != nil ? .uri(path!) : .inMemory
         let conn = try Connection(location, readonly: false)
         try conn.execute("PRAGMA foreign_keys = ON;")
 
-        let db = DB(sqlite: conn)
+        let db = SQL(sqlite: conn)
 
         let migrations = SQLiteMigrationManager(
             db: conn,
             migrations: [
                 InitialMigration(db: db),
-                MigrateInventoryEtc(db: db),
+                NextMigration(db: db),
             ],
             bundle: Bundle.main)
 
@@ -101,7 +101,7 @@ public class DB: Indexer {
     }
 
     func isInventory(list id: Int64) -> Bool {
-        return id == DB.idOfInventoryList
+        return id == SQL.idOfInventoryList
     }
 
     func rename(list id: Int64, to name: String) throws {
@@ -115,7 +115,7 @@ public class DB: Indexer {
     }
 
     func listCount() throws -> Int64 {
-        return try db.scalar(DB.List.table.count).datatypeValue
+        return try db.scalar(SQL.List.table.count).datatypeValue
     }
 
     func get(list id: Int64) throws -> Row? {
@@ -177,7 +177,7 @@ public class DB: Indexer {
     }
 
     func entryCount(list lid: Int64, includingRemoved: Bool = false) throws -> Int64 {
-        var q = DB.Entries.table.filter(Entries.list_id == lid)
+        var q = SQL.Entries.table.filter(Entries.list_id == lid)
         if !includingRemoved {
             q = q.filter(Entries.state != Entries.State.removed.rawValue)
         }
@@ -187,7 +187,7 @@ public class DB: Indexer {
     public func search(query: String) throws -> [Int64] {
         let q = IngredientsFTS.table
             .where(
-                DB.IngredientsFTS.table.match("*\(query)*")
+                SQL.IngredientsFTS.table.match("*\(query)*")
         )
             .order([IngredientsFTS.titleOriginal.asc])
             .select(IngredientsFTS.id)
@@ -276,9 +276,9 @@ public class DB: Indexer {
 
     fileprivate struct InitialMigration: Migration {
         var version: Int64 = 1
-        let db: DB
+        let db: SQL
 
-        init(db: DB) {
+        init(db: SQL) {
             self.db = db
         }
 
@@ -290,6 +290,12 @@ public class DB: Indexer {
                          unique: true,
                          check: List.name != "")
             })
+
+            let lid = try self.db.createList(named: "Inventory")
+
+            guard lid == SQL.idOfInventoryList else {
+                fatalError("inventory creation failure: got id \(lid) but expected \(SQL.idOfInventoryList)")
+            }
 
             try db.run(Entries.table.create { t in
 
