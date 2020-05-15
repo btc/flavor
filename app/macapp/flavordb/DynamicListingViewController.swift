@@ -29,15 +29,17 @@ class DynamicListingViewController: IngredientListingViewController, NSMenuDeleg
         
         heading.isHidden = true
         
-        popup.addItems(withTitles: ["Inventory"])
+        popup.addItems(withTitles: ["Inventory", "Shopping List (placeholder, not real)"])
         view.addSubview(popup)
         view.addSubview(button)
         
         popup.action = #selector(DynamicListingViewController.popupChanged)
         popup.target = self
+        popup.pullsDown = true
         
         button.action = #selector(DynamicListingViewController.buttonActivated)
         button.target = self
+        button.isEnabled = false
     }
     
     override func viewDidLayout() {
