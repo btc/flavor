@@ -21,15 +21,18 @@ class RootViewController: NSViewController {
     let searchVC: SearchViewController
     
     let listings: ListingStackViewController
-    
+
+    let tabVC: NSTabViewController = NSTabViewController()
     let detailVC: DetailViewController
+    let combinationsVC: NSViewController
     
     init(store: Store) {
         self.store = store
         searchVC = SearchViewController(store: store)
         listings = ListingStackViewController(store: store)
         detailVC = DetailViewController(store: store)
-        
+        combinationsVC = CombinationsViewController(store: store)
+
         super.init(nibName: nil, bundle: nil)
     }
     
@@ -52,12 +55,20 @@ class RootViewController: NSViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+
         addChild(searchVC)
-        addChild(listings)
-        addChild(detailVC)
         view.addSubview(searchVC.view)
+
+        addChild(listings)
         view.addSubview(listings.view)
-        view.addSubview(detailVC.view)
+
+        tabVC.addTabViewItem(NSTabViewItem(viewController: detailVC))
+        tabVC.addTabViewItem(NSTabViewItem(viewController: combinationsVC))
+        tabVC.tabViewItem(for: detailVC)?.label = "🔦"
+        tabVC.tabViewItem(for: combinationsVC)?.label = "🔌"
+        tabVC.tabStyle = .segmentedControlOnTop
+        addChild(tabVC)
+        view.addSubview(tabVC.view)
     }
     
     override func viewDidLayout() {
@@ -69,8 +80,8 @@ class RootViewController: NSViewController {
         
         listings.view.frame = listingsRect
         
-        let (search, detail) = rem.divided(3, of: 10, wrt: .minXEdge, withPadding: DefaultPadding)
-        searchVC.view.frame = search
-        detailVC.view.frame = detail
+        let (searchRect, tabRect) = rem.divided(3, of: 10, wrt: .minXEdge, withPadding: DefaultPadding)
+        searchVC.view.frame = searchRect
+        tabVC.view.frame = tabRect
     }
 }
