@@ -222,4 +222,20 @@ class DBTests: XCTestCase {
             XCTAssertEqual(c.1, m.count, c.0)
         }
     }
+
+    func testAssocsInsertions() throws {
+        let (db, close) = try makeTempDB()
+        defer { close() }
+
+        // unique
+        try db.insertAssoc(a: 1, b: 2)
+        XCTAssertThrowsError(try db.insertAssoc(a: 1, b: 2))
+
+        // reflexive
+        try db.insertAssoc(a: 3, b: 2)
+        XCTAssertThrowsError(try db.insertAssoc(a: 2, b: 3))
+
+        // can't point to self
+        XCTAssertThrowsError(try db.insertAssoc(a: 1, b: 1))
+    }
 }
