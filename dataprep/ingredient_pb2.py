@@ -19,7 +19,7 @@ DESCRIPTOR = _descriptor.FileDescriptor(
   package='',
   syntax='proto3',
   serialized_options=None,
-  serialized_pb=b'\n\x10ingredient.proto\"5\n\x11TransferContainer\x12 \n\x0bingredients\x18\x01 \x03(\x0b\x32\x0b.Ingredient\"\xaa\x01\n\nIngredient\x12\n\n\x02id\x18\x01 \x01(\x03\x12\x10\n\x08is_spice\x18\x02 \x01(\x08\x12\x16\n\x0etitle_original\x18\x03 \x01(\t\x12\x18\n\x10title_normalized\x18\x04 \x01(\t\x12\x12\n\nassocs_ids\x18\x05 \x03(\x05\x12\x12\n\nassocs_raw\x18\x06 \x03(\t\x12\x12\n\naffinities\x18\x07 \x03(\t\x12\x10\n\x08raw_html\x18\x08 \x01(\t*1\n\x0eListEntryState\x12\r\n\tAVAILABLE\x10\x00\x12\x10\n\x0cOUT_OF_STOCK\x10\x01\x62\x06proto3'
+  serialized_pb=b'\n\x10ingredient.proto\"5\n\x11TransferContainer\x12 \n\x0bingredients\x18\x01 \x03(\x0b\x32\x0b.Ingredient\"\xaa\x01\n\nIngredient\x12\n\n\x02id\x18\x01 \x01(\x03\x12\x10\n\x08is_spice\x18\x02 \x01(\x08\x12\x16\n\x0etitle_original\x18\x03 \x01(\t\x12\x18\n\x10title_normalized\x18\x04 \x01(\t\x12\x12\n\nassocs_ids\x18\x05 \x03(\x03\x12\x12\n\nassocs_raw\x18\x06 \x03(\t\x12\x12\n\naffinities\x18\x07 \x03(\t\x12\x10\n\x08raw_html\x18\x08 \x01(\t*1\n\x0eListEntryState\x12\r\n\tAVAILABLE\x10\x00\x12\x10\n\x0cOUT_OF_STOCK\x10\x01\x62\x06proto3'
 )
 
 _LISTENTRYSTATE = _descriptor.EnumDescriptor(
@@ -118,7 +118,7 @@ _INGREDIENT = _descriptor.Descriptor(
       serialized_options=None, file=DESCRIPTOR),
     _descriptor.FieldDescriptor(
       name='assocs_ids', full_name='Ingredient.assocs_ids', index=4,
-      number=5, type=5, cpp_type=1, label=3,
+      number=5, type=3, cpp_type=2, label=3,
       has_default_value=False, default_value=[],
       message_type=None, enum_type=None, containing_type=None,
       is_extension=False, extension_scope=None,
