@@ -238,4 +238,27 @@ class DBTests: XCTestCase {
         // can't point to self
         XCTAssertThrowsError(try db.insertAssoc(a: 1, b: 1))
     }
+
+    func testInsertIngredients() throws {
+        let (db, close) = try makeTempDB()
+        defer { close() }
+
+        try! db.insertAssocs(ingredients: Protos.ingredients)
+        XCTAssertEqual(try db.assocCount(), 15510*2)
+    }
+
+    func testSanityCheckCarrotsAssocs() throws {
+        let (db, close) = try makeTempDB()
+        defer { close() }
+
+        try db.index(ingredients: Protos.ingredients)
+
+        try! db.insertAssocs(ingredients: Protos.ingredients)
+        guard let carrotID = try db.search(query: "carrots").first else {
+            XCTFail()
+            return
+        }
+        let assocs = try db.getAssocs(forIngredient: carrotID)
+        XCTAssertEqual(264, assocs.count)
+    }
 }

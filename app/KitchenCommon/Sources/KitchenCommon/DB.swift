@@ -221,14 +221,48 @@ public class DB: Indexer {
         }
     }
 
-    internal func insertAssoc(a: Int64, b: Int64) throws {
-        let mi = a < b ? a : b
-        let ma = a < b ? b : a
-        let q = Assocs.table.insert(
-            Assocs.first <- mi,
-            Assocs.second <- ma
-        )
-        try db.run(q)
+    internal func insertAssocs(ingredients: [Ingredient]) throws {
+        var seen = Dictionary<Int64, Set<Int64>>()
+        try db.transaction {
+            try ingredients.forEach { g in
+                try g.assocsIds.forEach { otherID in
+                    let mi = min(g.id, otherID)
+                    let ma = max(g.id, otherID)
+                    if seen[mi] == nil {
+                        seen[mi] = Set()
+                    }
+                    if mi != ma && !seen[mi]!.contains(ma) {
+                        seen[mi]!.insert(ma)
+                        try insertAssoc(a: mi, b: ma, ignoreCheckErrors: false)
+                    }
+                }
+            }
+        }
+    }
+
+    internal func getAssocs(forIngredient gid: Int64) throws -> [Int64] {
+        let q = Assocs.table.filter(Assocs.first == gid)
+        return try db.prepare(q).map { row in
+            try row.get(Assocs.second)
+        }
+    }
+
+    internal func insertAssoc(a: Int64, b: Int64, ignoreCheckErrors: Bool = false) throws {
+        for pair in [(a, b), (b, a)] {
+            let q = Assocs.table.insert(
+                Assocs.first <- pair.0,
+                Assocs.second <- pair.1
+            )
+            let SQLITE_CONSTRAINT_CHECK = 19
+            do {
+                try db.run(q)
+            } catch let Result.error(_, code, _) where ignoreCheckErrors && code == SQLITE_CONSTRAINT_CHECK {
+            }
+        }
+    }
+
+    public func assocCount() throws -> Int64 {
+        return try db.scalar(Assocs.table.count).datatypeValue
     }
 
     fileprivate struct InitialMigration: Migration {
@@ -240,8 +274,6 @@ public class DB: Indexer {
         }
 
         func migrateDatabase(_ db: Connection) throws {
-
-            print("did migrate")
 
             try db.run(List.table.create { t in
                 t.column(List.id, primaryKey: .autoincrement)
@@ -283,7 +315,6 @@ public class DB: Indexer {
                 t.column(Assocs.first)
                 t.column(Assocs.second)
                 t.primaryKey(Assocs.first, Assocs.second)
-                t.check(Assocs.first < Assocs.second)
             })
             try [Assocs.first, Assocs.second].forEach {
                 try db.run(Assocs.table.createIndex($0))
