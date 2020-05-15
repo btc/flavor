@@ -38,14 +38,21 @@ class DetailViewController: NSViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        // css will be injected to provide helpful formatting
-        let css = "<link rel=\"stylesheet\" type=\"text/css\" href=\"stylesheet.css\" />"
-        let url = Bundle.main.resourceURL ?? nil // enables the webview to locate the css
-        let load: (Ingredient) -> Void = { self.webview.loadHTMLString("<html>\(css)\($0.rawHtml)</html>", baseURL: url) }
+
         selectionSub = store.$selected
             .receive(on: RunLoop.main)
-            .compactMap( { $0 })
-            .sink(receiveValue: load)
+            .compactMap { $0 }
+            .sink {
+                // css will be injected to provide helpful formatting
+                let css = "<link rel=\"stylesheet\" type=\"text/css\" href=\"stylesheet.css\" />"
+                let url = Bundle.main.resourceURL ?? nil // enables the webview to locate the css
+                
+                self.webview.loadHTMLString(
+                    "<html>\(css)\($0.rawHtml)</html>",
+                    baseURL: url
+                )
+
+        }
     }
     
     override func viewDidLayout() {

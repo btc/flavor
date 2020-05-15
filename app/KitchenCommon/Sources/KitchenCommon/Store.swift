@@ -54,7 +54,7 @@ public class Store: NSObject {
     
     fileprivate func populateDB() {
         try! searcher.index(ingredients: Store.protos.ingredients)
-        Store.protos.ingredients.forEach({ p in idToIng[p.id] = p })
+        Store.protos.ingredients.forEach { p in idToIng[p.id] = p }
     }
     
     public init(db: URL? = nil, searcher: Indexer? = nil) throws {
@@ -73,8 +73,8 @@ public class Store: NSObject {
     public func publisher(
         forList id: Int64) -> AnyPublisher<ListViewModel, Never> {
         
-        return $listUpdates.compactMap({ $0 })
-            .filter({ $0.id == id })
+        return $listUpdates.compactMap { $0 }
+            .filter { $0.id == id }
             .eraseToAnyPublisher()
     }
 
@@ -82,7 +82,7 @@ public class Store: NSObject {
         forList lid: Int64, ingredient gid: Int64) -> AnyPublisher<DB.Entries.State, Never> {
 
         return publisher(forList: lid)
-            .compactMap({ $0.entries[gid] })
+            .compactMap { $0.entries[gid] }
             .eraseToAnyPublisher()
     }
 
@@ -91,7 +91,7 @@ public class Store: NSObject {
             return Store.protos.ingredients
         }
         let r = try! searcher.search(query: query)
-        return r.map({ idToIng[$0]! })
+        return r.map { idToIng[$0]! }
     }
 
     func loadViewModel(forListWithID id: Int64) throws -> ListViewModel {
@@ -112,7 +112,7 @@ public class Store: NSObject {
         }
 
         inventory = es
-            .filter({ $0.value != .removed })
+            .filter { $0.value != .removed }
             .keys.compactMap { idToIng[$0] }
             .sorted(by: { $0.titleNormalized < $1.titleNormalized })
 

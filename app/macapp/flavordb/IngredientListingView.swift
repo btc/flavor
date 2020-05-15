@@ -98,9 +98,9 @@ extension IngredientListingView: NSTableViewDelegate, NSTableViewDataSource {
             cell.listID = lid
             cell.sub = store.publisher(forList: lid, ingredient: gid)
                 .receive(on: RunLoop.main)
-                .sink(receiveValue: { state in
-                    cell.state = state
-                })
+                .sink {
+                    cell.state = $0
+                }
         }
         return v
     }
