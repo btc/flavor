@@ -34,7 +34,7 @@ class IngredientTableViewCell: NSView {
 
     var sub: AnyCancellable?
 
-    var state: DB.Entries.State = .removed {
+    var state: SQL.Entries.State = .removed {
         didSet {
             inventoryToggle.state =
                 state == .removed ?
@@ -73,7 +73,7 @@ class IngredientTableViewCell: NSView {
             return
         }
         let ts = inventoryToggle.state
-        let s: DB.Entries.State =
+        let s: SQL.Entries.State =
             ts == .on ?
                 .available
                 : ts == .mixed ?

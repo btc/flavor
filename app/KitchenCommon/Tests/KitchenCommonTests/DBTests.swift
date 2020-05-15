@@ -38,7 +38,7 @@ class DBTests: XCTestCase {
         let id = try! db.createList(named: "1")
         let expected = "2"
         try db.rename(list: id, to: expected)
-        let name = try db.get(list: id)?.get(DB.List.name)
+        let name = try db.get(list: id)?.get(SQL.List.name)
 
         XCTAssertEqual(expected, name)
     }
@@ -100,7 +100,7 @@ class DBTests: XCTestCase {
         let entry = try db.getEntry(list: id, ingredient: gid)!
 
         let expected = ListEntryState.available.rawValue.datatypeValue
-        let got = try entry.get(DB.Entries.state)
+        let got = try entry.get(SQL.Entries.state)
 
         XCTAssertEqual(expected, got)
     }
@@ -138,7 +138,7 @@ class DBTests: XCTestCase {
         let e = try db.getEntry(list: lid, ingredient: eid)!
         XCTAssertEqual(
             ListEntryState.outOfStock.rawValue.datatypeValue,
-            try e.get(DB.Entries.state)
+            try e.get(SQL.Entries.state)
         )
     }
 
@@ -163,13 +163,13 @@ class DBTests: XCTestCase {
         try db.addEntry(list: lid, ingredient: eid)
         let e = try db.getEntry(list: lid, ingredient: eid)!
 
-        let state = DB.Entries.State(rawValue: try e.get(DB.Entries.state))!
-        let date = try e.get(DB.Entries.updated_at)
+        let state = SQL.Entries.State(rawValue: try e.get(SQL.Entries.state))!
+        let date = try e.get(SQL.Entries.updated_at)
 
         // updated even if no change of state
         try db.updateEntry(list: lid, ingredient: eid, state: state)
 
-        let updated = try db.getEntry(list: lid, ingredient: eid)!.get(DB.Entries.updated_at)
+        let updated = try db.getEntry(list: lid, ingredient: eid)!.get(SQL.Entries.updated_at)
 
         XCTAssertNotEqual(date, updated)
     }

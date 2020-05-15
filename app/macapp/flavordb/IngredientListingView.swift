@@ -88,7 +88,7 @@ extension IngredientListingView: NSTableViewDelegate, NSTableViewDataSource {
         
         if let cell = v as? IngredientTableViewCell {
             
-            let lid = DB.idOfInventoryList
+            let lid = SQL.idOfInventoryList
             let gid = ingredients[row].id
             
             cell.identifier = identifier
