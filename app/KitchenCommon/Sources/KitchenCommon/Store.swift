@@ -65,15 +65,6 @@ public class Store: NSObject {
         db.close()
     }
 
-    private func dbPath() -> URL {
-        let dbName = "db.sqlite"
-        return try! FileManager.default.url(
-            for: .applicationSupportDirectory,
-            in: .userDomainMask,
-            appropriateFor: nil,
-            create: false).appendingPathComponent(dbName)
-    }
-
     public func search(_ query: String) -> [Ingredient] {
         if query.isEmpty {
             return Store.protos.ingredients
