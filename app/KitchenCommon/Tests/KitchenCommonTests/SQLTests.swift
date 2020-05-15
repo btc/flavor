@@ -10,7 +10,7 @@ import Foundation
 import XCTest
 @testable import KitchenCommon
 
-class DBTests: XCTestCase {
+class SQLTests: XCTestCase {
 
     override func setUpWithError() throws {
     }
@@ -164,12 +164,12 @@ class DBTests: XCTestCase {
         let e = try db.getEntry(list: lid, ingredient: eid)!
 
         let state = SQL.Entries.State(rawValue: try e.get(SQL.Entries.state))!
-        let date = try e.get(SQL.Entries.updated_at)
+        let date = try e.get(SQL.Entries.updatedAt)
 
         // updated even if no change of state
         try db.updateEntry(list: lid, ingredient: eid, state: state)
 
-        let updated = try db.getEntry(list: lid, ingredient: eid)!.get(SQL.Entries.updated_at)
+        let updated = try db.getEntry(list: lid, ingredient: eid)!.get(SQL.Entries.updatedAt)
 
         XCTAssertNotEqual(date, updated)
     }
@@ -275,5 +275,13 @@ class DBTests: XCTestCase {
         }
         let assocs = try db.getAllAssocs()
         XCTAssertEqual(try db.assocCount() / 2, assocs.count)
+    }
+
+    func testAssocInsertionFailsIfRunTwice() throws {
+        let (db, close) = try makeTempDB()
+        defer { close() }
+
+        try db.insertAssocs(ingredients: Protos.ingredients)
+        XCTAssertThrowsError(try db.insertAssocs(ingredients: Protos.ingredients))
     }
 }
