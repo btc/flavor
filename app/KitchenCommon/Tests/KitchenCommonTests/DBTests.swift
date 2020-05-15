@@ -261,4 +261,19 @@ class DBTests: XCTestCase {
         let assocs = try db.getAssocs(forIngredient: carrotID)
         XCTAssertEqual(264, assocs.count)
     }
+
+    func testGetAllAssocs() throws {
+        let (db, close) = try makeTempDB()
+        defer { close() }
+
+        try db.index(ingredients: Protos.ingredients)
+
+        try! db.insertAssocs(ingredients: Protos.ingredients)
+        guard let carrotID = try db.search(query: "carrots").first else {
+            XCTFail()
+            return
+        }
+        let assocs = try db.getAllAssocs()
+        XCTAssertEqual(try db.assocCount() / 2, assocs.count)
+    }
 }

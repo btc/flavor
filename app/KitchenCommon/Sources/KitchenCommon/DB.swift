@@ -262,8 +262,16 @@ public class DB: Indexer {
         }
     }
 
-    public func assocCount() throws -> Int64 {
-        return try db.scalar(Assocs.table.count).datatypeValue
+    public func assocCount() throws -> Int {
+        return try db.scalar(Assocs.table.count)
+    }
+
+    internal func getAllAssocs() throws -> [(Int64, Int64)] {
+        let q = Assocs.table.filter(Assocs.first < Assocs.second)
+        return try db.prepare(q).map { row in
+            (try row.get(Assocs.first),
+             try row.get(Assocs.second))
+        }
     }
 
     fileprivate struct InitialMigration: Migration {
