@@ -12,7 +12,7 @@ import KitchenCommon
 
 class IngredientListingView: NSView {
 
-    var delegate: IngredientSelectionDelegate?
+    var delegate: IngredientActionDelegate?
 
     var ingredients = [Ingredient]() {
         didSet {
