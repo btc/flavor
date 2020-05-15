@@ -21,9 +21,9 @@ class DBTests: XCTestCase {
     func testCreateList() throws {
         let (db, close) = try makeTempDB()
         defer { close() }
-        try XCTAssertEqual(0,  db.listCount())
+        try XCTAssertEqual(1,  db.listCount()) // inventory
         _ = try! db.createList(named: "test")
-        try XCTAssertEqual(1,  db.listCount())
+        try XCTAssertEqual(2,  db.listCount())
     }
 
     func testOpenDB() throws {
@@ -48,7 +48,7 @@ class DBTests: XCTestCase {
         defer { close() }
         let _ = try db.createList(named: "1")
         let _ = try db.createList(named: "2")
-        XCTAssertEqual(2, Array(try db.allLists()).count)
+        XCTAssertEqual(3, Array(try db.allLists()).count)
     }
 
     func testListNamesAreUnique() throws {
@@ -71,11 +71,11 @@ class DBTests: XCTestCase {
         defer { close() }
         let same = "1"
 
-        try XCTAssertEqual(0,  db.listCount())
+        try XCTAssertEqual(1,  db.listCount())
         let id = try db.createList(named: same)
-        XCTAssertEqual(1,  try db.listCount())
+        XCTAssertEqual(2,  try db.listCount())
         try db.delete(list: id)
-        try XCTAssertEqual(0,  db.listCount())
+        try XCTAssertEqual(1,  db.listCount())
     }
 
     func testIDsAreNotReused() throws {
@@ -122,7 +122,9 @@ class DBTests: XCTestCase {
 
         let id = try db.createList(named: "inventory")
         try db.addEntry(list: id, ingredient: 33)
-        XCTAssertThrowsError(try db.addEntry(list: id, ingredient: 33))
+        XCTAssert(try db.entryCount(list: id) == 1)
+        XCTAssertNoThrow(try db.addEntry(list: id, ingredient: 33))
+        XCTAssert(try db.entryCount(list: id) == 1)
     }
 
     func testEntryUpdateState() throws {
@@ -148,7 +150,7 @@ class DBTests: XCTestCase {
         let eid = 2.datatypeValue
         try db.addEntry(list: lid, ingredient: eid)
         XCTAssertEqual(1, try db.entryCount(list: lid))
-        try db.removeEntry(list: lid, ingredient: eid)
+        try db.updateEntry(list: lid, ingredient: eid, state: .removed)
         XCTAssertEqual(0, try db.entryCount(list: lid))
     }
 
