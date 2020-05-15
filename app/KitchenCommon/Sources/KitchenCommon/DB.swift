@@ -65,6 +65,7 @@ public class DB: Indexer {
             db: conn,
             migrations: [
                 InitialMigration(db: db),
+                MigrateInventoryEtc(db: db),
             ],
             bundle: Bundle.main)
 
@@ -282,12 +283,6 @@ public class DB: Indexer {
                          check: List.name != "")
             })
 
-            let lid = try self.db.createList(named: "Inventory")
-
-            guard lid == DB.idOfInventoryList else {
-                fatalError("inventory creation failure: got id \(lid) but expected \(DB.idOfInventoryList)")
-            }
-
             try db.run(Entries.table.create { t in
 
                 t.column(Entries.ingredient_id)
@@ -321,6 +316,4 @@ public class DB: Indexer {
             }
         }
     }
-
 }
-
