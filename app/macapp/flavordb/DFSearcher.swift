@@ -38,7 +38,7 @@ class DFSearchIndexer: Indexer {
             limit: 1000,
             timeout: .infinity,
             options: SKSearchOptions(kSKSearchOptionDefault))
-        return r.map({ urlToID[$0.url.absoluteString]! })
+        return r.map { urlToID[$0.url.absoluteString]! }
     }
 
     private func url(forID id: Int64) -> String {

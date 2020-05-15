@@ -6,6 +6,7 @@
 //  Copyright © 2020 spanda. All rights reserved.
 //
 
+import Combine
 import KitchenCommon
 import Foundation
 import AppKit
@@ -25,6 +26,8 @@ class RootViewController: NSViewController {
     let tabVC: NSTabViewController = NSTabViewController()
     let detailVC: DetailViewController
     let combinationsVC: NSViewController
+
+    var indexSub: AnyCancellable?
     
     init(store: Store) {
         self.store = store
@@ -56,6 +59,7 @@ class RootViewController: NSViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
+
         addChild(searchVC)
         view.addSubview(searchVC.view)
 
@@ -69,6 +73,8 @@ class RootViewController: NSViewController {
         tabVC.tabStyle = .segmentedControlOnTop
         addChild(tabVC)
         view.addSubview(tabVC.view)
+
+        handleIndex()
     }
     
     override func viewDidLayout() {
@@ -83,5 +89,17 @@ class RootViewController: NSViewController {
         let (searchRect, tabRect) = rem.divided(3, of: 10, wrt: .minXEdge, withPadding: DefaultPadding)
         searchVC.view.frame = searchRect
         tabVC.view.frame = tabRect
+    }
+
+    private func handleIndex() {
+        let key = "\(self.className)/tabIndex"
+
+        let lastIndex = UserDefaults.standard.integer(forKey: key)
+        tabVC.selectedTabViewItemIndex = lastIndex
+
+        indexSub = tabVC.publisher(for: \.selectedTabViewItemIndex)
+            .sink {
+                UserDefaults.standard.set($0, forKey: key)
+            }
     }
 }

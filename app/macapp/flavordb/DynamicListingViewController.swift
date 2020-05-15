@@ -64,7 +64,7 @@ class DynamicListingViewController: IngredientListingViewController, NSMenuDeleg
         namesub = NotificationCenter.default
             .publisher(for: NSControl.textDidEndEditingNotification, object: text)
             .map(\.object)
-            .compactMap({ $0 as? NSTextField })
+            .compactMap { $0 as? NSTextField }
             .map(\.stringValue)
             .assign(to: \.newListName, on: self)
         text.action = #selector(DynamicListingViewController.listNameInputChanged)

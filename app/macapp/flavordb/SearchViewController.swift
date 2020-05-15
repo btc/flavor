@@ -34,9 +34,9 @@ class SearchViewController: NSViewController {
         let p = NotificationCenter.default
             .publisher(for: NSControl.textDidChangeNotification, object: searchField)
             .map(\.object)
-            .map({ ($0 as! NSSearchField) })
-            .map({ $0.stringValue })
-            .map({ store.search($0) })
+            .map { ($0 as! NSSearchField) }
+            .map { $0.stringValue }
+            .map { store.search($0) }
             .merge(with: Just(Store.protos.ingredients)) // initially, display all
             .eraseToAnyPublisher()
 
