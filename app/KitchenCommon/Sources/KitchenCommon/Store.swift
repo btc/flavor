@@ -13,8 +13,9 @@ public protocol Indexer {
     func search(query: String) throws -> [Int64]
 }
 
-public protocol IngredientSelectionDelegate {
+public protocol IngredientActionDelegate {
     func didSelect(ingredient: Ingredient)
+    func updateEntry(list id: Int64, ingredient g: Int64, state: DB.Entries.State) throws
 }
 
 public class Store: NSObject {
@@ -106,7 +107,12 @@ public class Store: NSObject {
     }
 }
 
-extension Store: IngredientSelectionDelegate {
+extension Store: IngredientActionDelegate {
+    public func updateEntry(list id: Int64, ingredient g: Int64, state: DB.Entries.State) throws {
+        try db.updateEntry(list: id, ingredient: g, state: state)
+    }
+
+
     public func didSelect(ingredient: Ingredient) {
         selected = ingredient
     }
