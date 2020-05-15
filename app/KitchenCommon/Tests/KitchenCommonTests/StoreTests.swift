@@ -16,18 +16,7 @@ class StoreTests: XCTestCase {
     
     override func tearDownWithError() throws {
     }
-    
-    func testInventoryAdd() throws {
-        let (s, close) = try makeTempStore()
-        defer { close() }
-        guard let g = Store.protos.ingredients.first else {
-            XCTFail()
-            return
-        }
-        s.addToInventory(ingredientWithID: g.id)
-        s.removeFromInventory(ingredientWithID: g.id)
-    }
-    
+
     func testStoreCreationLatency() throws {
         var f = {}
         self.measure {

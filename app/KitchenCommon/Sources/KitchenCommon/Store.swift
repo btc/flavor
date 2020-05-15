@@ -7,6 +7,7 @@
 //
 
 import Foundation
+import Combine
 
 public protocol Indexer {
     func index(ingredients: [Ingredient]) throws
@@ -22,12 +23,15 @@ public class Store: NSObject {
 
     private let searcher: Indexer
 
-    internal let db: DB
+    private let db: DB
     
     private var idToIng = Dictionary<Int64, Ingredient>()
     
     static public let protos: TransferContainer = Protos
-    
+
+    @Published
+    private var listUpdates: ListViewModel?
+
     @Published
     public private(set) var inventory = [Ingredient]() // NB: O(n) inserts in this iteration
 
@@ -53,16 +57,33 @@ public class Store: NSObject {
         Store.protos.ingredients.forEach({ p in idToIng[p.id] = p })
     }
     
-    public init(db: URL, searcher: Indexer? = nil) throws {
-        let db = try DB.open(path: db.absoluteString)
+    public init(db: URL? = nil, searcher: Indexer? = nil) throws {
+        let db = try DB.open(path: db?.absoluteString)
         self.db = db
-        self.searcher = searcher  ?? db
+        self.searcher = searcher ?? db
         super.init()
         populateDB()
+        listUpdates = try loadViewModel(forListWithID: DB.idOfInventoryList)
     }
 
     public func close() {
         db.close()
+    }
+
+    public func publisher(
+        forList id: Int64) -> AnyPublisher<ListViewModel, Never> {
+        
+        return $listUpdates.compactMap({ $0 })
+            .filter({ $0.id == id })
+            .eraseToAnyPublisher()
+    }
+
+    public func publisher(
+        forList lid: Int64, ingredient gid: Int64) -> AnyPublisher<DB.Entries.State, Never> {
+
+        return publisher(forList: lid)
+            .compactMap({ $0.entries[gid] })
+            .eraseToAnyPublisher()
     }
 
     public func search(_ query: String) -> [Ingredient] {
@@ -72,37 +93,39 @@ public class Store: NSObject {
         let r = try! searcher.search(query: query)
         return r.map({ idToIng[$0]! })
     }
-    
-    func addToInventory(ingredientWithID id: Int64) {
-        guard let g = idToIng[id] else {
-            fatalError()
-        }
-        
-        if inventory.contains(where: { $0.id == g.id }) {
-            return
-        }
-        inventory.append(g)
-        inventory.sort(by: { a, b in a.titleNormalized < b.titleNormalized })
-    }
 
-    func removeFromInventory(ingredientWithID id: Int64) {
-        guard let g = idToIng[id] else {
-            fatalError()
+    func loadViewModel(forListWithID id: Int64) throws -> ListViewModel {
+
+
+        guard let name = try db.get(list: id)?.get(DB.List.name) else {
+            fatalError("FIXME remove this crash")
         }
 
-        if inventory.contains(where: { $0.id == g.id }) {
-            return
+        // NB: this initial implementation is inefficient but that's okay.
+        // it is possible to refine it while keeping the "public API"
+        // of Combine publishers the same. :pp:
+        let es = try db.allEntries(forList: id, includingRemoved: true)
+            .reduce(into: Dictionary<Int64, DB.Entries.State>()) { d, row in
+                let k = try! row.get(DB.Entries.ingredient_id)
+                let v = try! row.get(DB.Entries.state)
+                d[k] = DB.Entries.State(rawValue: v)
         }
-        inventory.append(g)
-        inventory.sort(by: { a, b in a.titleNormalized < b.titleNormalized })
+
+        inventory = es
+            .filter({ $0.value != .removed })
+            .keys.compactMap { idToIng[$0] }
+            .sorted(by: { $0.titleNormalized < $1.titleNormalized })
+
+        return ListViewModel(name: name, id: id, entries: es)
     }
 }
 
 extension Store: IngredientActionDelegate {
     public func updateEntry(list id: Int64, ingredient g: Int64, state: DB.Entries.State) throws {
+        selected = idToIng[g]
         try db.updateEntry(list: id, ingredient: g, state: state)
+        listUpdates = try loadViewModel(forListWithID: id)
     }
-
 
     public func didSelect(ingredient: Ingredient) {
         selected = ingredient

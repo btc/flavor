@@ -48,8 +48,9 @@ public class DB: Indexer {
 
     private var db: Connection!
 
-    static func open(path: String, ingredients: [Ingredient] = [Ingredient]()) throws -> DB  {
-        let conn = try Connection(path)
+    static func open(path: String? = nil, ingredients: [Ingredient] = [Ingredient]()) throws -> DB  {
+        let location: Connection.Location = path != nil ? .uri(path!) : .inMemory
+        let conn = try Connection(location, readonly: false)
         try conn.execute("PRAGMA foreign_keys = ON;")
 
         let db = DB(sqlite: conn)
