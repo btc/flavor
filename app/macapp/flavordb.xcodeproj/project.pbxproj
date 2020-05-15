@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		6B458567246E70D40012D772 /* CombinationsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B458566246E70D40012D772 /* CombinationsViewController.swift */; };
 		6B4DA2D62463D97C00645D82 /* RootViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B4DA2D52463D97C00645D82 /* RootViewController.swift */; };
 		6B4DA2DA2463FC3A00645D82 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B4DA2D92463FC3A00645D82 /* main.swift */; };
 		6B6EDAC9246DD85200EC0892 /* stylesheet.css in Copy Protobuf Data */ = {isa = PBXBuildFile; fileRef = 6B6EDAC8246DD85200EC0892 /* stylesheet.css */; };
@@ -71,6 +72,7 @@
 		20D0B90F2260674BBB45930F /* Pods-flavordbTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-flavordbTests.release.xcconfig"; path = "Target Support Files/Pods-flavordbTests/Pods-flavordbTests.release.xcconfig"; sourceTree = "<group>"; };
 		2DAFDE837E1B2C3AC661741D /* Pods_flavordb_flavordbUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_flavordb_flavordbUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		60D64348F6FEC0E28BFB1CB7 /* Pods-flavordb-flavordbUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-flavordb-flavordbUITests.release.xcconfig"; path = "Target Support Files/Pods-flavordb-flavordbUITests/Pods-flavordb-flavordbUITests.release.xcconfig"; sourceTree = "<group>"; };
+		6B458566246E70D40012D772 /* CombinationsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CombinationsViewController.swift; sourceTree = "<group>"; };
 		6B4DA2D52463D97C00645D82 /* RootViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootViewController.swift; sourceTree = "<group>"; };
 		6B4DA2D92463FC3A00645D82 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 		6B6EDAC8246DD85200EC0892 /* stylesheet.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; name = stylesheet.css; path = ../../../dataprep/book/OEBPS/css/stylesheet.css; sourceTree = "<group>"; };
@@ -188,6 +190,7 @@
 			children = (
 				6B8632662461ABFC000566F9 /* AppDelegate.swift */,
 				6B8632682461ABFC000566F9 /* ContentView.swift */,
+				6B458566246E70D40012D772 /* CombinationsViewController.swift */,
 				6BA41EC0246CC4CD00AD457D /* DFSearcher.swift */,
 				6BA370E82468788300860E23 /* DetailViewController.swift */,
 				6BA370F22469359F00860E23 /* DynamicListingViewController.swift */,
@@ -465,6 +468,7 @@
 				6BA370F12469248E00860E23 /* HistoryViewController.swift in Sources */,
 				6BA370F32469359F00860E23 /* DynamicListingViewController.swift in Sources */,
 				6BA370D924677E8B00860E23 /* SearchViewController.swift in Sources */,
+				6B458567246E70D40012D772 /* CombinationsViewController.swift in Sources */,
 				6B4DA2DA2463FC3A00645D82 /* main.swift in Sources */,
 				6B8632692461ABFC000566F9 /* ContentView.swift in Sources */,
 				6BA41EC1246CC4CD00AD457D /* DFSearcher.swift in Sources */,
