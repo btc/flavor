@@ -17,7 +17,7 @@ public class DB: Indexer {
         case cannotDeleteInventory
     }
 
-    static let idOfInventoryList: Int64 = 1
+    public static let idOfInventoryList: Int64 = 1
 
     struct List {
         static let table = Table("lists")
@@ -223,6 +223,8 @@ public class DB: Indexer {
         }
 
         func migrateDatabase(_ db: Connection) throws {
+
+            print("did migrate")
 
             try db.run(List.table.create { t in
                 t.column(List.id, primaryKey: .autoincrement)
