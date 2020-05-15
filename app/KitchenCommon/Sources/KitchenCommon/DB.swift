@@ -13,17 +13,24 @@ import SQLite
 
 public class DB: Indexer {
 
+    enum DBError: Error {
+        case cannotDeleteInventory
+    }
+
+    static let idOfInventoryList: Int64 = 1
+
     struct List {
         static let table = Table("lists")
         static let id = Expression<Int64>("id")
         static let name = Expression<String>("name")
     }
 
-    struct Entries {
+    public struct Entries {
 
-        enum State: Int64 {
+        public enum State: Int64 {
             case available = 0
             case outOfStock = 1
+            case removed = 2 // convenience, for deletion, for consistent API
         }
 
         static let table = Table("list_entries")
@@ -45,10 +52,12 @@ public class DB: Indexer {
         let conn = try Connection(path)
         try conn.execute("PRAGMA foreign_keys = ON;")
 
+        let db = DB(sqlite: conn)
+
         let migrations = SQLiteMigrationManager(
             db: conn,
             migrations: [
-                InitialMigration(),
+                InitialMigration(db: db),
             ],
             bundle: Bundle.main)
 
@@ -59,7 +68,7 @@ public class DB: Indexer {
             try migrations.migrateDatabase()
         }
 
-        return DB(sqlite: conn)
+        return db
     }
 
     private init(sqlite: Connection) {
@@ -77,7 +86,14 @@ public class DB: Indexer {
     }
 
     func delete(list id: Int64) throws {
+        if isInventory(list: id) {
+            throw DBError.cannotDeleteInventory
+        }
         try db.run(List.table.filter(List.id == id).delete())
+    }
+
+    func isInventory(list id: Int64) -> Bool {
+        return id == DB.idOfInventoryList
     }
 
     func rename(list id: Int64, to name: String) throws {
@@ -102,18 +118,11 @@ public class DB: Indexer {
         return try db.prepare(List.table)
     }
 
-
-
+    // a convenience method which defaults to available state
     func addEntry(list lid: Int64,
-                       ingredient gid: Int64,
-                       state: Entries.State = .available) throws {
-        let q = Entries.table.insert(
-            Entries.ingredient_id <- gid,
-            Entries.list_id <- lid,
-            Entries.state <- state.rawValue,
-            Entries.updated_at <- Date()
-        )
-        try db.run(q)
+                          ingredient gid: Int64,
+                          state: Entries.State = .available) throws {
+        try updateEntry(list: lid, ingredient: gid, state: state)
     }
 
     func getEntry(list id: Int64, ingredient gid: Int64) throws -> Row? {
@@ -123,12 +132,18 @@ public class DB: Indexer {
         return try db.pluck(q)
     }
 
-    func allEntries(forList id: Int64) throws -> AnySequence<Row> {
-        let q = Entries.table.filter(Entries.list_id == id)
+    func allEntries(forList id: Int64, includingRemoved: Bool = false) throws -> AnySequence<Row> {
+        var q = Entries.table.filter(Entries.list_id == id)
+        if !includingRemoved {
+            q = q.filter(Entries.state != Entries.State.removed.rawValue)
+        }
         return try db.prepare(q)
     }
 
     func updateEntry(list id: Int64, ingredient g: Int64, state: Entries.State) throws {
+
+        // NB: row removal is unsupported to facilitate DB sync!
+
         let n = try db.run(Entries.table
             .filter(Entries.list_id == id && Entries.ingredient_id == g)
             .update(
@@ -137,25 +152,35 @@ public class DB: Indexer {
             )
         )
         if n != 1 {
-            fatalError()
+            try insertEntry(list: id, ingredient: g, state: state)
         }
     }
 
-    func removeEntry(list lid: Int64, ingredient gid: Int64) throws {
-        let p = Entries.ingredient_id == gid && Entries.list_id == lid
-        try db.run(Entries.table.filter(p).delete())
+    private func insertEntry(list lid: Int64,
+                             ingredient gid: Int64,
+                             state: Entries.State) throws {
+        let q = Entries.table.insert(
+            Entries.ingredient_id <- gid,
+            Entries.list_id <- lid,
+            Entries.state <- state.rawValue,
+            Entries.updated_at <- Date()
+        )
+        try db.run(q)
     }
 
-    func entryCount(list lid: Int64) throws -> Int64 {
-        let p = Entries.list_id == lid
-        return try db.scalar(DB.Entries.table.filter(p).count).datatypeValue
+    func entryCount(list lid: Int64, includingRemoved: Bool = false) throws -> Int64 {
+        var q = DB.Entries.table.filter(Entries.list_id == lid)
+        if !includingRemoved {
+            q = q.filter(Entries.state != Entries.State.removed.rawValue)
+        }
+        return try db.scalar(q.count).datatypeValue
     }
 
     public func search(query: String) throws -> [Int64] {
         let q = IngredientsFTS.table
             .where(
                 DB.IngredientsFTS.table.match("*\(query)*")
-            )
+        )
             .order([IngredientsFTS.titleOriginal.asc])
             .select(IngredientsFTS.id)
         return try db.prepare(q).map {
@@ -191,6 +216,11 @@ public class DB: Indexer {
 
     fileprivate struct InitialMigration: Migration {
         var version: Int64 = 1
+        let db: DB
+
+        init(db: DB) {
+            self.db = db
+        }
 
         func migrateDatabase(_ db: Connection) throws {
 
@@ -201,6 +231,12 @@ public class DB: Indexer {
                          check: List.name != "")
             })
 
+            let lid = try self.db.createList(named: "Inventory")
+
+            guard lid == DB.idOfInventoryList else {
+                fatalError("inventory creation failure: got id \(lid) but expected \(DB.idOfInventoryList)")
+            }
+
             try db.run(Entries.table.create { t in
 
                 t.column(Entries.ingredient_id)
@@ -210,6 +246,7 @@ public class DB: Indexer {
 
                 t.check(Entries.state == Entries.State.available.rawValue
                     || Entries.state == Entries.State.outOfStock.rawValue
+                    || Entries.state == Entries.State.removed.rawValue
                 )
                 t.foreignKey(Entries.list_id,
                              references: List.table, List.id,
