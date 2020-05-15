@@ -8,12 +8,9 @@ public func temporaryFilepath() throws -> URL {
 }
 
 public func makeTempDB(ingredients: [Ingredient] = [Ingredient]()) throws -> (DB, () -> ()) {
-    let url = try temporaryFilepath()
-    let db = try DB.open(path: url.absoluteString, ingredients: ingredients)
+    let db = try DB.open(path: nil, ingredients: ingredients)
     let closer = {
         db.close()
-        try! FileManager.default.removeItem(at: url)
-
     }
     return (db, closer)
 }

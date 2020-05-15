@@ -40,7 +40,10 @@ class SearchViewController: NSViewController {
             .merge(with: Just(Store.protos.ingredients)) // initially, display all
             .eraseToAnyPublisher()
 
-        list = IngredientListingView(publisher: p, titleKeyPath: \.titleOriginal)
+        list = IngredientListingView(
+            store: store,
+            publisher: p,
+            titleKeyPath: \.titleOriginal)
         list.delegate = store
 
         super.init(nibName: nil, bundle: nil)

@@ -6,6 +6,7 @@
 //  Copyright © 2020 spanda. All rights reserved.
 //
 
+import Combine
 import Cocoa
 import KitchenCommon
 
@@ -30,6 +31,17 @@ class IngredientTableViewCell: NSView {
         v.title = ""
         return v
     }()
+
+    var sub: AnyCancellable?
+
+    var state: DB.Entries.State = .removed {
+        didSet {
+            inventoryToggle.state =
+                state == .removed ?
+                .off : state == .available ?
+                .on : .mixed
+        }
+    }
 
     var tracking: NSTrackingArea? // needed? TODO remove
 
@@ -74,6 +86,7 @@ class IngredientTableViewCell: NSView {
         super.prepareForReuse()
         inventoryToggle.state = .off
         textField.stringValue = ""
+        sub?.cancel()
     }
 
     override func layout() {

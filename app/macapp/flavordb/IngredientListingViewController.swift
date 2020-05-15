@@ -22,7 +22,10 @@ class IngredientListingViewController: NSViewController  {
     init(_ name: String, store: Store, publisher p: AnyPublisher<Array<Ingredient>, Never>) {
         self.store = store
         heading = NSTextField(labelWithString: name)
-        list = IngredientListingView(publisher: p.eraseToAnyPublisher(), titleKeyPath: \.titleNormalized)
+        list = IngredientListingView(
+            store: store,
+            publisher: p.eraseToAnyPublisher(),
+            titleKeyPath: \.titleNormalized)
         list.delegate = store
         super.init(nibName: nil, bundle: nil)
     }
