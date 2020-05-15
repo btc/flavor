@@ -46,6 +46,12 @@ public class DB: Indexer {
         static let titleOriginal = Expression<String>("title_original")
     }
 
+    struct Assocs {
+        static let table = Table("assocs")
+        static let first = Expression<Int64>("first_id")
+        static let second = Expression<Int64>("second_id")
+    }
+
     private var db: Connection!
 
     static func open(path: String? = nil, ingredients: [Ingredient] = [Ingredient]()) throws -> DB  {
@@ -215,6 +221,16 @@ public class DB: Indexer {
         }
     }
 
+    internal func insertAssoc(a: Int64, b: Int64) throws {
+        let mi = a < b ? a : b
+        let ma = a < b ? b : a
+        let q = Assocs.table.insert(
+            Assocs.first <- mi,
+            Assocs.second <- ma
+        )
+        try db.run(q)
+    }
+
     fileprivate struct InitialMigration: Migration {
         var version: Int64 = 1
         let db: DB
@@ -260,7 +276,18 @@ public class DB: Indexer {
                     Entries.ingredient_id
                 )
             })
+
             try db.run(Entries.table.createIndex(Entries.list_id))
+
+            try db.run(Assocs.table.create { t in
+                t.column(Assocs.first)
+                t.column(Assocs.second)
+                t.primaryKey(Assocs.first, Assocs.second)
+                t.check(Assocs.first < Assocs.second)
+            })
+            try [Assocs.first, Assocs.second].forEach {
+                try db.run(Assocs.table.createIndex($0))
+            }
         }
     }
 
