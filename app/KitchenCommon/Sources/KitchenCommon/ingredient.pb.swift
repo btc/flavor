@@ -84,7 +84,7 @@ public struct Ingredient {
 
   public var titleNormalized: String = String()
 
-  public var assocsIds: [Int32] = []
+  public var assocsIds: [Int64] = []
 
   public var assocsRaw: [String] = []
 
@@ -155,7 +155,7 @@ extension Ingredient: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementatio
       case 2: try decoder.decodeSingularBoolField(value: &self.isSpice)
       case 3: try decoder.decodeSingularStringField(value: &self.titleOriginal)
       case 4: try decoder.decodeSingularStringField(value: &self.titleNormalized)
-      case 5: try decoder.decodeRepeatedInt32Field(value: &self.assocsIds)
+      case 5: try decoder.decodeRepeatedInt64Field(value: &self.assocsIds)
       case 6: try decoder.decodeRepeatedStringField(value: &self.assocsRaw)
       case 7: try decoder.decodeRepeatedStringField(value: &self.affinities)
       case 8: try decoder.decodeSingularStringField(value: &self.rawHtml)
@@ -178,7 +178,7 @@ extension Ingredient: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementatio
       try visitor.visitSingularStringField(value: self.titleNormalized, fieldNumber: 4)
     }
     if !self.assocsIds.isEmpty {
-      try visitor.visitPackedInt32Field(value: self.assocsIds, fieldNumber: 5)
+      try visitor.visitPackedInt64Field(value: self.assocsIds, fieldNumber: 5)
     }
     if !self.assocsRaw.isEmpty {
       try visitor.visitRepeatedStringField(value: self.assocsRaw, fieldNumber: 6)
