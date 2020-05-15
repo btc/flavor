@@ -48,6 +48,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ aNotification: Notification) {
 
+        print("DB located at \(AppDelegate.dbPath)")
         window.contentViewController = RootViewController(store: store)
         window.makeKeyAndOrderFront(nil)
     }
