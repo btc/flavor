@@ -34,10 +34,10 @@ public class SQL: Indexer {
         }
 
         static let table = Table("list_entries")
-        static let ingredient_id = Expression<Int64>("ingredient_id")
-        static let list_id = Expression<Int64>("list_id")
+        static let ingredientID = Expression<Int64>("ingredient_id")
+        static let listID = Expression<Int64>("list_id")
         static let state = Expression<Int64>("entry_state")
-        static let updated_at = Expression<Date>("updated_at")
+        static let updatedAt = Expression<Date>("updated_at")
     }
 
     struct IngredientsFTS {
@@ -135,13 +135,13 @@ public class SQL: Indexer {
 
     func getEntry(list id: Int64, ingredient gid: Int64) throws -> Row? {
         let q = Entries.table.filter(
-            Entries.list_id == id && Entries.ingredient_id == gid
+            Entries.listID == id && Entries.ingredientID == gid
         )
         return try db.pluck(q)
     }
 
     func allEntries(forList id: Int64, includingRemoved: Bool = false) throws -> AnySequence<Row> {
-        var q = Entries.table.filter(Entries.list_id == id)
+        var q = Entries.table.filter(Entries.listID == id)
         if !includingRemoved {
             q = q.filter(Entries.state != Entries.State.removed.rawValue)
         }
@@ -153,10 +153,10 @@ public class SQL: Indexer {
         // NB: row removal is unsupported to facilitate DB sync!
 
         let n = try db.run(Entries.table
-            .filter(Entries.list_id == id && Entries.ingredient_id == g)
+            .filter(Entries.listID == id && Entries.ingredientID == g)
             .update(
                 Entries.state <- state.rawValue.datatypeValue,
-                Entries.updated_at <- Date()
+                Entries.updatedAt <- Date()
             )
         )
         if n != 1 {
@@ -168,16 +168,16 @@ public class SQL: Indexer {
                              ingredient gid: Int64,
                              state: Entries.State) throws {
         let q = Entries.table.insert(
-            Entries.ingredient_id <- gid,
-            Entries.list_id <- lid,
+            Entries.ingredientID <- gid,
+            Entries.listID <- lid,
             Entries.state <- state.rawValue,
-            Entries.updated_at <- Date()
+            Entries.updatedAt <- Date()
         )
         try db.run(q)
     }
 
     func entryCount(list lid: Int64, includingRemoved: Bool = false) throws -> Int64 {
-        var q = SQL.Entries.table.filter(Entries.list_id == lid)
+        var q = SQL.Entries.table.filter(Entries.listID == lid)
         if !includingRemoved {
             q = q.filter(Entries.state != Entries.State.removed.rawValue)
         }
@@ -299,26 +299,26 @@ public class SQL: Indexer {
 
             try db.run(Entries.table.create { t in
 
-                t.column(Entries.ingredient_id)
-                t.column(Entries.list_id)
+                t.column(Entries.ingredientID)
+                t.column(Entries.listID)
                 t.column(Entries.state)
-                t.column(Entries.updated_at)
+                t.column(Entries.updatedAt)
 
                 t.check(Entries.state == Entries.State.available.rawValue
                     || Entries.state == Entries.State.outOfStock.rawValue
                     || Entries.state == Entries.State.removed.rawValue
                 )
-                t.foreignKey(Entries.list_id,
+                t.foreignKey(Entries.listID,
                              references: List.table, List.id,
                              delete: .cascade
                 )
                 t.unique(
-                    Entries.list_id,
-                    Entries.ingredient_id
+                    Entries.listID,
+                    Entries.ingredientID
                 )
             })
 
-            try db.run(Entries.table.createIndex(Entries.list_id))
+            try db.run(Entries.table.createIndex(Entries.listID))
 
             try db.run(Assocs.table.create { t in
                 t.column(Assocs.first)

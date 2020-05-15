@@ -106,7 +106,7 @@ public class Store: NSObject {
         // of Combine publishers the same. :pp:
         let es = try db.allEntries(forList: id, includingRemoved: true)
             .reduce(into: Dictionary<Int64, SQL.Entries.State>()) { d, row in
-                let k = try! row.get(SQL.Entries.ingredient_id)
+                let k = try! row.get(SQL.Entries.ingredientID)
                 let v = try! row.get(SQL.Entries.state)
                 d[k] = SQL.Entries.State(rawValue: v)
         }
