@@ -69,7 +69,7 @@ class RootViewController: NSViewController {
         
         listings.view.frame = listingsRect
         
-        let (search, detail) = rem.divided(1, of: 5, wrt: .minXEdge, withPadding: DefaultPadding)
+        let (search, detail) = rem.divided(3, of: 10, wrt: .minXEdge, withPadding: DefaultPadding)
         searchVC.view.frame = search
         detailVC.view.frame = detail
     }
