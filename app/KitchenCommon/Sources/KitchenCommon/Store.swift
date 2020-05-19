@@ -118,11 +118,11 @@ public class Store: NSObject {
         // it is possible to refine it while keeping the "public API"
         // of Combine publishers the same. :pp:
         let es = try db.allEntries(forList: id, includingRemoved: true)
-            .reduce(into: Dictionary<Int64, (SQL.Entries.State, Date)>()) { d, row in
-                let k = try! row.get(SQL.Entries.ingredientID)
-                let s =  SQL.Entries.State(rawValue: try row.get(SQL.Entries.state))
-                let u = try! row.get(SQL.Entries.updatedAt)
-                d[k] = (s!, u)
+            .reduce(into: Dictionary<Int64, (SQL.Entries.State, Date)>()) { dict, row in
+                let id = try! row.get(SQL.Entries.ingredientID)
+                let state =  SQL.Entries.State(rawValue: try row.get(SQL.Entries.state))
+                let timestamp = try! row.get(SQL.Entries.updatedAt)
+                dict[id] = (state!, timestamp)
         }
 
         return ListViewModel(name: name, id: id, entries: es)
