@@ -16,7 +16,7 @@ from whoosh.fields import SchemaClass, TEXT, NUMERIC
 
 this_dir = os.path.dirname(__file__)
 
-book_path = os.path.join(this_dir, "./book/OEBPS")
+book_path = os.path.join(this_dir, "../book/OEBPS")
 spices_path = os.path.join(this_dir, "./spices_raw.json")
 
 
