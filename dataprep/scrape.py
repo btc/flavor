@@ -1,21 +1,18 @@
-from parsel import Selector
-from dataprep.ingredient_pb2 import TransferContainer
-import sys
 import base64
 import json
-import re
 import os
-import lxml
-import lxml.etree
-from lxml import etree
-from lxml.cssselect import CSSSelector
+import re
+import sys
 from functools import cached_property
+
+from . import ingredient_pb2
+
+from parsel import Selector
+from whoosh.fields import SchemaClass, TEXT, NUMERIC
 from whoosh.filedb.filestore import RamStorage
 from whoosh.query import FuzzyTerm
-from whoosh.fields import SchemaClass, TEXT, NUMERIC
 
 this_dir = os.path.dirname(__file__)
-
 book_path = os.path.join(this_dir, "../book/OEBPS")
 spices_path = os.path.join(this_dir, "./spices_raw.json")
 
@@ -209,7 +206,7 @@ def export_protodata(dest):
     db = DB()
     db._match_assocs()
 
-    l = TransferContainer()
+    l = ingredient_pb2.TransferContainer()
     for i, g in enumerate(db.ingredients):
         ing = l.ingredients.add()
         ing.id = g.id

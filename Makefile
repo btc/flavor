@@ -10,7 +10,7 @@ gen_swift:
 	cd codegen && ./swiftgen
 
 gen_json: build/generated
-	poetry run python ./dataprep/scrape.py $(json)
+	poetry run python -m dataprep.scrape $(json)
 	make print_json_size
 
 update_json_shasum:
