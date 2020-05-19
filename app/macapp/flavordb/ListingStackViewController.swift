@@ -59,7 +59,7 @@ class ListingStackViewController: NSViewController {
         let b = view.bounds
         stack.frame = b
         
-        let (his, inv) = stack.bounds.divided(1, of: 2, wrt: .minYEdge, withPadding: DefaultPadding)
+        let (his, inv) = stack.bounds.divided(1, of: 3, wrt: .minYEdge, withPadding: DefaultPadding)
         activeListing.view.frame = inv // above
         history.view.frame = his // beneath
     }
