@@ -82,7 +82,7 @@ public class Store: NSObject {
         forList lid: Int64, ingredient gid: Int64) -> AnyPublisher<SQL.Entries.State, Never> {
 
         return publisher(forList: lid)
-            .compactMap { $0.entries[gid] }
+            .compactMap { $0.entries[gid]?.0 }
             .eraseToAnyPublisher()
     }
 
@@ -105,14 +105,18 @@ public class Store: NSObject {
         // it is possible to refine it while keeping the "public API"
         // of Combine publishers the same. :pp:
         let es = try db.allEntries(forList: id, includingRemoved: true)
-            .reduce(into: Dictionary<Int64, SQL.Entries.State>()) { d, row in
+            .reduce(into: Dictionary<Int64, (SQL.Entries.State, Date)>()) { d, row in
                 let k = try! row.get(SQL.Entries.ingredientID)
-                let v = try! row.get(SQL.Entries.state)
-                d[k] = SQL.Entries.State(rawValue: v)
+                let s =  SQL.Entries.State(rawValue: try row.get(SQL.Entries.state))
+                let u = try! row.get(SQL.Entries.updatedAt)
+                d[k] = (s!, u)
         }
 
         inventory = es
-            .filter { $0.value != .removed }
+            .filter {
+                $0.value.0 != .removed ||
+                $0.value.1.timeIntervalSinceNow > -5
+        }
             .keys.compactMap { idToIng[$0] }
             .sorted(by: { $0.titleNormalized < $1.titleNormalized })
 
