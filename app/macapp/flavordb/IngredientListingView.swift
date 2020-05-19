@@ -10,10 +10,6 @@ import Cocoa
 import Combine
 import KitchenCommon
 
-// TODO(btc): explore how it might be possible to delay the removal of items in
-// list from view for a few seconds to allow user to change their mind, without
-// it being jarring. maybe this is something for the diffable delegate in the
-// UIKit domain. sure something is possible in AppKit domain as well..
 
 class IngredientListingView: NSView {
 

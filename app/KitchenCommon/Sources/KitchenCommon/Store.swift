@@ -30,7 +30,20 @@ public class Store: NSObject {
     static public let protos: TransferContainer = Protos
 
     @Published
-    private var listUpdates: ListViewModel?
+    private var listUpdates: ListViewModel? {
+        didSet {
+            guard let update = listUpdates else {
+                return
+            }
+            inventory = update.entries
+                .filter {
+                    $0.value.0 != .removed ||
+                    $0.value.1.timeIntervalSinceNow > -5 // (seconds)
+            }
+                .keys.compactMap { idToIng[$0] }
+                .sorted(by: { $0.titleNormalized < $1.titleNormalized })
+        }
+    }
 
     @Published
     public private(set) var inventory = [Ingredient]() // NB: O(n) inserts in this iteration
@@ -111,14 +124,6 @@ public class Store: NSObject {
                 let u = try! row.get(SQL.Entries.updatedAt)
                 d[k] = (s!, u)
         }
-
-        inventory = es
-            .filter {
-                $0.value.0 != .removed ||
-                $0.value.1.timeIntervalSinceNow > -5
-        }
-            .keys.compactMap { idToIng[$0] }
-            .sorted(by: { $0.titleNormalized < $1.titleNormalized })
 
         return ListViewModel(name: name, id: id, entries: es)
     }
