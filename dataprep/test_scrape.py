@@ -4,7 +4,7 @@ import tempfile
 import unittest
 import pdb
 import itertools
-from scrape import (
+from dataprep.scrape import (
     export_protodata,
     is_affinity,
     isnt_affinity,
