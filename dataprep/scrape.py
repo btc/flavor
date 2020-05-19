@@ -1,5 +1,5 @@
 from parsel import Selector
-import ingredient_pb2
+from dataprep.ingredient_pb2 import TransferContainer
 import sys
 import base64
 import json
@@ -209,7 +209,7 @@ def export_protodata(dest):
     db = DB()
     db._match_assocs()
 
-    l = ingredient_pb2.TransferContainer()
+    l = TransferContainer()
     for i, g in enumerate(db.ingredients):
         ing = l.ingredients.add()
         ing.id = g.id
