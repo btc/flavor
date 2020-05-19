@@ -10,8 +10,6 @@ message Ingredient {
     string title_original = 3;
     string title_normalized = 4;
     repeated int64 assocs_ids = 5;
-    repeated string assocs_raw = 6;
-    repeated string affinities = 7;
     string raw_html = 8;
 }
 

@@ -86,10 +86,6 @@ public struct Ingredient {
 
   public var assocsIds: [Int64] = []
 
-  public var assocsRaw: [String] = []
-
-  public var affinities: [String] = []
-
   public var rawHtml: String = String()
 
   public var unknownFields = SwiftProtobuf.UnknownStorage()
@@ -143,8 +139,6 @@ extension Ingredient: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementatio
     3: .standard(proto: "title_original"),
     4: .standard(proto: "title_normalized"),
     5: .standard(proto: "assocs_ids"),
-    6: .standard(proto: "assocs_raw"),
-    7: .same(proto: "affinities"),
     8: .standard(proto: "raw_html"),
   ]
 
@@ -156,8 +150,6 @@ extension Ingredient: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementatio
       case 3: try decoder.decodeSingularStringField(value: &self.titleOriginal)
       case 4: try decoder.decodeSingularStringField(value: &self.titleNormalized)
       case 5: try decoder.decodeRepeatedInt64Field(value: &self.assocsIds)
-      case 6: try decoder.decodeRepeatedStringField(value: &self.assocsRaw)
-      case 7: try decoder.decodeRepeatedStringField(value: &self.affinities)
       case 8: try decoder.decodeSingularStringField(value: &self.rawHtml)
       default: break
       }
@@ -180,12 +172,6 @@ extension Ingredient: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementatio
     if !self.assocsIds.isEmpty {
       try visitor.visitPackedInt64Field(value: self.assocsIds, fieldNumber: 5)
     }
-    if !self.assocsRaw.isEmpty {
-      try visitor.visitRepeatedStringField(value: self.assocsRaw, fieldNumber: 6)
-    }
-    if !self.affinities.isEmpty {
-      try visitor.visitRepeatedStringField(value: self.affinities, fieldNumber: 7)
-    }
     if !self.rawHtml.isEmpty {
       try visitor.visitSingularStringField(value: self.rawHtml, fieldNumber: 8)
     }
@@ -198,8 +184,6 @@ extension Ingredient: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementatio
     if lhs.titleOriginal != rhs.titleOriginal {return false}
     if lhs.titleNormalized != rhs.titleNormalized {return false}
     if lhs.assocsIds != rhs.assocsIds {return false}
-    if lhs.assocsRaw != rhs.assocsRaw {return false}
-    if lhs.affinities != rhs.affinities {return false}
     if lhs.rawHtml != rhs.rawHtml {return false}
     if lhs.unknownFields != rhs.unknownFields {return false}
     return true
