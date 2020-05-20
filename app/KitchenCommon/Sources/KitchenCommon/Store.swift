@@ -19,7 +19,7 @@ public protocol IngredientActionDelegate {
     func updateEntry(list id: Int64, ingredient g: Int64, state: SQL.Entries.State) throws
 }
 
-typealias GID = Int64
+public typealias GID = Int64
 
 public class Store: NSObject {
 
@@ -66,6 +66,8 @@ public class Store: NSObject {
                 history.remove(at: i)
             }
             history.insert(s, at: 0)
+        }
+    }
 
     internal func initCliqueMemberships() {
         for g in Protos.ingredients {
@@ -78,11 +80,15 @@ public class Store: NSObject {
         }
     }
 
-    func getCliquesDescriptions(forIngredient gid: GID) -> [[String]] {
-        guard let indices = cliqueMemberships[gid] else {
-            return []
+    public func getCliquesDescriptions(forIngredients gids: GID...) -> [[String]] {
+        let memberships = gids.compactMap { cliqueMemberships[$0] }
+        let union = memberships.reduce(into: Set<Int>()) { result, curr in
+            result.formUnion(curr)
         }
-        let cliques: [[Int64]] = indices.map { Protos.cliques[$0].ids }
+        let intersection = memberships.reduce(into: union) { result, curr in
+            result.formIntersection(curr)
+        }
+        let cliques: [[Int64]] = intersection.map { Protos.cliques[$0].ids }
         return cliques.map { clique in
             clique.map { id in
                 idToIng[id]!.titleNormalized
