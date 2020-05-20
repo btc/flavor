@@ -15,12 +15,12 @@ class SearchIndex:
 
     def index(self, ingredients):
         w = self.idx.writer()
-        for gid, g in ingredients:
-            w.add_document(title=g.title_norm, ident=gid)
+        for g in ingredients:
+            w.add_document(title=g.title_norm, ident=g.id)
         w.commit()
 
-        for gid, g in ingredients:
-            self.id_to_ingredient[gid] = g
+        for g in ingredients:
+            self.id_to_ingredient[g.id] = g
 
     # returns top matches
     def search(self, item, limit=5):
