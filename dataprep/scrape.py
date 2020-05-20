@@ -18,42 +18,34 @@ BOOK_PATH = THIS_DIR / "../book/OEBPS"
 SPICES_PATH = THIS_DIR / "./spices_raw.json"
 
 
-class BookProcessor:
+class AssocProcessor:
     def __init__(self):
         self.search_index = search.SearchIndex()
+        pass
 
-    def run(self, dest):
-        files = read_flavorbible_files(BOOK_PATH)
-        recipe_sels = files_to_recipe_sels(files)
-        recipe_sels, xs = tee(recipe_sels)
-        ingredients = map(Ingredient, recipe_sels)
-        ingredients = sorted(ingredients, key=lambda x: x.title)
-        with_ids = list(enumerate(ingredients))
+    def run(self, gs):
+        self.search_index.index(gs)
+        for g in gs:
+            self.process_ingredient(g)
 
-        self.search_index.index(with_ids)
+    def process_ingredient(self, g):
+        for html in g.assoc_htmls:
+            self.process_assoc(g, html)
 
-        for recipe in xs:
-            assoc_htmls = recipe_sel_to_assoc_htmlstr(recipe)
+    def process_assoc(self, g, html):
+        pass
 
-        l = ingredient_pb2.TransferContainer()
-        for gid, g in with_ids:
-            ing = l.ingredients.add()
-            ing.id = gid
-            ing.title_original = g.title
-            ing.title_normalized = g.title_norm
-            ing.raw_html = g.raw_html
-            ing.assocs_ids.extend(g.assocs_by_id)
-
-        serialized = l.SerializeToString()
-        encoded = base64.b64encode(serialized).decode()
-        wrapped = {"b64": encoded}
-        stringd = json.dumps(wrapped)
-
-        with open(dest, "w") as f:
-            f.write(stringd)
+    def enrich_proto(self, g, proto):
+        proto.assocs_ids.extend(g.assocs_by_id)
 
 
-class SpiceThing:
+class SpiceProcessor:
+    def run(self, gs):
+        pass
+
+    def enrich_proto(self, g, proto):
+        proto.is_spice = False
+
     def spices(self):
         ret = set()
         with open(SPICES_PATH, "r") as f:
@@ -66,6 +58,46 @@ class SpiceThing:
                         x = x.lower()
                         ret.add(x)
         return ret
+
+
+class BookProcessor:
+    def __init__(self):
+        self.delegates = [
+            AssocProcessor(),
+            SpiceProcessor(),
+        ]
+
+    def run(self, dest):
+        files = read_flavorbible_files(BOOK_PATH)
+        recipe_selectors = files_to_recipe_selectors(files)
+        ingredients = sorted(map(Ingredient, recipe_selectors), key=lambda x: x.title)
+        for gid, g in enumerate(ingredients):
+            g.id = gid
+
+        for d in self.delegates:
+            d.run(ingredients)
+
+        container = ingredient_pb2.TransferContainer()
+        for g in ingredients:
+            proto = container.ingredients.add()
+            proto.id = g.id
+            proto.title_original = g.title
+            proto.title_normalized = g.title_norm
+            proto.raw_html = g.raw_html
+
+            for d in self.delegates:
+                d.enrich_proto(g, proto)
+
+        serialized = container.SerializeToString()
+        encoded = base64.b64encode(serialized).decode()
+        wrapped = {"b64": encoded}
+        stringd = json.dumps(wrapped)
+
+        with open(dest, "w") as f:
+            f.write(stringd)
+            print("\n")
+            print("JSON size:", len(stringd) / 10 ** 6, "MB")
+            print("\n")
 
 
 def remove_imgtag(s):
@@ -97,6 +129,10 @@ class Ingredient:
             return m.group(1).lower()
         return self.title.lower()
 
+    @cached_property
+    def assoc_htmls(self):
+        return recipe_sel_to_assoc_htmlstrs(self.sel)
+
 
 # extract timing info from relevant spice assocs
 def isnt_affinity(s):
@@ -117,7 +153,7 @@ def read_flavorbible_files(book_path: str) -> Generator[str, None, None]:
                 yield s
 
 
-def files_to_recipe_sels(files: List[str]) -> List[Selector]:
+def files_to_recipe_selectors(files: List[str]) -> List[Selector]:
     return chain.from_iterable(map(file_htmlstr_to_recipe_sels, files))
 
 
@@ -125,8 +161,16 @@ def file_htmlstr_to_recipe_sels(htmlstr: str) -> SelectorList:
     return Selector(htmlstr).css(".recipe")
 
 
-def recipe_sel_to_assoc_htmlstr(sel):
+def recipe_sel_to_assoc_htmlstrs(sel):
     return sel.css(".ingredient").extract()
+
+
+def assoc_htmlstr_to_assoc_text(html):
+    patterns_to_remove: List[str] = ["<em>", "</em>"]
+    for p in patterns_to_remove:
+        html = html.replace(p, "")
+    sel = Selector(html)
+    return sel.css(".ingredient *::text").get()
 
 
 if __name__ == "__main__":
