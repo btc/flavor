@@ -1,3 +1,7 @@
+from typing import List
+
+from . import ingredient
+
 from whoosh.fields import SchemaClass, TEXT, NUMERIC
 from whoosh.filedb.filestore import RamStorage
 from whoosh.query import FuzzyTerm
@@ -13,14 +17,14 @@ class SearchIndex:
         self.id_to_ingredient = {}
         self.idx = self.storage.create_index(SearchIndex.WhooshSchema)
 
-    def index(self, ingredients):
+    def index(self, ingredients: List[ingredient.Wrapper]):
         w = self.idx.writer()
         for g in ingredients:
-            w.add_document(title=g.title_norm, ident=g.id)
+            w.add_document(title=g.proto.title_normalized, ident=g.proto.id)
         w.commit()
 
         for g in ingredients:
-            self.id_to_ingredient[g.id] = g
+            self.id_to_ingredient[g.proto.id] = g
 
     # returns top matches
     def search(self, item, limit=5):

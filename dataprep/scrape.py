@@ -10,6 +10,7 @@ from functools import cached_property
 
 from . import assocs
 from . import spices
+from . import ingredient
 from . import ingredient_pb2
 
 from parsel import Selector, SelectorList
@@ -23,25 +24,24 @@ class BookProcessor:
         ]
 
     def run(self, book_path, json_out):
+
         files = read_flavorbible_files(book_path)
-        recipe_selectors = files_to_recipe_selectors(files)
-        ingredients = sorted(map(Ingredient, recipe_selectors), key=lambda x: x.title)
-        for gid, g in enumerate(ingredients):
-            g.id = gid
+
+        recipe_selectors = sorted(
+            files_to_recipe_selectors(files),
+            key=lambda r: ingredient.ingredient_title(r),
+        )
+
+        ingredients = [
+            ingredient.Wrapper(gid, sel) for gid, sel in enumerate(recipe_selectors)
+        ]
 
         for d in self.delegates:
             d.run(ingredients)
 
         container = ingredient_pb2.TransferContainer()
-        for g in ingredients:
-            proto = container.ingredients.add()
-            proto.id = g.id
-            proto.title_original = g.title
-            proto.title_normalized = g.title_norm
-            proto.raw_html = g.raw_html
-
-            for d in self.delegates:
-                d.enrich_proto(g, proto)
+        for wrapper in ingredients:
+            container.ingredients.append(wrapper.proto)
 
         serialized = container.SerializeToString()
         encoded = base64.b64encode(serialized).decode()
@@ -53,40 +53,6 @@ class BookProcessor:
             print("\n")
             print("JSON size:", len(stringd) / 10 ** 6, "MB")
             print("\n")
-
-
-def remove_imgtag(s):
-    pat = "<img[^>]+>"
-    s = re.sub(pat, "", s)
-    return s
-
-
-class Ingredient:
-    def __init__(self, sel):
-        self.sel = sel
-        self.id = None
-        self.assocs_by_id = []
-
-    @cached_property
-    def title(self):
-        return self.sel.css(".recipe-title span.b1::text").get()
-
-    @cached_property
-    def raw_html(self):
-        s = self.sel.extract()
-        s = remove_imgtag(s)
-        return s
-
-    @cached_property
-    def title_norm(self):
-        m = re.match("([^\(]+) \(", self.title)
-        if m is not None:
-            return m.group(1).lower()
-        return self.title.lower()
-
-    @cached_property
-    def assoc_htmls(self):
-        return recipe_sel_to_assoc_htmlstrs(self.sel)
 
 
 def read_flavorbible_files(book_path: str) -> Generator[str, None, None]:
@@ -109,14 +75,6 @@ def file_htmlstr_to_recipe_sels(htmlstr: str) -> SelectorList:
 
 def recipe_sel_to_assoc_htmlstrs(sel):
     return sel.css(".ingredient").extract()
-
-
-def assoc_htmlstr_to_assoc_text(html):
-    patterns_to_remove: List[str] = ["<em>", "</em>"]
-    for p in patterns_to_remove:
-        html = html.replace(p, "")
-    sel = Selector(html)
-    return sel.css(".ingredient *::text").get()
 
 
 if __name__ == "__main__":

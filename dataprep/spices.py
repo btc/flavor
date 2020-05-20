@@ -1,16 +1,18 @@
 from pathlib import Path
 import json
 from functools import cached_property
+from . import ingredient_pb2
 
 SPICES_PATH = Path(__file__).parent / "spices_raw.json"
 
 
 class SpiceProcessor:
     def run(self, gs):
-        pass
+        for g in gs:
+            self.enrich_proto(g, g.proto)
 
-    def enrich_proto(self, g, proto):
-        proto.is_spice = g.title_norm in self.spices
+    def enrich_proto(self, _, proto: ingredient_pb2.Ingredient):
+        proto.is_spice = proto.title_normalized in self.spices
 
     @cached_property
     def spices(self):
