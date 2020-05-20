@@ -9,13 +9,13 @@ from itertools import chain, tee
 from functools import cached_property
 
 from . import search
+from . import spices
 from . import ingredient_pb2
 
 from parsel import Selector, SelectorList
 
 THIS_DIR = Path(__file__).parent
 BOOK_PATH = THIS_DIR / "../book/OEBPS"
-SPICES_PATH = THIS_DIR / "./spices_raw.json"
 
 
 class AssocProcessor:
@@ -39,32 +39,11 @@ class AssocProcessor:
         proto.assocs_ids.extend(g.assocs_by_id)
 
 
-class SpiceProcessor:
-    def run(self, gs):
-        pass
-
-    def enrich_proto(self, g, proto):
-        proto.is_spice = False
-
-    def spices(self):
-        ret = set()
-        with open(SPICES_PATH, "r") as f:
-            raw = json.load(f)
-            for category in raw:
-                concatd = category["title"]
-                for item in concatd.split(" "):
-                    for x in concatd.split("-"):
-                        x = x.strip()
-                        x = x.lower()
-                        ret.add(x)
-        return ret
-
-
 class BookProcessor:
     def __init__(self):
         self.delegates = [
             AssocProcessor(),
-            SpiceProcessor(),
+            spices.SpiceProcessor(),
         ]
 
     def run(self, dest):
@@ -132,15 +111,6 @@ class Ingredient:
     @cached_property
     def assoc_htmls(self):
         return recipe_sel_to_assoc_htmlstrs(self.sel)
-
-
-# extract timing info from relevant spice assocs
-def isnt_affinity(s):
-    return not is_affinity(s)
-
-
-def is_affinity(s):
-    return s.find(" + ") != -1
 
 
 def read_flavorbible_files(book_path: str) -> Generator[str, None, None]:
