@@ -1,5 +1,6 @@
 from typing import List
 import re
+import networkx as nx
 
 from . import ingredient
 from . import search
@@ -13,13 +14,29 @@ class AssocProcessor:
         self.search_index = search.SearchIndex()
         self.title_norm_to_id = {}
         pass
+        self.G = nx.Graph()
+
+    def enrich_container(self, container: ingredient_pb2.TransferContainer):
+        for ids in self.cliques:
+            proto_clique = container.cliques.add()
+            proto_clique.ids.extend(ids)
 
     def run(self, gs: List[ingredient.Wrapper]):
+
         self.search_index.index(gs)
+
+        self.G.add_nodes_from([g.id for g in gs])
+
         for g in gs:
             self.title_norm_to_id[g.title_normalized] = g.id
         for g in gs:
             self.process_ingredient(g)
+        for g in gs:
+            u = g.id
+            for v in g.proto.assocs_ids:
+                self.G.add_edge(u, v)
+
+        self.cliques = list(nx.find_cliques(self.G))
         for g in gs:
             self.enrich_proto(g, g.proto)
 
