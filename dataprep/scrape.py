@@ -8,7 +8,7 @@ import sys
 from itertools import chain, tee
 from functools import cached_property
 
-from . import search
+from . import assocs
 from . import spices
 from . import ingredient_pb2
 
@@ -18,31 +18,10 @@ THIS_DIR = Path(__file__).parent
 BOOK_PATH = THIS_DIR / "../book/OEBPS"
 
 
-class AssocProcessor:
-    def __init__(self):
-        self.search_index = search.SearchIndex()
-        pass
-
-    def run(self, gs):
-        self.search_index.index(gs)
-        for g in gs:
-            self.process_ingredient(g)
-
-    def process_ingredient(self, g):
-        for html in g.assoc_htmls:
-            self.process_assoc(g, html)
-
-    def process_assoc(self, g, html):
-        pass
-
-    def enrich_proto(self, g, proto):
-        proto.assocs_ids.extend(g.assocs_by_id)
-
-
 class BookProcessor:
     def __init__(self):
         self.delegates = [
-            AssocProcessor(),
+            assocs.AssocProcessor(),
             spices.SpiceProcessor(),
         ]
 
