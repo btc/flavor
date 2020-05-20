@@ -1,3 +1,4 @@
+book = ./book/OEBPS
 json = ./build/generated/ingredients.protodata.json
 sha_txt = ./codegen/output.shasum.txt
 
@@ -10,7 +11,7 @@ gen_swift:
 	cd codegen && ./swiftgen
 
 gen_json: build/generated
-	time poetry run python -m dataprep.scrape $(json)
+	time poetry run python -m dataprep.scrape $(book) $(json)
 	make print_json_size
 
 update_json_shasum:
