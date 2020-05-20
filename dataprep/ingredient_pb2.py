@@ -19,7 +19,7 @@ DESCRIPTOR = _descriptor.FileDescriptor(
   package='',
   syntax='proto3',
   serialized_options=None,
-  serialized_pb=b'\n\x10ingredient.proto\"5\n\x11TransferContainer\x12 \n\x0bingredients\x18\x01 \x03(\x0b\x32\x0b.Ingredient\"\x82\x01\n\nIngredient\x12\n\n\x02id\x18\x01 \x01(\x03\x12\x10\n\x08is_spice\x18\x02 \x01(\x08\x12\x16\n\x0etitle_original\x18\x03 \x01(\t\x12\x18\n\x10title_normalized\x18\x04 \x01(\t\x12\x12\n\nassocs_ids\x18\x05 \x03(\x03\x12\x10\n\x08raw_html\x18\x08 \x01(\t*1\n\x0eListEntryState\x12\r\n\tAVAILABLE\x10\x00\x12\x10\n\x0cOUT_OF_STOCK\x10\x01\x62\x06proto3'
+  serialized_pb=b'\n\x10ingredient.proto\"O\n\x11TransferContainer\x12 \n\x0bingredients\x18\x01 \x03(\x0b\x32\x0b.Ingredient\x12\x18\n\x07\x63liques\x18\x02 \x03(\x0b\x32\x07.Clique\"\x15\n\x06\x43lique\x12\x0b\n\x03ids\x18\x01 \x03(\x03\"\x82\x01\n\nIngredient\x12\n\n\x02id\x18\x01 \x01(\x03\x12\x10\n\x08is_spice\x18\x02 \x01(\x08\x12\x16\n\x0etitle_original\x18\x03 \x01(\t\x12\x18\n\x10title_normalized\x18\x04 \x01(\t\x12\x12\n\nassocs_ids\x18\x05 \x03(\x03\x12\x10\n\x08raw_html\x18\x08 \x01(\t*1\n\x0eListEntryState\x12\r\n\tAVAILABLE\x10\x00\x12\x10\n\x0cOUT_OF_STOCK\x10\x01\x62\x06proto3'
 )
 
 _LISTENTRYSTATE = _descriptor.EnumDescriptor(
@@ -39,8 +39,8 @@ _LISTENTRYSTATE = _descriptor.EnumDescriptor(
   ],
   containing_type=None,
   serialized_options=None,
-  serialized_start=208,
-  serialized_end=257,
+  serialized_start=257,
+  serialized_end=306,
 )
 _sym_db.RegisterEnumDescriptor(_LISTENTRYSTATE)
 
@@ -64,6 +64,13 @@ _TRANSFERCONTAINER = _descriptor.Descriptor(
       message_type=None, enum_type=None, containing_type=None,
       is_extension=False, extension_scope=None,
       serialized_options=None, file=DESCRIPTOR),
+    _descriptor.FieldDescriptor(
+      name='cliques', full_name='TransferContainer.cliques', index=1,
+      number=2, type=11, cpp_type=10, label=3,
+      has_default_value=False, default_value=[],
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR),
   ],
   extensions=[
   ],
@@ -77,7 +84,38 @@ _TRANSFERCONTAINER = _descriptor.Descriptor(
   oneofs=[
   ],
   serialized_start=20,
-  serialized_end=73,
+  serialized_end=99,
+)
+
+
+_CLIQUE = _descriptor.Descriptor(
+  name='Clique',
+  full_name='Clique',
+  filename=None,
+  file=DESCRIPTOR,
+  containing_type=None,
+  fields=[
+    _descriptor.FieldDescriptor(
+      name='ids', full_name='Clique.ids', index=0,
+      number=1, type=3, cpp_type=2, label=3,
+      has_default_value=False, default_value=[],
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR),
+  ],
+  extensions=[
+  ],
+  nested_types=[],
+  enum_types=[
+  ],
+  serialized_options=None,
+  is_extendable=False,
+  syntax='proto3',
+  extension_ranges=[],
+  oneofs=[
+  ],
+  serialized_start=101,
+  serialized_end=122,
 )
 
 
@@ -142,12 +180,14 @@ _INGREDIENT = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=76,
-  serialized_end=206,
+  serialized_start=125,
+  serialized_end=255,
 )
 
 _TRANSFERCONTAINER.fields_by_name['ingredients'].message_type = _INGREDIENT
+_TRANSFERCONTAINER.fields_by_name['cliques'].message_type = _CLIQUE
 DESCRIPTOR.message_types_by_name['TransferContainer'] = _TRANSFERCONTAINER
+DESCRIPTOR.message_types_by_name['Clique'] = _CLIQUE
 DESCRIPTOR.message_types_by_name['Ingredient'] = _INGREDIENT
 DESCRIPTOR.enum_types_by_name['ListEntryState'] = _LISTENTRYSTATE
 _sym_db.RegisterFileDescriptor(DESCRIPTOR)
@@ -158,6 +198,13 @@ TransferContainer = _reflection.GeneratedProtocolMessageType('TransferContainer'
   # @@protoc_insertion_point(class_scope:TransferContainer)
   })
 _sym_db.RegisterMessage(TransferContainer)
+
+Clique = _reflection.GeneratedProtocolMessageType('Clique', (_message.Message,), {
+  'DESCRIPTOR' : _CLIQUE,
+  '__module__' : 'ingredient_pb2'
+  # @@protoc_insertion_point(class_scope:Clique)
+  })
+_sym_db.RegisterMessage(Clique)
 
 Ingredient = _reflection.GeneratedProtocolMessageType('Ingredient', (_message.Message,), {
   'DESCRIPTOR' : _INGREDIENT,

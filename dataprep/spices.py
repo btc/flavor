@@ -14,6 +14,9 @@ class SpiceProcessor:
     def enrich_proto(self, _, proto: ingredient_pb2.Ingredient):
         proto.is_spice = proto.title_normalized in self.spices
 
+    def enrich_container(self, container: ingredient_pb2.TransferContainer):
+        pass
+
     @cached_property
     def spices(self):
         spices = set()

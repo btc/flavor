@@ -244,7 +244,7 @@ class SQLTests: XCTestCase {
         defer { close() }
 
         try! db.insertAssocs(ingredients: Protos.ingredients)
-        XCTAssertEqual(try db.assocCount(), 15510*2)
+        XCTAssertEqual(try db.assocCount(), 21180)
     }
 
     func testSanityCheckCarrotsAssocs() throws {
@@ -259,7 +259,7 @@ class SQLTests: XCTestCase {
             return
         }
         let assocs = try db.getAssocs(forIngredient: carrotID)
-        XCTAssertEqual(264, assocs.count)
+        XCTAssertEqual(247, assocs.count)
     }
 
     func testGetAllAssocs() throws {

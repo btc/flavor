@@ -43,6 +43,9 @@ class BookProcessor:
         for wrapper in ingredients:
             container.ingredients.append(wrapper.proto)
 
+        for d in self.delegates:
+            d.enrich_container(container)
+
         serialized = container.SerializeToString()
         encoded = base64.b64encode(serialized).decode()
         wrapped = {"b64": encoded}

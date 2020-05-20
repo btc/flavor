@@ -19,15 +19,19 @@ public protocol IngredientActionDelegate {
     func updateEntry(list id: Int64, ingredient g: Int64, state: SQL.Entries.State) throws
 }
 
+typealias GID = Int64
+
 public class Store: NSObject {
 
     private let searcher: Indexer
 
     private let db: SQL
     
-    private var idToIng = Dictionary<Int64, Ingredient>()
+    private var idToIng = Dictionary<GID, Ingredient>()
     
     static public let protos: TransferContainer = Protos
+
+    private var cliqueMemberships = Dictionary<GID, Set<Int>>()
 
     @Published
     private var listUpdates: ListViewModel? {
@@ -62,6 +66,27 @@ public class Store: NSObject {
                 history.remove(at: i)
             }
             history.insert(s, at: 0)
+
+    internal func initCliqueMemberships() {
+        for g in Protos.ingredients {
+            cliqueMemberships[g.id] = Set()
+        }
+        for (index, clique) in Protos.cliques.enumerated() {
+            for id in clique.ids {
+                cliqueMemberships[id]?.insert(index)
+            }
+        }
+    }
+
+    func getCliquesDescriptions(forIngredient gid: GID) -> [[String]] {
+        guard let indices = cliqueMemberships[gid] else {
+            return []
+        }
+        let cliques: [[Int64]] = indices.map { Protos.cliques[$0].ids }
+        return cliques.map { clique in
+            clique.map { id in
+                idToIng[id]!.titleNormalized
+            }.sorted()
         }
     }
     
@@ -76,6 +101,7 @@ public class Store: NSObject {
         self.searcher = searcher ?? db
         super.init()
         populateDB()
+        initCliqueMemberships()
         listUpdates = try loadViewModel(forListWithID: SQL.idOfInventoryList)
     }
 

@@ -25,4 +25,11 @@ class StoreTests: XCTestCase {
         }
         f()
     }
+
+    func testInitCliqueMemberships() throws {
+        let (store, close) = try! makeTempStore()
+        defer { close() }
+
+        store.initCliqueMemberships()
+    }
 }
