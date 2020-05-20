@@ -14,9 +14,6 @@ from . import ingredient_pb2
 
 from parsel import Selector, SelectorList
 
-THIS_DIR = Path(__file__).parent
-BOOK_PATH = THIS_DIR / "../book/OEBPS"
-
 
 class BookProcessor:
     def __init__(self):
@@ -25,8 +22,8 @@ class BookProcessor:
             spices.SpiceProcessor(),
         ]
 
-    def run(self, dest):
-        files = read_flavorbible_files(BOOK_PATH)
+    def run(self, book_path, json_out):
+        files = read_flavorbible_files(book_path)
         recipe_selectors = files_to_recipe_selectors(files)
         ingredients = sorted(map(Ingredient, recipe_selectors), key=lambda x: x.title)
         for gid, g in enumerate(ingredients):
@@ -51,7 +48,7 @@ class BookProcessor:
         wrapped = {"b64": encoded}
         stringd = json.dumps(wrapped)
 
-        with open(dest, "w") as f:
+        with open(json_out, "w") as f:
             f.write(stringd)
             print("\n")
             print("JSON size:", len(stringd) / 10 ** 6, "MB")
@@ -123,10 +120,11 @@ def assoc_htmlstr_to_assoc_text(html):
 
 
 if __name__ == "__main__":
+    book = sys.argv[-2]
     output = sys.argv[-1]
     if not output.endswith(".json"):
         print("output must end with suffix: json")
         sys.exit(1)
 
     p = BookProcessor()
-    p.run(output)
+    p.run(book, output)
