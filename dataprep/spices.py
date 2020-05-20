@@ -10,20 +10,16 @@ class SpiceProcessor:
         pass
 
     def enrich_proto(self, g, proto):
-        if g.title_norm in self.spices:
-            proto.is_spice = True
+        proto.is_spice = g.title_norm in self.spices
 
     @cached_property
     def spices(self):
-        ret = set()
+        spices = set()
         with open(SPICES_PATH, "r") as f:
             raw = json.load(f)
             for category in raw:
-                concatd = category["title"]
-                for item in concatd.split(" "):
-                    for x in concatd.split("-"):
-                        x = x.strip()
-                        x = x.lower()
-                        ret.add(x)
-        return ret
-
+                raw_titles = category["title"].split("-")
+                for raw in raw_titles:
+                    spice = raw.strip().lower()
+                    spices.add(spice)
+        return spices
