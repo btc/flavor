@@ -28,6 +28,7 @@ public class Store: NSObject {
     private let db: SQL
     
     private var idToIng = Dictionary<GID, Ingredient>()
+    private var titleNormToIng = Dictionary<String, Ingredient>()
     
     static public let protos: TransferContainer = Protos
 
@@ -81,6 +82,11 @@ public class Store: NSObject {
     }
 
     public func getCliquesDescriptions(forIngredients gids: GID...) -> [[String]] {
+        return getCliquesDescriptions(forIngredients: gids)
+    }
+
+    public func getCliquesDescriptions(forIngredients gids: [GID]) -> [[String]] {
+
         let memberships = gids.compactMap { cliqueMemberships[$0] }
         let union = memberships.reduce(into: Set<Int>()) { result, curr in
             result.formUnion(curr)
@@ -99,6 +105,7 @@ public class Store: NSObject {
     fileprivate func populateDB() {
         try! searcher.index(ingredients: Store.protos.ingredients)
         Store.protos.ingredients.forEach { p in idToIng[p.id] = p }
+        Store.protos.ingredients.forEach { p in titleNormToIng[p.titleNormalized] = p }
     }
     
     public init(db: URL? = nil, searcher: Indexer? = nil) throws {
@@ -113,6 +120,10 @@ public class Store: NSObject {
 
     public func close() {
         db.close()
+    }
+
+    public func findIngredient(withTitleNorm title: String) -> Ingredient? {
+        return titleNormToIng[title]
     }
 
     public func publisher(
