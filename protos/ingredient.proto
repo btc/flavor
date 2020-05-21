@@ -24,6 +24,7 @@ message Assoc {
         int64 id = 1;
         string text = 2;
     }
+    int32 level_of_emphasis = 3;
 }
 
 enum ListEntryState {

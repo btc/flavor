@@ -132,6 +132,8 @@ public struct Assoc {
     set {value = .text(newValue)}
   }
 
+  public var levelOfEmphasis: Int64 = 0
+
   public var unknownFields = SwiftProtobuf.UnknownStorage()
 
   public enum OneOf_Value: Equatable {
@@ -295,6 +297,7 @@ extension Assoc: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase
   public static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
     1: .same(proto: "id"),
     2: .same(proto: "text"),
+    3: .standard(proto: "level_of_emphasis"),
   ]
 
   public mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
@@ -310,6 +313,7 @@ extension Assoc: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase
         var v: String?
         try decoder.decodeSingularStringField(value: &v)
         if let v = v {self.value = .text(v)}
+      case 3: try decoder.decodeSingularInt64Field(value: &self.levelOfEmphasis)
       default: break
       }
     }
@@ -323,11 +327,15 @@ extension Assoc: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase
       try visitor.visitSingularStringField(value: v, fieldNumber: 2)
     case nil: break
     }
+    if self.levelOfEmphasis != 0 {
+      try visitor.visitSingularInt64Field(value: self.levelOfEmphasis, fieldNumber: 3)
+    }
     try unknownFields.traverse(visitor: &visitor)
   }
 
   public static func ==(lhs: Assoc, rhs: Assoc) -> Bool {
     if lhs.value != rhs.value {return false}
+    if lhs.levelOfEmphasis != rhs.levelOfEmphasis {return false}
     if lhs.unknownFields != rhs.unknownFields {return false}
     return true
   }
