@@ -15,7 +15,15 @@ message Ingredient {
     string title_original = 3;
     string title_normalized = 4;
     repeated int64 assocs_ids = 5;
+    repeated Assoc assocs = 9;
     string raw_html = 8;
+}
+
+message Assoc {
+    oneof value {
+        int64 id = 1;
+        string text = 2;
+    }
 }
 
 enum ListEntryState {

@@ -19,7 +19,7 @@ DESCRIPTOR = _descriptor.FileDescriptor(
   package='',
   syntax='proto3',
   serialized_options=None,
-  serialized_pb=b'\n\x10ingredient.proto\"O\n\x11TransferContainer\x12 \n\x0bingredients\x18\x01 \x03(\x0b\x32\x0b.Ingredient\x12\x18\n\x07\x63liques\x18\x02 \x03(\x0b\x32\x07.Clique\"\x15\n\x06\x43lique\x12\x0b\n\x03ids\x18\x01 \x03(\x03\"\x82\x01\n\nIngredient\x12\n\n\x02id\x18\x01 \x01(\x03\x12\x10\n\x08is_spice\x18\x02 \x01(\x08\x12\x16\n\x0etitle_original\x18\x03 \x01(\t\x12\x18\n\x10title_normalized\x18\x04 \x01(\t\x12\x12\n\nassocs_ids\x18\x05 \x03(\x03\x12\x10\n\x08raw_html\x18\x08 \x01(\t*1\n\x0eListEntryState\x12\r\n\tAVAILABLE\x10\x00\x12\x10\n\x0cOUT_OF_STOCK\x10\x01\x62\x06proto3'
+  serialized_pb=b'\n\x10ingredient.proto\"O\n\x11TransferContainer\x12 \n\x0bingredients\x18\x01 \x03(\x0b\x32\x0b.Ingredient\x12\x18\n\x07\x63liques\x18\x02 \x03(\x0b\x32\x07.Clique\"\x15\n\x06\x43lique\x12\x0b\n\x03ids\x18\x01 \x03(\x03\"\x9a\x01\n\nIngredient\x12\n\n\x02id\x18\x01 \x01(\x03\x12\x10\n\x08is_spice\x18\x02 \x01(\x08\x12\x16\n\x0etitle_original\x18\x03 \x01(\t\x12\x18\n\x10title_normalized\x18\x04 \x01(\t\x12\x12\n\nassocs_ids\x18\x05 \x03(\x03\x12\x16\n\x06\x61ssocs\x18\t \x03(\x0b\x32\x06.Assoc\x12\x10\n\x08raw_html\x18\x08 \x01(\t\".\n\x05\x41ssoc\x12\x0c\n\x02id\x18\x01 \x01(\x03H\x00\x12\x0e\n\x04text\x18\x02 \x01(\tH\x00\x42\x07\n\x05value*1\n\x0eListEntryState\x12\r\n\tAVAILABLE\x10\x00\x12\x10\n\x0cOUT_OF_STOCK\x10\x01\x62\x06proto3'
 )
 
 _LISTENTRYSTATE = _descriptor.EnumDescriptor(
@@ -39,8 +39,8 @@ _LISTENTRYSTATE = _descriptor.EnumDescriptor(
   ],
   containing_type=None,
   serialized_options=None,
-  serialized_start=257,
-  serialized_end=306,
+  serialized_start=329,
+  serialized_end=378,
 )
 _sym_db.RegisterEnumDescriptor(_LISTENTRYSTATE)
 
@@ -162,7 +162,14 @@ _INGREDIENT = _descriptor.Descriptor(
       is_extension=False, extension_scope=None,
       serialized_options=None, file=DESCRIPTOR),
     _descriptor.FieldDescriptor(
-      name='raw_html', full_name='Ingredient.raw_html', index=5,
+      name='assocs', full_name='Ingredient.assocs', index=5,
+      number=9, type=11, cpp_type=10, label=3,
+      has_default_value=False, default_value=[],
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR),
+    _descriptor.FieldDescriptor(
+      name='raw_html', full_name='Ingredient.raw_html', index=6,
       number=8, type=9, cpp_type=9, label=1,
       has_default_value=False, default_value=b"".decode('utf-8'),
       message_type=None, enum_type=None, containing_type=None,
@@ -181,14 +188,63 @@ _INGREDIENT = _descriptor.Descriptor(
   oneofs=[
   ],
   serialized_start=125,
-  serialized_end=255,
+  serialized_end=279,
+)
+
+
+_ASSOC = _descriptor.Descriptor(
+  name='Assoc',
+  full_name='Assoc',
+  filename=None,
+  file=DESCRIPTOR,
+  containing_type=None,
+  fields=[
+    _descriptor.FieldDescriptor(
+      name='id', full_name='Assoc.id', index=0,
+      number=1, type=3, cpp_type=2, label=1,
+      has_default_value=False, default_value=0,
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR),
+    _descriptor.FieldDescriptor(
+      name='text', full_name='Assoc.text', index=1,
+      number=2, type=9, cpp_type=9, label=1,
+      has_default_value=False, default_value=b"".decode('utf-8'),
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR),
+  ],
+  extensions=[
+  ],
+  nested_types=[],
+  enum_types=[
+  ],
+  serialized_options=None,
+  is_extendable=False,
+  syntax='proto3',
+  extension_ranges=[],
+  oneofs=[
+    _descriptor.OneofDescriptor(
+      name='value', full_name='Assoc.value',
+      index=0, containing_type=None, fields=[]),
+  ],
+  serialized_start=281,
+  serialized_end=327,
 )
 
 _TRANSFERCONTAINER.fields_by_name['ingredients'].message_type = _INGREDIENT
 _TRANSFERCONTAINER.fields_by_name['cliques'].message_type = _CLIQUE
+_INGREDIENT.fields_by_name['assocs'].message_type = _ASSOC
+_ASSOC.oneofs_by_name['value'].fields.append(
+  _ASSOC.fields_by_name['id'])
+_ASSOC.fields_by_name['id'].containing_oneof = _ASSOC.oneofs_by_name['value']
+_ASSOC.oneofs_by_name['value'].fields.append(
+  _ASSOC.fields_by_name['text'])
+_ASSOC.fields_by_name['text'].containing_oneof = _ASSOC.oneofs_by_name['value']
 DESCRIPTOR.message_types_by_name['TransferContainer'] = _TRANSFERCONTAINER
 DESCRIPTOR.message_types_by_name['Clique'] = _CLIQUE
 DESCRIPTOR.message_types_by_name['Ingredient'] = _INGREDIENT
+DESCRIPTOR.message_types_by_name['Assoc'] = _ASSOC
 DESCRIPTOR.enum_types_by_name['ListEntryState'] = _LISTENTRYSTATE
 _sym_db.RegisterFileDescriptor(DESCRIPTOR)
 
@@ -212,6 +268,13 @@ Ingredient = _reflection.GeneratedProtocolMessageType('Ingredient', (_message.Me
   # @@protoc_insertion_point(class_scope:Ingredient)
   })
 _sym_db.RegisterMessage(Ingredient)
+
+Assoc = _reflection.GeneratedProtocolMessageType('Assoc', (_message.Message,), {
+  'DESCRIPTOR' : _ASSOC,
+  '__module__' : 'ingredient_pb2'
+  # @@protoc_insertion_point(class_scope:Assoc)
+  })
+_sym_db.RegisterMessage(Assoc)
 
 
 # @@protoc_insertion_point(module_scope)
