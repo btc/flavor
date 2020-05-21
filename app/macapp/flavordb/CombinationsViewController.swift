@@ -10,6 +10,15 @@ import Cocoa
 import KitchenCommon
 import Combine
 
+// TODO add the ability to filter/restrict to only items in inventory,
+// both in autocomplete and in results/suggestions
+
+// TODO add ability to hide the token/query ingredients from results view, so
+// there is less visual noise
+
+// TODO double-click result row to add them all to query? but note that since they
+// are a max clique, they are unique and no further results can be added.
+
 class CombinationsViewController: NSViewController, NSTableViewDataSource, NSTableViewDelegate {
 
     let store: Store
@@ -42,28 +51,40 @@ class CombinationsViewController: NSViewController, NSTableViewDataSource, NSTab
 
     var descriptions: [String] = [] {
         didSet {
-            // TODO put selected item into the token field
-
             table.reloadData()
-            tokens.objectValue = [store.selected]
         }
     }
 
+    var publisher: PassthroughSubject<[Ingredient], Never>
     var sub: AnyCancellable?
+    var tokenSub: AnyCancellable?
 
     init(store: Store) {
         self.store = store
+        publisher = PassthroughSubject()
         super.init(nibName: nil, bundle: nil)
 
+        let txform: ([Ingredient]) -> [String] = { gs in
+            let ids = gs.map { $0.id }
+            let results = store.getCliquesDescriptions(forIngredients: ids)
+            return results.map { $0.joined(separator: " + ") }
+        }
 
         // TODO move to did appear etc so not computed when not visible
         sub = store.$selected
             .subscribe(on: DispatchQueue.global(qos: .background))
+            .compactMap { $0 } // drop nil ones
+            .map { [$0] } // put in list
+            .assign(to: \.objectValue, on: tokens)
+
+        tokenSub = tokens.publisher(for: \.objectValue, options: .new)
+            .compactMap { $0 as? [Any] }
+            .map { $0.compactMap { x in x as? Ingredient } } // filter out String elems
+            .merge(with: publisher)
+            .map(txform)
             .receive(on: RunLoop.main)
-            .compactMap { $0 }
-            .map { store.getCliquesDescriptions(forIngredients: $0.id) }
-            .map { descriptions in descriptions.map { $0.joined(separator: ", ") } }
             .assign(to: \.descriptions, on: self)
+
     }
 
     required init?(coder: NSCoder) {
@@ -82,6 +103,13 @@ class CombinationsViewController: NSViewController, NSTableViewDataSource, NSTab
         tokens.delegate = self
         view.addSubview(scroll)
         view.addSubview(tokens)
+    }
+
+    @objc func tokenChanged() {
+        guard let existing = tokens.objectValue as? [Ingredient] else {
+            fatalError("objectValue shouldn't contain anything but ingredients")
+        }
+        publisher.send(existing)
     }
 
     override func viewDidLayout() {
@@ -104,6 +132,14 @@ class CombinationsViewController: NSViewController, NSTableViewDataSource, NSTab
 }
 
 extension CombinationsViewController: NSTokenFieldDelegate, NSTokenFieldCellDelegate {
+    func tokenField(_ tokenField: NSTokenField, completionsForSubstring substring: String, indexOfToken tokenIndex: Int, indexOfSelectedItem selectedIndex: UnsafeMutablePointer<Int>?) -> [Any]? {
+        let results = store.search(substring).map { $0.titleNormalized }
+        if let first = results.first {
+            selectedIndex?.pointee = first.starts(with: substring) ? 0 : -1
+        }
+        return results
+    }
+
     func tokenField(_ tokenField: NSTokenField, displayStringForRepresentedObject representedObject: Any) -> String? {
         guard let g = representedObject as? Ingredient else {
             guard let s = representedObject as? String else { return nil }
@@ -112,4 +148,46 @@ extension CombinationsViewController: NSTokenFieldDelegate, NSTokenFieldCellDele
         }
         return g.titleNormalized
     }
+
+    func tokenField(_ tokenField: NSTokenField, representedObjectForEditing editingString: String) -> Any? {
+        if let found = store.findIngredient(withTitleNorm: editingString) {
+            return found
+        }
+        return nil
+    }
+
+    func tokenField(_ tokenField: NSTokenField, styleForRepresentedObject representedObject: Any) -> NSTokenField.TokenStyle {
+        return .default
+    }
+
+    func tokenField(_ tokenField: NSTokenField, shouldAdd tokens: [Any], at index: Int) -> [Any] {
+
+        guard tokens.count == 1 else {
+            // TODO remove fatalErrors in the app
+            fatalError("expected count of 1")
+        }
+
+        // item must be an ingredient
+        guard let g = tokens.first as? Ingredient else {
+            return []
+        }
+
+        guard let existing = tokenField.objectValue as? [Ingredient] else {
+            fatalError("objectValue shouldn't contain anything but ingredients")
+        }
+
+        for (i, other) in existing.enumerated() {
+            if g.id == other.id {
+                if i == index {
+                    continue
+                }
+                return []
+            }
+        }
+
+        tokenChanged()
+
+        return tokens
+    }
+
 }
