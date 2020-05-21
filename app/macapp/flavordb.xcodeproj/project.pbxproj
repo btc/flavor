@@ -75,7 +75,7 @@
 		6B458566246E70D40012D772 /* CombinationsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CombinationsViewController.swift; sourceTree = "<group>"; };
 		6B4DA2D52463D97C00645D82 /* RootViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootViewController.swift; sourceTree = "<group>"; };
 		6B4DA2D92463FC3A00645D82 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
-		6B6EDAC8246DD85200EC0892 /* stylesheet.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; name = stylesheet.css; path = ../../../dataprep/book/OEBPS/css/stylesheet.css; sourceTree = "<group>"; };
+		6B6EDAC8246DD85200EC0892 /* stylesheet.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; name = stylesheet.css; path = ../../../book/OEBPS/css/stylesheet.css; sourceTree = "<group>"; };
 		6B6EDAD5246E305A00EC0892 /* IngredientTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IngredientTableViewCell.swift; sourceTree = "<group>"; };
 		6B8632632461ABFC000566F9 /* flavordb.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = flavordb.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		6B8632662461ABFC000566F9 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
