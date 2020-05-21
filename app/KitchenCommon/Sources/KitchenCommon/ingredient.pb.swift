@@ -100,9 +100,54 @@ public struct Ingredient {
 
   public var assocsIds: [Int64] = []
 
+  public var assocs: [Assoc] = []
+
   public var rawHtml: String = String()
 
   public var unknownFields = SwiftProtobuf.UnknownStorage()
+
+  public init() {}
+}
+
+public struct Assoc {
+  // SwiftProtobuf.Message conformance is added in an extension below. See the
+  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
+  // methods supported on all messages.
+
+  public var value: Assoc.OneOf_Value? = nil
+
+  public var id: Int64 {
+    get {
+      if case .id(let v)? = value {return v}
+      return 0
+    }
+    set {value = .id(newValue)}
+  }
+
+  public var text: String {
+    get {
+      if case .text(let v)? = value {return v}
+      return String()
+    }
+    set {value = .text(newValue)}
+  }
+
+  public var unknownFields = SwiftProtobuf.UnknownStorage()
+
+  public enum OneOf_Value: Equatable {
+    case id(Int64)
+    case text(String)
+
+  #if !swift(>=4.1)
+    public static func ==(lhs: Assoc.OneOf_Value, rhs: Assoc.OneOf_Value) -> Bool {
+      switch (lhs, rhs) {
+      case (.id(let l), .id(let r)): return l == r
+      case (.text(let l), .text(let r)): return l == r
+      default: return false
+      }
+    }
+  #endif
+  }
 
   public init() {}
 }
@@ -188,6 +233,7 @@ extension Ingredient: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementatio
     3: .standard(proto: "title_original"),
     4: .standard(proto: "title_normalized"),
     5: .standard(proto: "assocs_ids"),
+    9: .same(proto: "assocs"),
     8: .standard(proto: "raw_html"),
   ]
 
@@ -200,6 +246,7 @@ extension Ingredient: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementatio
       case 4: try decoder.decodeSingularStringField(value: &self.titleNormalized)
       case 5: try decoder.decodeRepeatedInt64Field(value: &self.assocsIds)
       case 8: try decoder.decodeSingularStringField(value: &self.rawHtml)
+      case 9: try decoder.decodeRepeatedMessageField(value: &self.assocs)
       default: break
       }
     }
@@ -224,6 +271,9 @@ extension Ingredient: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementatio
     if !self.rawHtml.isEmpty {
       try visitor.visitSingularStringField(value: self.rawHtml, fieldNumber: 8)
     }
+    if !self.assocs.isEmpty {
+      try visitor.visitRepeatedMessageField(value: self.assocs, fieldNumber: 9)
+    }
     try unknownFields.traverse(visitor: &visitor)
   }
 
@@ -233,7 +283,51 @@ extension Ingredient: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementatio
     if lhs.titleOriginal != rhs.titleOriginal {return false}
     if lhs.titleNormalized != rhs.titleNormalized {return false}
     if lhs.assocsIds != rhs.assocsIds {return false}
+    if lhs.assocs != rhs.assocs {return false}
     if lhs.rawHtml != rhs.rawHtml {return false}
+    if lhs.unknownFields != rhs.unknownFields {return false}
+    return true
+  }
+}
+
+extension Assoc: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  public static let protoMessageName: String = "Assoc"
+  public static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
+    1: .same(proto: "id"),
+    2: .same(proto: "text"),
+  ]
+
+  public mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
+    while let fieldNumber = try decoder.nextFieldNumber() {
+      switch fieldNumber {
+      case 1:
+        if self.value != nil {try decoder.handleConflictingOneOf()}
+        var v: Int64?
+        try decoder.decodeSingularInt64Field(value: &v)
+        if let v = v {self.value = .id(v)}
+      case 2:
+        if self.value != nil {try decoder.handleConflictingOneOf()}
+        var v: String?
+        try decoder.decodeSingularStringField(value: &v)
+        if let v = v {self.value = .text(v)}
+      default: break
+      }
+    }
+  }
+
+  public func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
+    switch self.value {
+    case .id(let v)?:
+      try visitor.visitSingularInt64Field(value: v, fieldNumber: 1)
+    case .text(let v)?:
+      try visitor.visitSingularStringField(value: v, fieldNumber: 2)
+    case nil: break
+    }
+    try unknownFields.traverse(visitor: &visitor)
+  }
+
+  public static func ==(lhs: Assoc, rhs: Assoc) -> Bool {
+    if lhs.value != rhs.value {return false}
     if lhs.unknownFields != rhs.unknownFields {return false}
     return true
   }
