@@ -11,9 +11,11 @@
 				<key>com.apple.dt.XCTMetric_OSSignpost-ApplicationLaunchExtended.duration</key>
 				<dict>
 					<key>baselineAverage</key>
-					<real>2.0597</real>
+					<real>2.57</real>
 					<key>baselineIntegrationDisplayName</key>
 					<string>Local Baseline</string>
+					<key>maxPercentRelativeStandardDeviation</key>
+					<real>15</real>
 				</dict>
 			</dict>
 		</dict>
