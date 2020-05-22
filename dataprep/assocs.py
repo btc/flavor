@@ -12,14 +12,11 @@ from parsel import Selector
 class AssocProcessor:
     def __init__(self):
         self.search_index = search.SearchIndex()
-        self.title_norm_to_id = {}
-        pass
+
         self.G = nx.Graph()
 
-    def enrich_container(self, container: ingredient_pb2.TransferContainer):
-        for ids in self.cliques:
-            proto_clique = container.cliques.add()
-            proto_clique.ids.extend(ids)
+        self._title_norm_to_id = {}
+        self._id_to_title_norm = {}
 
     def run(self, gs: List[ingredient.Wrapper]):
 
@@ -27,16 +24,21 @@ class AssocProcessor:
 
         self.G.add_nodes_from([g.id for g in gs])
 
-        for g in gs:
-            self.title_norm_to_id[g.title_normalized] = g.id
+        self._setup_debug_data(gs)
+
         for g in gs:
             self.process_ingredient(g)
+
         for g in gs:
             u = g.id
             for v in g.proto.assocs_ids:
                 self.G.add_edge(u, v)
 
         self.cliques = list(nx.find_cliques(self.G))
+
+        for clique in self.cliques:
+            elems = sorted([self._id_to_title_norm[gid] for gid in clique])
+
         for g in gs:
             self.enrich_proto(g, g.proto)
 
@@ -48,12 +50,37 @@ class AssocProcessor:
 
         # try basic lookup
         txt = assoc_htmlstr_to_assoc_text(html)
-        if txt in self.title_norm_to_id:
-            gid = self.title_norm_to_id[txt]
+        if txt in self._title_norm_to_id:
+            gid = self._title_norm_to_id[txt]
             g.proto.assocs_ids.append(gid)
+
+    def enrich_container(self, container: ingredient_pb2.TransferContainer):
+        for ids in self.cliques:
+            proto_clique = container.cliques.add()
+            proto_clique.ids.extend(ids)
 
     def enrich_proto(self, g, proto: ingredient_pb2.Ingredient) -> None:
         proto.assocs_ids.extend([])  # TODO
+
+    def _setup_debug_data(self, gs):
+        for g in gs:
+            self._title_norm_to_id[g.title_normalized] = g.id
+            self._id_to_title_norm[g.id] = g.title_normalized
+
+    def _why_connected(self, a_id, b_id):
+        pass
+
+    def _debug_assoc_info(self, gs):
+        num_edges = sum(map(lambda g: len(g.assocs_ids), gs))
+        largest = max(self.cliques, key=lambda c: len(c))
+        print()
+        print("num_edges:", num_edges)
+        print()
+        print("largest clique:", self._ids_to_titles(largest))
+        print()
+
+    def _ids_to_titles(self, ids):
+        return sorted([(gid, self._id_to_title_norm[gid]) for gid in ids])
 
 
 def assoc_htmls(sel):
