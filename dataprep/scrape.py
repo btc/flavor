@@ -12,6 +12,7 @@ from . import assocs
 from . import spices
 from . import ingredient
 from . import ingredient_pb2
+from . import titles
 
 from parsel import Selector, SelectorList
 
@@ -19,6 +20,7 @@ from parsel import Selector, SelectorList
 class BookProcessor:
     def __init__(self):
         self.delegates = [
+            titles.TitleProcessor(),
             assocs.AssocProcessor(),
             spices.SpiceProcessor(),
         ]
