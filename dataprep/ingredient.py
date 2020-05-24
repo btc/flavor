@@ -27,6 +27,11 @@ class Wrapper:
     def __setattr__(self, attr, value):
         return setattr(self.proto, attr, value)
 
+    def headnotes(self):
+        return self.sel.xpath(
+            "div[@class='headnote' or @class='headnoteh']/p"
+        ).extract()
+
 
 def raw_html(sel):
     s = sel.extract()
