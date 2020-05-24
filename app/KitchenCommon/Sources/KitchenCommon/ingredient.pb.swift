@@ -104,6 +104,8 @@ public struct Ingredient {
 
   public var rawHtml: String = String()
 
+  public var spiceTimingString: String = String()
+
   public var unknownFields = SwiftProtobuf.UnknownStorage()
 
   public init() {}
@@ -132,7 +134,7 @@ public struct Assoc {
     set {value = .text(newValue)}
   }
 
-  public var levelOfEmphasis: Int64 = 0
+  public var levelOfEmphasis: Int32 = 0
 
   public var unknownFields = SwiftProtobuf.UnknownStorage()
 
@@ -237,6 +239,7 @@ extension Ingredient: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementatio
     5: .standard(proto: "assocs_ids"),
     9: .same(proto: "assocs"),
     8: .standard(proto: "raw_html"),
+    10: .standard(proto: "spice_timing_string"),
   ]
 
   public mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
@@ -249,6 +252,7 @@ extension Ingredient: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementatio
       case 5: try decoder.decodeRepeatedInt64Field(value: &self.assocsIds)
       case 8: try decoder.decodeSingularStringField(value: &self.rawHtml)
       case 9: try decoder.decodeRepeatedMessageField(value: &self.assocs)
+      case 10: try decoder.decodeSingularStringField(value: &self.spiceTimingString)
       default: break
       }
     }
@@ -276,6 +280,9 @@ extension Ingredient: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementatio
     if !self.assocs.isEmpty {
       try visitor.visitRepeatedMessageField(value: self.assocs, fieldNumber: 9)
     }
+    if !self.spiceTimingString.isEmpty {
+      try visitor.visitSingularStringField(value: self.spiceTimingString, fieldNumber: 10)
+    }
     try unknownFields.traverse(visitor: &visitor)
   }
 
@@ -287,6 +294,7 @@ extension Ingredient: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementatio
     if lhs.assocsIds != rhs.assocsIds {return false}
     if lhs.assocs != rhs.assocs {return false}
     if lhs.rawHtml != rhs.rawHtml {return false}
+    if lhs.spiceTimingString != rhs.spiceTimingString {return false}
     if lhs.unknownFields != rhs.unknownFields {return false}
     return true
   }
@@ -313,7 +321,7 @@ extension Assoc: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase
         var v: String?
         try decoder.decodeSingularStringField(value: &v)
         if let v = v {self.value = .text(v)}
-      case 3: try decoder.decodeSingularInt64Field(value: &self.levelOfEmphasis)
+      case 3: try decoder.decodeSingularInt32Field(value: &self.levelOfEmphasis)
       default: break
       }
     }
@@ -328,7 +336,7 @@ extension Assoc: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase
     case nil: break
     }
     if self.levelOfEmphasis != 0 {
-      try visitor.visitSingularInt64Field(value: self.levelOfEmphasis, fieldNumber: 3)
+      try visitor.visitSingularInt32Field(value: self.levelOfEmphasis, fieldNumber: 3)
     }
     try unknownFields.traverse(visitor: &visitor)
   }
