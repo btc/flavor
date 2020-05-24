@@ -2,8 +2,6 @@
 |:-:|
 | [Python Entrypoint][py] |
 | [Swift macOS Entrypoint][swift] |
-| [Carthage Setup][cart] |
-| ["Combine"][combine] |
 | :fallen_leaf: |
 
 ![alt text][motivation]
