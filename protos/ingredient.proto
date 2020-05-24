@@ -17,6 +17,7 @@ message Ingredient {
     repeated int64 assocs_ids = 5;
     repeated Assoc assocs = 9;
     string raw_html = 8;
+    string spice_timing_string = 10;
 }
 
 message Assoc {
