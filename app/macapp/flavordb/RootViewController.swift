@@ -68,8 +68,8 @@ class RootViewController: NSViewController {
 
         tabVC.addTabViewItem(NSTabViewItem(viewController: detailVC))
         tabVC.addTabViewItem(NSTabViewItem(viewController: combinationsVC))
-        tabVC.tabViewItem(for: detailVC)?.label = "🔦"
-        tabVC.tabViewItem(for: combinationsVC)?.label = "🔌"
+        tabVC.tabViewItem(for: detailVC)?.label = "View Ingredient Details"
+        tabVC.tabViewItem(for: combinationsVC)?.label = "Explore Flavor Cliques"
         tabVC.tabStyle = .segmentedControlOnTop
         addChild(tabVC)
         view.addSubview(tabVC.view)
