@@ -5,7 +5,7 @@
       location = "group:catalyst/catalyst.xcodeproj">
    </FileRef>
    <FileRef
-      location = "group:macapp/flavordb.xcodeproj">
+      location = "group:macapp/flavorDB.xcodeproj">
    </FileRef>
    <FileRef
       location = "group:KitchenCommon">

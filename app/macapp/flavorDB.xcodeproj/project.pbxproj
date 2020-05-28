@@ -77,7 +77,7 @@
 		6B4DA2D92463FC3A00645D82 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 		6B6EDAC8246DD85200EC0892 /* stylesheet.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; name = stylesheet.css; path = ../../../book/OEBPS/css/stylesheet.css; sourceTree = "<group>"; };
 		6B6EDAD5246E305A00EC0892 /* IngredientTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IngredientTableViewCell.swift; sourceTree = "<group>"; };
-		6B8632632461ABFC000566F9 /* flavordb.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = flavordb.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6B8632632461ABFC000566F9 /* flavorDB.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = flavorDB.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		6B8632662461ABFC000566F9 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		6B8632682461ABFC000566F9 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		6B86326A2461ABFD000566F9 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -178,7 +178,7 @@
 		6B8632642461ABFC000566F9 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				6B8632632461ABFC000566F9 /* flavordb.app */,
+				6B8632632461ABFC000566F9 /* flavorDB.app */,
 				6B8632782461ABFD000566F9 /* flavordbTests.xctest */,
 				6B8632832461ABFD000566F9 /* flavordbUITests.xctest */,
 			);
@@ -271,7 +271,7 @@
 				6BB16EF1246CDCE700108C32 /* KitchenCommon */,
 			);
 			productName = flavordb;
-			productReference = 6B8632632461ABFC000566F9 /* flavordb.app */;
+			productReference = 6B8632632461ABFC000566F9 /* flavorDB.app */;
 			productType = "com.apple.product-type.application";
 		};
 		6B8632772461ABFD000566F9 /* flavordbTests */ = {
@@ -335,7 +335,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 6B86325E2461ABFC000566F9 /* Build configuration list for PBXProject "flavordb" */;
+			buildConfigurationList = 6B86325E2461ABFC000566F9 /* Build configuration list for PBXProject "flavorDB" */;
 			compatibilityVersion = "Xcode 9.3";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -650,7 +650,7 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 10.15;
 				PRODUCT_BUNDLE_IDENTIFIER = spanda.flavordb;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_NAME = flavorDB;
 				SWIFT_VERSION = 5.0;
 			};
 			name = Debug;
@@ -679,7 +679,7 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 10.15;
 				PRODUCT_BUNDLE_IDENTIFIER = spanda.flavordb;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_NAME = flavorDB;
 				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
@@ -775,7 +775,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		6B86325E2461ABFC000566F9 /* Build configuration list for PBXProject "flavordb" */ = {
+		6B86325E2461ABFC000566F9 /* Build configuration list for PBXProject "flavorDB" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				6B86328A2461ABFD000566F9 /* Debug */,
