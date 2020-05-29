@@ -54,6 +54,7 @@ class AssocProcessor:
         if txt in self._title_norm_to_id:
             gid = self._title_norm_to_id[txt]
             g.proto.assocs_ids.append(gid)
+            self.debugger.link_assoc(gid, txt)
 
         self.debugger.accept_assoc(txt)
 
