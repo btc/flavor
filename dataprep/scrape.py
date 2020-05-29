@@ -8,6 +8,7 @@ import sys
 from itertools import chain, tee
 from functools import cached_property
 
+from . import debug
 from . import assocs
 from . import spices
 from . import ingredient
@@ -19,10 +20,13 @@ from parsel import Selector, SelectorList
 
 class BookProcessor:
     def __init__(self):
+        debugger = debug.Writer(Path(__file__).parent)
+        self.debugger = None
         self.delegates = [
             titles.TitleProcessor(),
-            assocs.AssocProcessor(),
+            assocs.AssocProcessor(debugger),
             spices.SpiceProcessor(),
+            debugger,
         ]
 
     def run(self, book_path, json_out):

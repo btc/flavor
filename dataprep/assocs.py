@@ -10,7 +10,8 @@ from parsel import Selector
 
 
 class AssocProcessor:
-    def __init__(self):
+    def __init__(self, debugger=None):
+        self.debugger = debugger
         self.search_index = search.SearchIndex()
 
         self.G = nx.Graph()
@@ -54,6 +55,8 @@ class AssocProcessor:
             gid = self._title_norm_to_id[txt]
             g.proto.assocs_ids.append(gid)
 
+        self.debugger.accept_assoc(txt)
+
     def enrich_container(self, container: ingredient_pb2.TransferContainer):
         for ids in self.cliques:
             proto_clique = container.cliques.add()
@@ -65,6 +68,7 @@ class AssocProcessor:
     def _setup_debug_data(self, gs):
         for g in gs:
             self._title_norm_to_id[g.title_normalized] = g.id
+            # TODO dont depend on title_normalized
             self._id_to_title_norm[g.id] = g.title_normalized
 
     def _why_connected(self, a_id, b_id):
