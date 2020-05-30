@@ -3,7 +3,6 @@ import re
 import networkx as nx
 
 from . import ingredient
-from . import search
 from . import ingredient_pb2
 
 from parsel import Selector
@@ -12,7 +11,6 @@ from parsel import Selector
 class AssocProcessor:
     def __init__(self, debugger=None):
         self.debugger = debugger
-        self.search_index = search.SearchIndex()
 
         self.G = nx.Graph()
 
@@ -20,8 +18,6 @@ class AssocProcessor:
         self._id_to_title_norm = {}
 
     def run(self, gs: List[ingredient.Wrapper]):
-
-        self.search_index.index(gs)
 
         self.G.add_nodes_from([g.id for g in gs])
 
