@@ -4,11 +4,12 @@ import networkx as nx
 
 from . import ingredient
 from . import ingredient_pb2
+from . import processor
 
 from parsel import Selector
 
 
-class AssocProcessor:
+class AssocProcessor(processor.Processor):
     def __init__(self, debugger=None):
         self.debugger = debugger
 
