@@ -108,6 +108,18 @@ python-versions = ">=2.6, !=3.0.*, !=3.1.*"
 version = "4.4.2"
 
 [[package]]
+category = "main"
+description = "Statistical profiler which outputs in format suitable for FlameGraph"
+name = "flamegraph"
+optional = false
+python-versions = "*"
+version = "0.1"
+
+[package.source]
+reference = "6b70f9068cb987a2b1942fbf048fc88a7a644c40"
+type = "git"
+url = "https://github.com/evanhempel/python-flamegraph.git"
+[[package]]
 category = "dev"
 description = "Lightweight in-process concurrent programming"
 name = "greenlet"
@@ -624,7 +636,7 @@ docs = ["sphinx", "jaraco.packaging (>=3.2)", "rst.linker (>=1.9)"]
 testing = ["jaraco.itertools", "func-timeout"]
 
 [metadata]
-content-hash = "233a157ce55849315fffde9f88126d6eb5acb09470d77e6105478f603f503b3b"
+content-hash = "208165b6cf5efd8b566f5c098bd32e349b764f2c93fc9b61f4f91cb145a7ad2c"
 python-versions = ">=3.7"
 
 [metadata.files]
@@ -710,6 +722,7 @@ decorator = [
     {file = "decorator-4.4.2-py2.py3-none-any.whl", hash = "sha256:41fa54c2a0cc4ba648be4fd43cff00aedf5b9465c9bf18d64325bc225f08f760"},
     {file = "decorator-4.4.2.tar.gz", hash = "sha256:e3a62f0520172440ca0dcc823749319382e377f37f140a0b99ef45fecb84bfe7"},
 ]
+flamegraph = []
 greenlet = [
     {file = "greenlet-0.4.15-cp27-cp27m-manylinux1_x86_64.whl", hash = "sha256:99a26afdb82ea83a265137a398f570402aa1f2b5dfb4ac3300c026931817b163"},
     {file = "greenlet-0.4.15-cp27-cp27m-win32.whl", hash = "sha256:beeabe25c3b704f7d56b573f7d2ff88fc99f0138e43480cecdfcaa3b87fe4f87"},

@@ -1,6 +1,7 @@
 book = ./book/OEBPS
 json = ./build/generated/ingredients.protodata.json
 sha_txt = ./codegen/output.shasum.txt
+flame = ./build/perf.svg
 
 compile_protos: install_py_deps
 	sh compile_protos.sh
@@ -29,3 +30,7 @@ install_py_deps:
 
 clean:
 	rm -rf build
+
+graph:
+	./vendor/FlameGraph/flamegraph.pl ./build/perf.log > $(flame)
+	open -a Safari $(flame)

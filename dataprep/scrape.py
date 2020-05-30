@@ -16,6 +16,7 @@ from . import ingredient_pb2
 from . import titles
 
 from parsel import Selector, SelectorList
+import flamegraph
 
 
 class BookProcessor:
@@ -86,7 +87,16 @@ def recipe_sel_to_assoc_htmlstrs(sel):
     return sel.css(".ingredient").extract()
 
 
+def profile():
+    f = Path("build") / "perf.log"
+    fd = f.open(mode="w")
+    interval = 0.001
+    flamegraph.start_profile_thread(fd=fd, interval=interval)
+
+
 if __name__ == "__main__":
+    profile()
+
     book = sys.argv[-2]
     output = sys.argv[-1]
     if not output.endswith(".json"):
