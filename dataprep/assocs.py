@@ -122,5 +122,7 @@ def assoc_htmlstr_to_assoc_text(html):
     for p in patterns_to_remove:
         html = html.replace(p, "")
     sel = Selector(html)
-    return sel.css(".ingredient *::text").get()
+    ret = sel.css(".ingredient *::text").get()
+    return ret.strip()
+
 

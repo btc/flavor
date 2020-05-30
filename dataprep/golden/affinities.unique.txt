@@ -1,8 +1,3 @@
- dulse + ginger + sesame oil
- freekeh + apples + breakfast cereal + cinnamon + raisins
- gyros, vegetarian, e.g., eggplant + pita bread + tzatziki sauce
- mozzarella cheese + black olives + tomatoes + zucchini
- za’atar + olive oil + pine nuts + yogurt
 (extra-)firm tofu + bell peppers + brochettes + mushrooms + onions
 (extra-)firm tofu + capers + lemon + watercress
 (extra-)firm tofu + hoisin sauce + sesame oil + sesame seeds + soy sauce
@@ -248,7 +243,7 @@ ZUCCHINI + GARLIC + LEMON
 ZUCCHINI + GARLIC + OLIVE OIL
 ZUCCHINI + LEMON
 [Asian Peanut] coconut milk + curry paste + ginger + peanut butter + soy sauce
-[Balsamic Vinaigrette] BALSAMIC VINEGAR + DIJON MUSTARD + 
+[Balsamic Vinaigrette] BALSAMIC VINEGAR + DIJON MUSTARD +
 [Cucumber Dill] cucumber + dill + lemon juice + onion + silken tofu
 [Greek] lemon juice + oregano + thyme + (red wine) vinegar + crumbled feta or extra-firm tofu
 [Italian] herbs (basil, oregano) + olive oil + vinegar
@@ -331,7 +326,7 @@ anise hyssop + beets + orange
 anise hyssop + berries + cantaloupe + Moscato d’Asti
 anise hyssop + blueberries + honey + lemon
 anise hyssop + fennel + orange
-apple cider vinegar + 
+apple cider vinegar +
 apple cider vinegar + chives + garlic + lemon juice + olive oil + parsley + tahini + tamari
 apple cider vinegar + maple syrup + mustard
 apple cider vinegar + onions + poppy seeds + tahini
@@ -1239,6 +1234,7 @@ dried plums + cinnamon + orange
 dukkah (Egyptian spice blend of almonds + coriander + cumin + salt + sesame seeds + sumac)
 dulse + basil + sun-dried tomatoes + walnuts
 dulse + dill + lemon zest + parsley
+dulse + ginger + sesame oil
 dulse + lemon + tahini
 dulse + lemon juice/zest + walnuts
 dulse + sea salt + sesame seeds
@@ -1416,6 +1412,7 @@ flageolet beans + green beans + onions + parsley + tomatoes
 flageolet beans + pistachios + wild rice
 flaxseed oil + apple cider vinegar + lemon juice
 flaxseed oil + herbs + red wine vinegar
+freekeh + apples + breakfast cereal + cinnamon + raisins
 freekeh + bread crumbs + eggs + meatballs + Parmesan cheese + parsley
 freekeh + cinnamon + coriander + cumin
 frisée + Gorgonzola cheese + walnuts
@@ -1552,6 +1549,7 @@ green tea soba noodles + cucumbers + peanut sauce + scallions
 green tomatoes + burrata cheese + mustard + olive oil
 greens + garlic + lime + peanuts + shallots
 guava + cream cheese + sugar + tamales
+gyros, vegetarian, e.g., eggplant + pita bread + tzatziki sauce
 hard-boiled eggs + asparagus + chives + Dijon mustard + lemon juice + olive oil
 hard-boiled eggs + celery + mayonnaise + mustard
 hard-boiled eggs + celery + yogurt
@@ -1882,7 +1880,7 @@ mint + Israeli couscous + lime
 mint + artichokes + chiles
 mint + balsamic vinegar + berries
 mint + balsamic vinegar + peaches + ricotta
-mint + barley + carrots + peas 
+mint + barley + carrots + peas
 mint + bell peppers + chiles + garlic + papaya + pineapple
 mint + cardamom + ginger + lemon
 mint + chiles + lemon + shallots + sugar
@@ -1920,6 +1918,7 @@ morel mushrooms + asparagus + chervil + fava beans
 morel mushrooms + bitter greens + garlic + pasta
 mozzarella cheese + basil + figs
 mozzarella cheese + bell peppers + portobello mushrooms
+mozzarella cheese + black olives + tomatoes + zucchini
 mozzarella cheese + capers + lemon
 mozzarella cheese + pesto + sundried tomatoes
 mung beans + bulgur + olive oil + onions
@@ -2568,7 +2567,7 @@ sesame seeds + avocado + greens + tomatoes
 sesame seeds + bananas + coconut
 sesame seeds + chili pepper flakes + hemp seeds + nori + poppy seeds
 sesame seeds + ginger + honey + lime
-sesame seeds + lemon + 
+sesame seeds + lemon +
 sesame seeds + nori + shiso
 sesame seeds + sumac + thyme
 shallots + chiles + ginger + lemongrass
@@ -2852,7 +2851,7 @@ tomatillos + jalapeños + lime + onions
 tomatoes + avocados + chiles + cilantro + garlic + scallions + vinegar
 tomatoes + balsamic vinegar + basil
 tomatoes + basil + Parmesan cheese
-tomatoes + basil + cashews + 
+tomatoes + basil + cashews +
 tomatoes + basil + olive oil
 tomatoes + bell peppers + cucumbers + olive oil + onions + vinegar
 tomatoes + chiles + cilantro + garlic + lime + onions
@@ -3087,6 +3086,7 @@ yuzu + chiles + salt
 yuzu + pomegranates + sorbet
 yuzu + sea vegetables + sesame seeds
 za’atar + feta cheese + olive oil + yogurt
+za’atar + olive oil + pine nuts + yogurt
 za’atar + olive oil + pistachios + quinoa
 zucchini + arugula + lemon + olive oil + Parmesan cheese
 zucchini + balsamic vinegar + eggplant + tomatoes
