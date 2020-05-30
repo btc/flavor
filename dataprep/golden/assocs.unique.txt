@@ -1,133 +1,4 @@
- 
- *
- Asian cuisines
- Brussels sprouts
- Japanese cuisine
- Mediterranean cuisines
- agave nectar
- allspice
- almonds
- almonds and almond milk
- apples and 
- apples, apple cider, and apple juice
- apples, baked
- apricots, e.g., dried
- artichokes
- arugula
- avocado
- bananas
- barley
- beans, adzuki
- beans, e.g., fava
- bell peppers, e.g., red
- blueberries
- bread, e.g., rye
- broccoli
- butter
- buttermilk
- cabbage
- carrots
- cauliflower
- celery root
- cheesecake
- chia seeds
- chickpeas
- chicory
- chili paste
- chives
- chocolate
- cilantro
- cinnamon
- cocoa
- coconut and coconut milk
- coriander
- couscous
- cream
- croquettes
- croutons, e.g., pumpernickel, rye
- crudités
- crème fraîche
- cumin
- dates
- dips
- eggplant
- endive
- figs
- fruit, other dried, e.g., apricots
- ghee
- ginger
- grains
- granita
- grapes
- gratins
- greens, salad, esp. Asian, e.g., baby bok choy, mizuna, tatsoi
- halvah
- ice cream
- juices
- jícama (peak: winter/spring)
- kelp
- lemongrass
- lentils
- lime, e.g., juice, zest
- liqueurs, orange, e.g., Cointreau, Grand Marnier
- macadamia nuts
- macrobiotic cuisine
- mango
- mangoes
- maple syrup
- marinades
- mashed cauliflower, à la mashed potatoes
- nectarines
- noodles, e.g., Asian, with sesame sauce and vegetables
- oil, olive
- olives, e.g., black
- onions, e.g., red, sweet
- orange, e.g., juice, zest
- oranges, e.g., juice, zest
- parsley
- pasta
- pears
- pepper, black
- pickles
- pizzas
- porridges
- potatoes
- potatoes, e.g., baked, fried
- purees
- pâtés, e.g., walnut-mushroom
- raisins
- ramps
- rice, e.g., brown
- rum
- saffron
- salad dressings
- salads
- salads, e.g., fruit, green
- sauces
- sea vegetables, e.g., arame, wakame
- seitan
- sesame, e.g., seeds
- sesame, e.g., seeds, oil
- shallots
- slaws
- snap peas
- soups, e.g., squash
- sour cream
- spreads
- squash, winter, e.g., acorn
- star fruit
- stews
- stocks
- sugar snap peas
- sugar, e.g., brown
- tamales
- tempeh
- tofu
- turnips
- walnuts
- “Texas caviar”
- “carpaccio”
- “mashed potatoes”
+
 (Central and Northern) European cuisines
 (Central and Northern) Italian cuisine
 (Central) European cuisines
@@ -139,12 +10,12 @@
 (NORTHERN) ITALIAN CUISINE
 (Native and North) American cuisines
 (Native) American cuisine
-(North and 
+(North and
 (North) African cuisine
 (North) African cuisines
 (North) American cuisine
 (North) American cuisines
-(Northern) 
+(Northern)
 (Northern) African cuisine
 (Northern) European cuisines
 (Northern) French cuisine
@@ -318,7 +189,7 @@ CUMIN
 CURRIES
 CURRIES, THAI
 CURRIES, curry leaves, curry powder, and curry spices
-CURRIES, e.g., 
+CURRIES, e.g.,
 CURRIES, e.g., Indian
 CURRIES, esp. Thai
 CURRY LEAVES, PASTE,
@@ -369,7 +240,7 @@ ETHIOPIAN CUISINE
 East Indian cuisine
 Eastern European cuisine
 Eastern European cuisines
-Eastern European cuisines, e.g., 
+Eastern European cuisines, e.g.,
 Egyptian cuisine
 English cuisine
 Ethiopean cuisine
@@ -854,13 +725,13 @@ Worcestershire sauce, vegetarian
 YOGURT
 ZUCCHINI
 ZUCCHINI and ZUCCHINI BLOSSOMS
-[Asian Sesame] 
-[Citrus Vinaigrette] 
-[Eastern] 
-[Greek] 
-[Lemon Tahini] 
+[Asian Sesame]
+[Citrus Vinaigrette]
+[Eastern]
+[Greek]
+[Lemon Tahini]
 [“Caesar”]
-[“Green Goddess”] 
+[“Green Goddess”]
 achiote
 achiote seeds
 adobo
@@ -892,11 +763,12 @@ anise and anise hyssop
 anise hyssop
 anise seeds
 apple
-apple butter and 
+apple butter and
 apple juice
 apple juice and applesauce
 apples
 apples (e.g., with cheese or nut butter) and applesauce
+apples and
 apples and apple butter
 apples and apple cider
 apples and apple cider/juice
@@ -904,6 +776,7 @@ apples and apple juice
 apples and applesauce
 apples, apple cider, and apple juice
 apples, apple cider, or apple juice
+apples, baked
 apples, e.g., apple juice, applesauce
 apples, e.g., baked
 apples, e.g., cider, fruit, juice
@@ -1017,7 +890,7 @@ barley, e.g., pearl
 barley, pearl
 basil
 basil (peak: September)
-basil and 
+basil and
 basil and Thai basil
 basil, Thai
 basil, e.g., Thai
@@ -1062,7 +935,7 @@ beans, e.g., cannellini, fava bell peppers, e.g., green
 beans, e.g., cannellini, green
 beans, e.g., cannellini, green, white
 beans, e.g., cannellini, white
-beans, e.g., cranberry, fava, 
+beans, e.g., cranberry, fava,
 beans, e.g., dried
 beans, e.g., dried, green
 beans, e.g., dried, pinto, white
@@ -1455,7 +1328,7 @@ cheese, e.g., Roquefort
 cheese, e.g., Swiss
 cheese, e.g., blue
 cheese, e.g., blue, Fontina
-cheese, e.g., blue, cheddar, Gorgonzola, Gouda, 
+cheese, e.g., blue, cheddar, Gorgonzola, Gouda,
 cheese, e.g., blue, cottage
 cheese, e.g., blue, cottage, Monterey Jack
 cheese, e.g., blue, feta, goat
@@ -1562,7 +1435,7 @@ chilaquiles
 chile pepper flakes
 chiles
 chiles (esp. Thai)
-chiles and 
+chiles and
 chiles and chili pepper flakes
 chiles and chili pepper paste (e.g., Thai)
 chiles and chili powder
@@ -1631,7 +1504,7 @@ chili paste and chili sauce
 chili paste, esp. Thai
 chili pepper flakes
 chili pepper flakes and chili powder
-chili pepper flakes, 
+chili pepper flakes,
 chili pepper flakes, chili paste, and chili sauce
 chili pepper flakes, chili powder, and chili sauce
 chili pepper paste
@@ -1720,7 +1593,7 @@ cocktails, e.g., vodka-based
 cocoa
 coconut
 coconut (peak: October–November)
-coconut and 
+coconut and
 coconut and COCONUT MILK
 coconut and coconut cream
 coconut and coconut milk
@@ -1792,7 +1665,7 @@ cranberries and cranberry juice
 cranberries, dried
 cranberries, e.g., dried
 cream
-cream and 
+cream and
 cream and crème fraîche
 cream and ice cream
 cream and milk
@@ -1819,6 +1692,7 @@ croquettes
 crosnes
 crostini
 croutons
+croutons, e.g., pumpernickel, rye
 croutons, e.g., whole grain
 croutons, e.g., whole-grain
 croutons, whole grain
@@ -1867,7 +1741,7 @@ curry leaves, curry powder, curry spices, and curries
 curry paste and curry spices
 curry paste, powder, and spices, and curries, e.g., Thai
 curry powder
-curry powder and 
+curry powder and
 curry powder and CURRIES
 curry powder and curries
 curry powder and curries (e.g., Indian)
@@ -2132,11 +2006,12 @@ fruit, fresh
 fruit, fresh,
 fruit, fresh, e.g., apples, bananas, blueberries, strawberries
 fruit, fresh, e.g., berries, pineapple
+fruit, other dried, e.g., apricots
 fruit, other dried, e.g., figs
 fruit, other tropical
 fruit, tree, e.g., apples, pears
 fruit, tropical
-fruit, tropical, e.g., papaya, 
+fruit, tropical, e.g., papaya,
 fruit, tropical, e.g., pineapple
 fruits
 fruits, dried
@@ -2322,6 +2197,7 @@ greens, other, e.g., chard or kale
 greens, other, e.g., dandelion, milder (e.g., spinach)
 greens, salad
 greens, salad, e.g., mesclun
+greens, salad, esp. Asian, e.g., baby bok choy, mizuna, tatsoi
 greens, salad, esp. lighter
 greens, stewed
 greens, winter,
@@ -2428,6 +2304,7 @@ juices, e.g., tomato, vegetable
 juices, fruit
 juniper berries
 jícama
+jícama (peak: winter/spring)
 kale
 kale (peak: November–January)
 kale, e.g., Tuscan
@@ -2559,6 +2436,7 @@ liqueurs, e.g., brandy (e.g., plum)
 liqueurs, e.g., brandy, cognac, Irish whiskey
 liqueurs, e.g., nut
 liqueurs, fruit (e.g., orange)
+liqueurs, orange, e.g., Cointreau, Grand Marnier
 liquid smoke
 lo mein
 loaves
@@ -2600,6 +2478,7 @@ marshmallows
 masa
 masa harina, i.e., ground corn dough
 mascarpone
+mashed cauliflower, à la mashed potatoes
 mashed potatoes
 mashed potatoes with skins
 mayonnaise
@@ -2788,6 +2667,7 @@ noodles, e.g., Asian
 noodles, e.g., Asian, rice
 noodles, e.g., Asian, soba
 noodles, e.g., Asian, stir-fried
+noodles, e.g., Asian, with sesame sauce and vegetables
 noodles, e.g., chilled, somen
 noodles, e.g., egg
 noodles, e.g., rice
@@ -2963,6 +2843,7 @@ onions, e.g., green, white
 onions, e.g., green, yellow
 onions, e.g., pearl
 onions, e.g., red
+onions, e.g., red, sweet
 onions, e.g., spring
 onions, e.g., sweet
 onions, e.g., white
@@ -3100,7 +2981,7 @@ peanuts, esp. in Asian dishes
 peanuts, peanut butter, and peanut sauce
 pears
 pears (peak: December)
-pears and 
+pears and
 pears and Asian pears
 pears, Bartlett (peak: August)
 pears, e.g., Asian
@@ -3233,6 +3114,7 @@ potato cakes / potato pancakes
 potatoes
 potatoes, e.g. baked
 potatoes, e.g., baked
+potatoes, e.g., baked, fried
 potatoes, e.g., baked, mashed
 potatoes, e.g., boiled
 potatoes, e.g., fingerling
@@ -3278,6 +3160,7 @@ purslane
 pâtés
 pâtés, e.g., chestnut-lentil
 pâtés, e.g., mushroom, vegetable
+pâtés, e.g., walnut-mushroom
 pâtés, e.g., “fish”
 pâtés, mushroom
 pâtés, vegetarian, e.g., lentil, nut
@@ -3329,7 +3212,6 @@ rice cakes
 rice paper wrappers
 rice puddings
 rice syrup
-rice syrup 
 rice,
 rice, basmati,
 rice, brown
@@ -3604,6 +3486,7 @@ scrambles, tofu
 sea beans
 sea vegetables
 sea vegetables, e.g., arame, hiziki, wakame
+sea vegetables, e.g., arame, wakame
 sea vegetables, e.g., dried, kombu
 sea vegetables, e.g., dulse
 sea vegetables, e.g., dulse, wakame
@@ -3660,6 +3543,7 @@ sesame, e.g., paste, seeds
 sesame, e.g., paste, seeds, sauce
 sesame, e.g., sauce, seeds
 sesame, e.g., seeds
+sesame, e.g., seeds, oil
 shallots
 shallots (peak: summer/autumn)
 shepherd’s pie
@@ -3887,7 +3771,7 @@ steamed dishes
 stevia
 stews
 stews (served very hot)
-stews, aka 
+stews, aka
 stews, e.g., Asian
 stews, e.g., Indian
 stews, e.g., Moroccan
@@ -4425,6 +4309,7 @@ zucchini, stuffed
 “PESTOS”
 “POLENTAS”
 “RISOTTOS”
+“Texas caviar”
 “bacon,” i.e., made from smoked portobello mushrooms
 “bacon,” tempeh
 “bacon”
