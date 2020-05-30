@@ -17,5 +17,10 @@ def title_norm(title):
     m = re.match("([^\(]+) \(", title)
     if m is not None:
         title = m.group(1)
+
+    m = re.match("(.+)—IN GENERAL", title)
+    if m is not None:
+        title = m.group(1)
+
     title = title.lower()
     return title

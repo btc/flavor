@@ -2083,6 +2083,7 @@ bean pastes, fermented
 bean sprouts
 
 beans
+	BEANS—IN GENERAL (or MIXED)
 
 beans,
 
@@ -2247,7 +2248,6 @@ beans, white
 beans, white, e.g., cannellini
 
 beans—in general
-	BEANS—IN GENERAL (or MIXED)
 
 bee pollen
 
@@ -2273,6 +2273,7 @@ bell pepper
 bell pepper, red
 
 bell peppers
+	BELL PEPPERS—IN GENERAL, or MIXED
 
 bell peppers, e.g., green
 
@@ -2327,6 +2328,7 @@ berbere
 berbere, the Ethiopian spice blend
 
 berries
+	BERRIES—IN GENERAL, or MIXED BERRIES (see also SPECIFIC BERRIES, e.g., BLACKBERRIES, BLUEBERRIES, RASPBERRIES, STRAWBERRIES)
 
 berries (peak: spring/summer)
 
@@ -3190,6 +3192,7 @@ chilaquiles
 chile pepper flakes
 
 chiles
+	CHILES—IN GENERAL, or MIXED
 
 chiles (esp. Thai)
 
@@ -3453,6 +3456,7 @@ cinnamon
 	CINNAMON
 
 citrus
+	CITRUS—IN GENERAL (see GRAPEFRUIT, LEMON, LIME, ORANGE, and TANGERINE)
 
 citrus and citrus zest
 
@@ -4464,6 +4468,7 @@ ghee (clarified butter)
 gin
 
 ginger
+	GINGER—IN GENERAL
 
 ginger ale
 
@@ -4644,6 +4649,7 @@ gravies, mushroom
 green papaya
 
 greens
+	GREENS—IN GENERAL OR MIXED (see also ARUGULA; BOK CHOY; CABBAGE; CHARD, SWISS; GREENS, BEET; GREENS, BITTER; GREENS, COLLARD; GREENS, DANDELION; GREENS, SALAD; GREENS, TURNIP; KALE; LETTUCE; and SPINACH)
 
 greens, Asian
 
@@ -4768,6 +4774,7 @@ greens, other, e.g., chard or kale
 greens, other, e.g., dandelion, milder (e.g., spinach)
 
 greens, salad
+	GREENS, SALAD—IN GENERAL AND MIXED (e.g., MESCLUN) (see also ARUGULA, ENDIVE, ESCAROLE, FRISÉE, LETTUCE, MÂCHE, MIZUNA, RADICCHIO, SALAD DRESSINGS, SPINACH, WATERCRESS, etc.)
 
 greens, salad, e.g., mesclun
 
@@ -4882,6 +4889,7 @@ hominy
 	HOMINY
 
 honey
+	HONEY—IN GENERAL
 
 honey, e.g., chestnut
 
@@ -5154,6 +5162,7 @@ lemons, preserved
 lemony herbs, e.g., balm, thyme, verbena
 
 lentils
+	LENTILS—IN GENERAL (see also specific LENTILS)
 
 lentils (peak: autumn/winter)
 
@@ -5214,6 +5223,7 @@ lettuce, e.g., romaine
 lettuce, mild, e.g., Bibb, butter, romaine
 
 lettuces
+	LETTUCES—IN GENERAL OR MIXED (see also specific LETTUCES, e.g., LETTUCE, BUTTER; LETTUCE, ROMAINE)
 
 lettuces, butter
 
@@ -5382,6 +5392,7 @@ mayonnaise, e.g., vegan
 mayonnaises
 
 melon
+	MELON—IN GENERAL, or MIXED (see also MELON, CANTALOUPE; MELON, HONEYDEW; WATERMELON; etc.)
 
 melon, bitter
 	MELON, BITTER
@@ -5484,6 +5495,7 @@ mirin
 mirin, i.e., rice wine
 
 miso
+	MISO—IN GENERAL (or MIXED MISOS), ORGANIC
 
 miso, dark
 	MISO, DARK
@@ -5566,6 +5578,7 @@ mulberry
 mung beans
 
 mushrooms
+	MUSHROOMS—IN GENERAL
 
 mushrooms,
 
@@ -5671,6 +5684,7 @@ mushrooms, shiitake
 mushrooms, stuffed
 
 mushrooms, wild
+	MUSHROOMS, WILD—IN GENERAL, or MIXED (see also CHANTERELLE, HEN OF THE WOODS, MOREL, PORCINI, etc.)
 
 mustard
 
@@ -5894,6 +5908,7 @@ oats or oatmeal
 oats, oat bran, oatmeal
 
 oil
+	OIL—IN GENERAL
 
 oil,
 
@@ -6059,6 +6074,7 @@ olive oil
 olive paste
 
 olives
+	OLIVES—IN GENERAL, or MIXED
 
 olives and olive paste
 
@@ -6096,6 +6112,7 @@ onion rings
 onion, e.g., powder
 
 onions
+	ONIONS—IN GENERAL, or MIXED
 
 onions (peak: August)
 
@@ -6413,6 +6430,7 @@ peanuts, esp. in Asian dishes
 peanuts, peanut butter, and peanut sauce
 
 pears
+	PEARS—IN GENERAL
 
 pears (peak: December)
 
@@ -6606,6 +6624,7 @@ pizzas
 pizzas, e.g., whole-grain, with tomato sauce and vegetables (and optional cheese)
 
 plantains
+	PLANTAINS—IN GENERAL, or MIXED
 
 plantains, e.g., green
 
@@ -6690,6 +6709,7 @@ posole
 potato cakes / potato pancakes
 
 potatoes
+	POTATOES—IN GENERAL, WITH SKIN
 
 potatoes, e.g. baked
 
@@ -6823,6 +6843,7 @@ radicchio
 radish sprouts
 
 radishes
+	RADISHES—IN GENERAL (see also DAIKON)
 
 radishes, e.g., black
 
@@ -6877,6 +6898,7 @@ rhubarb
 	RHUBARB
 
 rice
+	RICE—IN GENERAL
 
 rice and beans
 
@@ -6905,6 +6927,7 @@ rice,
 rice, basmati,
 
 rice, brown
+	RICE, BROWN—IN GENERAL
 
 rice, brown, e.g., with cinnamon
 
@@ -7542,6 +7565,7 @@ sesame oil
 sesame paste
 
 sesame seeds
+	SESAME SEEDS—IN GENERAL (aka GOMA)
 
 sesame seeds, black
 
@@ -7896,6 +7920,7 @@ spring rolls
 spring rolls, e.g., Vietnamese
 
 sprouts
+	SPROUTS—IN GENERAL, or MIXED
 
 sprouts, bean
 
@@ -8013,6 +8038,7 @@ squash, summer and winter,
 squash, summer, e.g., zucchini
 
 squash, winter
+	SQUASH, WINTER—IN GENERAL, OR MIXED SQUASHES (see also PUMPKIN; SQUASH, ACORN; SQUASH, BUTTERCUP; SQUASH, BUTTERNUT; SQUASH, DELICATA; SQUASH, HUBBARD; SQUASH, KABOCHA)
 
 squash, winter (esp. amber or dark)
 
@@ -8417,6 +8443,7 @@ todok (peak: autumn/winter)
 toffee
 
 tofu
+	TOFU—IN GENERAL
 
 tofu and tofu paste
 
@@ -8743,6 +8770,7 @@ vinaigrette, e.g., shallot
 vinaigrettes
 
 vinegar
+	VINEGAR—IN GENERAL (see also specific vinegars)
 
 vinegar,
 
@@ -8901,6 +8929,7 @@ vinegar, white wine
 	VINEGAR, WHITE WINE
 
 vinegar, wine
+	VINEGAR, WINE—IN GENERAL
 
 vinegars
 
