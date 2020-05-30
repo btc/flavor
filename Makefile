@@ -28,6 +28,9 @@ build/generated:
 install_py_deps:
 	poetry install
 
+export_macos:
+	cd app && xcodebuild -scheme flavordb archive
+
 clean:
 	rm -rf build
 
