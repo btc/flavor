@@ -136,6 +136,7 @@ class RegexAbstract(object):
 
 
 patterns_to_remove: List[str] = ["<em>", "</em>", "<strong>", "</strong>"]
+chars_to_strip: str = " *"
 
 
 def assoc_htmlstr_to_assoc_text(html):
@@ -143,7 +144,7 @@ def assoc_htmlstr_to_assoc_text(html):
         html = html.replace(p, "")
     sel = Selector(html)
     ret = sel.css(".ingredient *::text").get()
-    return ret.strip()
+    return ret.strip(chars_to_strip)
 
 
 def is_affinity(s):

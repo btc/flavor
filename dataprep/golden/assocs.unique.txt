@@ -22,61 +22,6 @@
 (Southern) Chinese cuisine
 (West) African cuisine
 (West) African cuisines
-*APPLES AND APPLE JUICE
-*APPLES and APPLE JUICE
-*APPLES, apple cider, apple juice
-*BASIL
-*BEANS, DRIED, e.g., cannellini, white (esp. winter savory)
-*CHEESE, e.g., Asiago, feta, goat, Gruyère, MOZZARELLA, PARMESAN, RICOTTA, ricotta salata, sheep’s milk, Swiss
-*CHILES, e.g., dried, fresh; and chili powder
-*CHILES, e.g., jalapeño, serrano; chili pepper flakes and chili powder
-*CHOCOLATE, WHITE
-*CINNAMON
-*COCONUT MILK
-*COFFEE and ESPRESSO
-*CREAM and crème fraîche
-*CUCUMBERS
-*CURRY LEAF and CURRY POWDER
-*DILL
-*GARLIC
-*GINGER
-*GUACAMOLE
-*HUMMUS
-*KIRSCH
-*LEMON, e.g., juice, zest
-*LIME, e.g., juice
-*MARINADES
-*MEXICAN CUISINE
-*MINT, esp. spearmint
-*MUSHROOMS, e.g., button, chanterelle, cremini, porcini, portabello, shiitake, wild
-*MUSHROOMS, esp. cremini, porcini, portobello, shiitake, trumpet, wild
-*NUTMEG
-*NUTS, e.g., ALMONDS, HAZELNUTS, peanuts, pecans, pistachios, WALNUTS, and NUT BUTTERS
-*OATMEAL
-*ORANGE, e.g., juice, zest
-*OREGANO
-*PEARS
-*PESTOS
-*PIZZA
-*QUINCE PASTE
-*RHUBARB
-*RICE
-*RICE, e.g., brown
-*RISOTTOS
-*SALADS, e.g., beet, carrot, green
-*SAUCES, e.g., fruit, sweet-and-sour
-*SAVORY
-*SOY SAUCE
-*STRAWBERRIES
-*STUFFED GRAPE LEAVES, aka dolmades or dolmas (this region’s answer to sushi!)
-*THAI CUISINE
-*TOMATOES
-*TOMATOES and TOMATO SAUCE
-*TOMATOES, TOMATO PASTE, and TOMATO SAUCE
-*TOMATOES, green and sundried
-*TOMATOES, tomato paste, and tomato sauce
-*VINEGAR, e.g., BALSAMIC, champagne, cider, fruit, raspberry, RED WINE, rice, sherry, tarragon, white balsamic, white wine
-*YOGURT
 ACORN SQUASH, STUFFED
 AFRICAN CUISINE
 ALLSPICE
@@ -85,6 +30,7 @@ ALMONDS and almond-flavored cookies or cream
 AMERICAN CUISINE
 ANGELICA
 APPLES
+APPLES AND APPLE JUICE
 APPLES and APPLE JUICE
 APPLES and apple juice
 APPLES, APPLE JUICE, and APPLE CIDER
@@ -157,6 +103,7 @@ BASIL, esp. Thai
 BAY LEAF
 BEANS (one of the “three sisters”)
 BEANS, BLACK
+BEANS, DRIED, e.g., cannellini, white (esp. winter savory)
 BEANS, FRESH, e.g., fava, green, lima (esp. summer savory)
 BEANS, dried, e.g., black, white
 BEANS, e.g., Anasazi, black, cannellini, kidney, lima, pinto, white
@@ -273,6 +220,7 @@ CHEESE, e.g., Asiago, blue, cheddar, Fontina, goat, Gouda, Gruyère, Jack, manch
 CHEESE, e.g., Asiago, blue, cheddar, fontina, goat, GORGONZOLA, Gruyère, Monterey Jack, mozzarella, PARMESAN, pecorino, ricotta, smoked, Taleggio
 CHEESE, e.g., Asiago, blue, feta, Fontina, goat, Gruyère, kasseri
 CHEESE, e.g., Asiago, cheddar, feta, goat, Gruyère, Monterey Jack, mozzarella, PARMESAN, pecorino, provolone, ricotta, ricotta salata, Swiss
+CHEESE, e.g., Asiago, feta, goat, Gruyère, MOZZARELLA, PARMESAN, RICOTTA, ricotta salata, sheep’s milk, Swiss
 CHEESE, e.g., BLUE (e.g., Cabrales, Gorgonzola, Roquefort, Stilton), Brie, cream, feta, goat, Gruyère, halloumi, Parmesan, pecorino, ricotta
 CHEESE, e.g., BLUE, Brie, cheddar, cream, goat, Gorgonzola, Gouda, Gruyère, Parmesan, Stilton, Swiss
 CHEESE, e.g., BLUE, Camembert, cheddar, cream, feta, GOAT, Gorgonzola, Monterey Jack, manchego, Parmesan, pecorino, ricotta, Roquefort, sheep’s milk, Stilton
@@ -363,12 +311,14 @@ CHILES, e.g., chipotle, green, jalapeño, poblano
 CHILES, e.g., chipotle, jalapeño, poblano, serrano; chili pepper flakes, and chili powder
 CHILES, e.g., chipotle, jalapeño, serrano; and chili powder
 CHILES, e.g., dried red, fresh green, jalapeño; chili pepper sauce and chili powder
+CHILES, e.g., dried, fresh; and chili powder
 CHILES, e.g., dried, jalapeño
 CHILES, e.g., green, habanero, jalapeño, red, serrano, Thai
 CHILES, e.g., green, jalapeño
 CHILES, e.g., green, jalapeño, red, serrano; chili pepper flakes, chili pepper sauce, and chili powder
 CHILES, e.g., green, red; and chili pepper flakes
 CHILES, e.g., green, red; chili pepper flakes, chili pepper sauce, and chili powder
+CHILES, e.g., jalapeño, serrano; chili pepper flakes and chili powder
 CHILES, e.g., jalapeño; chili pepper flakes and chili pepper sauce
 CHILES, e.g., serrano
 CHILES, e.g., serrano, THAI
@@ -382,6 +332,7 @@ CHOCOLATE (esp. dark) and cocoa
 CHOCOLATE / COCOA /
 CHOCOLATE and COCOA
 CHOCOLATE and cocoa
+CHOCOLATE, WHITE
 CHOCOLATE, e.g., DARK, white
 CHOCOLATE, e.g., dark
 CHOCOLATE, e.g., dark, milk
@@ -400,11 +351,13 @@ CITRUS, e.g., lemon, orange
 CLOVES
 COCONUT
 COCONUT AND COCONUT MILK
+COCONUT MILK
 COCONUT and COCONUT MILK
 COCONUT and coconut butter/ cream/milk
 COCONUT and coconut milk
 COCONUT, coconut cream, and coconut milk
 COCONUT, e.g., butter, cream, milk
+COFFEE and ESPRESSO
 CORN
 CORN (one of the “three sisters”)
 CORN and cornmeal
@@ -435,6 +388,7 @@ CURRIES, e.g., Thai
 CURRIES, esp. Asian or Indian
 CURRIES, esp. Thai
 CURRIES, esp. green
+CURRY LEAF and CURRY POWDER
 CURRY LEAVES, PASTE, or POWDER, and CURRIES
 CURRY PASTE, THAI
 CURRY, e.g., powder, spices, and curries
@@ -583,6 +537,7 @@ GREENS, e.g., baby, BEET, bitter, collard, dandelion, mesclun, mixed, mustard
 GREENS, e.g., beet, bitter, salad
 GREENS, e.g., bitter, collard, dandelion, mesclun, salad
 GREENS, milder and softer salad, e.g., Bibb
+GUACAMOLE
 GUMBOS
 German cuisine
 Greek cuisine
@@ -629,6 +584,7 @@ Japanese cuisine
 Japanese cuisine, esp. black sesame seeds
 KALE
 KASHA
+KIRSCH
 KOMBU
 Kaffir lime
 Kaffir lime leaf
@@ -672,6 +628,7 @@ MIDDLE EASTERN CUISINE
 MIDDLE EASTERN CUISINES
 MILK
 MINT
+MINT, esp. spearmint
 MISO
 MISO, e.g., red
 MOROCCAN CUISINE
@@ -689,6 +646,7 @@ MUSHROOMS, e.g., black trumpet, chanterelle, wild
 MUSHROOMS, e.g., black, shiitake, wild
 MUSHROOMS, e.g., brown, porcini, portobello, shiitake
 MUSHROOMS, e.g., button, chanterelle, cremini, morels, oyster, porcini, shiitake, wild
+MUSHROOMS, e.g., button, chanterelle, cremini, porcini, portabello, shiitake, wild
 MUSHROOMS, e.g., button, enoki, portobello
 MUSHROOMS, e.g., button, oyster, porchini, white, wild
 MUSHROOMS, e.g., chanterelle, cremini, morel, oyster, porcini, shiitake, wild
@@ -717,6 +675,7 @@ MUSHROOMS, e.g., portobello, shiitake
 MUSHROOMS, e.g., shiitake
 MUSHROOMS, e.g., shiitake, wild
 MUSHROOMS, e.g., wild
+MUSHROOMS, esp. cremini, porcini, portobello, shiitake, trumpet, wild
 MUSTARD (e.g., Dijon) and mustard seeds (e.g., black)
 MUSTARD, e.g., Dijon
 MUSTARD, e.g., Dijon or seeds
@@ -756,6 +715,7 @@ NORTH AFRICAN CUISINES
 NUTMEG
 NUTS and NUT BUTTERS, e.g., ALMONDS, cashews, macadamia, peanut, pecans
 NUTS and nut butters, e.g., almonds, cashews, hazelnuts, pecans, pine nuts, pistachios, WALNUTS
+NUTS, e.g., ALMONDS, HAZELNUTS, peanuts, pecans, pistachios, WALNUTS, and NUT BUTTERS
 NUTS, e.g., ALMONDS, cashews, hazelnuts, macadamias, PECANS, walnuts
 NUTS, e.g., ALMONDS, cashews, hazelnuts, macadamias, peanuts, pecans, pistachios, walnuts
 NUTS, e.g., ALMONDS, cashews, hazelnuts, peanuts, PECANS, pine nuts, pistachios, WALNUTS
@@ -790,6 +750,7 @@ North African cuisine
 North African cuisines
 North American cuisines
 Northern European cuisines
+OATMEAL
 OATS and OATMEAL
 OIL, OLIVE
 OIL, OLIVE, esp. extra-virgin
@@ -1028,11 +989,13 @@ Portuguese cuisine
 Provençal (French) cuisine
 Provençal cuisine
 Puerto Rican cuisine
+QUINCE PASTE
 RADICCHIO
 RAISINS
 RAITAS
 REFRIED BEANS
 RELISHES, e.g., cranberry
+RHUBARB
 RICE
 RICE (e.g., wild) and rice stuffing
 RICE BALLS
@@ -1116,6 +1079,7 @@ SALADS, e.g., bean, green
 SALADS, e.g., bean, green, pasta, potato, tomato, vegetable
 SALADS, e.g., bean, green, tomato
 SALADS, e.g., beet
+SALADS, e.g., beet, carrot, green
 SALADS, e.g., bread, chopped, cucumber, egg, fattoush, green, potato, vegetable
 SALADS, e.g., cabbage, noodle, Thai
 SALADS, e.g., carrot, egg, green
@@ -1196,6 +1160,7 @@ SAUCES, e.g., creamy
 SAUCES, e.g., dipping
 SAUCES, e.g., dipping, ponzu
 SAUCES, e.g., dipping, teriyaki
+SAUCES, e.g., fruit, sweet-and-sour
 SAUCES, e.g., hot (e.g., Tabasco), TOMATO
 SAUCES, e.g., hot, jerk
 SAUCES, e.g., marinara, pasta, pizza, tomato
@@ -1368,6 +1333,7 @@ STOCKS, e.g., mushroom and/or vegetable
 STOCKS, e.g., vegetable
 STONE FRUITS, OTHER, e.g., cherries, nectarines, plums
 STRAWBERRIES
+STUFFED GRAPE LEAVES, aka dolmades or dolmas (this region’s answer to sushi!)
 STUFFED MUSHROOMS
 STUFFED PEPPERS
 STUFFED ZUCCHINI BLOSSOMS, e.g., fried
@@ -1446,6 +1412,7 @@ TOMATOES, e.g., cherry, plum
 TOMATOES, e.g., cherry, red, sun-dried
 TOMATOES, e.g., cherry, red, yellow
 TOMATOES, e.g., paste, sauce, sun-dried
+TOMATOES, green and sundried
 TOMATOES, tomato juice, and tomato sauce
 TOMATOES, tomato paste, and tomato sauce
 TOSTONES
@@ -1464,6 +1431,7 @@ VEGETABLES, other root
 VEGGIE BURGERS
 VIETNAMESE CUISINE
 VINEGAR, E.G., *BALSAMIC, esp. aged; red wine
+VINEGAR, e.g., BALSAMIC, champagne, cider, fruit, raspberry, RED WINE, rice, sherry, tarragon, white balsamic, white wine
 VINEGAR, e.g., BALSAMIC, cider, fruit, red wine, sherry
 VINEGAR, e.g., BALSAMIC, fruit, sherry, WHITE BALSAMIC, wine
 VINEGAR, e.g., BALSAMIC, red wine, rice wine, sherry
