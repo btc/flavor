@@ -1,3 +1,5 @@
+(extra-)firm tofu + basil + cashews + garlic + lemon + olive oil
+(extra-)firm tofu + basil + garlic + lemon + nutritional yeast + olive oil
 (extra-)firm tofu + bell peppers + brochettes + mushrooms + onions
 (extra-)firm tofu + capers + lemon + watercress
 (extra-)firm tofu + hoisin sauce + sesame oil + sesame seeds + soy sauce
@@ -6,42 +8,48 @@
 *ONIONS + CARROTS + CELERY
 APPLES + CLOVES + CRANBERRIES + ORANGES
 ARTICHOKE HEARTS + LEMON + OLIVE OIL
-ARTICHOKES + GARLIC + LEMON
-ARTICHOKES + GARLIC + LEMON + olive oil
+ARTICHOKE HEARTS + garlic + LEMON + OLIVE OIL + white beans
+ARTICHOKES + GARLIC + LEMON + mayonnaise
+ARTICHOKES + GARLIC + LEMON + olive oil + olives + Parmesan cheese
 ARTICHOKES + GARLIC + LEMON + olive oil + parsley
-ARTICHOKES + HERBS
-ASPARAGUS + CITRUS
-ASPARAGUS + LEMON + PARMESAN
-AVOCADO + CILANTRO
-AVOCADO + CUCUMBER
-AVOCADO + chiles + CILANTRO + LIME
+ARTICHOKES + GARLIC + LEMON + pine nuts
+ARTICHOKES + HERBS (e.g. mint, parsley, tarragon) + LEMON
+ASPARAGUS + CITRUS (e.g., lemon, orange) + garlic + HERBS (e.g., parsley, tarragon) + olive oil
+ASPARAGUS + LEMON + PARMESAN (or pecorino) + risotto
+AVOCADO + CILANTRO + CUCUMBER + jalapeño + LIME + mint + yogurt
+AVOCADO + CILANTRO + garlic + LIME + red onions + tomatoes
+AVOCADO + CUCUMBER + green onions + LIME + yogurt
+AVOCADO + chiles + CILANTRO + LIME + onions
 Asian noodles + ginger + peanuts + rice vinegar
 Asian noodles + kale + sesame oil + sesame seeds + soy sauce
 Asian noodles + lime + peanuts
 Asian noodles + mushrooms + napa cabbage
 BALSAMIC VINEGAR + BASIL + GARLIC + MUSTARD + OLIVE OIL
-BALSAMIC VINEGAR + DIJON MUSTARD
-BALSAMIC VINEGAR + DIJON MUSTARD + GARLIC
+BALSAMIC VINEGAR + DIJON MUSTARD + GARLIC + ginger + maple syrup
+BALSAMIC VINEGAR + DIJON MUSTARD + GARLIC + honey + tofu (e.g., silken)
 BASIL + GARLIC + OLIVE OIL + Parmesan cheese + pine nuts
 BASIL + GARLIC + OLIVE OIL + TOMATOES
 BASIL + LEMON JUICE
-BASMATIC RICE + DRIED FRUIT
-BEETS + CHEESE
-BEETS + FENNEL + ORANGE
-BEETS + arugula + feta cheese
+BASMATIC RICE + DRIED FRUIT (e.g., apricots, dates, raisins) + NUTS (e.g., almonds, cashews, pine nuts)
+BEETS + CHEESE (e.g., blue, feta, queso blanca) + FRUIT (e.g., apples, currants, oranges) + GREENS (e.g., arugula, dandelion, endive) + NUTS (e.g., hazelnuts, pine nuts, walnuts)
+BEETS + CHEESE (e.g., feta, goat, mascarpone, ricotta) + NUTS (e.g., hazelnuts, pecans, pine nuts, pistachios, walnuts)
+BEETS + FENNEL + ORANGE + watercress + yogurt
+BEETS + arugula + feta cheese + balsamic vinegar + walnuts
 BELL PEPPERS + GARLIC + OLIVE OIL + tomatoes + zucchini
-BELL PEPPERS + basil + garlic + OLIVE OIL
+BELL PEPPERS + basil + garlic + OLIVE OIL + onions + oregano + tomatoes
+BELL PEPPERS + cider vinegar + garlic + honey + olive oil + red onions
 BLACK BEANS + AVOCADO + CILANTRO + corn + LIME JUICE
 BLACK BEANS + BELL PEPPERS + GARLIC + ONIONS
-BLACK BEANS + CILANTRO + LIME
-BLACK BEANS + chiles + CILANTRO
-BLUE CHEESE + FRUIT
-BOK CHOY + GARLIC + GINGER
-BROCCOLI + CHILES
+BLACK BEANS + CILANTRO + LIME + oregano + red onions
+BLACK BEANS + chiles + CILANTRO + coriander + cumin + lime + scallions
+BLUE CHEESE + FRUIT (e.g., figs, peaches, pears) + greens (e.g., spinach) + NUTS (e.g., hazelnuts, pecans, walnuts)
+BOK CHOY + GARLIC + GINGER + soy sauce
+BROCCOLI + CHILES (fresh or chili pepper flakes) + GARLIC + olive oil
 BROCCOLI RABE + BREAD CRUMBS + CHILI FLAKES + GARLIC
 BROCCOLI RABE + CHILI PEPPER FLAKES + GARLIC + lemon + OLIVE OIL
 BROCCOLI RABE + GARLIC + OLIVE OIL + PASTA
-BRUSSELS SPROUTS + LEMON + MUSTARD
+BRUSSELS SPROUTS + LEMON + MUSTARD + parsley + walnut oil
+BULGUR + cucumbers + ONIONS + PARSLEY + TOMATOES
 BURDOCK + CARROTS + SESAME+ SESAME OIL/SEEDS + SOY SAUCE
 BUTTERMILK + CHIVES
 Bragg Liquid Aminos + brown rice + carrots + celery + onions + tofu
@@ -56,10 +64,10 @@ Brussels sprouts + caraway + sour cream
 Brussels sprouts + caraway seeds + mustard
 Brussels sprouts + caraway seeds + orange
 Brussels sprouts + cauliflower + garlic + olive oil + rosemary
-Brussels sprouts + chestnuts
+Brussels sprouts + chestnuts + maple syrup
 Brussels sprouts + cream + nutmeg + Parmesan cheese
 Brussels sprouts + dried cranberries + walnuts
-Brussels sprouts + garlic + lemon
+Brussels sprouts + garlic + lemon + olive oil
 Brussels sprouts + garlic + pine nuts + shallots
 Brussels sprouts + garlic + vinegar + walnuts
 Brussels sprouts + ginger + thyme
@@ -69,42 +77,56 @@ Brussels sprouts + miso + mustard
 Brussels sprouts + mushrooms + pine nuts
 Brussels sprouts + orange + sesame oil
 Brussls sprouts + chili pepper flakes + garlic + shallots
-CANNELLINI BEANS + GARLIC
-CANNELLINI BEANS + GARLIC + OLIVE OIL
+CANNELLINI BEANS + GARLIC + OLIVE OIL + pasta
+CANNELLINI BEANS + GARLIC + OLIVE OIL + rosemary or sage
+CANNELLINI BEANS + GARLIC + herbs (e.g., sage, thyme) + TOMATOES
+CANNELLINI BEANS + cilantro + GARLIC + lemon juice + OLIVE OIL
 CAPERS (+ garlic) + OLIVES + TOMATOES
-CARROT + GINGER
+CARROT + GINGER + miso
+CARROT + dill + GINGER
+CARROT + garlic + GINGER + onions + (cider) vinegar
 CARROTS + CELERY + ONIONS
-CARROTS + FRUIT
-CARROTS + GINGER + ORANGE
-CARROTS + NUTS
-CAULIFLOWER + CAPERS
+CARROTS + FRUIT (e.g., apples, oranges, pineapple, raisins) + NUTS (e.g., almonds, cashews, pecans, walnuts)
+CARROTS + GINGER + ORANGE (or other citrus, e.g., lime)
+CARROTS + NUTS (e.g., pine nuts, walnuts) + RAISINS
+CAULIFLOWER + CAPERS + green olives + LEMON + olive oil
 CAULIFLOWER + COCONUT + CURRY
+CAULIFLOWER + bread crumbs + CAPERS + LEMON + PARSLEY
 CELERY + APPLES + WALNUTS
 CELERY + CARROTS + ONIONS
-CELERY + CHEESE
+CELERY + CHEESE (e.g., blue) + FRUIT (e.g., apples, oranges, pears) + NUTS (e.g., hazelnuts, pecans, walnuts)
 CELERY ROOT + GARLIC + parsnips + POTATOES
-CHARD + CURRANTS + PINE NUTS
+CHARD + CURRANTS + PINE NUTS + rice
 CHARD + GARLIC + LEMON + OLIVE OIL
 CHICKPEAS + GARLIC + LEMON + TAHINI
-CHICORY + CHEESE
+CHICORY + CHEESE (e.g., blue, goat, Parmesan) + FRUIT (e.g., apples, pears) + NUTS (e.g., hazelnuts, pecans, walnuts)
 CHILI PEPPER PASTE + SOY SAUCE + SOYBEAN PASTE
-CHINESE BROCCOLI + GARLIC + GINGER
-CILANTRO + LIME
+CHINESE BROCCOLI + GARLIC + GINGER + peanuts + scallions + soy sauce
+CHINESE BROCCOLI + GARLIC + GINGER + shiitake mushrooms + tofu
+CHINESE BROCCOLI + GARLIC + GINGER + soy sauce
+CILANTRO + LIME + garlic + olive oil + sherry vinegar
+CILANTRO + cumin + LIME
+CILANTRO + honey + LIME
 CORN + COCONUT MILK + CURRY SPICES
-CRANBERRIES + cinnamon + GINGER + ORANGES + vanilla
+CRANBERRIES + balsamic vinegar + GINGER + honey + miso + ORANGE
+CRANBERRIES + brown sugar + lime + ORANGES + WALNUTS
+CRANBERRIES + cinnamon + GINGER + ORANGES + vanilla + walnuts
+CRANBERRIES + cloves + GINGER + ORANGES
 CUCUMBERS + CILANTRO + MINT
 CUCUMBERS + GARLIC + HERBS (e.g., DILL, MINT, PARSLEY) + YOGURT
 CUCUMBERS + MINT + YOGURT
-CUCUMBERS + RICE VINEGAR
+CUCUMBERS + RICE VINEGAR + sesame seeds + soy sauce
 Caribbean cuisines [+ cumin + garlic + orange juice + oregano]
 Chinese black vinegar + Asian noodles + soy sauce
 Chinese broccoli + black bean sauce + chives + garlic
 Chinese broccoli + mustard + soy sauce
+Chinese cabbage + Asian noodles + cilantro + sesame oil + sesame sauce + soy sauce
 Chinese cabbage + bell peppers + carrots + peanut dressing
 Chinese cabbage + chili oil + sesame seeds
+Chinese cabbage + chili pepper flakes + garlic + ginger
 Chinese cabbage + cilantro + lemon + mint
 Chinese cabbage + cilantro + peanuts
-Chinese cabbage + garlic + ginger
+Chinese cabbage + garlic + ginger + sesame oil
 Chinese cabbage + ginger + lemon
 Chinese cabbage + ginger + peanuts
 Chinese cabbage + ginger + sesame + soy sauce
@@ -112,15 +134,18 @@ Chinese cabbage + ginger + tofu
 Chinese cabbage + lemon juice + sesame oil + soy sauce
 Chinese cabbage + peanut butter + rice wine vinegar + soy sauce
 Chinese cabbage + rice + shiitake mushrooms + tofu
-DIJON MUSTARD + LEMON JUICE + OLIVE OIL
-DRIED CRANBERRIES + GRAINS
-Dijon mustard + garlic + lemon juice + olive oil
-Dijon mustard + red wine vinegar
-ENDIVE + CHEESE
-FENNEL + ACID
-FENNEL + ORANGES + NUTS
+DIJON MUSTARD + LEMON JUICE + OLIVE OIL + orange juice + soy sauce
+DIJON MUSTARD + LEMON JUICE + OLIVE OIL + shallots
+DRIED CRANBERRIES + GRAINS (e.g., couscous, oats, quinoa, wild rice) + NUTS (e.g., almonds, pecans, pistachios, walnuts)
+Dijon mustard + garlic + lemon juice + olive oil + Vegenaise + vinegar
+Dijon mustard + red wine vinegar + shallots + walnut oil
+ENDIVE + CHEESE (e.g., blue, Gruyère, pecorino) + FRUIT (e.g., apples, oranges, pears) + NUTS (e.g., hazelnuts, walnuts)
+FENNEL + ACID (e.g., orange juice, vinegar) + BEETS
+FENNEL + CHEESE (e.g., Gouda, Parmesan, ricotta) + NUTS (e.g., almonds, walnuts) + TREE FRUITS (e.g., apples, pears)
+FENNEL + ORANGES + NUTS (e.g., pecans, walnuts)
 FERMENTED BLACK BEANS + GARLIC + GINGER
-FIGS + CHEESE
+FIGS + CHEESE (e.g., blue, burrata, feta, goat, Gorgonzola, mascarpone, ricotta) + NUTS (e.g., almonds, pecans, pistachios, walnuts)
+FINES HERBES (i.e., tarragon + chervil + chives + parsley)
 Filipino cuisine [+ annatto seeds + coconut milk + garlic]
 Fontina cheese + arugula + red onions + sun-dried tomatoes + sandwiches
 Fontina cheese + tomatoes + zucchini + pizza
@@ -134,10 +159,15 @@ French lentils + garlic + lemon + mint + olive oil + spinach
 French lentils + mustard + vinegar
 French lentils + tarragon + thyme
 GARLIC + LEMON + PARSLEY
-GARLIC + LEMON JUICE + TAHINI
+GARLIC + LEMON JUICE + TAHINI + tamari + umeboshi plum vinegar
+GARLIC + hemp seed + honey + LEMON JUICE + TAHINI
 GINGER + LEMON JUICE + oil + tahini + tamari
-GINGER + MISO
+GINGER + MISO + mustard + sesame oil + tahini + tamari + (cider) vinegar
+GINGER + MISO + sesame
 GINGER + SESAME
+GINGER + SESAME + soy sauce
+GINGER + honey + MISO + rice vinegar
+GINGER + lemongrass + maple syrup + orange juice + rice vinegar + SESAME OIL
 Gruyère cheese + asparagus + chives + eggs
 Gruyère cheese + cayenne + nutmeg
 Gruyère cheese + leeks + mushrooms + thyme
@@ -169,8 +199,8 @@ Japanese eggplant + ginger + soy sauce
 Jerusalem artichoke + apple cider vinegar + hazelnuts
 Jerusalem artichoke + carrots + fennel
 Jerusalem artichoke + chard + feta cheese + garlic
-Jerusalem artichoke + garlic
-Jerusalem artichoke + lemon
+Jerusalem artichoke + garlic + lemon + rosemary
+Jerusalem artichoke + lemon + olive oil + parsley + walnut oil/walnuts
 Jerusalem artichoke + lemon + risotto + thyme
 Jerusalem artichoke + mushrooms + onions + spinach
 Jerusalem artichoke + mustard + watercress
@@ -187,73 +217,89 @@ Kaffir lime leaf + ginger + lemongrass + lime
 Kaffir lime leaf + rice + turmeric
 LEMON + GARLIC + PARSLEY
 MANGO + CHILES + CILANTRO + LIME + RED ONIONS
-MANGO + avocado
+MANGO + avocado + CHILES + CILANTRO + LIME + ONIONS + vinegar
+MINT + CUCUMBER + YOGURT
 MOZZARELLA CHEESE + BASIL + OLIVE OIL + TOMATOES
 Marcona almonds + green beans + lemon
 Marcona almonds + manchego cheese + quince paste
 Marcona almonds + olive oil + salt
+Mexican cuisine [+ chipotle chiles + cinnamon + garlic + orange juice + oregano]
 Meyer lemon + almond + vanilla
 Meyer lemon + ginger + vanilla
 Meyer lemon + parsley + shallots + thyme
 Meyer lemon + pine nuts + sugar
 Nori roll combinations = nori + sticky rice + any of the groups listed below:
-PARSLEY + CAPERS
-PARSLEY + GARLIC +
-PARSLEY + GARLIC + LEMON
+PARSLEY + CAPERS + garlic + LEMON + olive oil
+PARSLEY + GARLIC + LEMON + mint + olive oil + walnuts
+PARSLEY + GARLIC + gremolata + LEMON
 PARSLEY + SCALLIONS + TAHINI + umeboshi purée
-PEACHES + BLUEBERRIES + LEMON
-PEARS + CHEESE
-POLENTA + ALMONDS
+PEACHES + BLUEBERRIES + LEMON + maple syrup
+PEARS + CHEESE (e.g., blue, goat, Parmesan) + NUTS (e.g., hazelnuts, pecans, walnuts)
+PICKLES, esp. dill seeds + cucumbers
+POLENTA + ALMONDS + cream + lemon + ORANGE
 POLENTA + BASIL + CORN + TOMATOES
 POTATOES + GARLIC + OLIVE OIL
 Parmesan cheese + basil + tomato
 Parmesan cheese + dates + walnuts
 Parmesan cheese + honey + thyme + walnuts
 Parmesan cheese + portobello mushrooms + rosemary
+RADICCHIO + CHEESE (e.g., Asiago, blue, goat) + FRUIT (e.g., dried cranberries, oranges, pears) + NUTS (e.g., hazelnuts, pecans, pine nuts, walnuts)
 RADISHES + bread + BUTTER + SALT
-RED CABBAGE + APPLES + BROWN SUGAR
+RATATOUILLE (+ bell peppers + garlic + onions + tomatoes + zucchini)
+RED CABBAGE + APPLES + BROWN SUGAR + caraway seeds + vinegar
+RED CABBAGE + APPLES + BROWN SUGAR + onions + vinegar
 RHUBARB (+ ALMONDS+ OATS) + ORANGE + STRAWBERRIES + VANILLA
 RISOTTO + ASPARAGUS + LEMON + peas
 ROSEMARY + GARLIC + OLIVE OIL + POTATOES
-SHALLOTS + SHERRY VINEGAR
+SALADS, e.g., arugula, endive, green, mesclun, radicchio, tricolore salad (arugula + endive + radicchio)
+SALADS, e.g., grain, mixed green, tricolore (radicchio + arugula + endive)
+SALADS, e.g., spinach, tricolore salad (i.e., endive + arugula + radicchio)
+SHALLOTS + SHERRY VINEGAR + walnut oil
 STRAWBERRIES + GINGER + MAPLE SYRUP + RHUBARB
 SUN-DRIED TOMATOES + BASIL + GARLIC + OLIVE OIL
-SWEET POTATOES + GINGER + LIME
+SWEET POTATOES + GINGER + LIME + pears
 SWEET POTATOES + MAPLE SYRUP + PECANS
 SWEET POTATOES + SESAME OIL/SEEDS + SOY SAUCE
+SWEET POTATOES + allspice + CINNAMON + ginger + maple syrup + NUTMEG (+ vanilla)
 TAHINI + CHICKPEAS + GARLIC + LEMON JUICE + OLIVE OIL
-TAHINI + GARLIC + LEMON
+TAHINI + GARLIC + LEMON + sesame oil + tamari
 TEMPEH + GARLIC + GINGER + SOY SAUCE
 TOFU + GARLIC + GINGER + RICE VINEGAR + SESAME OIL + SOY SAUCE
-TOMATILLOS + CHILES (e.g., jalapeños) + CILANTRO
-TOMATILLOS + CHILES + CILANTRO
+TOMATILLOS + CHILES (e.g., jalapeños) + CILANTRO + onions
+TOMATILLOS + CHILES + CILANTRO + garlic + red onions + vinegar
 TOMATOES + BASIL + MOZZARELLA CHEESE
 Thai basil + chiles + Kaffir lime leaves
 Thai basil + cilantro + mint
 Thai basil + coconut milk + peanuts
-WALNUTS + CHEESE
-WHITE BEANS + GARLIC + HERBS
+WALNUTS + CHEESE (e.g., blue, goat, Parmesan) + FRUIT (e.g., apples, dates, figs, pears)
+WHITE BEANS + GARLIC + HERBS (e.g., oregano, parsley, sage, thyme) + lemon + olive oil + pasta + tomatoes
 WHOLE-WHEAT COUSCOUS + (DRIED) APRICOTS + PISTACHIOS
-WILD RICE + FRUIT (e.g., apples, dates, dried cherries or cranberries, raisins) + NUTS (e.g., almonds, pecans,
+WILD RICE + FRUIT (e.g., apples, dates, dried cherries or cranberries, raisins) + NUTS (e.g., almonds, pecans, pine nuts, walnuts)
 YOGURT + CUCUMBERS + CUMIN + MINT
 YOGURT + CUCUMBERS + GARLIC
-YOGURT + CUCUMBERS + GARLIC + LEMON + MINT
+YOGURT + CUCUMBERS + GARLIC + LEMON + MINT + parsley + tahini + white wine vinegar
 YUCA + CILANTRO + LIME
 ZUCCHINI + GARLIC + LEMON
-ZUCCHINI + GARLIC + OLIVE OIL
-ZUCCHINI + LEMON
+ZUCCHINI + GARLIC + OLIVE OIL + oregano + Parmesan cheese + tomatoes
+ZUCCHINI + LEMON (+ mint) + PARMESAN CHEESE
 [Asian Peanut] coconut milk + curry paste + ginger + peanut butter + soy sauce
-[Balsamic Vinaigrette] BALSAMIC VINEGAR + DIJON MUSTARD +
+[Asian Sesame] GINGER + maple syrup + orange juice + rice vinegar + SESAME OIL
+[Balsamic Vinaigrette] BALSAMIC VINEGAR + DIJON MUSTARD + GARLIC + OLIVE OIL [+ basil + lemon juice]
+[Citrus Vinaigrette] ginger + lime + orange juice + vinegar
 [Cucumber Dill] cucumber + dill + lemon juice + onion + silken tofu
+[Greek] garlic + lemon juice + olive oil + crumbled feta or extra-firm tofu
 [Greek] lemon juice + oregano + thyme + (red wine) vinegar + crumbled feta or extra-firm tofu
 [Italian] herbs (basil, oregano) + olive oil + vinegar
 [Japanese Miso] miso + mustard + (rice wine) vinegar
 [Japanese Ponzu] lemon juice + rice vinegar + sesame oil + soy sauce
+[Lemon Tahini] GARLIC + LEMON JUICE + sesame oil + TAHINI + tamari
 [Maple Mustard] maple syrup + mustard + (balsamic) vinegar
 [Middle Eastern] chickpeas + garlic + lemon juice + vinegar
 [“Caesar”] capers + garlic + lemon juice + miso + olive oil
+[“Caesar”]Dijon mustard + garlic + lemon juice + olive oil + Parmesan cheese + red wine vinegar + (vegetarian) Worcestershire sauce
 [“Green Goddess”] basil + celery + dill + garlic + green onions + mayonnaise
 [“Green Goddess”] chives + parsley + tarragon vinegar + tofu
+[“Green Goddess”] green onions + olive oil + parsley + shallots + white wine vinegar
 [“Ranch”] buttermilk + garlic + herbs [e.g., chives, cilantro, parsley] + lime + mayonnaise + salt
 [“Ranch”] dill + garlic + lemon juice + onion + parsley + Vegenaise + vinegar
 [“Ranch”] garlic + herbs + onions + soy milk + Vegenaise
@@ -266,11 +312,13 @@ acorn squash + corn + potatoes
 acorn squash + cranberries + orange
 acorn squash + ginger + maple syrup + soy sauce
 acorn squash + pecans + quinoa
-adzuki beans + brown rice +
+adobo + avocado + chili powder + lime + salt
+adobo + lime + salt + seitan
+adzuki beans + brown rice + garlic + ginger + scallions + sesame oil + tamari
 adzuki beans + carrots + ginger + sea salt
 adzuki beans + cilantro + coconut milk + lime
 adzuki beans + coriander + cumin + ginger
-adzuki beans + ginger
+adzuki beans + ginger + sesame oil and seeds + rice
 adzuki beans + miso + scallions + shiitake mushrooms
 adzuki beans + sesame seeds + sushi rice
 adzuki beans + soy sauce or tamari + winter squash
@@ -286,12 +334,13 @@ almond milk + agave nectar + cacao + vanilla
 almond milk + almonds + oat flour + oil
 almonds + apricots + lemon
 almonds + basil + French green beans + peaches
-almonds + bell peppers
+almonds + bell peppers + chiles + garlic + sherry vinegar + tomatoes
 almonds + bell peppers + garlic + tomatoes
 almonds + blackberries + yogurt
 almonds + blue cheese + watercress
 almonds + blueberries + ricotta
 almonds + bread crumbs + garlic + olive oil + parsley + tomatoes
+almonds + cayenne + chili powder + lime
 almonds + cayenne + cumin + mustard powder + paprika
 almonds + chocolate + coconut
 almonds + cocoa powder + dates
@@ -326,8 +375,8 @@ anise hyssop + beets + orange
 anise hyssop + berries + cantaloupe + Moscato d’Asti
 anise hyssop + blueberries + honey + lemon
 anise hyssop + fennel + orange
-apple cider vinegar +
 apple cider vinegar + chives + garlic + lemon juice + olive oil + parsley + tahini + tamari
+apple cider vinegar + cilantro + garlic + lime juice/zest + olive oil
 apple cider vinegar + maple syrup + mustard
 apple cider vinegar + onions + poppy seeds + tahini
 apples + allspice + cinnamon + cloves + ginger + maple syrup + orange
@@ -336,23 +385,24 @@ apples + apple cider vinegar + greens + maple syrup + walnut oil
 apples + blue cheese + celery
 apples + brown sugar + caramel + cinnamon
 apples + buttermilk + horseradish + sorrel
-apples + caramel + nuts
-apples + cheese (e.g., blue) + greens
+apples + caramel + nuts (e.g., peanuts, pecans)
+apples + cheese (e.g., blue) + greens (e.g., salad, spinach) + nuts (e.g., pecans, walnuts)
 apples + cinnamon + cranberries + ginger + maple + raisins + walnuts
-apples + cinnamon + dates
-apples + cinnamon + honey
-apples + cinnamon + maple syrup
+apples + cinnamon + dates + oatmeal
+apples + cinnamon + honey + lemon
+apples + cinnamon + honey + vanilla + yogurt
+apples + cinnamon + maple syrup + rice
 apples + cinnamon + nuts + raisins
 apples + cinnamon + raisins + walnuts
-apples + cinnamon +maple syrup
+apples + cinnamon +maple syrup + mascarpone
 apples + cucumbers + mint + yogurt
 apples + fennel + walnuts
 apples + figs + honey
 apples + ginger + lemon + scallions + sesame seeds
-apples + grains
-apples + maple syrup
+apples + grains (e.g., oats, quinoa, wild rice) + nuts (e.g., walnuts)
+apples + maple syrup (+ vanilla) + walnuts
 applesauce + coconut + graham cracker crumbs + pecans
-arame + carrots
+arame + carrots + garlic + onions
 arame + carrots + onions
 arame + carrots + snow peas
 arame + hiziki + mirin + miso
@@ -360,6 +410,8 @@ arame + mirin + sesame paste
 argan oil + almonds + honey
 argan oil + honey + yogurt
 argan oil + lentils + tomatoes
+artichoke hearts + arugula + lemon juice + olive oil + Parmesan cheese
+artichoke hearts + bread crumbs + garlic + lemon juice + olive oil + Parmesan cheese
 artichoke hearts + capers + lemon
 artichoke hearts + carrots + potatoes
 artichoke hearts + couscous + walnuts
@@ -369,6 +421,7 @@ artichoke hearts + garlic + leeks + pesto + potatoes
 artichoke hearts + pasta + sun-dried tomatoes
 artichokes + arugula + capers + lemon + olive oil + Parmesan cheese
 artichokes + balsamic vinegar + olive oil
+artichokes + bread crumbs + capers + olives + Parmesan cheese + tomatoes
 artichokes + fennel + mushrooms
 artichokes + fennel + potatoes
 artichokes + garlic + herbs + onions
@@ -376,7 +429,7 @@ artichokes + goat cheese + rosemary
 artichokes + hazelnuts + lemon
 artichokes + lemon + mustard + tarragon
 artichokes + mint + potatoes + tomatoes
-artichokes + olive oil + Parmesan cheese
+artichokes + olive oil + Parmesan cheese + tomatoes
 artichokes + orange + white wine
 artichokes + spinach + walnuts
 asparagus + avocado + lime + mint + olive oil
@@ -385,8 +438,8 @@ asparagus + bell peppers + eggs + garlic + lemon juice + thyme
 asparagus + chives + hard-boiled eggs + mustard + olive oil + vinegar
 asparagus + couscous + orange
 asparagus + fava beans + mint
-asparagus + garlic + ginger
-asparagus + ginger
+asparagus + garlic + ginger + scallions + sesame + sesame oil + soy sauce + vinegar
+asparagus + ginger + hoisin sauce + sesame oil + soy sauce
 asparagus + goat cheese + lemon + olive oil + pistachios
 asparagus + hazelnuts + Parmesan cheese + parsley
 asparagus + lemon + pecans + rice
@@ -400,17 +453,18 @@ avocado + basil + lime
 avocado + basil + onions + tomatoes
 avocado + black beans + tomatoes
 avocado + carrots + cucumbers
-avocado + cayenne
+avocado + cayenne + garlic + lemon juice + olive oil + parsley
+avocado + celery + chiles + CILANTRO + cumin + garlic + LIME + spinach
 avocado + chayote + chiles + cilantro
 avocado + chiles + citrus + ginger + shiso
 avocado + chili powder + cilantro + jícama + onions + orange juice
 avocado + citrus (e.g., lime, orange) + jícama
-avocado + cucumber
 avocado + cucumber + dill + lemon juice + maple syrup
 avocado + cucumber + mango
+avocado + cucumber + mint + yogurt
 avocado + cucumber + nori + rice
 avocado + endive + grapefruit
-avocado + fennel + citrus
+avocado + fennel + citrus (e.g., grapefruit, orange)
 avocado + grapefruit + papaya
 avocado + grapefruit + pistachios + pomegranates
 avocado + honey + yogurt
@@ -422,9 +476,11 @@ avocado + pickled ginger + shiitake mushrooms
 avocado oil + cilantro + lime juice + yogurt
 balsamic vinegar + beets + fennel + orange
 balsamic vinegar + garlic + olive oil + scallions
+balsamic vinegar + honey + mascarpone/ricotta + strawberries
 bamboo shoots + basil + bell peppers + coconut milk + red chili paste
 bamboo shoots + chiles + cilantro + lime
-bamboo shoots + rice
+bamboo shoots + dashi + mirin + rice + soy sauce
+bamboo shoots + rice + sake + scallions + shirataki noodles + soy sauce + tofu
 bamboo shoots + soy sauce + wasabi
 bananas + almond milk + nutmeg + vanilla
 bananas + almonds + oatmeal
@@ -434,7 +490,7 @@ bananas + blueberries + yogurt
 bananas + cashews + pineapple
 bananas + chocolate + peanuts
 bananas + cinnamon + orange
-bananas + citrus
+bananas + citrus (e.g., lime, orange) + coconut
 bananas + coconut + pineapple + sesame
 bananas + dates + flax seeds
 bananas + honey + peanut butter
@@ -453,7 +509,7 @@ barley + carrots + herbs + mushrooms
 barley + cashews + cilantro + mint
 barley + cashews + parsley + salads
 barley + cinnamon + milk + raisins
-barley + dill
+barley + dill + lentils + mushrooms
 barley + feta cheese + risotto
 barley + feta cheese + shiitake mushrooms + salads
 barley + garlic + marjoram + white wine + wild mushrooms
@@ -474,9 +530,9 @@ basil + mushrooms + tomatoes
 basil + tomatoes + white beans
 basmati rice + almonds + honey + orange + vanilla
 basmati rice + bay leaf + cardamom + cloves + cumin
-basmati rice + cardamom
-basmati rice + cardamom + cinnamon
+basmati rice + cardamom + cinnamon + dates + garlic + ginger
 basmati rice + cardamom + cinnamon + ginger + vanilla
+basmati rice + cardamom + milk + orange + raisins + vanilla
 basmati rice + cumin + fennel seeds + saffron
 basmati rice + cumin + ghee + mung beans + mustard + turmeric
 basmati rice + fennel seeds + orange
@@ -491,33 +547,38 @@ beet greens + walnuts + white beans
 beets + Dijon mustard + goat cheese + spinach + walnuts
 beets + arugula + horseradish + pecans
 beets + avocado + orange
-beets + balsamic vinegar
 beets + balsamic vinegar + blackberries
-beets + balsamic vinegar + fennel
-beets + beet greens
+beets + balsamic vinegar + carrots + chives + greens
+beets + balsamic vinegar + chives + parsley + red onions
+beets + balsamic vinegar + fennel + oranges
+beets + beet greens + dill + lemon + yogurt
 beets + beet greens + marjoram + pine nuts
 beets + black olives + oranges
-beets + chives
+beets + chives + cucumbers + horseradish + onions + yogurt
+beets + chives + radishes + yogurt
 beets + coriander + cumin + goat cheese + yogurt
-beets + crème fraîche + dill
+beets + crème fraîche + dill + orange
 beets + dill + fennel + risotto
-beets + fennel + ginger
-beets + garlic + olive oil
+beets + fennel + ginger + yogurt
+beets + garlic + olive oil + parsley
+beets + garlic + olive oil + tarragon
 beets + garlic + yogurt
-beets + ginger
+beets + ginger + mint + orange
 beets + goat cheese + lentils
+beets + horseradish + pistachios + ricotta
 beets + horseradish + shallots + tarragon
 beets + mint + yogurt
 beets + mustard + orange
-beets + orange
+beets + orange juice/zest + (sherry/wine) vinegar + walnut oil + walnuts
 beets + pistachios + watercress + yogurt
 beets + tahini + yogurt
 beets + yogurt + za’atar
 bell peppers + almonds + bread crumbs + garlic + paprika + sherry vinegar + tomatoes
-bell peppers + balsamic vinegar
-bell peppers + balsamic vinegar + basil
-bell peppers + balsamic vinegar + olive oil
-bell peppers + basil
+bell peppers + balsamic vinegar + basil + garlic + olive oil
+bell peppers + balsamic vinegar + chili pepper flakes + garlic + olive oil
+bell peppers + balsamic vinegar + olive oil + red onions
+bell peppers + basil + chiles + garlic
+bell peppers + basil + eggplant + garlic
 bell peppers + basil + fennel + goat cheese
 bell peppers + black beans + brown rice + butternut squash + cilantro + scallions
 bell peppers + celery + onions
@@ -525,6 +586,7 @@ bell peppers + cheese + eggs + tomatoes
 bell peppers + chiles + cilantro + lime + mint + scallions
 bell peppers + cucumbers + garlic + tomatoes
 bell peppers + dried cranberries + mushrooms + sage + wild rice
+bell peppers + eggs + mushrooms + onions
 bell peppers + fava beans + garlic + lemon
 bell peppers + garlic + ginger + sesame oil + soy sauce
 bell peppers + garlic + miso + vegetable stock
@@ -537,16 +599,16 @@ berries + honey + yogurt
 bitter melon + garlic + soy sauce
 bitter melon + honey + lemon
 bitter melon + miso + tofu
-black beans + avocado + cilantro
+black beans + avocado + cilantro + onions + rice
 black beans + avocado + salsa + spinach + burritos
 black beans + bell peppers + corn + lettuce + scallions
 black beans + brown rice + salsa + tomatoes
 black beans + cheddar + chickpeas + corn + green onions
 black beans + chiles + garlic + sesame oil + sugar
-black beans + chili powder or chili pepper flakes + cumin + garlic +
+black beans + chili powder or chili pepper flakes + cumin + garlic + onions + tomatoes
 black beans + chipotle chiles + coffee + cumin + orange
 black beans + cilantro + orange
-black beans + coriander + cumin
+black beans + coriander + cumin + ginger
 black beans + garlic + thyme
 black beans + ginger + kombu + soy sauce
 black beans + kale + sweet potatoes
@@ -555,10 +617,12 @@ black beans + onions + orange
 black beans + oregano + sage + thyme
 black beans + salsa + sweet potatoes + tortillas
 black garlic + basil + olive oil + tomatoes + white balsamic vinegar
-black kale + garlic
+black kale + almonds + garlic + olive oil
+black kale + chili pepper flakes + garlic + lemon + olive oil + pecorino
+black kale + garlic + new potatoes + olive oil
 black kale + potatoes + sage
 black rice + almond milk + cinnamon + vanilla
-black rice + coconut/coconut cream/coconut milk
+black rice + coconut/coconut cream/coconut milk + fruit (e.g., banana, mango) + sweetener (e.g., brown sugar, maple syrup, palm sugar)
 black rice + ginger + star anise
 black rice + kimchi + scallions
 black rice + sesame oil + soy sauce
@@ -588,8 +652,8 @@ blue cheese + apples + fennel
 blue cheese + apricots + balsamic vinegar + celery + hazelnuts
 blue cheese + celery + dates
 blue cheese + cucumbers + tomatoes
-blue cheese + fruit
-blue cheese + greens
+blue cheese + fruit (e.g., pears) + greens (e.g., spinach)
+blue cheese + greens (e.g., romaine, spinach) + nuts (e.g., walnuts)
 blue cheese + leeks + thyme
 blue cheese + onions + pears + pecans + spinach
 blue cheese + onions + walnuts
@@ -607,8 +671,9 @@ bok choy + Asian noodles + tofu + stir-fries
 bok choy + bell peppers + olive oil + shiitake mushrooms
 bok choy + black bean sauce + water chestnuts
 bok choy + brown rice vinegar + sesame oil + tamari
-bok choy + chiles + garlic + ginger
+bok choy + chiles + garlic + ginger + sesame oil
 bok choy + chili flakes + coconut milk + red bell peppers
+bok choy + fermented black bean sauce + garlic + ginger
 bok choy + garlic + olive oil
 bok choy + garlic + sesame + tofu
 bok choy + ginger + peanuts + ponzu
@@ -620,18 +685,22 @@ bok choy + mushrooms + tofu
 bok choy + scallions + shiitake mushrooms
 borage + chervil + chives + cream cheese + parsley + sorrel + yogurt + sauces
 borage + eggs + potatoes
-bread crumbs + garlic + olive oil
+bread crumbs + garlic + olive oil + Parmesan cheese
 bread crumbs + kale + lemon juice + Parmesan cheese
 brie cheese + arugula + pears
 broccoli + almonds + Romano cheese
 broccoli + almonds + citrus (e.g., lemon, orange) (+ garlic)
 broccoli + almonds + mushrooms
+broccoli + basil + garlic + olive oil + Parmesan cheese + walnuts
 broccoli + bell peppers + capers + olives
 broccoli + bell peppers + mozzarella cheese
-broccoli + chiles + garlic
+broccoli + chiles + garlic + ginger + lime + olive oil
+broccoli + chiles + garlic + orange (juice, zest)
 broccoli + feta cheese + mint + red onions
 broccoli + flax seeds + lemon
-broccoli + garlic + lemon
+broccoli + garlic + ginger + sesame oil/seeds + tamari
+broccoli + garlic + lemon + olive oil + chili pepper flakes
+broccoli + garlic + lemon + tahini
 broccoli + ginger + orange
 broccoli + lemon + parsley
 broccoli + lime + noodles + peanuts
@@ -640,6 +709,7 @@ broccoli + onions + orange
 broccoli + orange + Parmesan cheese + tomatoes
 broccoli + pasta + pecorino cheese + white beans
 broccoli + red onions + yogurt
+broccoli + rice vinegar + sesame oil + sesame seeds + soy sauce/tamari
 broccoli rabe + beans + pasta
 broccoli rabe + brown rice + chickpeas + garlic
 broccoli rabe + brown rice + cilantro + peanuts + soy sauce
@@ -648,12 +718,14 @@ broccoli rabe + chiles + citrus + feta cheese + pasta
 broccoli rabe + chiles + garlic
 broccoli rabe + chili flakes + lemon + pasta
 broccoli rabe + chili pepper flakes + olives + smoked mozzarella + pizza
-broccoli rabe + garlic + lemon
+broccoli rabe + garlic + lemon + pine nuts + raisins
 broccoli rabe + garlic + pine nuts
 broccolini + balsamic vinegar + Dijon mustard + olive oil
 broccolini + chiles + cilantro + garlic + ginger
 broccolini + egg + mushrooms + Parmesan cheese + pasta
+broccolini + garlic + olive oil + Parmesan cheese + pasta
 broccolini + ginger + orange
+broccolini + orange + sesame oil + soy sauce
 brown lentils + olive oil + onions + scallions + tamari + walnuts
 brown rice + almonds + cinnamon + fruit (e.g., blueberries, raisins) + maple syrup + vanilla
 brown rice + black beans + garlic + kale + tahini
@@ -684,35 +756,43 @@ buckwheat + lemon + olive oil + parsley + scallions
 buckwheat + mushrooms + scallions + sesame oil
 buckwheat + potatoes + thyme
 bulgur + almonds + amaranth
-bulgur + almonds + apples + cinnamon
+bulgur + almonds + apples + cinnamon (+ honey) (+ raisins)
 bulgur + arugula + white beans
-bulgur + basil + tomatoes
-bulgur + bell peppers
+bulgur + basil + tomatoes + pilaf
+bulgur + basil + tomatoes + walnuts + tabbouleh
+bulgur + bell peppers + chickpeas + cumin
+bulgur + bell peppers + chili powder + cumin + lemon juice + mustard + olive oil + onions + tomatoes
+bulgur + chickpeas + lemon + mint + olive oil + parsley + tomatoes
 bulgur + cilantro + lime
 bulgur + cinnamon + lemon + pine nuts
+bulgur + coriander + onions + parsley
 bulgur + cucumbers + tomatoes
 bulgur + dill + feta cheese + garlic + spinach
 bulgur + dried currants + lemon juice + mint + onions + parsley
-bulgur + dried fruit
+bulgur + dried fruit (e.g. apricots, currants, raisins) + nuts (e.g., pistachios, walnuts)
 bulgur + eggplant + yogurt
 bulgur + garlic + leeks + mushrooms + Swiss chard
+bulgur + garlic + lemon + mint + parsley
 bulgur + goat cheese + parsley + tomatoes
 bulgur + lentils + walnuts
 bulgur + mint
 bulgur + mint + parsley + tomatoes
+bulgur + mint + shallots + tomatoes
 bulgur + mushrooms + spinach + pilafs
 bulgur + orange + pistachios
-burdock + carrots
+burdock + apple juice + carrots + ginger + sesame + soy sauce
+burdock + carrots + lotus root + sesame
 burdock + chili pepper + mirin + sake + soy sauce
 burdock + garlic + ginger
 burdock + ginger + sesame
 burdock + ginger + soy sauce
 burdock + onions + shiitake mushrooms
 burdock + potatoes + tarragon
+burdock + rice + scallions + sesame oil + sesame seeds + soy sauce
 burrata + balsamic vinegar + basil + red onions + tomatoes
 butter lettuce + Gorgonzola cheese + hazelnuts + lemon + olives
 butter lettuce + almonds + jícama + orange
-butter lettuce + avocado + grapefruit
+butter lettuce + avocado + grapefruit + pecans + radicchio
 butter lettuce + chiles + orange + pecans
 butter lettuce + fennel + grapefruit
 butter lettuce + figs + goat cheese + tarragon
@@ -720,13 +800,14 @@ buttercup squash + bell peppers + chiles + coconut milk + curry paste + peanuts
 buttercup squash + ginger + pears
 buttermilk + cider vinegar + dill + garlic + shallots
 buttermilk + horseradish
-butternut squash +
 butternut squash + Parmesan cheese + pumpkin seeds
+butternut squash + allspice + cinnamon + cloves + maple syrup + vanilla
 butternut squash + almond butter + cinnamon + garlic + ginger
 butternut squash + almonds + cumin + raisins
 butternut squash + apples + cheese + honey
+butternut squash + apples + cinnamon + ginger + maple syrup + walnuts
 butternut squash + apples + curry powder
-butternut squash + apples + nuts
+butternut squash + apples + nuts (e.g., pecans, walnuts)
 butternut squash + balsamic vinegar + mushrooms + pasta
 butternut squash + bananas + cilantro + coconut milk + lime
 butternut squash + brown butter + pine nuts + sage + pasta
@@ -734,14 +815,14 @@ butternut squash + chanterelle mushrooms + risotto + saffron
 butternut squash + chickpeas + couscous
 butternut squash + chiles + lime
 butternut squash + cilantro + curry powder + lime + yogurt
-butternut squash + citrus
+butternut squash + citrus (e.g., lime, orange) (+ garlic) + ginger
 butternut squash + coconut milk + lemongrass
 butternut squash + curry + peas + tofu
-butternut squash + fruit
+butternut squash + fruit (e.g., cranberries, dates) + nuts (e.g., pecans, pistachios)
 butternut squash + ginger + tamari + tofu
 butternut squash + hominy + red beans
 butternut squash + maple syrup + walnut oil
-butternut squash + onions
+butternut squash + onions + pasta + pecans + sage
 butternut squash + orange + sage
 butternut squash + quinoa + walnuts
 butternut squash + rosemary + tomatoes + white beans
@@ -750,19 +831,20 @@ cabbage + arame + sesame seeds + sesame oil
 cabbage + brown rice + pine nuts + tomatoes
 cabbage + caraway seeds + garlic + sea salt
 cabbage + caraway seeds + lemon + safflower oil
-cabbage + carrots
 cabbage + carrots + cider vinegar + mayonnaise + mustard
+cabbage + carrots + ginger + mint + rice wine vinegar + sesame oil
 cabbage + cashews + rice noodles + salad greens + tofu
 cabbage + cream + nutmeg
 cabbage + ginger + lime
 cabbage + ginger + soy sauce
 cabbage + mirin + sesame oil + umeboshi paste
 cabbage + potatoes + turnips
-cannellini beans + balsamic vinegar + herbs
+cannellini beans + balsamic vinegar + herbs (basil, rosemary, sage) + olive oil
 cannellini beans + basil + tomatoes
+cannellini beans + bay leaf + savory
 cannellini beans + beet greens + walnuts
 cannellini beans + bell peppers + garlic
-cannellini beans + chard + garlic + olive oil
+cannellini beans + chard + garlic + olive oil + rice + vinegar
 cannellini beans + lemon + spinach
 cantaloupe + agave nectar + ginger
 cantaloupe + basil + black pepper + blue cheese
@@ -770,6 +852,7 @@ cantaloupe + ginger + lime + orange
 cantaloupe + honey + vanilla + yogurt
 cantaloupe + lemon + mint
 cantaloupe + mango + papaya
+capers + basil + garlic + pasta + (fresh or sun-dried) tomatoes
 capers + basil + olives
 capers + beets + celery + dill
 capers + black olives + black pepper + garlic + mustard
@@ -777,7 +860,8 @@ capers + cauliflower + lemon zest + pasta
 capers + cucumbers + feta cheese + kalamata olives + red onions + tomatoes
 capers + eggplant + tomatoes
 capers + garlic + greens + olive oil + vinegar
-capers + garlic + lemon
+capers + garlic + lemon + mustard + olive oil
+capers + garlic + lemon + parsley + shallots + white wine
 capers + lemon + olive oil + olives + parsley
 caraway seeds + apples + nutmeg + orange
 caraway seeds + cabbage + potatoes
@@ -787,33 +871,39 @@ cardamom + curry leaves + garlic + ginger + turmeric
 cardamom + honey + orange + pistachios + yogurt
 cardamom + pears + sugar + vanilla + wine
 cardamom + raisins + rice
-cardamom + rose water + saffron
+cardamom + rice + rose water + saffron
+cardamom + rose water + saffron + yogurt
 carrots + almonds + pineapple + vanilla
 carrots + apples + cinnamon + pecans + vanilla
+carrots + apples + raisins + walnuts
 carrots + balsamic vinegar + beets + chives + greens
 carrots + brown sugar + orange + pineapple + raisins
 carrots + capers + dill
 carrots + caraway seeds + cumin
 carrots + caraway seeds + garlic + lemon + olive oil + parsley
 carrots + cardamom + maple + orange + yogurt + soups
-carrots + cilantro
-carrots + cinnamon
+carrots + chiles + cilantro + lime juice
+carrots + cilantro + ginger + scallions + sesame oil
+carrots + cinnamon + coconut + nuts + pineapple
+carrots + cinnamon + nutmeg + pineapple + walnuts
 carrots + cinnamon + orange + vanilla
 carrots + citrus + cumin
-carrots + coconut
 carrots + coconut + cream cheese + ginger + macadamia nuts
-carrots + cranberries
-carrots + cumin + garlic + lemon
+carrots + coconut + garlic + ginger + lime juice
+carrots + cranberries + orange + walnuts
+carrots + cumin + garlic + lemon + parsley
 carrots + curry + ginger + Kaffir lime
 carrots + dates + sunflower seeds + yogurt
 carrots + dill + lemon + lentils
 carrots + fennel + garlic
 carrots + fennel + yogurt
-carrots + garlic
 carrots + garlic + ginger + walnut oil
-carrots + ginger
+carrots + garlic + potatoes + thyme
 carrots + ginger + honey + rosemary
+carrots + ginger + miso + sesame seeds + snap peas
+carrots + ginger + sea vegetables + sesame oil/seeds + soy sauce
 carrots + harissa + raisins
+carrots + honey + lemon juice + olive oil + raisins + vinegar + walnuts
 carrots + honey + orange
 carrots + honey + pineapple + yogurt
 carrots + lemon juice + mustard + parsley
@@ -840,7 +930,7 @@ cauliflower + basmati rice + chickpeas + coconut
 cauliflower + bread crumbs (+ cheese) + chives + pasta + parsley
 cauliflower + capers + dill + garlic + tomatoes
 cauliflower + cashews + cilantro + coconut + nut milk + onions + turmeric
-cauliflower + cheddar cheese
+cauliflower + cheddar cheese + Parmesan cheese + parsley + pasta
 cauliflower + cheddar cheese + mustard
 cauliflower + chickpeas + eggplant + raisins
 cauliflower + chiles + lime juice
@@ -865,8 +955,8 @@ celery + oranges + pecans
 celery + parsley + tomatoes
 celery + pistachios + yogurt
 celery root + Parmesan cheese + parsley
-celery root + apples
 celery root + apples + celery
+celery root + apples + crème fraîche + mustard
 celery root + apples + fennel + hazelnuts + lemon
 celery root + apples + parsley + raisins
 celery root + apples + walnuts
@@ -875,6 +965,7 @@ celery root + black truffles + potatoes
 celery root + blue cheese + chives
 celery root + buttermilk + herbs + olive oil + olives
 celery root + chanterelles + wild rice
+celery root + cheese + garlic + mustard + potatoes
 celery root + chestnuts + cider + cream + mushrooms
 celery root + chestnuts + tarragon
 celery root + chives + leeks + thyme
@@ -895,13 +986,13 @@ chanterelles + celery root + wild rice
 chanterelles + cream + parsley + shallots
 chard + Parmesan cheese + polenta + portobello mushrooms
 chard + acorn squash + garlic + Gruyère cheese
-chard + balsamic vinegar
+chard + balsamic vinegar + garlic + olive oil + red onions
 chard + basil + eggs + onions
-chard + cheese
+chard + cheese (e.g., Parmesan, ricotta) + onions
 chard + chickpeas + eggs + lemon + soups
 chard + chickpeas + fennel
 chard + chickpeas + pasta
-chard + chiles + garlic
+chard + chiles + garlic + olive oil + vinegar
 chard + chiles + tomatoes
 chard + dill + leeks
 chard + garlic + ginger + soy sauce
@@ -910,7 +1001,7 @@ chard + lemon + olive oil + Parmesan cheese
 chard + lemon + tahini
 chard + mirin + shiitake mushrooms + soy sauce
 chard + orange + smoked paprika
-chard + pasta + ricotta
+chard + pasta + ricotta + tomato sauce
 chard + pasta + white beans
 chard + peanuts + pineapple
 chard + pine nuts + raisins
@@ -974,23 +1065,27 @@ chicory + Parmesan cheese + walnuts
 chicory + almonds + pears
 chicory + apples + blue cheese + pecans
 chicory + apples + figs + goat cheese
-chicory + blue cheese
 chicory + blue cheese + dried cranberries + pecans
-chicory + blue cheese + walnut oil
+chicory + blue cheese + hazelnuts + pears
+chicory + blue cheese + walnut oil + walnuts
 chicory + bread crumbs + garlic + onions + Parmesan cheese + rice
 chicory + garlic + rice
 chicory + grapefruit + sunchokes
-chicory + lemon + olive oil
+chicory + lemon + olive oil + Parmesan cheese
 chilaquiles (i.e., beans + cheese + salsa + tortillas or tortilla chips + optional egg)
 chiles + chocolate + garlic + nuts + onions + seeds
 chiles + cilantro + garlic + red onions + tomatoes + vinegar + salsas
 chiles + garlic + lime + peanuts + soy sauce + sugar
 chili oil + rice vinegar + sesame oil + soy sauce + sugar
-chipotle peppers + citrus
+chipotle peppers + balsamic vinegar + cumin + onions + tomatoes
+chipotle peppers + cilantro + garlic + lime
+chipotle peppers + citrus (e.g., lime, orange) + garlic
+chipotle peppers + garlic + onions + tomatoes
+chipotle peppers + lime juice + onions + tomatoes
 chives + garlic + lemon + olive oil + Parmesan cheese + pasta
 chocolate + almond oil + cocoa + nuts
 chocolate + almonds + coconut
-chocolate + almonds + maple syrup
+chocolate + almonds + maple syrup + tofu chocolate + caramel + coffee
 chocolate + caramel + vanilla
 chocolate + cherries + dates + nuts
 chocolate + cinnamon + dried/ fresh fruit + milk
@@ -1000,11 +1095,15 @@ chocolate + coffee + orange
 chocolate + hazelnuts + dried plums
 chocolate + pecans + vanilla
 chocolate + pistachios + walnuts
+cilantro + almonds + garlic + olive oil
 cilantro + avocado + chiles + garlic + red onions + tomatoes
-cilantro + basil
-cilantro + basil + garlic
+cilantro + basil + chiles + garlic + lime + mint
+cilantro + basil + garlic + Parmesan cheese
 cilantro + black pepper + garlic
+cilantro + carrots + lime + rice
+cilantro + cayenne + cumin + garlic + lemon + olive oil + parsley
 cilantro + chiles + coconut milk + lime
+cilantro + chiles + coriander + cumin + garlic + lime + mint + olive oil
 cilantro + chiles + corn
 cilantro + chiles + garlic + lime
 cilantro + chiles + lime
@@ -1013,14 +1112,14 @@ cilantro + coconut milk + lemon
 cilantro + corn + lime
 cilantro + corn + tomatoes
 cilantro + cumin + lime
-cilantro + garlic + ginger
 cilantro + garlic + ginger + ponzu + sesame
+cilantro + garlic + ginger + rice vinegar + sesame (oil/seeds) + soy sauce
 cilantro + garlic + olive oil + red wine vinegar + roasted tomato
 cilantro + garlic + walnuts
 cilantro + jícama + lime + onions + orange + papaya
 cilantro + onions + pinto beans
 cilantro + tomatoes + winter squash
-cinnamon + almonds
+cinnamon + almonds + grains (e.g., couscous, oats) + raisins
 cinnamon + almonds + rice
 cinnamon + chocolate + milk
 cinnamon + maple syrup + pecans
@@ -1035,7 +1134,7 @@ coconut + banana + yogurt
 coconut + brown sugar + ginger + vanilla
 coconut + cashews + maple syrup + vanilla
 coconut + chiles + sweet potatoes + tomatoes
-coconut + citrus
+coconut + citrus (e.g., lemon, lime) + mango
 coconut + cranberries + granola + hazelnuts
 coconut + curry + peanuts + tofu
 coconut + curry powder + sweet potatoes
@@ -1064,20 +1163,22 @@ coffee + chocolate + cinnamon
 coffee + cinnamon + lemon
 coffee + coconut milk + vanilla
 coriander + cumin + lemon + lentils + nutmeg
+corn + avocado + black beans + cilantro + lime juice
 corn + balsamic vinegar + bell peppers + olive oil + onions + sun-dried tomatoes
-corn + basil
+corn + basil + fennel + tomatoes
 corn + basil + garlic
+corn + basil + onions + tomatoes
 corn + beans + rice
 corn + bell peppers + scallions
 corn + black beans + tomatoes
 corn + blueberries + maple syrup
-corn + cayenne
-corn + chiles
+corn + cayenne + chili powder + cumin + garlic + lime
 corn + chiles + cotija cheese + lime
+corn + chiles + garlic + lime + olive oil + onions + tomatoes
 corn + chives + onions
 corn + coconut + ginger
-corn + garlic
 corn + garlic + miso
+corn + garlic + mushrooms + sage
 corn + garlic + potatoes + thyme
 corn + honey + soy sauce
 corn + jalapeños + maple syrup
@@ -1116,19 +1217,25 @@ cucumber + shiitake mushrooms + spinach
 cucumber + tofu + wasabi
 cucumbers + Asian noodles + sesame sauce
 cucumbers + almonds + avocados + cumin + mint
-cucumbers + avocados
+cucumbers + avocados + chiles + chives + lime + yogurt
+cucumbers + avocados + green onions + lime + yogurt
 cucumbers + avocados + nori + (sushi) rice
 cucumbers + basil + garlic + tomatoes
 cucumbers + beets + yogurt
 cucumbers + buttermilk + dill + scallions
-cucumbers + chiles
-cucumbers + chiles + cilantro
+cucumbers + chiles + cilantro + lime + scallions
+cucumbers + chiles + cilantro + peanuts
+cucumbers + chiles + cilantro + rice vinegar + sugar
+cucumbers + chiles + jícama + lime
 cucumbers + cilantro + citrus (e.g., lime)
 cucumbers + coconut milk + mint
-cucumbers + cumin
+cucumbers + cumin + lime + mint + yogurt
+cucumbers + cumin + paprika + yogurt
 cucumbers + curry + peanuts + yogurt
-cucumbers + dill
-cucumbers + feta cheese
+cucumbers + dill + garlic + vinegar
+cucumbers + dill + mint + yogurt
+cucumbers + dill + scallions + vinegar + wakame
+cucumbers + feta cheese + lemon + mint
 cucumbers + feta cheese + walnuts
 cucumbers + garlic + lemon + olive oil + oregano
 cucumbers + lemon + lime + mint + scallions + tofu
@@ -1159,16 +1266,17 @@ dandelion greens + balsamic vinegar + garlic + olive oil
 dandelion greens + beets + goat cheese + sunflower seeds
 dandelion greens + chickpeas + orange juice
 dandelion greens + chili pepper flakes + garlic + olive oil
-dandelion greens + cider vinegar + garlic
-dandelion greens + garlic + lemon
-dandelion greens + garlic + lemon + olive oil
+dandelion greens + cider vinegar + garlic + olive oil + soy sauce
+dandelion greens + garlic + lemon + mustard + olive oil
+dandelion greens + garlic + lemon + olive oil + vinegar
 dandelion greens + garlic + pine nuts
 dandelion greens + olive oil + onions + vinegar
 dashi + rice vinegar + soy sauce
 dates + Parmesan cheese + walnuts
-dates + almond milk/almonds + bananas
+dates + almond milk/almonds + bananas + cinnamon + nutmeg + vanilla
 dates + almonds + Parmesan cheese
-dates + apples + cinnamon
+dates + apples + cinnamon + coconut + nutmeg + orange zest + pecans
+dates + apples + cinnamon + oatmeal
 dates + apricots + ginger
 dates + balsamic vinegar + blue cheese
 dates + bananas + coconut + muesli
@@ -1178,10 +1286,10 @@ dates + coconut + nuts
 dates + coconut + orange
 dates + graham cracker crumbs (+ orange juice)
 dates + lemon + oatmeal
-dates + nuts
+dates + nuts (e.g., walnuts) + oats + sweetener (e.g., brown sugar, maple syrup)
 dates + orange + sesame seeds
 dates + peanuts + vanilla
-delicata squash + apple cider/apples
+delicata squash + apple cider/apples + herbs (e.g., rosemary, sage) + walnuts
 delicata squash + beets + feta cheese + mint
 delicata squash + black pepper + garlic + olive oil + Parmesan cheese + pasta
 delicata squash + brown sugar + soy sauce
@@ -1209,9 +1317,10 @@ dill weed + asparagus + butter + mushrooms
 dill weed + cabbage + feta cheese + mint
 dill weed + chard + cheddar cheese + cream + garlic
 dried apricots + brown sugar + sweet potatoes + vanilla
+dried apricots + chiles + ginger + honey + lime + vinegar
 dried apricots + chocolate + walnuts
-dried apricots + citrus
-dried apricots + grains
+dried apricots + citrus (lemon, lime) + ginger
+dried apricots + grains (e.g., couscous, wild rice) + nuts (e.g., pistachios)
 dried cherries + apple juice + ginger + quince + sugar
 dried cranberries + almonds + pilafs + quinoa
 dried cranberries + couscous + pistachios
@@ -1280,17 +1389,17 @@ enoki mushrooms + garlic + Parmesan cheese
 enoki mushrooms + soy sauce + tofu + vegetable stock
 epazote + chili pepper flakes + lime + zucchini
 escarole + bread crumbs + cheese + pasta
+escarole + capers + garlic + pine nuts + raisins
 escarole + chickpeas + onions
 escarole + chickpeas + porcini mushrooms
-escarole + chili flakes + garlic
-escarole + garlic
+escarole + chili flakes + garlic + lemon
 escarole + garlic + Parmesan cheese
 escarole + garlic + lemon zest + olive oil
+escarole + garlic + pasta + white beans
 escarole + garlic + soups + tomatoes
 escarole + goat cheese + sun-dried tomatoes + watercress
 escarole + lemon + orange + radishes
-escarole + lemon juice + olive oil
-farro +
+escarole + lemon juice + olive oil + Parmesan cheese
 farro + apple cider vinegar + butternut squash + dried cranberries + olive oil
 farro + basil + olive oil + Parmesan cheese + parsley + walnuts
 farro + brown sugar + coconut milk + mangoes
@@ -1303,6 +1412,7 @@ farro + garlic + kale
 farro + leeks + parsnips
 farro + lemon + orange + rosemary
 farro + mint + pecorino cheese + vegetable stock
+farro + onions + Parmesan cheese + risottos + wild mushrooms
 farro + parsley + shallots
 farro + peas + quinoa + spinach + zucchini
 farro + preserved lemons + radicchio
@@ -1312,11 +1422,11 @@ fava beans + beets + mint + ricotta salata cheese
 fava beans + black pepper + herbs (e.g., basil, chives, parsley) + olive oil + salt
 fava beans + chiles + cilantro + garlic + lime
 fava beans + cilantro + feta cheese + radishes
-fava beans + cumin + garlic + lemon + olive oil
+fava beans + cumin + garlic + lemon + olive oil + parsley + tomatoes
 fava beans + dill + lemon + yogurt
 fava beans + dill + mint
-fava beans + garlic + lemon + mint + olive oil
-fava beans + garlic + olive oil
+fava beans + garlic + lemon + mint + olive oil + ricotta cheese
+fava beans + garlic + olive oil + onions
 fava beans + garlic + thyme
 fava beans + goat cheese + lemon + olive oil + yogurt
 fava beans + lemon + pasta + ricotta
@@ -1334,12 +1444,13 @@ fennel + cucumbers + mustard + thyme
 fennel + endive + pears
 fennel + escarole + olives + ricotta salata cheese
 fennel + escarole + oranges
-fennel + fennel seeds
+fennel + fennel seeds + garlic + olive oil + thyme
+fennel + fennel seeds + lemon juice + olive oil
 fennel + feta cheese + lemon + parsley
-fennel + garlic
+fennel + garlic + olives + Parmesan cheese + tomatoes
 fennel + garlic + potatoes
 fennel + greens + Gruyère cheese + mushrooms
-fennel + lemon + olive oil
+fennel + lemon + olive oil + Parmesan cheese + parsley + salads
 fennel + mushrooms + Parmesan cheese
 fennel + olives + oranges
 fennel + oranges + red onions + white beans
@@ -1354,7 +1465,7 @@ fermented black beans + chiles + garlic + vinegar
 fermented black beans + eggplant + yogurt
 fermented black beans + garlic + star anise
 fermented black beans + ginger + orange zest
-fermented black beans + ginger + scallions + tofu
+fermented black beans + ginger + scallions + tofu + soups
 fermented black beans + onions + sesame oil + scallions
 feta + garlic + oregano
 feta cheese + artichoke hearts + garlic + spinach + pizza
@@ -1363,7 +1474,7 @@ feta cheese + asparagus + eggs + tomatoes
 feta cheese + balsamic vinegar + sun-dried tomatoes
 feta cheese + bell peppers + mushrooms
 feta cheese + black olives + orzo + sun-dried tomatoes
-feta cheese + dill
+feta cheese + dill + eggs + spinach
 feta cheese + fennel + watermelon
 feta cheese + garlic + oregano
 feta cheese + lemon + scallions
@@ -1427,7 +1538,7 @@ fromage blanc + granola + honey
 galangal + butternut squash + coconut milk + lemongrass + mushrooms + stock + tofu
 galangal + chiles + cilantro + coconut milk + coriander + Kaffir lime leaf
 galangal + ginger + kabocha squash + white miso
-garlic + almonds
+garlic + almonds + bread crumbs + lemon + olive oil + parsley
 garlic + basil + olive oil + tomatoes
 garlic + bread crumbs + mushrooms + parsley
 garlic + broccoli + lemon
@@ -1443,12 +1554,13 @@ garlic + ginger + soy sauce
 garlic + kale + tamari
 garlic + leeks + potatoes + saffron + soups + vegetable stock
 garlic + lemon + olive oil + oregano
-garlic + lemon juice
 garlic + lemon juice + mustard + tarragon
+garlic + lemon juice + nori + olive oil + soy sauce + tofu
 garlic + lemon juice + olive oil + tamari
 garlic + lemon juice + orange juice
 garlic + mustard + rice vinegar
 garlic + olive oil + parsley
+garlic + olive oil + red wine vinegar
 garlic + olive oil + rosemary
 garlic + onion + paprika + parsley + pepper
 garlic + parsley + sage
@@ -1464,7 +1576,7 @@ gigante beans + dill + garlic + tomatoes
 gigante beans + dill + honey + olive oil + red wine vinegar + tomatoes
 gigante beans + feta cheese + olive oil + olives
 gigante beans + garlic + onions + parsley + tomatoes
-ginger + agave nectar +
+ginger + agave nectar + beverages + soda water
 ginger + brown sugar + carrots + cinnamon
 ginger + brown sugar + grapefruit
 ginger + carrots + lemongrass
@@ -1478,11 +1590,11 @@ ginger + garlic + parsley
 ginger + grapeseed oil + scallions + sherry vinegar + soy sauce
 ginger + kombu + miso + tamari + tofu + wakame
 ginger + lemongrass + peanuts
-ginger + lime
+ginger + lime + mango
 ginger + lime + mint
 ginger + lime + pineapple + rum
 ginger + maple syrup + yams
-ginger + peanut butter/oil
+ginger + peanut butter/oil + soy sauce
 ginger + peanuts + yams
 ginger + sake + soy sauce
 ginger + scallions + soy sauce
@@ -1499,7 +1611,8 @@ goat cheese + beets + cider vinegar
 goat cheese + capers + garlic + oregano + sun-dried tomatoes
 goat cheese + caramelized onions + sage
 goat cheese + figs + pomegranate seeds
-goat cheese + garlic
+goat cheese + garlic + greens + thyme
+goat cheese + garlic + olive oil + thyme
 goat cheese + grapes + pistachios
 goat cheese + mushrooms + pine nuts + spinach
 goat cheese + pears + walnuts
@@ -1508,7 +1621,8 @@ goat cheese + red onions + tomatoes
 goat cheese + scallions + sun-dried tomatoes
 gomashio (sesame seeds + salt, in an 8:1 ratio)
 grape leaves + bulgur + dried apricots + lemon + mint
-grape leaves + dill
+grape leaves + dill + garlic + mint + parsley + rice + yogurt
+grape leaves + dill + lemon + mint + pine nuts + rice
 grape leaves + feta cheese + grill + olive oil
 grapefruit + arugula + hazelnuts + pomegranates
 grapefruit + arugula + olive oil
@@ -1527,8 +1641,8 @@ grapes + feta cheese + lentils + mint
 grapes + lemon + sugar
 green beans + almonds + lemon
 green beans + garlic + lemon
-green beans + garlic + nuts
-green beans + herbs
+green beans + garlic + nuts (e.g., pine nuts, walnuts) + olive oil
+green beans + herbs (e.g., parsley, rosemary) + nuts (e.g., pistachios, walnuts) + shallots
 green beans + honey + lemon + mustard
 green beans + lemon + pine nuts
 green beans + mustard + potatoes + tarragon
@@ -1541,9 +1655,10 @@ green garlic + asparagus + Parmesan cheese + pasta
 green garlic + basil + olive oil + Parmesan cheese + pine nuts
 green garlic + leeks + potatoes
 green lentils + goat cheese + mint + salads
-green onions + parsley
+green onions + parsley + tahini + vinegar
+green papaya + chili pepper + garlic + lime + peanuts
 green papaya + green beans + lime + peanuts + tomatoes
-green papaya + lime + peanuts
+green papaya + lime + peanuts + Thai basil
 green plantains + garlic + thyme
 green tea soba noodles + cucumbers + peanut sauce + scallions
 green tomatoes + burrata cheese + mustard + olive oil
@@ -1570,7 +1685,7 @@ hazelnuts + hazelnut oil + mandarin oranges + salad greens + vinegar
 hazelnuts + mushrooms + parsley
 hearts of palm + almonds + avocado + manchego cheese + romaine + tomatoes
 hearts of palm + asparagus + basil + shiitake mushrooms
-hearts of palm + avocado + black olives
+hearts of palm + avocado + black olives + pine nuts + tomatoes
 hearts of palm + avocado + mango
 hearts of palm + avocado + orange
 hearts of palm + cayenne + salt
@@ -1579,12 +1694,12 @@ hearts of palm + cilantro + jícama + lemon + orange
 hearts of palm + garlic + herbs + lime + olive oil
 hearts of palm + mayonnaise + mustard + nori + Old Bay seasoning + “crabcakes”
 hen of the woods mushrooms + celery root + mustard
-hen of the woods mushrooms + garlic
-hen of the woods mushrooms + garlic + olive oil
+hen of the woods mushrooms + garlic + greens + olive oil
+hen of the woods mushrooms + garlic + olive oil + parsley + pasta
 hen of the woods mushrooms + lemon juice + miso + tamari
 hen of the woods mushrooms + parsley + rice
 hiziki + brown rice + carrots + shiitake mushrooms
-hiziki + carrots
+hiziki + carrots + garlic + ginger + miso + sesame (oil, seeds)
 hiziki + dashi + sesame oil + sesame seeds + soy sauce + tofu
 hiziki + garlic + ginger
 hiziki + ginger + soy sauce
@@ -1597,6 +1712,8 @@ hominy + chiles + onions + oregano
 honey + almond + ricotta
 honey + figs + ricotta
 honey + ginger + lemon/lime
+honey + peanut oil + white wine vinegar
+honey + poppy seeds + red wine vinegar
 honeydew melon + cayenne + lemon
 honeydew melon + ginger + lemon + pomegranate
 horseradish + apples + carrots
@@ -1618,14 +1735,16 @@ jackfruit + coriander + gyros + lemon + oregano + pita bread + soy sauce + tzatz
 jaggery + cardamom + cashews + coconut milk + raisins
 jalapeños + champagne vinegar + lime + olive oil
 jasmine rice + coconut + lemon
+juices, e.g., beets + carrots + celery
 juniper berries + apples + fennel
 juniper berries + garlic + potatoes
 jícama + apples + zucchini
 jícama + arugula + horseradish + mustard + red onions
-jícama + avocado +
-jícama + avocado + citrus
+jícama + avocado + cilantro + citrus (e.g., grapefruit, orange)
+jícama + avocado + citrus (e.g., orange, grapefruit) + radishes
 jícama + black beans + cucumbers + mint + rice wine vinegar
-jícama + cayenne
+jícama + cayenne + cilantro + lime + onions + orange + papaya
+jícama + cayenne + greens + lemon + lime + papaya
 jícama + chili pepper flakes + lime + peanuts
 jícama + cucumbers + lime
 jícama + grapefruit + pecans + red cabbage + salads
@@ -1634,8 +1753,8 @@ kabocha squash + brown rice vinegar + mirin + miso + tamari + umeboshi paste
 kabocha squash + cinnamon + maple syrup
 kabocha squash + coconut milk + Kaffir lime leaves + lemongrass
 kabocha squash + coconut milk + curry spices
-kabocha squash + garlic + ginger
-kabocha squash + ginger
+kabocha squash + garlic + ginger + sesame oil + soy sauce
+kabocha squash + ginger + maple syrup + soy sauce
 kabocha squash + hazelnuts + thyme
 kabocha squash + kale + tamari
 kabocha squash + mirin + scallions + soy sauce
@@ -1657,17 +1776,18 @@ kale + beets + walnuts
 kale + brown rice + garlic + ginger + soy sauce
 kale + butternut squash + risotto + tomatoes
 kale + capers + Parmesan cheese + pasta
-kale + cheese
+kale + cheese (e.g., cheddar) + fruit (e.g., apples) + nuts (e.g., almonds)
 kale + chickpeas + Parmesan cheese + soups
 kale + chickpeas + feta cheese + lemon
 kale + chickpeas + mushrooms
-kale + chiles + garlic
-kale + chili flakes + garlic + olive oil
+kale + chiles + garlic + ginger
+kale + chili flakes + garlic + olive oil + Parmesan cheese + pine nuts
 kale + chili paste + egg + garlic + potatoes
 kale + flaxseed oil + lemon juice + tamari
-kale + garlic
-kale + garlic + lemon + olive oil
-kale + garlic + olive oil
+kale + garlic + hard-boiled egg + lemon + Parmesan cheese
+kale + garlic + lemon + olive oil + pine nuts
+kale + garlic + olive oil + Parmesan cheese + red wine vinegar
+kale + garlic + sesame oil/seeds + soy sauce + vinegar
 kale + garlic + shiitake mushrooms
 kale + garlic + soy sauce
 kale + ginger + tahini
@@ -1690,7 +1810,7 @@ kelp noodles + sesame + shiso + vegetables
 kelp noodles + sesame sauce + spinach
 kelp powder + celery + lemon juice + mayonnaise + salads + scallions + soy sauce + tofu
 kidney beans + chipotle peppers + garlic + rice + tomatoes
-kidney beans + oregano
+kidney beans + oregano + sage + thyme
 kiwi + bananas + orange juice
 kiwi + bananas + strawberries
 kiwi + honey + lime
@@ -1701,8 +1821,8 @@ kohlrabi + celery root + nutmeg + onions + potatoes
 kohlrabi + chili pepper flakes + mustard
 kohlrabi + chives + lemon
 kohlrabi + cream + German cuisine + nutmeg
-kohlrabi + dill
-kohlrabi + dill + feta cheese
+kohlrabi + dill + feta cheese + Greek cuisine
+kohlrabi + dill + horseradish + lemon juice + sour cream
 kohlrabi + garlic + Parmesan cheese + parsley + risotto
 kohlrabi + garlic + soy sauce
 kohlrabi + paprika + sour cream
@@ -1728,7 +1848,7 @@ leeks (+ cream) + Dijon mustard + garlic + thyme + white wine
 leeks + blue cheese + thyme
 leeks + butternut squash + thyme
 leeks + carrots + celery + onions
-leeks + celery + onions
+leeks + celery + onions + potatoes + stock
 leeks + eggs + Gruyère cheese + quiche
 leeks + fennel + Gorgonzola cheese
 leeks + fennel + lemon + thyme
@@ -1754,15 +1874,15 @@ lemon + garlic + oregano
 lemon + green beans + parsley
 lemon + mint + zucchini
 lemon + risotto + thyme + zucchini
-lemon juice + mustard
-lemon juice + mustard + olive oil
+lemon juice + maple + mustard + tamari
+lemon juice + mustard + nutritional yeast + tamari + vinegar
+lemon juice + mustard + olive oil + walnut oil
 lemon juice + tahini
 lemongrass + chiles + garlic + ginger + shallots
 lemongrass + coconut + lime + pineapple + yogurt
 lemongrass + coconut + lychee + mango + mint + papaya + pineapple + salads
 lemongrass + coconut milk + palm sugar
 lemongrass + garlic + ginger
-lentils +
 lentils + Dijon mustard + lemon juice
 lentils + beets + goat cheese
 lentils + bell peppers + mushrooms
@@ -1778,11 +1898,14 @@ lentils + coconut + lime
 lentils + coriander + cumin + ginger
 lentils + cumin + garlic
 lentils + cumin + turmeric
+lentils + curry powder + garlic + ginger + lemon
 lentils + curry powder + yogurt
 lentils + dals + onions + tomatoes
 lentils + frisée + goat cheese + onions
+lentils + garlic + lemon + parsley + sun-dried tomatoes
 lentils + garlic + mint
 lentils + garlic + olive oil + salt
+lentils + grains(e.g., quinoa) + herbs (e.g., basil, dill, mint, parsley) + lemon
 lentils + leeks + pasta + spinach
 lentils + olive oil + onions + rice
 lentils + spinach + yogurt
@@ -1792,11 +1915,13 @@ light miso + honey + oil + vinegar
 light miso + rice vinegar + sesame paste
 light miso + sesame paste + vegetable stock
 light miso + soy sauce + tofu
-lima beans + corn + tomatoes
+lima beans + chili pepper flakes + garlic + lemon juice + olive oil
+lima beans + corn + garlic + rosemary + tomatoes (succotash)
+lima beans + corn + tomatoes (succotash)
 lima beans + fennel + garlic
 lima beans + feta cheese + olives + tomatoes
 lima beans + feta cheese + spinach
-lima beans + garlic + lemon + olive oil
+lima beans + garlic + lemon + olive oil + oregano
 lima beans + garlic + onions
 lima beans + lemon + parsley + soup
 lima beans + scallions + yogurt
@@ -1811,7 +1936,7 @@ lime + lychees + mint
 lime + mint + scallions
 lime + mushrooms + sesame
 lime juice + (garlic + ginger + honey) + sesame seeds
-lime juice + mint +
+lime juice + mint + rice wine
 lime juice + miso + peanut oil
 liquid smoke + olive oil + soy sauce + vegetable stock
 long beans + chiles + ginger + rice wine vinegar
@@ -1837,20 +1962,23 @@ manchego cheese + dates + walnuts
 manchego cheese + figs + walnuts
 mandarins + cilantro + lime + onions + tomatoes
 mango + bananas + honey + lime juice + orange juice
+mango + beans + cilantro + lime + onions
 mango + bell peppers + cilantro + lime
 mango + blackberries + lime
 mango + brown sugar + cinnamon + orange
+mango + cardamom + honey + yogurt
 mango + cashew + mint
-mango + chiles
+mango + chiles + cumin + garlic + lime + orange
 mango + coconut + tapioca + white chocolate
 mango + coconut + yogurt
 mango + coconut milk + sticky rice
 mango + fennel + lemon + rum
-mango + honey
+mango + honey + mint + yogurt
 mango + honey + orange juice + yogurt
 mango + kiwi + papaya + pineapple
-mango + lime + mint
-mango + lime + raspberries
+mango + lime + mint + orange + papaya
+mango + lime + mint + red onions
+mango + lime + raspberries + vanilla
 mango + peach + raspberries
 maple syrup + acorn squash + butter + mustard
 maple syrup + almonds + dried cranberries + oats + pumpkin seeds
@@ -1880,9 +2008,10 @@ mint + Israeli couscous + lime
 mint + artichokes + chiles
 mint + balsamic vinegar + berries
 mint + balsamic vinegar + peaches + ricotta
-mint + barley + carrots + peas
+mint + barley + carrots + peas mint + basil + cilantro + chiles + garlic + lime
 mint + bell peppers + chiles + garlic + papaya + pineapple
 mint + cardamom + ginger + lemon
+mint + chiles + cilantro + garlic + olive oil + vinegar
 mint + chiles + lemon + shallots + sugar
 mint + citrus + zucchini
 mint + feta cheese + lentils
@@ -1891,6 +2020,7 @@ mint + lemon + strawberries
 mint + lime + lychees
 mint + olive oil + white beans + white wine vinegar
 mirepoix (carrots + celery + onions)
+mirepoix (celery + carrots + onions)
 mirin + garlic + ginger + sesame oil + soy sauce
 mirin + miso + soy sauce + (brown rice) vinegar
 miso + carrots + kale + kombu + shiitake mushrooms
@@ -1910,6 +2040,7 @@ miso + tofu + udon noodles
 mizuna + almonds + plums
 mizuna + avocado + tomato
 mizuna + lemon + olive oil
+mizuna + rice wine vinegar + sesame oil + sesame paste + soy sauce
 molasses + chili pepper flakes + ginger
 molasses + cinnamon + nutmeg + orange zest
 molasses + garlic + ginger + orange
@@ -1922,22 +2053,32 @@ mozzarella cheese + black olives + tomatoes + zucchini
 mozzarella cheese + capers + lemon
 mozzarella cheese + pesto + sundried tomatoes
 mung beans + bulgur + olive oil + onions
+mung beans + coconut milk+ cumin + garlic + ginger + onions
+mung beans + coriander + cumin + garlic + ginger
 mushrooms + arugula + pasta + peas
 mushrooms + blue cheese + herbs + onions + walnuts
+mushrooms + breadcrumbs + chives + garlic + olive oil
 mushrooms + caraway seeds + dill + potatoes + sour cream
 mushrooms + fennel + spinach + stuffed
 mushrooms + garlic + ginger + scallions
+mushrooms + garlic + leeks + lemon + walnuts
+mushrooms + garlic + marjoram + mint + parsley + tomatoes
+mushrooms + garlic + olive oil + parsley + rosemary + thyme
 mushrooms + garlic + onions + thyme
+mushrooms + garlic + onions + vegetable stock
 mushrooms + goat cheese + rosemary
 mushrooms + lemon + mustard
+mushrooms + lemon juice + olive oil + Parmesan cheese + thyme
+mushrooms + lemon juice + olive oil + parsley
 mushrooms + teriyaki sauce + tofu
 mustard + cabbage + potatoes
 mustard + cilantro + lime + yogurt
 mustard + maple syrup + oil + vinegar
 mustard + maple syrup + pecans + tempeh
+mustard + olive oil + parsley + tarragon
 mustard greens + capers + lemon
 mustard greens + chiles + cumin + garlic + olive oil + vinegar mustard greens + cider vinegar + molasses + peanuts
-mustard greens + garlic + ginger
+mustard greens + garlic + ginger + soy sauce
 mustard greens + garlic + peanuts
 mustard greens + lemon juice + olive oil + walnuts
 mustard greens + onions + tomatoes
@@ -1948,18 +2089,20 @@ nectarines + almonds + caramel
 nectarines + balsamic vinegar + basil
 nectarines + caramel + ginger
 nectarines + ginger + lemon
+nettles + basil + cheese + garlic + lemon juice + olive oil + pine nuts
 nettles + cream + eggs
 nettles + leeks + potatoes
 new potatoes + chives + lemon + olive oil
-new potatoes + dill
+new potatoes + cider vinegar + dill + horseradish + olive oil
+new potatoes + dill + mash + olive oil + parsley + soy milk
 new potatoes + garlic + lemon + mustard
 new potatoes + garlic + shallots + tarragon + vinegar
 new potatoes + horseradish + mustard + scallions + yogurt
 nigella seeds + cumin + fennel seeds + fenugreek + mustard seeds
 nigella seeds + eggplant + fennel seeds
 nori rolls (e.g., avocado + cucumber)
-nutritional yeast + Dijon mustard + garlic
-nutritional yeast + garlic
+nutritional yeast + Dijon mustard + garlic + nondairy milk
+nutritional yeast + garlic + lemon + mustard
 nutritional yeast + garlic + onion + sesame seeds
 nutritional yeast + pasta + soy milk
 nutritional yeast + tofu + turmeric
@@ -1968,6 +2111,7 @@ okra + bell peppers + curry powder + red onions
 okra + black pepper + lemon juice
 okra + corn + tomatoes
 okra + cornmeal + olive oil + onions
+okra + garlic + ginger + tomatoes
 okra + ginger + tomatoes
 okra + potatoes + stews + tomatoes
 olive oil + basil + chili pepper flakes + garlic + tomatoes
@@ -2008,10 +2152,10 @@ onions + parsley + tamari
 onions + rosemary + vinegar
 onions + thyme + vinegar
 orange + saffron + tahini
-orange + sesame oil
+orange + sesame oil + soy sauce
 oregano + cannellini beans + zucchini
 oregano + feta cheese + salads + tomatoes
-oregano + garlic + lemon
+oregano + garlic + lemon + salad dressings
 oregano + lemon juice + olive oil + marinades
 oyster mushrooms + bay leaf + olive oil + thyme
 oyster mushrooms + cider + cream + polenta + sage
@@ -2021,10 +2165,11 @@ oyster mushrooms + garlic + lemon + parsley + pasta
 oyster mushrooms + lemon + mint + pasta + zucchini
 oyster mushrooms + rosemary + tomatoes
 papaya + banana + honey
-papaya + bananas + mangos
+papaya + bananas + mangos + vanilla + yogurt
 papaya + bananas + oranges
 papaya + bell peppers + cilantro + lime + onions
-papaya + cayenne
+papaya + cayenne + cilantro + lime
+papaya + cayenne + greens + jicama + lemon + lime
 papaya + chiles + cilantro + ginger
 papaya + chiles + mango + mint + pineapple
 papaya + cilantro + mango + scallions
@@ -2034,7 +2179,7 @@ papaya + ginger + mango + orange
 papaya + honey + mint + yogurt
 papaya + jícama + orange + red onions
 papaya + kiwi + mango + pineapple
-papaya + lime
+papaya + lime + mango + mint + orange
 papaya + lime + mint
 papaya + passion fruit + raspberries
 papaya + strawberries + yogurt
@@ -2046,12 +2191,12 @@ parsley + chili pepper flakes + garlic + olive oil + vinegar
 parsley root + garlic + olive oil
 parsnips + allspice + almonds + cinnamon + vanilla
 parsnips + almonds + honey + sage
-parsnips + apples + cinnamon
+parsnips + apples + cinnamon + pecans
 parsnips + apples + sweet potatoes
 parsnips + black pepper + butter
 parsnips + caramel + cream cheese + walnuts
-parsnips + carrots
 parsnips + carrots + dill + potatoes
+parsnips + carrots + rutabagas + sweet potatoes
 parsnips + celery root + potatoes
 parsnips + chestnuts + mushrooms + Parmesan cheese
 parsnips + cinnamon + cloves + ginger + nutmeg
@@ -2093,13 +2238,17 @@ peaches + berries + lemon
 peaches + blue cheese + hazelnuts
 peaches + cashew cream + balsamic vinegar
 peaches + cherries + balsamic vinegar
+peaches + chiles + coriander + ginger + lime + vinegar
+peaches + cilantro + ginger + lime
 peaches + cinnamon + honey + lemon + yogurt
 peaches + cream + lemon verbena + raspberries
 peaches + fennel + lemon
-peaches + ginger
+peaches + ginger + honey + lemon + lemongrass
 peaches + ginger + lemon
 peaches + honey + lemon + yogurt
+peaches + honey + nuts (e.g., almonds, pecans) + oatmeal/oats
 peaches + mangoes + raspberries
+peaches + maple syrup + nuts (e.g., almonds, walnuts) + orange juice + ricotta
 peaches + maple syrup + orange + vanilla
 peaches + mascarpone + strawberries + vanilla
 peaches + pistachios + vanilla
@@ -2113,7 +2262,7 @@ pearl barley + cucumbers + feta cheese + red onions
 pearl barley + garlic + mushrooms + onions
 pearl barley + nuts + raisins
 pearl onions + cream + spinach
-pears + Gorgonzola cheese + pecans
+pears + Gorgonzola cheese + pecans + spinach
 pears + agave nectar + lemon + strawberries
 pears + allspice + black pepper + maple syrup + red wine
 pears + almonds + chicory
@@ -2126,8 +2275,8 @@ pears + caramel + peanuts
 pears + cardamom + white wine
 pears + cayenne + ginger + soy sauce
 pears + cherries + ginger
-pears + cinnamon
 pears + cinnamon + cranberries + oats
+pears + cinnamon + lemon juice + maple syrup + red wine
 pears + cranberries + hazelnuts
 pears + cranberries + orange
 pears + cranberries + pecans + vanilla
@@ -2163,7 +2312,8 @@ persimmons + lemon + vanilla + walnuts
 persimmons + maple syrup + pecans
 persimmons + pomegranates + walnuts
 persimmons + vanilla + yogurt
-phyllo + garlic
+phyllo + feta + garlic + onions + ricotta + spinach
+phyllo + garlic + lemon + mushrooms + nutmeg + spinach + tofu
 phyllo + goat cheese + honey
 pine nuts + basil + garlic + olive oil + Parmesan cheese
 pine nuts + beets + mascarpone
@@ -2181,8 +2331,8 @@ pineapple + apple + brown sugar + ginger + orange juice + soy sauce
 pineapple + banana + brown sugar
 pineapple + banana + lemon + red onions + salsas
 pineapple + black beans + cucumbers + salsas
-pineapple + brown sugar
 pineapple + brown sugar + ginger + lime (+ oats + walnuts)
+pineapple + brown sugar + honey + rum + vanilla
 pineapple + brown sugar + lime
 pineapple + carrots + cinnamon + raisins
 pineapple + chiles + cilantro + garlic + lime + red onions
@@ -2216,14 +2366,14 @@ pistachios + cardamom + orange
 pistachios + cardamom + puddings + rice + rose water
 pistachios + chili powder + garlic powder + onion powder
 pistachios + citrus + mango
-pistachios + dried fruit
+pistachios + dried fruit (e.g., apricots, cherries) + grains (couscous, quinoa)
 pistachios + garlic + orange
 pistachios + goat cheese + grapes
 pistachios + goat cheese + tomatoes
 pistachios + pine nuts + rice + saffron
 pistachios + rhubarb + yogurt
 pistachios + strawberries + yogurt
-plums + almonds
+plums + almonds + cinnamon + orange
 plums + almonds + honey + mascarpone
 plums + barley + goat milk + honey
 plums + brown sugar + oats
@@ -2247,7 +2397,7 @@ polenta + artichokes + olives + tomatoes
 polenta + artichokes + rosemary
 polenta + carrots + garlic + rosemary
 polenta + cheese + rosemary + tomatoes
-polenta + garlic
+polenta + garlic + mushrooms + parsley + rosemary
 polenta + garlic + sage
 polenta + goat cheese + kalamata olives
 polenta + honey + mascarpone + orange
@@ -2255,11 +2405,11 @@ polenta + maple syrup + sesame seeds
 polenta + mascarpone + molasses
 polenta + mascarpone + rosemary + walnuts
 polenta + mozzarella cheese + mushrooms
-polenta + mushrooms
+polenta + mushrooms + Parmesan cheese + ricotta + spinach
 polenta + mushrooms + tomatoes
 polenta + mushrooms + zucchini
 polenta + oregano + rosemary
-polenta + porcini mushrooms + spinach
+polenta + porcini mushrooms + spinach + tomatoes
 pomegranates + apples + butternut squash + walnuts
 pomegranates + arugula + endive
 pomegranates + balsamic vinegar + pine nuts + spinach
@@ -2281,12 +2431,13 @@ porcini mushrooms + garlic + lemon + olive oil + thyme
 portobellos + arugula + balsamic vinegar + mozzarella + rosemary
 portobellos + arugula + mustard
 portobellos + arugula + red bell peppers + white beans
-portobellos + balsamic vinegar + garlic + olive oil
+portobellos + balsamic vinegar + garlic + olive oil + parsley
 portobellos + barley + soups + thyme
 portobellos + bell beppers + pizza + zucchini
 portobellos + bell peppers + eggplant + goat cheese + sandwiches
 portobellos + bitter greens + potatoes
 portobellos + cilantro + garlic + ginger + jalapeño + soy sauce
+portobellos + garlic + olive oil + Parmesan cheese + spinach
 portobellos + garlic + soy sauce
 portobellos + garlic + sun-dried tomatoes
 portobellos + goat cheese + potatoes
@@ -2310,20 +2461,20 @@ potatoes + crème fraîche + dill
 potatoes + fennel + garlic + leeks
 potatoes + fennel + lemon + yogurt
 potatoes + garlic + herbs (e.g., oregano, rosemary, sage)
-potatoes + garlic + lemon
-potatoes + garlic + lemon zest + parsley
-potatoes + garlic + olive oil
-potatoes + herbs
-potatoes + leeks
+potatoes + garlic + lemon + olive oil + parsley + vinegar
+potatoes + garlic + lemon zest + parsley + rosemary + thyme
+potatoes + garlic + olive oil + walnuts
+potatoes + herbs (e.g., oregano, rosemary, thyme) + lemon
+potatoes + leeks + nutmeg + onions + parsley
 preserved lemons + black olives + garlic + parsley
 preserved lemons + butternut squash + chickpeas
 preserved lemons + carrots + cumin + salads
 preserved lemons + fennel + green olives
 pumpkin seeds + cayenne + curry powder
-pumpkin seeds + cayenne + olive oil
+pumpkin seeds + cayenne + olive oil + sea salt
 pumpkin seeds + chiles + cilantro + lime + salsa
 pumpkin seeds + chiles + garlic + salsa
-pumpkin seeds + chili powder
+pumpkin seeds + chili powder + garlic + lime + salt + sugar
 pumpkin seeds + ginger + tamari
 purslane + basil + croutons + cucumbers + olive oil + onions + tomatoes + vinegar
 purslane + basil + goat cheese + scallions + tomatoes
@@ -2336,15 +2487,17 @@ queso añejo cheese + cilantro + pumpkin seeds
 quince + apples + cinnamon
 quince + blue cheese + greens + sherry vinegar + walnut oil + walnuts
 quince + cinnamon + ginger + pancakes
-radicchio +
 radicchio + Gorgonzola cheese + mushrooms
 radicchio + apples + fennel
 radicchio + arugula + endive
-radicchio + balsamic vinegar
+radicchio + balsamic vinegar + garlic + olive oil
+radicchio + balsamic vinegar + mushrooms + Parmesan cheese + risotto
+radicchio + beets + blue cheese + walnut oil + walnuts
 radicchio + blue cheese + walnut oil + walnuts
 radicchio + breadcrumbs + Parmesan cheese
 radicchio + breadcrumbs + hard-boiled egg + parsley
-radicchio + fennel + olive oil
+radicchio + fennel + olive oil + orange + pear
+radicchio + fennel + olive oil + red wine vinegar
 radicchio + frisée + mustard + nuts + pears + red wine vinegar
 radicchio + garlic + olive oil + Parmesan cheese + white beans radicchio + garlic + olive oil + vinegar
 radicchio + garlic + parsley + pasta + ricotta cheese
@@ -2362,35 +2515,37 @@ radishes + garlic + yogurt
 radishes + lemon + pistachios
 radishes + mint + orange
 radishes + rice wine vinegar + sesame oil + soy sauce
-raisins +
 raisins + almonds / almond milk + cinnamon + grains (e.g., rice, pearled barley)
+raisins + brown sugar + oats raisins + cardamom + rice
+raisins + carrots + cinnamon + lemon + quinoa
 raisins + carrots + cumin
 raisins + carrots + flaxseed oil + tamari + umeboshi vinegar
 raisins + carrots + pine nuts
 raisins + carrots + walnuts
-raisins + cinnamon + grains
+raisins + cinnamon + grains (e.g., couscous, oats, pearled barley, quinoa)
 raisins + couscous + lemon
 raisins + orange + rum
 ramen noodles + corn + garlic + green onions + miso
 ramen noodles + ginger + scallions + soy sauce
 ramen noodles + kale + mushrooms + red chili oil + seitan
 ramen noodles + kale + shiitake mushrooms + soy sauce + vegetable stock
-ramps + asparagus
+ramps + asparagus + Parmesan cheese + risotto
+ramps + asparagus + eggs + morels
 ramps + asparagus + lemon + mint + pasta
 ramps + burrata cheese + garlic + tomatoes
 ramps + garlic + jalapeño + pasta
 ramps + mascarpone + polenta
 ramps + olive oil + Parmesan cheese + “pestos” + walnuts
 ramps + pasta + tomatoes
-raspberries +
+raspberries + (honey +) lemon + yogurt
 raspberries + apricots + mint
 raspberries + brown sugar + cinnamon + oats
 raspberries + mango + peaches
 raspberries + mint + pistachios
-red cabbage + apples + garlic
+red cabbage + apples + garlic + olive oil + tarragon + vinegar
 red cabbage + apples + yogurt
 red cabbage + balsamic vinegar + feta cheese + sunflower seeds
-red cabbage + cheese
+red cabbage + cheese (e.g., blue, goat) + walnuts
 red cabbage + ginger + sesame
 red cabbage + pears + red onions + walnuts
 red lentils + avocado + cilantro + lemon
@@ -2415,6 +2570,7 @@ red onions + lemon + olive oil + Parmesan cheese + parsley + salads
 red onions + lime + mint
 red onions + miso + vegetable stock
 red onions + red wine vinegar + thyme
+red wine vinegar + black pepper + garlic + mustard + olive oil
 rhubarb + almonds + apples + maple syrup + raspberries
 rhubarb + almonds + ginger + maple syrup
 rhubarb + almonds + vanilla
@@ -2426,7 +2582,7 @@ rhubarb + fennel + goat cheese + hazelnuts + watercress
 rhubarb + ginger + strawberries
 rhubarb + lemon + strawberries
 rhubarb + mangoes + oranges
-rice + almonds or almond milk
+rice + almonds or almond milk + caradamom + cinnamon (+ fruit, e.g., apples) + sweetener (brown sugar, honey, maple syrup)
 rice + carrots + leeks/onions + parsley + pilafs
 rice + cilantro + garlic + Mexican oregano + tomatoes
 rice + cinnamon + milk (+ raisins) + vanilla
@@ -2463,10 +2619,10 @@ ricotta + chocolate + strawberries
 ricotta + dried fruit + honey
 ricotta + egg + herbs + Parmesan cheese + pies
 ricotta + fava beans + lemon + pasta
-ricotta + figs + honey
+ricotta + figs + honey + pistachios
 ricotta + figs + walnuts
 ricotta + greens + pasta
-ricotta + honey + lemon
+ricotta + honey + lemon + sour cream
 ricotta + peas + thyme
 ricotta + sage + zucchini blossoms
 ricotta salata + eggplant + garlic + olive oil + parsley + tomato
@@ -2476,12 +2632,13 @@ risotto + apples + cinnamon + maple syrup
 risotto + artichokes + cheese (e.g., ricotta) + fava beans
 risotto + asparagus + mint + ricotta
 risotto + asparagus + morel mushrooms + Parmesan cheese
-risotto + basil
-risotto + basil + tomatoes
+risotto + basil + eggplant + tomatoes
+risotto + basil + green vegetables (e.g., asparagus, peas) + saffron
+risotto + basil + tomatoes + zucchini
 risotto + beets + dill + fennel
 risotto + blue cheese + sage + walnuts
-risotto + butternut squash
 risotto + butternut squash + chanterelles + saffron
+risotto + butternut squash + chard + kale + mushrooms
 risotto + carrots + garlic + lemon + thyme
 risotto + cheese (e.g., Gorgonzola, Parmesan) + pumpkin + sage
 risotto + coconut milk + lemon + vanilla
@@ -2495,13 +2652,15 @@ risotto + pesto + sun-dried tomatoes + zucchini
 risotto + pine nuts + raisins + spinach
 romaine + Dijon mustard + lemon + olive oil + scallions
 romaine + Gorgonzola cheese + walnuts
-romaine + almonds + avocado
+romaine + almonds + avocado + carrots + smoked tofu + tomatoes
 romaine + apples + celery + lime + raisins + walnuts
 romaine + avocado + lime
 romaine + avocado + pumpkin seeds
 romaine + blue cheese + pears + walnuts
 romaine + carrots + cucumbers + dill + feta cheese
-romaine + dill
+romaine + chickpeas + cucumbers + feta cheese + olives + red onions + tomatoes
+romaine + dill + garlic + lemon + scallions
+romaine + dill + olive oil + red wine vinegar + scallions
 romaine + feta cheese + tomatoes
 romaine + garlic + lemon
 romaine + lemon + Parmesan cheese
@@ -2512,7 +2671,7 @@ rosemary + balsamic vinegar + shallots
 rosemary + balsamic vinegar + spinach
 rosemary + butter + lemon
 rosemary + feta cheese + spinach
-rosemary + garlic + lemon + olive oil
+rosemary + garlic + lemon + olive oil + white beans
 rosemary + honey + orange
 rosemary + lemon + tofu
 rosemary + lemon + white beans
@@ -2523,7 +2682,9 @@ rutabaga + apples + carrots + onions + sweet potatoes
 rutabaga + apples + maple syrup
 rutabaga + broccoli + carrots
 rutabaga + caraway seeds + garlic
-rutabaga + carrots
+rutabaga + carrots + (fried) egg + parsnips + potatoes
+rutabaga + carrots + mustard + parsley + potatoes
+rutabaga + carrots + nutmeg + potatoes
 rutabaga + celery + onions
 rutabaga + cheese + potatoes
 rutabaga + coconut milk + lime
@@ -2538,8 +2699,9 @@ saffron + Parmesan cheese + risotto
 saffron + cardamom + rose water
 sage + bread crumbs + olive oil
 sage + butter + lemon + Parmesan cheese + pasta
+sage + butternut squash + walnuts
 sage + cheese + tomatoes
-sage + garlic + olive oil
+sage + garlic + olive oil + parsley + winter squash
 sage + garlic + potatoes
 sage + garlic + white beans
 sage + walnuts + pesto
@@ -2559,6 +2721,7 @@ scallions + garlic + ginger
 scallions + ginger + soba noodles
 scallions + mint + zucchini
 scallions + sesame oil + soy sauce
+serrano chiles + cilantro + coconut milk + ginger + Indian spices + lemongrass + tomatoes
 serrano chiles + ginger + lentils + rice
 serrano chiles + onions + tomatoes
 sesame oil + garlic + ginger + mirin + soy sauce
@@ -2567,7 +2730,7 @@ sesame seeds + avocado + greens + tomatoes
 sesame seeds + bananas + coconut
 sesame seeds + chili pepper flakes + hemp seeds + nori + poppy seeds
 sesame seeds + ginger + honey + lime
-sesame seeds + lemon +
+sesame seeds + lemon + za’atar
 sesame seeds + nori + shiso
 sesame seeds + sumac + thyme
 shallots + chiles + ginger + lemongrass
@@ -2577,12 +2740,13 @@ shiitake mushrooms + Asian noodles + sesame sauce + soy sauce
 shiitake mushrooms + celery + onions + soy sauce
 shiitake mushrooms + fermented black beans + rice vinegar + sesame oil + sriracha + tamari
 shiitake mushrooms + garlic + soy sauce
-shiitake mushrooms + ginger
+shiitake mushrooms + ginger + mirin + sake + soy sauce
 shiitake mushrooms + ginger + scallions
 shiitake mushrooms + ginger + sesame + soy sauce
 shiitake mushrooms + lemon juice + soy sauce
 shiitake mushrooms + miso + sesame seeds
 shiitake mushrooms + miso + shiso + soy sauce + tofu
+shiitake mushrooms + olive oil + onions + pizza + rosemary + walnuts
 shiitake mushrooms + scallions + sweet potatoes
 shirataki noodles + coconut milk + curry spices + tofu
 shirataki noodles + vegetable stock + lime juice
@@ -2597,6 +2761,7 @@ silken tofu + ginger + scallions + soy sauce
 smoked mozzarella + basil + tomatoes
 smoked mozzarella + potatoes + scallions
 smoked paprika + garlic + olive oil + seitan
+smoked tofu + almonds + avocado + romaine + salads + tomatoes
 smoked tofu + balsamic vinegar + mushrooms + olive oil + spinach
 smoked tofu + basil + butternut squash + miso + soba noodles
 smoked tofu + basil + pesto + sun-dried tomatoes
@@ -2619,11 +2784,16 @@ soba noodles + cashews + enoki and shiitake mushrooms + romaine + wraps
 soba noodles + chili pepper flakes + garlic + scallions + sesame oil/ seeds + tamari
 soba noodles + cilantro + lime + peanut sauce + scallions
 soba noodles + cucumbers + feta cheese + lemon + parsley
-soba noodles + daikon
+soba noodles + daikon + dashi + nori + scallions + soy sauce + wasabi
 soba noodles + dry sherry + kombu + tamari
-soba noodles + garlic + ginger
+soba noodles + garlic + ginger + cilantro + scallions
+soba noodles + garlic + ginger + hiziki + miso
+soba noodles + garlic + ginger + peanuts + red cabbage
+soba noodles + garlic + ginger + rice vinegar + tamari
 soba noodles + garlic + sesame paste + soy sauce
 soba noodles + ginger + seaweed + shiitake mushrooms + soy sauce
+soba noodles + greens + lime + sesame oil + soy sauce + tofu
+soba noodles + orange + sesame + tofu
 sorrel + asparagus + risotto
 sorrel + chives + garlic + yogurt
 sorrel + garlic + mushrooms
@@ -2638,7 +2808,8 @@ soy sauce + Thai basil + tofu
 soy sauce + brown rice + nori + sesame seeds
 soy sauce + brown rice vinegar + chili sauce + lime + sesame oil
 soy sauce + chiles + garlic
-soy sauce + garlic + ginger
+soy sauce + chiles + garlic + ginger + honey + mirin + scallions + sesame oil + vinegar
+soy sauce + garlic + ginger + mirin + sesame oil
 soy sauce + ginger + scallions
 soy sauce + ginger + sesame
 soy sauce + tamarind + tofu
@@ -2662,7 +2833,7 @@ split peas + potatoes + soup
 sprouts + avocado + bread + carrots + cucumber + onions + tahini
 sticky rice + coconut milk + mango
 strawberries + almonds + lemon
-strawberries + arugula + balsamic vinegar
+strawberries + arugula + balsamic vinegar + pine nuts + ricotta
 strawberries + balsamic vinegar + basil + burrata cheese
 strawberries + balsamic vinegar + spinach + walnuts
 strawberries + balsamic vinegar + tellicherry pepper
@@ -2678,6 +2849,7 @@ strawberries + mascarpone + passion fruit + vanilla
 strawberries + pistachios + yogurt
 strawberries + rhubarb + vanilla
 strawberries + ricotta salata + walnuts
+stuffed chard, e.g., with currants + pine nuts + rice
 sugar snap peas + basil + garlic scapes
 sugar snap peas + basil + stir-fries + tofu
 sugar snap peas + chiles + garlic + lemon
@@ -2691,13 +2863,13 @@ sugar snap peas + lemon + mint
 sugar snap peas + mustard + olive oil + vinegar
 sugar snap peas + noodles/pasta + peanut sauce + soy sauce
 sugar snap peas + sesame oil + sesame seeds
-sumac +
 sumac + bell peppers + garlic + lemon + onions + tomatoes
 sumac + chickpeas + coriander + cumin
 sumac + cucumbers + feta cheese + lemon + mint + parsley + tomatoes
 sumac + dates + feta cheese + parsley
 sumac + feta cheese + whole grains + zucchini
 sumac + garlic + lemon
+sumac + oregano + sesame seeds + thyme (aka za’atar)
 summer savory + artichoke hearts + fava beans + olive oil
 summer savory + garlic + green beans
 summer squash + basil + tomato
@@ -2710,7 +2882,7 @@ summer squash + lemon + rosemary
 summer squash + mint + thyme
 summer squash + pecorino cheese + truffles
 sun-dried tomatoes + artichokes + feta cheese
-sun-dried tomatoes + basil + herbs
+sun-dried tomatoes + basil + herbs (e.g., rosemary, thyme) + olive oil
 sun-dried tomatoes + capers + garlic + goat cheese + oregano
 sun-dried tomatoes + goat cheese + pesto + pine nuts
 sun-dried tomatoes + olive oil + oregano + red onions
@@ -2720,26 +2892,26 @@ sunflower seeds + lentils + onions + pâtés
 sunflower seeds + quinoa + raisins
 sushi rice + rice vinegar + sugar
 sweet plantains + bell peppers + black beans + cilantro + rice + scallions
-sweet potatoes + almond milk + cinnamon + maple syrup + nutmeg
+sweet potatoes + almond milk + cinnamon + maple syrup + nutmeg (+ vanilla)
 sweet potatoes + almonds + almond milk + apples
 sweet potatoes + apples + ginger
 sweet potatoes + avocado + black beans + chiles
 sweet potatoes + balsamic vinegar + kale + sage
 sweet potatoes + bell peppers + garlic + hash + onions
-sweet potatoes + black beans
-sweet potatoes + black beans + salsa
+sweet potatoes + black beans + cilantro + mango + salsa
+sweet potatoes + black beans + salsa + tortillas
 sweet potatoes + bourbon + brown sugar + pecans
 sweet potatoes + brown butter + sage
-sweet potatoes + brown sugar
 sweet potatoes + brown sugar + cinnamon + vanilla
+sweet potatoes + brown sugar + citrus (e.g., lemon/lime/orange juice)
 sweet potatoes + brown sugar + ginger
-sweet potatoes + chiles
+sweet potatoes + chiles + ginger + lime + salt
 sweet potatoes + chiles + honey
 sweet potatoes + chocolate + cinnamon + nuts + vanilla
 sweet potatoes + cilantro + lime + onions + vinegar
 sweet potatoes + coconut milk + curry spices
-sweet potatoes + garlic + herbs
-sweet potatoes + ginger + honey
+sweet potatoes + garlic + herbs (e.g., rosemary, sage, thyme)
+sweet potatoes + ginger + honey + sesame + soy sauce
 sweet potatoes + ginger + miso
 sweet potatoes + ginger + orange + yogurt
 sweet potatoes + ginger + peanuts
@@ -2755,11 +2927,12 @@ tahini + garlic + yogurt
 tahini + lemon juice + soba noodles
 tahini + lemon juice + yogurt
 tahini + noodles + sesame oil + soy sauce + rice wine vinegar
-tamari + honey
+tamari + honey + rice vinegar + sesame seeds
 tamarind + cashews + tofu + tomatoes
 tamarind + curry spices + peanuts + sweet potatoes
 tamarind + garlic + ginger
-tapioca + bananas + coconut milk
+tapioca + bananas + coconut milk + ginger
+tapioca + bananas + coconut milk + vanilla
 taro + chiles + coconut milk
 taro + honey + sesame
 tarragon + Dijon mustard + lemon juice
@@ -2770,21 +2943,22 @@ tarragon + green beans + tomatoes
 tarragon + green vegetables (asparagus, green peas) + lemon + olive oil
 tarragon + sesame + soy sauce
 tarragon + shallots + wine
-tatsoi + garlic + ginger
+tatsoi + garlic + ginger + shallots
+tatsoi + garlic + ginger + soy sauce
 tatsoi + garlic + olive oil
 tatsoi + ginger + sesame oil + soy sauce
 tatsoi + rice wine vinegar + sesame oil/seeds
 tatsoi + sesame oil + soy sauce + tahini + vinegar
 teff + maple syrup + milk
-tempeh + Russian dressing + sauerkraut + Swiss cheese
+tempeh + Russian dressing + sauerkraut + Swiss cheese + sandwiches
 tempeh + avocado + black beans + mushrooms + tortillas
 tempeh + avocado + burrito or chili or tacos + chipotle chiles + tomatoes
 tempeh + black beans + orange
 tempeh + caraway seeds + cumin
-tempeh + chiles
 tempeh + chiles + cilantro
-tempeh + chiles + citrus
-tempeh + chiles + ginger
+tempeh + chiles + citrus (e.g., lemon, orange)
+tempeh + chiles + coconut + ginger + lemongrass + peanuts
+tempeh + chiles + ginger + lemon + soy sauce
 tempeh + cilantro + scallions + sesame seeds
 tempeh + cilantro + tomatoes
 tempeh + coconut milk + collard greens + curry + sweet potato
@@ -2797,7 +2971,7 @@ tempeh + maple syrup + mustard
 thyme + garlic + lemon + olive oil
 thyme + goat cheese + olive oil
 thyme + onions + spinach
-thyme + sesame seeds + sumac
+thyme + sesame seeds + sumac (za’atar)
 tofu + asparagus + cashews + shiitake mushrooms
 tofu + asparagus + sesame
 tofu + avocado + brown/sushi rice + nori
@@ -2813,45 +2987,47 @@ tofu + cilantro + garlic + mushrooms + peanuts + soy sauce
 tofu + coconut milk + curry + peanuts
 tofu + coconut milk + ginger + lemongrass
 tofu + daikon + ginger + mirin + soy sauce
-tofu + garlic +
-tofu + garlic + ginger + honey
+tofu + garlic + ginger + honey + mustard + soy sauce
 tofu + garlic + herbs + miso + onions
-tofu + garlic + lemon
+tofu + garlic + kebabs + lemon + rosemary
+tofu + garlic + lemon + soy sauce
 tofu + garlic + mint
-tofu + garlic + mushrooms
+tofu + garlic + mushrooms + spinach
 tofu + ginger + honey + peanut butter + sesame oil
 tofu + ginger + miso
 tofu + ginger + orange
 tofu + ginger + parsley + soy sauce
 tofu + ginger + peanuts
-tofu + ginger + rice
+tofu + ginger + rice + soy
 tofu + ginger + scallions + tamari
-tofu + herbs
+tofu + herbs (e.g., mint, parsley, rosemary) + lemon
 tofu + kale + miso + sesame seeds + walnuts
 tofu + kombu + miso + shiitake mushrooms + wakame
-tofu + lemon
+tofu + lemon + miso + parsley + sesame
 tofu + maple syrup + tamari
-tofu + miso + shiitake mushrooms
+tofu + miso + shiitake mushrooms + shiso + soy sauce
 tofu + mushroom + spinach
 tofu + pumpkin + tomatoes
 tofu + pumpkin seeds + tortillas
 tofu + snap peas + soba noodles
 tofu cream cheese + maple syrup + orange juice/zest + vanilla
 tofu skin + chiles + orange zest + salt + sesame seeds
+tofu skin + rice + soy sauce + wasabi
 tomatillos + avocados + lime
 tomatillos + avocados + pumpkin seeds
 tomatillos + bell peppers + chiles + onions
-tomatillos + chiles
 tomatillos + chiles + cilantro + mango
-tomatillos + chiles + lime
-tomatillos + cilantro + garlic
-tomatillos + cilantro + garlic + lime
+tomatillos + chiles + corn + lime
+tomatillos + chiles + lime + mint
+tomatillos + cilantro + garlic + green bell peppers + onions
+tomatillos + cilantro + garlic + lime + olive oil
 tomatillos + cilantro + lime
 tomatillos + jalapeños + lime + onions
 tomatoes + avocados + chiles + cilantro + garlic + scallions + vinegar
-tomatoes + balsamic vinegar + basil
+tomatoes + balsamic vinegar + basil + garlic + olive oil + sauces
+tomatoes + balsamic vinegar + basil + mozzarella
 tomatoes + basil + Parmesan cheese
-tomatoes + basil + cashews +
+tomatoes + basil + cashews + goat cheese + olive oil + watermelon
 tomatoes + basil + olive oil
 tomatoes + bell peppers + cucumbers + olive oil + onions + vinegar
 tomatoes + chiles + cilantro + garlic + lime + onions
@@ -2901,9 +3077,10 @@ udon noodles + rice vinegar + snow peas + soy sauce
 umeboshi + agave nectar + garlic + mustard + olive oil + salad dressing
 umeboshi + broccoli + rice + scallions + tofu
 umeboshi + lentils + walnuts
-umeboshi + nori + rice + rice vinegar
+umeboshi + nori + rice + rice vinegar + scallions + walnuts
 umeboshi + nori + rice + rice vinegar + shiso
-umeboshi + olive oil
+umeboshi + olive oil + parsley + rice + sesame seeds
+umeboshi + olive oil + rice vinegar + sugar + tamari
 vanilla + almond milk + almonds + maple syrup + rice
 vanilla + apples + cinnamon
 vanilla + apples + lemon
@@ -2917,7 +3094,7 @@ verjus + beets + olive oil + thyme
 verjus + garlic + olive oil + shallots
 verjus + pears + salad greens
 wakame + cucumbers + orange
-wakame + cucumbers + rice vinegar
+wakame + cucumbers + rice vinegar + sesame seeds + tamari
 wakame + lemon juice + sesame oil + soy sauce
 wakame + sea salt + sesame seeds
 walnut oil + blue cheese + celery + pears + walnuts
@@ -2936,7 +3113,7 @@ walnuts + bread crumbs + garlic + olive oil + Parmesan cheese
 walnuts + bread crumbs + pomegranate molasses + roasted (bell) peppers
 walnuts + butternut squash + sage
 walnuts + carrots + raisins
-walnuts + cranberries
+walnuts + cranberries + ginger + orange + vanilla
 walnuts + dill + dulse + lemon
 walnuts + endive + Roquefort cheese
 walnuts + figs + frisée + Gorgonzola cheese + walnut oil
@@ -2972,10 +3149,10 @@ white beans + basil + tomatoes
 white beans + cabbage + Parmesan cheese
 white beans + cumin + garlic + lemon + sage
 white beans + dill + garlic + lemon
-white beans + garlic
+white beans + garlic + olive oil + rosemary
 white beans + garlic + rosemary
 white beans + garlic + sun-dried tomatoes
-white beans + lemon + olives + rosemary
+white beans + lemon + olives + rosemary + thyme
 white beans + mushrooms + tarragon + thyme
 white beans + orange + thyme
 white chocolate + rhubarb + strawberries
@@ -2986,8 +3163,8 @@ white truffles + Parmesan cheese + potatoes
 white truffles + eggs + fonduta + Fontina cheese + milk
 whole-wheat couscous + almonds + apple juice + dates
 whole-wheat couscous + almonds + cinnamon + saffron + turmeric
-whole-wheat couscous + apricots + almond milk
-whole-wheat couscous + apricots + almonds
+whole-wheat couscous + apricots + almond milk + orange + pistachios
+whole-wheat couscous + apricots + almonds + cardamom + cinnamon
 whole-wheat couscous + apricots + butternut squash
 whole-wheat couscous + apricots + ginger + pine nuts
 whole-wheat couscous + asparagus + mushrooms
@@ -3033,9 +3210,9 @@ wild rice + pine nuts + shiitake mushrooms + spinach
 wild rice + scallions + walnuts
 winter savory + eggs + onions + parsley
 winter savory + garlic + tomatoes + sauces
-winter squash + apples + cinnamon
+winter squash + apples + cinnamon + ginger + pecans
 winter squash + bread crumbs + cheese
-winter squash + brown butter
+winter squash + brown butter + cheese (e.g., Gruyere, Parmesan, ricotta salata) + sage
 winter squash + cashews + cilantro + coconut + curry powder + sesame seeds
 winter squash + cinnamon + cloves + ginger + nutmeg
 winter squash + cranberries + mustard greens + nutmeg + ricotta
@@ -3057,19 +3234,19 @@ yogurt + balsamic vinegar + strawberries
 yogurt + basil + Dijon mustard + olive oil + sherry vinegar
 yogurt + beets + cucumbers
 yogurt + beets + walnuts
-yogurt + berries
+yogurt + berries (e.g., blueberries) + sweetener (e.g., honey, maple syrup)
 yogurt + cardamom + vanilla
 yogurt + chickpeas + spinach
 yogurt + chiles + dill + lemon + scallions
-yogurt + cilantro
+yogurt + cilantro (+ cumin) + lime
 yogurt + coriander + cumin + garlic + ginger
 yogurt + cucumbers + onions
 yogurt + dill + feta cheese + garlic
 yogurt + eggplant + garlic + walnuts
 yogurt + fennel + leeks + soups
 yogurt + figs + honey + walnuts
-yogurt + garlic + lemon
-yogurt + garlic + mint
+yogurt + garlic + lemon + olive oil + oregano + spinach
+yogurt + garlic + mint + raitas
 yogurt + ginger + plums
 yogurt + herbs (e.g., oregano, thyme) + lemon
 yogurt + honey + lavender + mint
@@ -3080,7 +3257,7 @@ yogurt + orange + walnuts
 yogurt + pistachios + strawberries
 yogurt + pomegranate seeds + walnuts
 yuca + bell pepper + chiles + garlic + lime + olive oil
-yuca + chiles + citrus
+yuca + chiles + citrus (e.g., lime, orange)
 yuzu + bananas + chocolate + sesame
 yuzu + chiles + salt
 yuzu + pomegranates + sorbet
@@ -3090,24 +3267,25 @@ za’atar + olive oil + pine nuts + yogurt
 za’atar + olive oil + pistachios + quinoa
 zucchini + arugula + lemon + olive oil + Parmesan cheese
 zucchini + balsamic vinegar + eggplant + tomatoes
-zucchini + basil
 zucchini + basil + capers + olives
-zucchini + basil + lemon
-zucchini + basil + nuts
+zucchini + basil + garlic + olive oil + Parmesan + pistachios
+zucchini + basil + lemon + ricotta cheese
+zucchini + basil + nuts (e.g., almonds, pine nuts, pistachios) + Parmesan cheese
 zucchini + basil + risotto + tomatoes
 zucchini + bell peppers + eggplant + garlic + parsley
-zucchini + chiles + cilantro
+zucchini + chiles + cilantro + corn + garlic + tomatoes
 zucchini + chili pepper flakes + marjoram + yogurt
 zucchini + cinnamon + nutmeg + nuts + raisins + vanilla
 zucchini + citrus + mint
 zucchini + coconut + curry + tofu
 zucchini + coconut + ginger
+zucchini + dill + feta cheese + lemon + mint
 zucchini + feta cheese + garlic + parsley
-zucchini + garlic + lemon
-zucchini + garlic + mint
+zucchini + garlic + lemon + mascarpone + nutmeg + parsley + pasta
+zucchini + garlic + mint + olive oil + vinegar
 zucchini + ginger + orange + tofu
-zucchini + lemon + mint
-zucchini + lemon + olive oil
+zucchini + lemon + mint + pine nuts + yogurt
+zucchini + lemon + olive oil + ricotta + thyme
 zucchini + lemon + olives + oregano
 zucchini + marjoram + ricotta cheese + tomatoes
 zucchini + mint + rice noodles

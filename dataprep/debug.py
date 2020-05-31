@@ -10,40 +10,62 @@ class Writer(processor.Processor):
     def __init__(self, root: Path):
         self.root = root / "golden"
         self.assocs = set()
-        self.assoc_links = defaultdict(set)
+        self.affinities = set()
+        self.assoc_to_gid = defaultdict(set)
 
         if not self.root.exists():
             self.root.mkdir()
 
     # TODO: write the inegredients by ID
-    # TODO: write the full list of unique assocs
-    # TODO: write the assoc and what it maps to
 
-    def accept_assoc(self, assoc):
+    def did_visit_assoc(self, assoc):
         self.assocs.add(assoc)
 
-    def link_assoc(self, gid, assoc):
-        self.assoc_links[assoc].add(gid)
+    def did_visit_affinity(self, txt):
+        self.affinities.add(txt)
+
+    def did_link_assoc(self, gid, assoc):
+        self.assoc_to_gid[assoc].add(gid)
+
+    def write_sorted_iterable(self, iterable, name):
+        f = self.root / (name + ".txt")
+        f.touch(exist_ok=True)
+        f.write_text("\n".join(sorted(iterable)))
+
+    def did_visit_ingredients(self, gs):
+        titles = map(lambda x: x.title_original, gs)
+        self.write_sorted_iterable(titles, "ingredients.unique")
 
     def run(self, gs):
+
+        self.did_visit_ingredients(gs)
 
         id_to_g = dict()
         for g in gs:
             id_to_g[g.proto.id] = g.proto.title_original
 
-        sorted_assocs = sorted(self.assocs)
+        sorted_assocs = sorted(list(self.assocs))
 
-        f = self.root / "assocs.unique.txt"
-        f.touch(exist_ok=True)
-        f.write_text("\n".join(sorted_assocs))
+        for assoc in sorted_assocs:
+            if "allspice" in assoc:
+                print(len(assoc), assoc)
 
-        g = self.root / "assocs.links.txt"
+        self.write_sorted_iterable(self.affinities, "affinities.unique")
+
+        self.write_sorted_iterable(sorted_assocs, "assocs.unique")
+
+        g = self.root / "assocs.linked.txt"
         g.touch(exist_ok=True)
         buf = StringIO()
+        unlinked = set()
         for assoc in sorted_assocs:
+            gids = sorted(self.assoc_to_gid[assoc])
+            n = len(self.assoc_to_gid[assoc])
+            if n == 0:
+                unlinked.add(assoc)
+                continue
             buf.write(assoc)
             buf.write("\n")
-            gids = sorted(self.assoc_links[assoc])
             for gid in gids:
                 buf.write("\t" + id_to_g[gid])
                 buf.write("\n")
@@ -51,8 +73,7 @@ class Writer(processor.Processor):
         buf.seek(0)
         g.write_text(buf.read())
 
-        # NB: it is now safe to write to disk, all other processors have run
-        pass
+        self.write_sorted_iterable(unlinked, "assocs.unlinked")
 
     def enrich_proto(self, g, proto: ingredient_pb2.Ingredient):
         pass
