@@ -8,6 +8,15 @@ from . import processor
 
 from parsel import Selector
 
+# if g.title contains (aka .*) or (see also .*) as in
+#
+# RADISHES—IN GENERAL (see also DAIKON)
+# SESAME SEEDS—IN GENERAL (aka GOMA)
+# SQUASH, WINTER—IN GENERAL, OR MIXED SQUASHES (see also PUMPKIN; SQUASH, ACORN; SQUASH, BUTTERCUP; SQUASH, BUTTERNUT; SQUASH, DELICATA; SQUASH, HUBBARD; SQUASH, KABOCHA)
+#
+# then treat GOMA as an alternative title for the purpose of linking assocs
+# so the assoc title extractor should return a list of tokens for indexing
+
 
 class AssocProcessor(processor.Processor):
     def __init__(self, debugger=None):
@@ -22,7 +31,7 @@ class AssocProcessor(processor.Processor):
 
         self.G.add_nodes_from([g.id for g in gs])
 
-        self._setup_debug_data(gs)
+        self._setup_lookups(gs)
 
         for g in gs:
             self.process_ingredient(g)
@@ -42,32 +51,43 @@ class AssocProcessor(processor.Processor):
 
     def process_ingredient(self, g):
         for html in assoc_htmls(g.sel):
-            self.process_assoc(g, html)
+            txt = assoc_htmlstr_to_assoc_text(html)
+            if is_affinity(txt):
+                self.process_affinity(txt)
+            else:
+                self.process_assoc(g, txt)
 
-    def process_assoc(self, g: ingredient.Wrapper, html: str):
+    def process_affinity(self, txt):
+
+        self.debugger.did_visit_affinity(txt)
+
+    def process_assoc(self, g: ingredient.Wrapper, txt: str):
+
+        self.debugger.did_visit_assoc(txt)
 
         # try basic lookup
-        txt = assoc_htmlstr_to_assoc_text(html)
-        if txt in self._title_norm_to_id:
-            gid = self._title_norm_to_id[txt]
+        if txt.lower() in self._title_norm_to_id:
+            gid = self._title_norm_to_id[txt.lower()]
             g.proto.assocs_ids.append(gid)
-            self.debugger.link_assoc(gid, txt)
 
-        self.debugger.accept_assoc(txt)
+            self.debugger.did_link_assoc(gid, txt)
 
     def enrich_container(self, container: ingredient_pb2.TransferContainer):
         for ids in self.cliques:
             proto_clique = container.cliques.add()
             proto_clique.ids.extend(ids)
 
-    def enrich_proto(self, g, proto: ingredient_pb2.Ingredient) -> None:
-        proto.assocs_ids.extend([])  # TODO
-
-    def _setup_debug_data(self, gs):
+    def _setup_lookups(self, gs):
         for g in gs:
             self._title_norm_to_id[g.title_normalized] = g.id
             # TODO dont depend on title_normalized
             self._id_to_title_norm[g.id] = g.title_normalized
+
+        for g in gs:
+            gid = g.id
+            token = g.title_normalized
+            self._title_norm_to_id[token] = gid
+            self._id_to_title_norm[gid] = token
 
     def _why_connected(self, a_id, b_id):
         pass
@@ -126,3 +146,6 @@ def assoc_htmlstr_to_assoc_text(html):
     return ret.strip()
 
 
+def is_affinity(s):
+    # TODO this isn't airtight but is yielding decent results for the moment,
+    return "+" in s and not s.startswith("“")
