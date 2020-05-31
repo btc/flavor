@@ -115,7 +115,7 @@ class RegexAbstract(object):
         return ret
 
 
-patterns_to_remove: List[str] = ["<em>", "</em>"]
+patterns_to_remove: List[str] = ["<em>", "</em>", "<strong>", "</strong>"]
 
 
 def assoc_htmlstr_to_assoc_text(html):
