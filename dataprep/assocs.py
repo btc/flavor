@@ -5,6 +5,7 @@ import networkx as nx
 from . import ingredient
 from . import ingredient_pb2
 from . import processor
+from . import parser
 
 from parsel import Selector
 
@@ -71,6 +72,18 @@ class AssocProcessor(processor.Processor):
             g.proto.assocs_ids.append(gid)
 
             self.debugger.did_link_assoc(gid, txt)
+
+        try:
+            got = parser.combined_parser.parse(txt)
+        except Exception as e:
+            debug = False
+            if debug:
+                print()
+                print("uncaught:", f"`{txt}`")
+                print()
+                # raise
+            else:
+                pass
 
     def enrich_container(self, container: ingredient_pb2.TransferContainer):
         for ids in self.cliques:

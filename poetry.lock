@@ -119,6 +119,7 @@ version = "0.1"
 reference = "6b70f9068cb987a2b1942fbf048fc88a7a644c40"
 type = "git"
 url = "https://github.com/evanhempel/python-flamegraph.git"
+
 [[package]]
 category = "dev"
 description = "Lightweight in-process concurrent programming"
@@ -352,6 +353,14 @@ version = "20.4"
 [package.dependencies]
 pyparsing = ">=2.0.2"
 six = "*"
+
+[[package]]
+category = "main"
+description = "parser combinator."
+name = "parsec"
+optional = false
+python-versions = "*"
+version = "3.5"
 
 [[package]]
 category = "main"
@@ -636,7 +645,7 @@ docs = ["sphinx", "jaraco.packaging (>=3.2)", "rst.linker (>=1.9)"]
 testing = ["jaraco.itertools", "func-timeout"]
 
 [metadata]
-content-hash = "208165b6cf5efd8b566f5c098bd32e349b764f2c93fc9b61f4f91cb145a7ad2c"
+content-hash = "9f06259fad3c13f8e7aa765ea223c18c207d27aea0b0fba1dcca074660ca0afd"
 python-versions = ">=3.7"
 
 [metadata.files]
@@ -881,6 +890,10 @@ numpy = [
 packaging = [
     {file = "packaging-20.4-py2.py3-none-any.whl", hash = "sha256:998416ba6962ae7fbd6596850b80e17859a5753ba17c32284f67bfff33784181"},
     {file = "packaging-20.4.tar.gz", hash = "sha256:4357f74f47b9c12db93624a82154e9b120fa8293699949152b22065d556079f8"},
+]
+parsec = [
+    {file = "parsec-3.5-py2.py3-none-any.whl", hash = "sha256:f2e82c380dba8ddeac3c3b8265f90f7729f88999411cc710be11cb9b2681a928"},
+    {file = "parsec-3.5.tar.gz", hash = "sha256:5e6961d05f332515c307e97292f53472054466fd0f915d965ed36a30690c768a"},
 ]
 parsel = [
     {file = "parsel-1.6.0-py2.py3-none-any.whl", hash = "sha256:9e1fa8db1c0b4a878bf34b35c043d89c9d1cbebc23b4d34dbc3c0ec33f2e087d"},
