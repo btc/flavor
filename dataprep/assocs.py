@@ -24,7 +24,7 @@ class AssocProcessor(processor.Processor):
 
         self.G = nx.Graph()
 
-        self._title_norm_to_id = {}
+        self._tokens_to_id = {}
         self._id_to_title_norm = {}
 
     def run(self, gs: List[ingredient.Wrapper]):
@@ -66,8 +66,8 @@ class AssocProcessor(processor.Processor):
         self.debugger.did_visit_assoc(txt)
 
         # try basic lookup
-        if txt.lower() in self._title_norm_to_id:
-            gid = self._title_norm_to_id[txt.lower()]
+        if txt.lower() in self._tokens_to_id:
+            gid = self._tokens_to_id[txt.lower()]
             g.proto.assocs_ids.append(gid)
 
             self.debugger.did_link_assoc(gid, txt)
@@ -78,15 +78,28 @@ class AssocProcessor(processor.Processor):
             proto_clique.ids.extend(ids)
 
     def _setup_lookups(self, gs):
+
+        # TODO
+        #
+        # for ingredient with title:
+        # APPLES (and APPLE CIDER, APPLE JUICE and/or APPLESAUCE)
+        # index tokens: apples, apple cider, apple juice, applesauce to GID
+        # TODO check that token doesn't already exist (would be a sign of collision)
+
         for g in gs:
-            self._title_norm_to_id[g.title_normalized] = g.id
+
             # TODO dont depend on title_normalized
             self._id_to_title_norm[g.id] = g.title_normalized
+
+            # TODO dont depend on title_normalized
+            tokens = [g.title_normalized]
+            for token in tokens:
+                self._tokens_to_id[token] = g.id
 
         for g in gs:
             gid = g.id
             token = g.title_normalized
-            self._title_norm_to_id[token] = gid
+            self._tokens_to_id[token] = gid
             self._id_to_title_norm[gid] = token
 
     def _why_connected(self, a_id, b_id):
