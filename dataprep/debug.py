@@ -1,9 +1,11 @@
 from collections import defaultdict
 from pathlib import Path
 from io import StringIO
+import json
 
 from . import ingredient_pb2
 from . import processor
+from . import parser
 
 
 class Writer(processor.Processor):
@@ -46,34 +48,62 @@ class Writer(processor.Processor):
 
         sorted_assocs = sorted(list(self.assocs))
 
-        for assoc in sorted_assocs:
-            if "allspice" in assoc:
-                print(len(assoc), assoc)
-
         self.write_sorted_iterable(self.affinities, "affinities.unique")
 
         self.write_sorted_iterable(sorted_assocs, "assocs.unique")
 
-        g = self.root / "assocs.linked.txt"
-        g.touch(exist_ok=True)
-        buf = StringIO()
         unlinked = set()
+        data = []
         for assoc in sorted_assocs:
+            d = {"assoc": assoc}
             gids = sorted(self.assoc_to_gid[assoc])
             n = len(self.assoc_to_gid[assoc])
             if n == 0:
                 unlinked.add(assoc)
+            l = []
+            for gid in gids:
+                s = id_to_g[gid]
+                l.append(s)
+            d["links"] = l
+            data.append(d)
+        self.write_linked_data(data, "assocs.linked")
+        self.write_sorted_iterable(unlinked, "assocs.unlinked")
+
+        unparsed = set()
+        data = []
+        for assoc in sorted_assocs:
+            d = {"assoc": assoc}
+            try:
+                got = parser.combined_parser.parse(assoc)
+                d["links"] = [got]
+                data.append(d)
+            except Exception as e:
+                unparsed.add(assoc)
+        self.write_linked_data(data, "assocs.parsed")
+        self.write_sorted_iterable(unparsed, "assocs.unparsed")
+
+    def write_linked_data(self, data, name):
+        g = self.root / (name + ".txt")
+        g.touch(exist_ok=True)
+        buf = StringIO()
+        unlinked = set()
+        for d in data:
+            assoc = d["assoc"]
+            n = len(d["links"])
+            if n == 0:
                 continue
             buf.write(assoc)
             buf.write("\n")
-            for gid in gids:
-                buf.write("\t" + id_to_g[gid])
+            for obj in d["links"]:
+                if isinstance(obj, str):
+                    s = obj
+                else:
+                    s = json.dumps(obj)
+                buf.write("\t" + s)
                 buf.write("\n")
             buf.write("\n")
         buf.seek(0)
         g.write_text(buf.read())
-
-        self.write_sorted_iterable(unlinked, "assocs.unlinked")
 
     def enrich_proto(self, g, proto: ingredient_pb2.Ingredient):
         pass
