@@ -5,7 +5,6 @@
 (extra-)firm tofu + hoisin sauce + sesame oil + sesame seeds + soy sauce
 (extra-)firm tofu + honey + soy sauce
 (extra-)firm tofu + lemon + sesame oil + soy sauce
-*ONIONS + CARROTS + CELERY
 APPLES + CLOVES + CRANBERRIES + ORANGES
 ARTICHOKE HEARTS + LEMON + OLIVE OIL
 ARTICHOKE HEARTS + garlic + LEMON + OLIVE OIL + white beans
@@ -229,6 +228,7 @@ Meyer lemon + ginger + vanilla
 Meyer lemon + parsley + shallots + thyme
 Meyer lemon + pine nuts + sugar
 Nori roll combinations = nori + sticky rice + any of the groups listed below:
+ONIONS + CARROTS + CELERY
 PARSLEY + CAPERS + garlic + LEMON + olive oil
 PARSLEY + GARLIC + LEMON + mint + olive oil + walnuts
 PARSLEY + GARLIC + gremolata + LEMON
