@@ -1,43 +1,86 @@
 import unittest
+import re
 import pdb
 import itertools
-from dataprep.parser import alias_parser, qualified, examples, esp
+from dataprep.parser import (
+    alias_parser,
+    qualified,
+    examples,
+    esp_parens,
+    composite_parser,
+)
+
+from parsec import ParseError
 
 
-class TestAssocs(unittest.TestCase):
+class TestParser(unittest.TestCase):
     def setUp(self):
         pass
 
-    def test_esp(self):
-        eg = "pumpkin (esp. amber or dark)"
-        expected = {"primary": "pumpkin"}
-        got = esp.parse(eg)
-        self.assertEqual(expected, got)
+    def test_atomic_parsers(self):
+        test_cases = [
+            (composite_parser(), [("APPLES", {"primary": "APPLES",},),],),
+            (
+                alias_parser,
+                [
+                    (
+                        "APPLES (and APPLE CIDER, APPLE JUICE and/or APPLESAUCE)",
+                        {
+                            "primary": "APPLES",
+                            "aliases": ["APPLE CIDER", "APPLE JUICE", "APPLESAUCE",],
+                        },
+                    ),
+                ],
+            ),
+            (
+                qualified,
+                [
+                    (
+                        "pepper, black",
+                        {"aliases": ["pepper"], "primary": "pepper, black"},
+                    ),
+                ],
+            ),
+            (esp_parens, [("pumpkin (esp. amber or dark)", {"primary": "pumpkin"},),],),
+            (
+                examples,
+                [
+                    (
+                        "chiles, e.g., habanero, jalapeño",
+                        {"primary": "chiles", "aliases": ["habanero", "jalapeño"]},
+                    ),
+                    (
+                        "squash, winter, e.g., butternut",
+                        {"primary": "squash, winter", "aliases": ["butternut"]},
+                    ),
+                ],
+            ),
+        ]
+        for i, parser_cases in enumerate(test_cases):
+            parser = parser_cases[0]
+            cases = parser_cases[1]
+            for i, tc in enumerate(cases):
 
-    def test_examples(self):
-        eg = "chiles, e.g., habanero, jalapeño"
-        expected = {"primary": "chiles", "aliases": ["habanero", "jalapeño"]}
-        got = examples.parse(eg)
-        self.assertEqual(expected, got)
-        with self.assertRaises(Exception):
-            examples.parse("beans")
+                if len(tc) > 2:
+                    skip = tc[2]
+                    if skip:
+                        continue
 
-    def test_qualified(self):
-        expected = "pepper, black"
-        got = qualified.parse(expected)
-        self.assertEqual(expected, got["primary"])
-        with self.assertRaises(Exception):
-            qualified.parse("beans")
-
-    def test_assoc_parser(self):
-        test_cases = [()]
-        expected = {
-            "primary": "APPLES",
-            "aliases": ["APPLE CIDER", "APPLE JUICE", "APPLESAUCE",],
-        }
-        eg = "APPLES (and APPLE CIDER, APPLE JUICE and/or APPLESAUCE)"
-        got = alias_parser.parse(eg)
-        self.assertEqual(expected, got)
+                eg, expected = tc[0], tc[1]
+                try:
+                    got = parser.parse(eg)
+                except ParseError as err:
+                    loc = err.loc()
+                    m = re.match("(\d+):(\d+)", loc)
+                    (s, e) = m.groups()
+                    print(f"`{eg[int(s) : int(e)]}`")
+                    raise
+                else:
+                    pass
+                finally:
+                    pass
+                del got["_p"]  # the debug name of parser which matched
+                self.assertEqual(expected, got, tc)
 
 
 if __name__ == "__main__":

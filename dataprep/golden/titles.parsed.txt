@@ -1,0 +1,1269 @@
+AGAVE NECTAR
+	{"_p": "single", "primary": "AGAVE NECTAR"}
+
+ALLSPICE
+	{"_p": "single", "primary": "ALLSPICE"}
+
+ALMONDS, MARCONA
+	{"_p": "qualified", "primary": "ALMONDS, MARCONA", "aliases": ["ALMONDS"]}
+
+ANISE SEEDS
+	{"_p": "single", "primary": "ANISE SEEDS"}
+
+APPLES (and APPLE CIDER, APPLE JUICE and/or APPLESAUCE)
+	{"_p": "alias_parser", "primary": "APPLES", "aliases": ["APPLE CIDER", "APPLE JUICE", "APPLESAUCE"]}
+
+ASPARAGUS
+	{"_p": "single", "primary": "ASPARAGUS"}
+
+ASPARAGUS, WHITE
+	{"_p": "qualified", "primary": "ASPARAGUS, WHITE", "aliases": ["ASPARAGUS"]}
+
+AUSTRIAN CUISINE
+	{"_p": "single", "primary": "AUSTRIAN CUISINE"}
+
+AUTUMN
+	{"_p": "single", "primary": "AUTUMN"}
+
+AVOCADO
+	{"_p": "single", "primary": "AVOCADO"}
+
+BAMBOO SHOOTS
+	{"_p": "single", "primary": "BAMBOO SHOOTS"}
+
+BANANAS
+	{"_p": "single", "primary": "BANANAS"}
+
+BARLEY MALT
+	{"_p": "single", "primary": "BARLEY MALT"}
+
+BASIL
+	{"_p": "single", "primary": "BASIL"}
+
+BASIL, THAI
+	{"_p": "qualified", "primary": "BASIL, THAI", "aliases": ["BASIL"]}
+
+BAY LEAF
+	{"_p": "single", "primary": "BAY LEAF"}
+
+BEANS, ANASAZI
+	{"_p": "qualified", "primary": "BEANS, ANASAZI", "aliases": ["BEANS"]}
+
+BEANS, FLAGEOLET
+	{"_p": "qualified", "primary": "BEANS, FLAGEOLET", "aliases": ["BEANS"]}
+
+BEANS, MUNG
+	{"_p": "qualified", "primary": "BEANS, MUNG", "aliases": ["BEANS"]}
+
+BEANS, PINTO
+	{"_p": "qualified", "primary": "BEANS, PINTO", "aliases": ["BEANS"]}
+
+BEETS
+	{"_p": "single", "primary": "BEETS"}
+
+BITTERNESS
+	{"_p": "single", "primary": "BITTERNESS"}
+
+BLACK-EYED PEAS [aka COWPEAS]
+	{"_p": "single", "primary": "BLACK-EYED PEAS [aka COWPEAS]"}
+
+BLUEBERRIES
+	{"_p": "single", "primary": "BLUEBERRIES"}
+
+BORAGE
+	{"_p": "single", "primary": "BORAGE"}
+
+BRAGG LIQUID AMINOS
+	{"_p": "single", "primary": "BRAGG LIQUID AMINOS"}
+
+BRAZILIAN CUISINE
+	{"_p": "single", "primary": "BRAZILIAN CUISINE"}
+
+BREAD CRUMBS, PANKO
+	{"_p": "qualified", "primary": "BREAD CRUMBS, PANKO", "aliases": ["BREAD CRUMBS"]}
+
+BREAD CRUMBS, WHOLE-GRAIN
+	{"_p": "qualified", "primary": "BREAD CRUMBS, WHOLE-GRAIN", "aliases": ["BREAD CRUMBS"]}
+
+BREAKFAST and BRUNCH
+	{"_p": "single", "primary": "BREAKFAST and BRUNCH"}
+
+BROCCOLI
+	{"_p": "single", "primary": "BROCCOLI"}
+
+BROCCOLINI
+	{"_p": "single", "primary": "BROCCOLINI"}
+
+BRUSSELS SPROUTS
+	{"_p": "single", "primary": "BRUSSELS SPROUTS"}
+
+BURMESE CUISINE
+	{"_p": "single", "primary": "BURMESE CUISINE"}
+
+BUTTER
+	{"_p": "single", "primary": "BUTTER"}
+
+BUTTERMILK, LOW-FAT
+	{"_p": "qualified", "primary": "BUTTERMILK, LOW-FAT", "aliases": ["BUTTERMILK"]}
+
+CABBAGE, GREEN
+	{"_p": "qualified", "primary": "CABBAGE, GREEN", "aliases": ["CABBAGE"]}
+
+CABBAGE, RED
+	{"_p": "qualified", "primary": "CABBAGE, RED", "aliases": ["CABBAGE"]}
+
+CABBAGE, SAVOY
+	{"_p": "qualified", "primary": "CABBAGE, SAVOY", "aliases": ["CABBAGE"]}
+
+CAJUN CUISINE
+	{"_p": "single", "primary": "CAJUN CUISINE"}
+
+CAPERS
+	{"_p": "single", "primary": "CAPERS"}
+
+CARAWAY SEEDS
+	{"_p": "single", "primary": "CARAWAY SEEDS"}
+
+CARDAMOM
+	{"_p": "single", "primary": "CARDAMOM"}
+
+CARROTS
+	{"_p": "single", "primary": "CARROTS"}
+
+CASHEWS and CASHEW NUT BUTTER
+	{"_p": "single", "primary": "CASHEWS and CASHEW NUT BUTTER"}
+
+CAULIFLOWER
+	{"_p": "single", "primary": "CAULIFLOWER"}
+
+CAVIAR, VEGAN
+	{"_p": "qualified", "primary": "CAVIAR, VEGAN", "aliases": ["CAVIAR"]}
+
+CELERY
+	{"_p": "single", "primary": "CELERY"}
+
+CELERY SALT
+	{"_p": "single", "primary": "CELERY SALT"}
+
+CELERY SEEDS
+	{"_p": "single", "primary": "CELERY SEEDS"}
+
+CHEESE, ASIAGO
+	{"_p": "qualified", "primary": "CHEESE, ASIAGO", "aliases": ["CHEESE"]}
+
+CHEESE, BRIE
+	{"_p": "qualified", "primary": "CHEESE, BRIE", "aliases": ["CHEESE"]}
+
+CHEESE, BURRATA
+	{"_p": "qualified", "primary": "CHEESE, BURRATA", "aliases": ["CHEESE"]}
+
+CHEESE, CHEDDAR
+	{"_p": "qualified", "primary": "CHEESE, CHEDDAR", "aliases": ["CHEESE"]}
+
+CHEESE, COTTAGE
+	{"_p": "qualified", "primary": "CHEESE, COTTAGE", "aliases": ["CHEESE"]}
+
+CHEESE, FETA
+	{"_p": "qualified", "primary": "CHEESE, FETA", "aliases": ["CHEESE"]}
+
+CHEESE, FONTINA
+	{"_p": "qualified", "primary": "CHEESE, FONTINA", "aliases": ["CHEESE"]}
+
+CHEESE, GOAT
+	{"_p": "qualified", "primary": "CHEESE, GOAT", "aliases": ["CHEESE"]}
+
+CHEESE, GOUDA
+	{"_p": "qualified", "primary": "CHEESE, GOUDA", "aliases": ["CHEESE"]}
+
+CHEESE, HALLOUMI
+	{"_p": "qualified", "primary": "CHEESE, HALLOUMI", "aliases": ["CHEESE"]}
+
+CHEESE, HAVARTI
+	{"_p": "qualified", "primary": "CHEESE, HAVARTI", "aliases": ["CHEESE"]}
+
+CHEESE, MANCHEGO
+	{"_p": "qualified", "primary": "CHEESE, MANCHEGO", "aliases": ["CHEESE"]}
+
+CHEESE, MOZZARELLA
+	{"_p": "qualified", "primary": "CHEESE, MOZZARELLA", "aliases": ["CHEESE"]}
+
+CHEESE, PARMESAN
+	{"_p": "qualified", "primary": "CHEESE, PARMESAN", "aliases": ["CHEESE"]}
+
+CHEESE, PECORINO
+	{"_p": "qualified", "primary": "CHEESE, PECORINO", "aliases": ["CHEESE"]}
+
+CHEESE, PROVOLONE
+	{"_p": "qualified", "primary": "CHEESE, PROVOLONE", "aliases": ["CHEESE"]}
+
+CHEESE, QUESO FRESCO
+	{"_p": "qualified", "primary": "CHEESE, QUESO FRESCO", "aliases": ["CHEESE"]}
+
+CHEESE, RICOTTA
+	{"_p": "qualified", "primary": "CHEESE, RICOTTA", "aliases": ["CHEESE"]}
+
+CHEESE, RICOTTA SALATA
+	{"_p": "qualified", "primary": "CHEESE, RICOTTA SALATA", "aliases": ["CHEESE"]}
+
+CHEESE, ROMANO
+	{"_p": "qualified", "primary": "CHEESE, ROMANO", "aliases": ["CHEESE"]}
+
+CHEESE, SMOKED MOZZARELLA
+	{"_p": "qualified", "primary": "CHEESE, SMOKED MOZZARELLA", "aliases": ["CHEESE"]}
+
+CHEESE, SWISS
+	{"_p": "qualified", "primary": "CHEESE, SWISS", "aliases": ["CHEESE"]}
+
+CHEESE, TALEGGIO
+	{"_p": "qualified", "primary": "CHEESE, TALEGGIO", "aliases": ["CHEESE"]}
+
+CHERRIES, SOUR and SWEET
+	{"_p": "qualified", "primary": "CHERRIES, SOUR and SWEET", "aliases": ["CHERRIES"]}
+
+CHERVIL
+	{"_p": "single", "primary": "CHERVIL"}
+
+CHESTNUTS
+	{"_p": "single", "primary": "CHESTNUTS"}
+
+CHIA SEEDS
+	{"_p": "single", "primary": "CHIA SEEDS"}
+
+CHILES, ANAHEIM
+	{"_p": "qualified", "primary": "CHILES, ANAHEIM", "aliases": ["CHILES"]}
+
+CHILES, ANCHO
+	{"_p": "qualified", "primary": "CHILES, ANCHO", "aliases": ["CHILES"]}
+
+CHILES, CASCABEL
+	{"_p": "qualified", "primary": "CHILES, CASCABEL", "aliases": ["CHILES"]}
+
+CHILES, CHIPOTLE
+	{"_p": "qualified", "primary": "CHILES, CHIPOTLE", "aliases": ["CHILES"]}
+
+CHILES, GUAJILLO
+	{"_p": "qualified", "primary": "CHILES, GUAJILLO", "aliases": ["CHILES"]}
+
+CHILES, HABANERO
+	{"_p": "qualified", "primary": "CHILES, HABANERO", "aliases": ["CHILES"]}
+
+CHILES, PASILLA
+	{"_p": "qualified", "primary": "CHILES, PASILLA", "aliases": ["CHILES"]}
+
+CHILES, POBLANO
+	{"_p": "qualified", "primary": "CHILES, POBLANO", "aliases": ["CHILES"]}
+
+CHILES, SERRANO
+	{"_p": "qualified", "primary": "CHILES, SERRANO", "aliases": ["CHILES"]}
+
+CHILES, THAI
+	{"_p": "qualified", "primary": "CHILES, THAI", "aliases": ["CHILES"]}
+
+CHILI PEPPER FLAKES
+	{"_p": "single", "primary": "CHILI PEPPER FLAKES"}
+
+CHILI POWDER
+	{"_p": "single", "primary": "CHILI POWDER"}
+
+CHINESE CUISINE
+	{"_p": "single", "primary": "CHINESE CUISINE"}
+
+CHIVES
+	{"_p": "single", "primary": "CHIVES"}
+
+CHOCOLATE, WHITE
+	{"_p": "qualified", "primary": "CHOCOLATE, WHITE", "aliases": ["CHOCOLATE"]}
+
+CINNAMON
+	{"_p": "single", "primary": "CINNAMON"}
+
+CLOVES
+	{"_p": "single", "primary": "CLOVES"}
+
+COCONUT BUTTER
+	{"_p": "single", "primary": "COCONUT BUTTER"}
+
+COCONUT NECTAR
+	{"_p": "single", "primary": "COCONUT NECTAR"}
+
+COCONUT WATER
+	{"_p": "single", "primary": "COCONUT WATER"}
+
+CORIANDER
+	{"_p": "single", "primary": "CORIANDER"}
+
+CORN
+	{"_p": "single", "primary": "CORN"}
+
+CORNSTARCH
+	{"_p": "single", "primary": "CORNSTARCH"}
+
+COUSCOUS, ISRAELI
+	{"_p": "qualified", "primary": "COUSCOUS, ISRAELI", "aliases": ["COUSCOUS"]}
+
+COUSCOUS, WHOLE-WHEAT
+	{"_p": "qualified", "primary": "COUSCOUS, WHOLE-WHEAT", "aliases": ["COUSCOUS"]}
+
+CRANBERRIES
+	{"_p": "single", "primary": "CRANBERRIES"}
+
+CRANBERRIES, DRIED
+	{"_p": "qualified", "primary": "CRANBERRIES, DRIED", "aliases": ["CRANBERRIES"]}
+
+CREAM, HEAVY
+	{"_p": "qualified", "primary": "CREAM, HEAVY", "aliases": ["CREAM"]}
+
+CUBAN CUISINE
+	{"_p": "single", "primary": "CUBAN CUISINE"}
+
+CUCUMBERS
+	{"_p": "single", "primary": "CUCUMBERS"}
+
+CUMIN
+	{"_p": "single", "primary": "CUMIN"}
+
+DAIKON
+	{"_p": "single", "primary": "DAIKON"}
+
+DATES
+	{"_p": "single", "primary": "DATES"}
+
+DESSERTS
+	{"_p": "single", "primary": "DESSERTS"}
+
+EDAMAME
+	{"_p": "single", "primary": "EDAMAME"}
+
+EGGPLANT, JAPANESE
+	{"_p": "qualified", "primary": "EGGPLANT, JAPANESE", "aliases": ["EGGPLANT"]}
+
+EGGS, HARD-BOILED
+	{"_p": "qualified", "primary": "EGGS, HARD-BOILED", "aliases": ["EGGS"]}
+
+EGYPTIAN CUISINE
+	{"_p": "single", "primary": "EGYPTIAN CUISINE"}
+
+EPAZOTE
+	{"_p": "single", "primary": "EPAZOTE"}
+
+ESCAROLE
+	{"_p": "single", "primary": "ESCAROLE"}
+
+ETHIOPIAN CUISINE
+	{"_p": "single", "primary": "ETHIOPIAN CUISINE"}
+
+FENNEL
+	{"_p": "single", "primary": "FENNEL"}
+
+FENNEL POLLEN
+	{"_p": "single", "primary": "FENNEL POLLEN"}
+
+FENNEL SEEDS
+	{"_p": "single", "primary": "FENNEL SEEDS"}
+
+FENUGREEK
+	{"_p": "single", "primary": "FENUGREEK"}
+
+FIDDLEHEAD FERNS
+	{"_p": "single", "primary": "FIDDLEHEAD FERNS"}
+
+FIGS, DRIED
+	{"_p": "qualified", "primary": "FIGS, DRIED", "aliases": ["FIGS"]}
+
+FIVE-SPICE POWDER
+	{"_p": "single", "primary": "FIVE-SPICE POWDER"}
+
+FLAXSEEDS
+	{"_p": "single", "primary": "FLAXSEEDS"}
+
+FLOUR, SPROUTED
+	{"_p": "qualified", "primary": "FLOUR, SPROUTED", "aliases": ["FLOUR"]}
+
+FLOWERS, EDIBLE
+	{"_p": "qualified", "primary": "FLOWERS, EDIBLE", "aliases": ["FLOWERS"]}
+
+FRENCH CUISINE
+	{"_p": "single", "primary": "FRENCH CUISINE"}
+
+FRESHNESS
+	{"_p": "single", "primary": "FRESHNESS"}
+
+FROMAGE BLANC
+	{"_p": "single", "primary": "FROMAGE BLANC"}
+
+FRUITS AND VEGETABLES, FROZEN
+	{"_p": "qualified", "primary": "FRUITS AND VEGETABLES, FROZEN", "aliases": ["FRUITS AND VEGETABLES"]}
+
+GARLIC
+	{"_p": "single", "primary": "GARLIC"}
+
+GARLIC SCAPES
+	{"_p": "single", "primary": "GARLIC SCAPES"}
+
+GARLIC, BLACK
+	{"_p": "qualified", "primary": "GARLIC, BLACK", "aliases": ["GARLIC"]}
+
+GHEE
+	{"_p": "single", "primary": "GHEE"}
+
+GLUTEN
+	{"_p": "single", "primary": "GLUTEN"}
+
+GLUTEN-FREE
+	{"_p": "single", "primary": "GLUTEN-FREE"}
+
+GOJI BERRIES
+	{"_p": "single", "primary": "GOJI BERRIES"}
+
+GRAINS OF PARADISE
+	{"_p": "single", "primary": "GRAINS OF PARADISE"}
+
+GRAPE LEAVES
+	{"_p": "single", "primary": "GRAPE LEAVES"}
+
+GRAPEFRUIT
+	{"_p": "single", "primary": "GRAPEFRUIT"}
+
+GREENS, BEET
+	{"_p": "qualified", "primary": "GREENS, BEET", "aliases": ["GREENS"]}
+
+GREENS, COLLARD
+	{"_p": "qualified", "primary": "GREENS, COLLARD", "aliases": ["GREENS"]}
+
+GREENS, DANDELION
+	{"_p": "qualified", "primary": "GREENS, DANDELION", "aliases": ["GREENS"]}
+
+GREENS, MIZUNA
+	{"_p": "qualified", "primary": "GREENS, MIZUNA", "aliases": ["GREENS"]}
+
+GREENS, MUSTARD
+	{"_p": "qualified", "primary": "GREENS, MUSTARD", "aliases": ["GREENS"]}
+
+GREENS, TURNIP
+	{"_p": "qualified", "primary": "GREENS, TURNIP", "aliases": ["GREENS"]}
+
+GRILLING
+	{"_p": "single", "primary": "GRILLING"}
+
+GRITS
+	{"_p": "single", "primary": "GRITS"}
+
+HERBS, DRIED
+	{"_p": "qualified", "primary": "HERBS, DRIED", "aliases": ["HERBS"]}
+
+HOMINY
+	{"_p": "single", "primary": "HOMINY"}
+
+HUCKLEBERRIES
+	{"_p": "single", "primary": "HUCKLEBERRIES"}
+
+HUITLACOCHE
+	{"_p": "single", "primary": "HUITLACOCHE"}
+
+INDIAN CUISINE
+	{"_p": "single", "primary": "INDIAN CUISINE"}
+
+INDONESIAN CUISINE
+	{"_p": "single", "primary": "INDONESIAN CUISINE"}
+
+IRISH MOSS
+	{"_p": "single", "primary": "IRISH MOSS"}
+
+ITALIAN CUISINE, NORTHERN
+	{"_p": "qualified", "primary": "ITALIAN CUISINE, NORTHERN", "aliases": ["ITALIAN CUISINE"]}
+
+ITALIAN CUISINE, SOUTHERN
+	{"_p": "qualified", "primary": "ITALIAN CUISINE, SOUTHERN", "aliases": ["ITALIAN CUISINE"]}
+
+JACKFRUIT, UNRIPE GREEN
+	{"_p": "qualified", "primary": "JACKFRUIT, UNRIPE GREEN", "aliases": ["JACKFRUIT"]}
+
+JAGGERY
+	{"_p": "single", "primary": "JAGGERY"}
+
+JAPANESE CUISINE
+	{"_p": "single", "primary": "JAPANESE CUISINE"}
+
+JUNIPER BERRIES
+	{"_p": "single", "primary": "JUNIPER BERRIES"}
+
+KAFFIR LIME and KAFFIR LIME LEAVES
+	{"_p": "single", "primary": "KAFFIR LIME and KAFFIR LIME LEAVES"}
+
+KALE
+	{"_p": "single", "primary": "KALE"}
+
+KAMUT
+	{"_p": "single", "primary": "KAMUT"}
+
+KANTEN
+	{"_p": "single", "primary": "KANTEN"}
+
+KOHLRABI
+	{"_p": "single", "primary": "KOHLRABI"}
+
+KOMBU
+	{"_p": "single", "primary": "KOMBU"}
+
+KOREAN CUISINE
+	{"_p": "single", "primary": "KOREAN CUISINE"}
+
+KUMQUAT
+	{"_p": "single", "primary": "KUMQUAT"}
+
+LAVENDER
+	{"_p": "single", "primary": "LAVENDER"}
+
+LEEKS
+	{"_p": "single", "primary": "LEEKS"}
+
+LEMON THYME
+	{"_p": "single", "primary": "LEMON THYME"}
+
+LEMON VERBENA
+	{"_p": "single", "primary": "LEMON VERBENA"}
+
+LEMONGRASS
+	{"_p": "single", "primary": "LEMONGRASS"}
+
+LEMONS
+	{"_p": "single", "primary": "LEMONS"}
+
+LEMONS, MEYER
+	{"_p": "qualified", "primary": "LEMONS, MEYER", "aliases": ["LEMONS"]}
+
+LEMONS, PRESERVED
+	{"_p": "qualified", "primary": "LEMONS, PRESERVED", "aliases": ["LEMONS"]}
+
+LENTILS, BROWN
+	{"_p": "qualified", "primary": "LENTILS, BROWN", "aliases": ["LENTILS"]}
+
+LENTILS, FRENCH
+	{"_p": "qualified", "primary": "LENTILS, FRENCH", "aliases": ["LENTILS"]}
+
+LENTILS, GREEN
+	{"_p": "qualified", "primary": "LENTILS, GREEN", "aliases": ["LENTILS"]}
+
+LENTILS, RED
+	{"_p": "qualified", "primary": "LENTILS, RED", "aliases": ["LENTILS"]}
+
+LENTILS, YELLOW
+	{"_p": "qualified", "primary": "LENTILS, YELLOW", "aliases": ["LENTILS"]}
+
+LETTUCE, ROMAINE
+	{"_p": "qualified", "primary": "LETTUCE, ROMAINE", "aliases": ["LETTUCE"]}
+
+LIQUID SMOKE
+	{"_p": "single", "primary": "LIQUID SMOKE"}
+
+LOTUS ROOT
+	{"_p": "single", "primary": "LOTUS ROOT"}
+
+LOVAGE
+	{"_p": "single", "primary": "LOVAGE"}
+
+LUNCH and DINNER
+	{"_p": "single", "primary": "LUNCH and DINNER"}
+
+LYCHEES
+	{"_p": "single", "primary": "LYCHEES"}
+
+MACARONI AND CHEESE
+	{"_p": "single", "primary": "MACARONI AND CHEESE"}
+
+MACE
+	{"_p": "single", "primary": "MACE"}
+
+MANGOES
+	{"_p": "single", "primary": "MANGOES"}
+
+MAPLE SYRUP
+	{"_p": "single", "primary": "MAPLE SYRUP"}
+
+MARJORAM
+	{"_p": "single", "primary": "MARJORAM"}
+
+MASCARPONE
+	{"_p": "single", "primary": "MASCARPONE"}
+
+MATCHA POWDER
+	{"_p": "single", "primary": "MATCHA POWDER"}
+
+MAYONNAISE
+	{"_p": "single", "primary": "MAYONNAISE"}
+
+MELON, BITTER
+	{"_p": "qualified", "primary": "MELON, BITTER", "aliases": ["MELON"]}
+
+MELON, CANTALOUPE
+	{"_p": "qualified", "primary": "MELON, CANTALOUPE", "aliases": ["MELON"]}
+
+MELON, HONEYDEW
+	{"_p": "qualified", "primary": "MELON, HONEYDEW", "aliases": ["MELON"]}
+
+MELON, WINTER
+	{"_p": "qualified", "primary": "MELON, WINTER", "aliases": ["MELON"]}
+
+MEXICAN CUISINE
+	{"_p": "single", "primary": "MEXICAN CUISINE"}
+
+MIDDLE EASTERN CUISINES
+	{"_p": "single", "primary": "MIDDLE EASTERN CUISINES"}
+
+MILK, ALMOND
+	{"_p": "qualified", "primary": "MILK, ALMOND", "aliases": ["MILK"]}
+
+MILK, COCONUT
+	{"_p": "qualified", "primary": "MILK, COCONUT", "aliases": ["MILK"]}
+
+MILK, GOAT
+	{"_p": "qualified", "primary": "MILK, GOAT", "aliases": ["MILK"]}
+
+MILK, HEMP
+	{"_p": "qualified", "primary": "MILK, HEMP", "aliases": ["MILK"]}
+
+MILK, RICE
+	{"_p": "qualified", "primary": "MILK, RICE", "aliases": ["MILK"]}
+
+MILK, SOY
+	{"_p": "qualified", "primary": "MILK, SOY", "aliases": ["MILK"]}
+
+MILLET
+	{"_p": "single", "primary": "MILLET"}
+
+MIRIN
+	{"_p": "single", "primary": "MIRIN"}
+
+MISO, BROWN
+	{"_p": "qualified", "primary": "MISO, BROWN", "aliases": ["MISO"]}
+
+MISO, DARK
+	{"_p": "qualified", "primary": "MISO, DARK", "aliases": ["MISO"]}
+
+MISO, RED
+	{"_p": "qualified", "primary": "MISO, RED", "aliases": ["MISO"]}
+
+MOLASSES
+	{"_p": "single", "primary": "MOLASSES"}
+
+MOROCCAN CUISINE
+	{"_p": "single", "primary": "MOROCCAN CUISINE"}
+
+MUSHROOMS, BLACK TRUMPET
+	{"_p": "qualified", "primary": "MUSHROOMS, BLACK TRUMPET", "aliases": ["MUSHROOMS"]}
+
+MUSHROOMS, CHANTERELLE
+	{"_p": "qualified", "primary": "MUSHROOMS, CHANTERELLE", "aliases": ["MUSHROOMS"]}
+
+MUSHROOMS, CHICKEN OF THE WOODS
+	{"_p": "qualified", "primary": "MUSHROOMS, CHICKEN OF THE WOODS", "aliases": ["MUSHROOMS"]}
+
+MUSHROOMS, HEDGEHOG
+	{"_p": "qualified", "primary": "MUSHROOMS, HEDGEHOG", "aliases": ["MUSHROOMS"]}
+
+MUSHROOMS, LOBSTER
+	{"_p": "qualified", "primary": "MUSHROOMS, LOBSTER", "aliases": ["MUSHROOMS"]}
+
+MUSHROOMS, MATSUTAKE
+	{"_p": "qualified", "primary": "MUSHROOMS, MATSUTAKE", "aliases": ["MUSHROOMS"]}
+
+MUSHROOMS, MOREL
+	{"_p": "qualified", "primary": "MUSHROOMS, MOREL", "aliases": ["MUSHROOMS"]}
+
+MUSHROOMS, OYSTER
+	{"_p": "qualified", "primary": "MUSHROOMS, OYSTER", "aliases": ["MUSHROOMS"]}
+
+MUSHROOMS, POM POM
+	{"_p": "qualified", "primary": "MUSHROOMS, POM POM", "aliases": ["MUSHROOMS"]}
+
+MUSHROOMS, PORTOBELLO
+	{"_p": "qualified", "primary": "MUSHROOMS, PORTOBELLO", "aliases": ["MUSHROOMS"]}
+
+MUSTARD SEEDS
+	{"_p": "single", "primary": "MUSTARD SEEDS"}
+
+NATIVE AMERICAN CUISINE
+	{"_p": "single", "primary": "NATIVE AMERICAN CUISINE"}
+
+NIGELLA SEEDS
+	{"_p": "single", "primary": "NIGELLA SEEDS"}
+
+NOODLES, CHINESE EGG
+	{"_p": "qualified", "primary": "NOODLES, CHINESE EGG", "aliases": ["NOODLES"]}
+
+NOODLES, GREEN TEA SOBA
+	{"_p": "qualified", "primary": "NOODLES, GREEN TEA SOBA", "aliases": ["NOODLES"]}
+
+NOODLES, KELP
+	{"_p": "qualified", "primary": "NOODLES, KELP", "aliases": ["NOODLES"]}
+
+NOODLES, RAMEN
+	{"_p": "qualified", "primary": "NOODLES, RAMEN", "aliases": ["NOODLES"]}
+
+NOODLES, SHIRATAKI and TOFU SHIRATAKI
+	{"_p": "qualified", "primary": "NOODLES, SHIRATAKI and TOFU SHIRATAKI", "aliases": ["NOODLES"]}
+
+NOODLES, SOMEN
+	{"_p": "qualified", "primary": "NOODLES, SOMEN", "aliases": ["NOODLES"]}
+
+NOODLES, UDON
+	{"_p": "qualified", "primary": "NOODLES, UDON", "aliases": ["NOODLES"]}
+
+NUTMEG
+	{"_p": "single", "primary": "NUTMEG"}
+
+NUTS, BRAZIL
+	{"_p": "qualified", "primary": "NUTS, BRAZIL", "aliases": ["NUTS"]}
+
+NUTS, MACADAMIA
+	{"_p": "qualified", "primary": "NUTS, MACADAMIA", "aliases": ["NUTS"]}
+
+OATMEAL and OATS
+	{"_p": "single", "primary": "OATMEAL and OATS"}
+
+OIL SUBSTITUTES
+	{"_p": "single", "primary": "OIL SUBSTITUTES"}
+
+OIL, ACORN SQUASH SEED
+	{"_p": "qualified", "primary": "OIL, ACORN SQUASH SEED", "aliases": ["OIL"]}
+
+OIL, ALMOND
+	{"_p": "qualified", "primary": "OIL, ALMOND", "aliases": ["OIL"]}
+
+OIL, ARGAN
+	{"_p": "qualified", "primary": "OIL, ARGAN", "aliases": ["OIL"]}
+
+OIL, AVOCADO
+	{"_p": "qualified", "primary": "OIL, AVOCADO", "aliases": ["OIL"]}
+
+OIL, CAMELINA SEED
+	{"_p": "qualified", "primary": "OIL, CAMELINA SEED", "aliases": ["OIL"]}
+
+OIL, CANOLA
+	{"_p": "qualified", "primary": "OIL, CANOLA", "aliases": ["OIL"]}
+
+OIL, CHILI
+	{"_p": "qualified", "primary": "OIL, CHILI", "aliases": ["OIL"]}
+
+OIL, COCONUT
+	{"_p": "qualified", "primary": "OIL, COCONUT", "aliases": ["OIL"]}
+
+OIL, FLAXSEED
+	{"_p": "qualified", "primary": "OIL, FLAXSEED", "aliases": ["OIL"]}
+
+OIL, GRAPESEED
+	{"_p": "qualified", "primary": "OIL, GRAPESEED", "aliases": ["OIL"]}
+
+OIL, HAZELNUT
+	{"_p": "qualified", "primary": "OIL, HAZELNUT", "aliases": ["OIL"]}
+
+OIL, HEMP
+	{"_p": "qualified", "primary": "OIL, HEMP", "aliases": ["OIL"]}
+
+OIL, LEMON
+	{"_p": "qualified", "primary": "OIL, LEMON", "aliases": ["OIL"]}
+
+OIL, OLIVE
+	{"_p": "qualified", "primary": "OIL, OLIVE", "aliases": ["OIL"]}
+
+OIL, PEANUT
+	{"_p": "qualified", "primary": "OIL, PEANUT", "aliases": ["OIL"]}
+
+OIL, PINE NUT
+	{"_p": "qualified", "primary": "OIL, PINE NUT", "aliases": ["OIL"]}
+
+OIL, PISTACHIO
+	{"_p": "qualified", "primary": "OIL, PISTACHIO", "aliases": ["OIL"]}
+
+OIL, PUMPKIN SEED
+	{"_p": "qualified", "primary": "OIL, PUMPKIN SEED", "aliases": ["OIL"]}
+
+OIL, RED PALM
+	{"_p": "qualified", "primary": "OIL, RED PALM", "aliases": ["OIL"]}
+
+OIL, SAFFLOWER
+	{"_p": "qualified", "primary": "OIL, SAFFLOWER", "aliases": ["OIL"]}
+
+OIL, SESAME
+	{"_p": "qualified", "primary": "OIL, SESAME", "aliases": ["OIL"]}
+
+OIL, SUNFLOWER SEED
+	{"_p": "qualified", "primary": "OIL, SUNFLOWER SEED", "aliases": ["OIL"]}
+
+OIL, VEGETABLE
+	{"_p": "qualified", "primary": "OIL, VEGETABLE", "aliases": ["OIL"]}
+
+OIL, WALNUT
+	{"_p": "qualified", "primary": "OIL, WALNUT", "aliases": ["OIL"]}
+
+OKRA
+	{"_p": "single", "primary": "OKRA"}
+
+OLIVES, KALAMATA
+	{"_p": "qualified", "primary": "OLIVES, KALAMATA", "aliases": ["OLIVES"]}
+
+OLIVES, PICHOLINE
+	{"_p": "qualified", "primary": "OLIVES, PICHOLINE", "aliases": ["OLIVES"]}
+
+ONIONS, CIPOLLINI
+	{"_p": "qualified", "primary": "ONIONS, CIPOLLINI", "aliases": ["ONIONS"]}
+
+ONIONS, PEARL
+	{"_p": "qualified", "primary": "ONIONS, PEARL", "aliases": ["ONIONS"]}
+
+ONIONS, VIDALIA
+	{"_p": "qualified", "primary": "ONIONS, VIDALIA", "aliases": ["ONIONS"]}
+
+ORANGES, MANDARIN
+	{"_p": "qualified", "primary": "ORANGES, MANDARIN", "aliases": ["ORANGES"]}
+
+OREGANO
+	{"_p": "single", "primary": "OREGANO"}
+
+OREGANO, MEXICAN
+	{"_p": "qualified", "primary": "OREGANO, MEXICAN", "aliases": ["OREGANO"]}
+
+ORGANIC PRODUCE
+	{"_p": "single", "primary": "ORGANIC PRODUCE"}
+
+PALM SHORTENING
+	{"_p": "single", "primary": "PALM SHORTENING"}
+
+PARSLEY ROOT
+	{"_p": "single", "primary": "PARSLEY ROOT"}
+
+PARSNIPS
+	{"_p": "single", "primary": "PARSNIPS"}
+
+PASSION FRUIT
+	{"_p": "single", "primary": "PASSION FRUIT"}
+
+PEACHES
+	{"_p": "single", "primary": "PEACHES"}
+
+PEANUTS and PEANUT BUTTER
+	{"_p": "single", "primary": "PEANUTS and PEANUT BUTTER"}
+
+PEAS, SPLIT
+	{"_p": "qualified", "primary": "PEAS, SPLIT", "aliases": ["PEAS"]}
+
+PECANS
+	{"_p": "single", "primary": "PECANS"}
+
+PEPPER, BLACK
+	{"_p": "qualified", "primary": "PEPPER, BLACK", "aliases": ["PEPPER"]}
+
+PEPPER, ESPELETTE
+	{"_p": "qualified", "primary": "PEPPER, ESPELETTE", "aliases": ["PEPPER"]}
+
+PEPPER, SZECHUAN
+	{"_p": "qualified", "primary": "PEPPER, SZECHUAN", "aliases": ["PEPPER"]}
+
+PEPPER, WHITE
+	{"_p": "qualified", "primary": "PEPPER, WHITE", "aliases": ["PEPPER"]}
+
+PEPPERMINT
+	{"_p": "single", "primary": "PEPPERMINT"}
+
+PEPPERS, PIQUILLO
+	{"_p": "qualified", "primary": "PEPPERS, PIQUILLO", "aliases": ["PEPPERS"]}
+
+PERSIMMONS
+	{"_p": "single", "primary": "PERSIMMONS"}
+
+PHYLLO, WHOLE-WHEAT
+	{"_p": "qualified", "primary": "PHYLLO, WHOLE-WHEAT", "aliases": ["PHYLLO"]}
+
+PIECRUSTS, VEGAN
+	{"_p": "qualified", "primary": "PIECRUSTS, VEGAN", "aliases": ["PIECRUSTS"]}
+
+PINEAPPLE
+	{"_p": "single", "primary": "PINEAPPLE"}
+
+PISTACHIOS
+	{"_p": "single", "primary": "PISTACHIOS"}
+
+PLANTAINS, GREEN
+	{"_p": "qualified", "primary": "PLANTAINS, GREEN", "aliases": ["PLANTAINS"]}
+
+PLUMS
+	{"_p": "single", "primary": "PLUMS"}
+
+POMEGRANATE MOLASSES
+	{"_p": "single", "primary": "POMEGRANATE MOLASSES"}
+
+POMEGRANATES and
+	{"_p": "single", "primary": "POMEGRANATES and"}
+
+POPCORN, e.g., air-popped
+	{"_p": "examples", "primary": "POPCORN", "aliases": ["air-popped"]}
+
+POTATOES, FINGERLING
+	{"_p": "qualified", "primary": "POTATOES, FINGERLING", "aliases": ["POTATOES"]}
+
+POTATOES, RUSSET
+	{"_p": "qualified", "primary": "POTATOES, RUSSET", "aliases": ["POTATOES"]}
+
+POTATOES, WHITE
+	{"_p": "qualified", "primary": "POTATOES, WHITE", "aliases": ["POTATOES"]}
+
+PRESSURE-COOKING
+	{"_p": "single", "primary": "PRESSURE-COOKING"}
+
+QUINCES
+	{"_p": "single", "primary": "QUINCES"}
+
+QUINOA
+	{"_p": "single", "primary": "QUINOA"}
+
+RADICCHIO
+	{"_p": "single", "primary": "RADICCHIO"}
+
+RADISHES, BLACK
+	{"_p": "qualified", "primary": "RADISHES, BLACK", "aliases": ["RADISHES"]}
+
+RADISHES, WATERMELON
+	{"_p": "qualified", "primary": "RADISHES, WATERMELON", "aliases": ["RADISHES"]}
+
+RAISINS
+	{"_p": "single", "primary": "RAISINS"}
+
+RAMPS
+	{"_p": "single", "primary": "RAMPS"}
+
+RASPBERRIES
+	{"_p": "single", "primary": "RASPBERRIES"}
+
+RHUBARB
+	{"_p": "single", "primary": "RHUBARB"}
+
+RICE, STICKY
+	{"_p": "qualified", "primary": "RICE, STICKY", "aliases": ["RICE"]}
+
+RICE, SUSHI
+	{"_p": "qualified", "primary": "RICE, SUSHI", "aliases": ["RICE"]}
+
+RICE, WILD
+	{"_p": "qualified", "primary": "RICE, WILD", "aliases": ["RICE"]}
+
+ROSEMARY
+	{"_p": "single", "primary": "ROSEMARY"}
+
+RUTABAGAS
+	{"_p": "single", "primary": "RUTABAGAS"}
+
+SAFFRON
+	{"_p": "single", "primary": "SAFFRON"}
+
+SAGE
+	{"_p": "single", "primary": "SAGE"}
+
+SALAD DRESSINGS
+	{"_p": "single", "primary": "SALAD DRESSINGS"}
+
+SALSIFY
+	{"_p": "single", "primary": "SALSIFY"}
+
+SALT, BLACK
+	{"_p": "qualified", "primary": "SALT, BLACK", "aliases": ["SALT"]}
+
+SALT, KOSHER
+	{"_p": "qualified", "primary": "SALT, KOSHER", "aliases": ["SALT"]}
+
+SALT, SEA
+	{"_p": "qualified", "primary": "SALT, SEA", "aliases": ["SALT"]}
+
+SALT, SMOKED
+	{"_p": "qualified", "primary": "SALT, SMOKED", "aliases": ["SALT"]}
+
+SALT, TRUFFLE
+	{"_p": "qualified", "primary": "SALT, TRUFFLE", "aliases": ["SALT"]}
+
+SALTINESS
+	{"_p": "single", "primary": "SALTINESS"}
+
+SAUERKRAUT
+	{"_p": "single", "primary": "SAUERKRAUT"}
+
+SAVORY
+	{"_p": "single", "primary": "SAVORY"}
+
+SEEDS, HEMP
+	{"_p": "qualified", "primary": "SEEDS, HEMP", "aliases": ["SEEDS"]}
+
+SEEDS, POPPY
+	{"_p": "qualified", "primary": "SEEDS, POPPY", "aliases": ["SEEDS"]}
+
+SEEDS, PUMPKIN
+	{"_p": "qualified", "primary": "SEEDS, PUMPKIN", "aliases": ["SEEDS"]}
+
+SEEDS, SUNFLOWER
+	{"_p": "qualified", "primary": "SEEDS, SUNFLOWER", "aliases": ["SEEDS"]}
+
+SHALLOTS
+	{"_p": "single", "primary": "SHALLOTS"}
+
+SHISHITO PEPPERS
+	{"_p": "single", "primary": "SHISHITO PEPPERS"}
+
+SHOOTS, PEA
+	{"_p": "qualified", "primary": "SHOOTS, PEA", "aliases": ["SHOOTS"]}
+
+SHOOTS, SUNFLOWER
+	{"_p": "qualified", "primary": "SHOOTS, SUNFLOWER", "aliases": ["SHOOTS"]}
+
+SLOW-COOKED
+	{"_p": "single", "primary": "SLOW-COOKED"}
+
+SMOKING
+	{"_p": "single", "primary": "SMOKING"}
+
+SNACKS
+	{"_p": "single", "primary": "SNACKS"}
+
+SORREL
+	{"_p": "single", "primary": "SORREL"}
+
+SOUR CREAM
+	{"_p": "single", "primary": "SOUR CREAM"}
+
+SOURNESS
+	{"_p": "single", "primary": "SOURNESS"}
+
+SOUTH AMERICAN CUISINE
+	{"_p": "single", "primary": "SOUTH AMERICAN CUISINE"}
+
+SPANISH CUISINE
+	{"_p": "single", "primary": "SPANISH CUISINE"}
+
+SPELT BERRIES
+	{"_p": "single", "primary": "SPELT BERRIES"}
+
+SPINACH
+	{"_p": "single", "primary": "SPINACH"}
+
+SPRING
+	{"_p": "single", "primary": "SPRING"}
+
+SPROUTS, ALFALFA
+	{"_p": "qualified", "primary": "SPROUTS, ALFALFA", "aliases": ["SPROUTS"]}
+
+SPROUTS, BROCCOLI
+	{"_p": "qualified", "primary": "SPROUTS, BROCCOLI", "aliases": ["SPROUTS"]}
+
+SPROUTS, BUCKWHEAT
+	{"_p": "qualified", "primary": "SPROUTS, BUCKWHEAT", "aliases": ["SPROUTS"]}
+
+SPROUTS, CHICKPEA
+	{"_p": "qualified", "primary": "SPROUTS, CHICKPEA", "aliases": ["SPROUTS"]}
+
+SPROUTS, CLOVER
+	{"_p": "qualified", "primary": "SPROUTS, CLOVER", "aliases": ["SPROUTS"]}
+
+SPROUTS, LENTIL
+	{"_p": "qualified", "primary": "SPROUTS, LENTIL", "aliases": ["SPROUTS"]}
+
+SPROUTS, MUNG BEAN
+	{"_p": "qualified", "primary": "SPROUTS, MUNG BEAN", "aliases": ["SPROUTS"]}
+
+SPROUTS, PEA
+	{"_p": "qualified", "primary": "SPROUTS, PEA", "aliases": ["SPROUTS"]}
+
+SPROUTS, SUNFLOWER SEED
+	{"_p": "qualified", "primary": "SPROUTS, SUNFLOWER SEED", "aliases": ["SPROUTS"]}
+
+SQUASH, SPAGHETTI
+	{"_p": "qualified", "primary": "SQUASH, SPAGHETTI", "aliases": ["SQUASH"]}
+
+STAR ANISE
+	{"_p": "single", "primary": "STAR ANISE"}
+
+STOCK, MUSHROOM
+	{"_p": "qualified", "primary": "STOCK, MUSHROOM", "aliases": ["STOCK"]}
+
+STRAWBERRIES
+	{"_p": "single", "primary": "STRAWBERRIES"}
+
+SUCANAT
+	{"_p": "single", "primary": "SUCANAT"}
+
+SUGAR, DATE
+	{"_p": "qualified", "primary": "SUGAR, DATE", "aliases": ["SUGAR"]}
+
+SUGAR, MAPLE
+	{"_p": "qualified", "primary": "SUGAR, MAPLE", "aliases": ["SUGAR"]}
+
+SUGAR, MUSCOVADO
+	{"_p": "qualified", "primary": "SUGAR, MUSCOVADO", "aliases": ["SUGAR"]}
+
+SUGAR, ORGANIC CANE
+	{"_p": "qualified", "primary": "SUGAR, ORGANIC CANE", "aliases": ["SUGAR"]}
+
+SUGAR, PALM
+	{"_p": "qualified", "primary": "SUGAR, PALM", "aliases": ["SUGAR"]}
+
+SUMAC
+	{"_p": "single", "primary": "SUMAC"}
+
+SUMMER
+	{"_p": "single", "primary": "SUMMER"}
+
+SWEET POTATOES
+	{"_p": "single", "primary": "SWEET POTATOES"}
+
+TAHINI
+	{"_p": "single", "primary": "TAHINI"}
+
+TAMARI
+	{"_p": "single", "primary": "TAMARI"}
+
+TAMARIND and TAMARIND PASTE
+	{"_p": "single", "primary": "TAMARIND and TAMARIND PASTE"}
+
+TARRAGON
+	{"_p": "single", "primary": "TARRAGON"}
+
+TEFF
+	{"_p": "single", "primary": "TEFF"}
+
+TEMPEH
+	{"_p": "single", "primary": "TEMPEH"}
+
+THAI CHILI PASTE, VEGETARIAN
+	{"_p": "qualified", "primary": "THAI CHILI PASTE, VEGETARIAN", "aliases": ["THAI CHILI PASTE"]}
+
+THAI CUISINE
+	{"_p": "single", "primary": "THAI CUISINE"}
+
+THICKENING AGENTS
+	{"_p": "single", "primary": "THICKENING AGENTS"}
+
+THYME
+	{"_p": "single", "primary": "THYME"}
+
+TOFU, FIRM or EXTRA-FIRM
+	{"_p": "qualified", "primary": "TOFU, FIRM or EXTRA-FIRM", "aliases": ["TOFU"]}
+
+TOFU, FROZEN
+	{"_p": "qualified", "primary": "TOFU, FROZEN", "aliases": ["TOFU"]}
+
+TOFU, JAPANESE
+	{"_p": "qualified", "primary": "TOFU, JAPANESE", "aliases": ["TOFU"]}
+
+TOFU, SCRAMBLED
+	{"_p": "qualified", "primary": "TOFU, SCRAMBLED", "aliases": ["TOFU"]}
+
+TOFU, SILKEN
+	{"_p": "qualified", "primary": "TOFU, SILKEN", "aliases": ["TOFU"]}
+
+TOFU, SMOKED
+	{"_p": "qualified", "primary": "TOFU, SMOKED", "aliases": ["TOFU"]}
+
+TOFU, SOFT
+	{"_p": "qualified", "primary": "TOFU, SOFT", "aliases": ["TOFU"]}
+
+TOFU, SUPER-FIRM
+	{"_p": "qualified", "primary": "TOFU, SUPER-FIRM", "aliases": ["TOFU"]}
+
+TOMATILLOS
+	{"_p": "single", "primary": "TOMATILLOS"}
+
+TOMATOES, GREEN
+	{"_p": "qualified", "primary": "TOMATOES, GREEN", "aliases": ["TOMATOES"]}
+
+TRAIL MIX and TRAIL BARS
+	{"_p": "single", "primary": "TRAIL MIX and TRAIL BARS"}
+
+TRITICALE
+	{"_p": "single", "primary": "TRITICALE"}
+
+TRUFFLES, AUSTRALIAN
+	{"_p": "qualified", "primary": "TRUFFLES, AUSTRALIAN", "aliases": ["TRUFFLES"]}
+
+TRUFFLES, BLACK
+	{"_p": "qualified", "primary": "TRUFFLES, BLACK", "aliases": ["TRUFFLES"]}
+
+TRUFFLES, WHITE
+	{"_p": "qualified", "primary": "TRUFFLES, WHITE", "aliases": ["TRUFFLES"]}
+
+TURKISH CUISINE
+	{"_p": "single", "primary": "TURKISH CUISINE"}
+
+UMAMI
+	{"_p": "single", "primary": "UMAMI"}
+
+VANILLA
+	{"_p": "single", "primary": "VANILLA"}
+
+VEGGIE BURGERS
+	{"_p": "single", "primary": "VEGGIE BURGERS"}
+
+VERJUS
+	{"_p": "single", "primary": "VERJUS"}
+
+VIETNAMESE CUISINE
+	{"_p": "single", "primary": "VIETNAMESE CUISINE"}
+
+VINEGAR, BALSAMIC
+	{"_p": "qualified", "primary": "VINEGAR, BALSAMIC", "aliases": ["VINEGAR"]}
+
+VINEGAR, BANYULS
+	{"_p": "qualified", "primary": "VINEGAR, BANYULS", "aliases": ["VINEGAR"]}
+
+VINEGAR, BEER
+	{"_p": "qualified", "primary": "VINEGAR, BEER", "aliases": ["VINEGAR"]}
+
+VINEGAR, CHAMPAGNE
+	{"_p": "qualified", "primary": "VINEGAR, CHAMPAGNE", "aliases": ["VINEGAR"]}
+
+VINEGAR, COCONUT
+	{"_p": "qualified", "primary": "VINEGAR, COCONUT", "aliases": ["VINEGAR"]}
+
+VINEGAR, QUINCE
+	{"_p": "qualified", "primary": "VINEGAR, QUINCE", "aliases": ["VINEGAR"]}
+
+VINEGAR, SHERRY
+	{"_p": "qualified", "primary": "VINEGAR, SHERRY", "aliases": ["VINEGAR"]}
+
+VINEGAR, WHITE WINE
+	{"_p": "qualified", "primary": "VINEGAR, WHITE WINE", "aliases": ["VINEGAR"]}
+
+VITAMIX
+	{"_p": "single", "primary": "VITAMIX"}
+
+WALNUTS
+	{"_p": "single", "primary": "WALNUTS"}
+
+WASABI
+	{"_p": "single", "primary": "WASABI"}
+
+WATER CHESTNUTS
+	{"_p": "single", "primary": "WATER CHESTNUTS"}
+
+WATERMELON
+	{"_p": "single", "primary": "WATERMELON"}
+
+WHOLE FOODS
+	{"_p": "single", "primary": "WHOLE FOODS"}
+
+WINE
+	{"_p": "single", "primary": "WINE"}
+
+WINTER
+	{"_p": "single", "primary": "WINTER"}
+
+WORCESTERSHIRE SAUCE
+	{"_p": "single", "primary": "WORCESTERSHIRE SAUCE"}
+
+YAMS
+	{"_p": "single", "primary": "YAMS"}
+
+YOGURT
+	{"_p": "single", "primary": "YOGURT"}
+
+YUZU
+	{"_p": "single", "primary": "YUZU"}
+
+ZUCCHINI BLOSSOMS
+	{"_p": "single", "primary": "ZUCCHINI BLOSSOMS"}
+
