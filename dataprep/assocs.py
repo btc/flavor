@@ -7,6 +7,7 @@ from . import ingredient_pb2
 from . import processor
 from . import parser
 
+from parsec import ParseError
 from parsel import Selector
 
 # if g.title contains (aka .*) or (see also .*) as in
@@ -21,6 +22,7 @@ from parsel import Selector
 
 class AssocProcessor(processor.Processor):
     def __init__(self, debugger=None):
+        self.debug = True
         self.debugger = debugger
 
         self.G = nx.Graph()
@@ -74,14 +76,13 @@ class AssocProcessor(processor.Processor):
             self.debugger.did_link_assoc(gid, txt)
 
         try:
-            got = parser.combined_parser.parse(txt)
-        except Exception as e:
-            debug = False
-            if debug:
+            got = parser.composite_parser().parse(txt)
+        except ParseError as e:
+            if self.debug:
+                self.debug = False
                 print()
                 print("uncaught:", f"`{txt}`")
                 print()
-                # raise
             else:
                 pass
 

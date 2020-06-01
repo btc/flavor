@@ -38,7 +38,6 @@ BASIL, esp. Thai
 BEANS (one of the “three sisters”)
 BEANS, DRIED, e.g., cannellini, white (esp. winter savory)
 BEANS, FRESH, e.g., fava, green, lima (esp. summer savory)
-BEANS, dried, e.g., black, white
 BEANS, esp. black, pinto, red
 BEANS—in general, and e.g., borlotti, dried, pinto, WHITE
 BELL PEPPERS, e.g., green or red, esp. grilled or roasted
@@ -46,11 +45,8 @@ BELL PEPPERS, e.g., green, red, esp. roasted
 BELL PEPPERS, e.g., green, red, yellow, esp. roasted
 BELL PEPPERS, e.g., red, esp. roasted
 BELL PEPPERS, esp. roasted
-BERRIES, OTHER, e.g., blackberries, blueberries, raspberries
-BERRIES, other, e.g., blackberries, blueberries, strawberries
 Brussels sprouts (peak: December)
 Brussels sprouts (peak: November–February)
-CEREALS, breakfast, e.g., muesli
 CHEESE, e.g., Asiago, blue, Brie, Camembert, chèvre, feta, Fontina, goat, Gruyère, mild, Muenster, PARMESAN, pecorino, ricotta, Romano, Taleggio, soft, triple cream
 CHEESE, e.g., Asiago, blue, cheddar, Fontina, goat, Gouda, Gruyère, Jack, manchego, mozzarella, Parmesan, pecorino, Swiss
 CHEESE, e.g., Asiago, blue, cheddar, fontina, goat, GORGONZOLA, Gruyère, Monterey Jack, mozzarella, PARMESAN, pecorino, ricotta, smoked, Taleggio
@@ -140,9 +136,6 @@ DESSERTS, esp. Japanese, e.g., yōkan
 European cuisines, esp. Central and Eastern
 European cuisines, esp. Eastern, Northern
 FENNEL, fennel fronds, and fennel seeds
-FRUIT, DRIED, e.g., cherries, CRANBERRIES
-FRUITS, DRIED, e.g., cherries, cranberries, currants, dates, figs, peaches, plums, RAISINS
-FRUITS, esp. fresh, tropical, e.g., guavas, lychees, MANGOES, papayas, passion fruit, pineapple
 French cuisine, e.g., Niçoise
 French cuisine, e.g., Provençal
 French cuisine, esp. Alsatian
@@ -151,18 +144,6 @@ French cuisine, esp. French lentils
 French cuisine, esp. Provençal
 French cuisine, esp. northern
 French toast, e.g., cinnamon-date, vegan (e.g., substitute almond milk, or ground flaxseed and water, for egg), whole-grain bread
-GRAINS, OTHER MILDER, e.g., buckwheat, bulgur, millet, quinoa, rice, wild rice
-GRAINS, OTHER, less chewy, e.g., barley, brown rice, quinoa
-GRAINS, WHOLE, e.g., barley, brown rice, bulgur, wheat berries
-GRAINS, WHOLE, e.g., brown rice, hulled barley, pearl barley, quinoa, rye berries
-GRAINS, WHOLE, e.g., bulgur, couscous, millet, quinoa, spelt, wheat berries
-GRAINS, WHOLE, e.g., kasha, millet, oats, quinoa, long-grain rice, wheat berries
-GRAINS, other whole, e.g., barley, buckwheat, farro, millet, oats, rye, wheat berries, wild rice
-GREENS, BITTER OR SALAD, e.g., baby, mesclun
-GREENS, BITTER, e.g., COLLARD, mustard, or turnip
-GREENS, BITTER, e.g., beet, collard
-GREENS, milder and softer salad, e.g., Bibb
-HERBS, fresh, e.g., basil, chives, cilantro, dill, parsley
 HOPPIN’ JOHN
 Indian cuisine, esp. northern
 Italian cuisine, esp. Tuscan
@@ -171,28 +152,13 @@ Italian cuisine, esp. southern
 Japanese cuisine, esp. black sesame seeds
 LIQUEURS, e.g., *ARMAGNAC, brandy (e.g., apple, pear), cognac
 MINT, esp. spearmint
-MUSHROOMS, OTHER, e.g., button, cremini, maitake, oyster, porcini, portobello, wild
-MUSHROOMS, OTHER, e.g., button, enoki, lobster, shiitake
-MUSHROOMS, OTHER, e.g., portobello, shiitake
-MUSHROOMS, WILD, e.g., morel
 MUSHROOMS, e.g., dried or fresh; mixed, porcini, shiitake, white
 MUSHROOMS, e.g., dried, oyster (e.g., smoked), shiitake
 MUSHROOMS, esp. cremini, porcini, portobello, shiitake, trumpet, wild
 MUSTARD (e.g., Dijon) and mustard seeds (e.g., black)
 MUSTARD, e.g., Dijon, Pommery, and/or whole-grain
-NOODLES, ASIAN, e.g., brown rice or soba
-NOODLES, ASIAN, e.g., buckwheat, ramen, soba, udon
-NOODLES, ASIAN, e.g., ramen, rice, SOBA, udon
-NOODLES, ASIAN, e.g., soba
-NOODLES, ASIAN, e.g., soba, somen
-NOODLES, Asian, e.g., rice, soba, udon
-NOODLES, ESP. ASIAN, e.g., ramen or udon
-NOODLES, ESP. ASIAN, e.g., soba
-NOODLES, esp. Asian, e.g., Chinese egg, rice, soba, udon
-NOODLES, esp. Asian, e.g., buckwheat, rice, soba, udon
 NUTS, e.g., hazelnuts, walnuts, esp. toasted
 NUTS, esp. almonds, cashews, peanuts, PECANS, pine nuts (esp. toasted), pistachios, walnuts
-NUTS, nut butters, and nut milks, e.g., almonds, peanuts, PECANS, WALNUTS
 OIL, OLIVE, esp. extra-virgin
 OIL, canola, OLIVE, sesame
 OIL, e.g., OLIVE, peanut, sesame, truffle (e.g., white), walnut
@@ -201,8 +167,6 @@ OIL, e.g., canola, mustard, nut, olive, peanut (e.g., toasted), sesame (e.g., ro
 OIL, nut, OLIVE
 OLIVES, e.g., black, green, niçoise
 PARSLEY, esp. flat-leaf, and parsley root
-PASTA, esp. whole grain, e.g., fettuccine, orecchiette, penne, spaghettini
-PASTA, whole-grain, e.g., FARFALLE
 PASTAS: fettuccine, orzo, penne, ravioli, spaghetti
 PILAFS (use large grain)
 Provençal (French) cuisine
@@ -210,12 +174,9 @@ Provençal cuisine
 RICE (e.g., wild) and rice stuffing
 RICE, esp. basmati, black, brown
 RICE, esp. black, brown, Japanese, red, short-grain, sticky, sushi, white
-RICES, OTHER, e.g., basmati, brown, long-grain brown, red
 SALAD DRESSINGS, e.g., lemon “vinaigrette”
-SALAD DRESSINGS, esp. creamy, e.g., for fruit or green salads
 SALAD DRESSINGS, esp. creamy, herb, ranch
 SALAD DRESSINGS, esp. vinaigrettes
-SALADS (esp. young leaves), e.g., Asian, green, noodle
 SALADS, E.G., GRAIN, GREEN (esp. young sorrel)
 SALADS, e.g. cucumber, pasta
 SALADS, e.g., bean, bread (e.g., panzanella), grain, green, spinach, tomato
@@ -233,21 +194,13 @@ SAUCES, esp. classic French, e.g., béarnaise, hollandaise; creamy, tartar
 SAUCES, esp. pasta, PIZZA, tomato
 SESAME, E.G., OIL, seeds
 SESAME, e.g., oil, paste, seeds (black, white)
-SOUPS, BISQUES and CHOWDERS, e.g., mushroom
 SOUPS, e.g gazpacho, tomato, vegetable
 SOUPS, e.g., bean, clear (used as a thickener or as a garnish when popped)
 SOUPS, e.g., carrot, dark or mixed miso, vegetable (esp. winter)
 SOUTHERN (U.S.) CUISINE
 SQUASH (one of the “three sisters”)
-SQUASH, SUMMER, e.g., pattypan, yellow, zucchini
-SQUASH, WINTER, e.g., acorn, buttercup, butternut, kabocha
-SQUASH, WINTER, e.g., acorn, butternut
-SQUASH, WINTER, e.g., acorn, butternut, delicata
-SQUASH, WINTER, e.g., butternut
-SQUASH, WINTER, e.g., butternut, kabocha
 SQUASH, e.g., summer, winter (e.g., butternut, delicata)
 STOCKS, e.g., mushroom and/or vegetable
-STONE FRUITS, OTHER, e.g., cherries, nectarines, plums
 STUFFED GRAPE LEAVES, aka dolmades or dolmas (this region’s answer to sushi!)
 SUGAR, e.g., brown, confectioners’
 Southern (U.S.) cuisine
@@ -264,7 +217,6 @@ TOMATOES, TOMATO SAUCE, and sun-dried tomatoes
 TOMATOES, tomato juice, and tomato sauce
 TOMATOES, tomato paste, and tomato sauce
 VINEGAR, E.G., *BALSAMIC, esp. aged; red wine
-WINE, RED or WHITE—dry or sweet, e.g., port
 YOGURT, e.g., sheep’s milk
 ZUCCHINI and ZUCCHINI BLOSSOMS (peak: July)
 agar-agar (although this works better as a gelatin substitute)
@@ -279,20 +231,15 @@ apples, and apple cider, applesauce
 apples, apple cider, and apple juice
 apples, apple cider, or apple juice
 apples, esp. green
-apples, tart, e.g., Granny Smith, winesap
 apricots (peak: June)
 artichokes (including Jerusalem)
 artichokes (peak: September–October)
 arugula (peak: spring/summer)
 asparagus, esp. white
 avocados (peak: spring/summer)
-bagel, whole grain, e.g., with nut butter
-bagels, whole grain, e.g., with nut butter
 baked goods, e.g., brownies, cakes, cookies, esp. as icing
 baked goods, e.g., cakes (e.g., carrot), cookies, quick breads (e.g., banana)
 baked goods, e.g., cakes (esp. pineapple upside-down)
-baked goods, esp. Italian, e.g., cakes, cookies, piecrusts
-baked goods, multigrain, e.g., breads, muffins
 baked “fries”
 bamboo shoots (peak: spring/summer)
 basil (peak: September)
@@ -300,19 +247,8 @@ basil (peak: summer)
 beans, black (fermented)
 beans, black, and black bean sauce
 beans, black, and fermented black bean sauce
-beans, dried, e.g., black, kidney, pinto
 beans, e.g., cannellini, fava bell peppers, e.g., green
 beans, e.g., green (peak: summer/ autumn)
-beans, green, e.g., French
-beans, green, e.g., haricots verts
-beans, other, e.g., Anasazi, fava, green
-beans, other, e.g., black
-beans, other, e.g., black, kidney
-beans, other, e.g., cannellini, shell, white
-beans, other, e.g., green
-beans, other, e.g., mung, red
-beans, white, e.g., cannellini
-beans—in general, e.g., broad, dried, white
 beer, esp. hoppy (e.g., bitter ales)
 bell peppers (peak: September)
 bell peppers, e.g., green and/or roasted
@@ -327,34 +263,24 @@ bell peppers, esp. roasted
 bell peppers, esp., roasted, sweet
 bell peppers, red and yellow, esp. roasted
 bell peppers, red or yellow, esp. roasted
-bell peppers, red, e.g., roasted
 bell peppers, red, esp. roasted
-bell peppers, sweet, e.g., red, yellow
 berries (peak: spring/summer)
 berries, e.g. raspberries, strawberries
 beverages, e.g., cocktails, juices, lemonades/limeades
-beverages, hot or iced, e.g., coffee, tea
 biscuits with “sausage” and gravy
 blackberries (peak: June)
 blueberries (peak: July)
 bok choy (peak: summer/ autumn)
 bok choy (peak: summer/autumn)
 boysenberries (peak: June)
-bread crumbs/croutons, e.g., whole-grain
 bread, e.g., crusty whole-grain (e.g., rye, wheat)
 bread, esp. baguettes
 bread, esp. whole-wheat
-bread, whole grain, e.g., with nut butter or other spread
 bread/toast, seven-grain
 breads (e.g., focaccia) and bread crumbs
 breads, e.g., crusty, fruit (e.g., fig)
 breads, e.g., fruit and/or nut; whole grain
 breads, esp. in northern India
-breads, fruit and/or nut, e.g., date-nut
-breads, whole-grain, e.g., sliced or toasted, with or without nut butter
-breads, whole-grain, e.g., whole-wheat
-breakfast / brunch, e.g., coffee cake, French toast, pancakes
-breakfast/brunch, e.g., French toast
 broccoli (peak: February)
 broccoli rabe (peak: July–December)
 broccoli, broccolini, and broccoli rabe
@@ -364,7 +290,6 @@ butter or Earth Balance “butter”
 butter, e.g., brown, goat’s milk
 butter, esp. melted
 cabbage, e.g., red, savoy (peak: autumn/winter)
-cabbage, other, e.g., green, savoy
 caffeine (e.g., coffee, tea)
 cakes, esp. served warm
 cardoons (peak: October)
@@ -381,18 +306,12 @@ celery, celery leaves, and celery root
 celery, celery leaves, and celery seeds
 cereal, e.g., hot, whole grain: amaranth, millet, oats, quinoa, wheat berries; e.g., with berries, cinnamon, cocoa powder, coconut flakes, flax seeds, maple syrup, and/or milk—such as almond, rice or soy)
 cereals, breakfast, e.g. granola, oatmeal
-cereals, breakfast, e.g., granola
-cereals, breakfast, e.g., granola, muesli
-cereals, breakfast, e.g., hot
 cereals, breakfast, esp. GRANOLA, MUESLI
-cereals, hot breakfast, e.g., oatmeal
-cereals, hot breakfast, e.g., with fruit and nuts
 chard (peak: June–December)
 chard (peak: summer/autumn)
 cheese and cheese dishes, esp. creamy
 cheese, Vacherin Mont d’Or
 cheese, aged, e.g., blue, Gruyère, Parmesan, Roquefort
-cheese, cream, e.g., low-fat
 cheese, e.g., Comté, goat, Gruyère, Parmesan
 cheese, e.g., Gouda, Gruyère, Parmesan, Swiss
 cheese, e.g., Gruyère, Swiss
@@ -418,14 +337,8 @@ cheese, e.g., goat, Gouda (smoked), Parmesan, ricotta
 cheese, e.g., goat, Gruyère, Parmesan, ricotta
 cheese, e.g., goat, Gruyère, halloumi
 cheese, e.g., goat, Gruyère, manchego, Parmesan, ricotta
-cheese, esp. soft, e.g., burrata
-cheese, other, e.g., Parmesan
-cheese, other, e.g., Parmesan, ricotta
-cheese, other, e.g., blue, Parmesan
-cheese, other, e.g., cream, Neufchâtel, ricotta
 cheese, sour, e.g., chèvre and other goat cheeses, cream
 cheeses, e.g., chèvre, goat, pecorino, Romano, soft white
-cheeses, nondairy, e.g., nut
 cheeses, vegan (e.g., nut-based)
 cheese—in general
 cherries, esp. dried
@@ -470,12 +383,6 @@ chiles, e.g., jalapeño; chili pepper paste, chili pepper flakes and chili powde
 chiles, e.g., pequillo; and chili pepper flakes, chili pepper sauce
 chiles, e.g., red; chili paste and chili pepper flakes
 chiles, esp. dried red
-chiles, other, e.g., ancho
-chiles, other, e.g., ancho chiles
-chiles, other, e.g., ancho, chipotle
-chiles, other, e.g., chipotle
-chiles, other, e.g., guajillo
-chiles, other; and chili sauce, e.g., Thai sweet
 chili oil, chili paste, and chili pepper flakes
 chili paste, esp. Thai
 chili pepper flakes, chili paste, and chili sauce
@@ -486,13 +393,10 @@ chips, celery root (i.e., deep-fried)
 chips, e.g., dehydrated (not fried)
 chocolate / cacao nibs
 chocolate and cocoa / cacao
-chocolate, other, e.g., dark
 cilantro (peak: spring/summer)
 cilantro, esp. in southern India
-citrus fruits, other, e.g., grapefruit, lemon, lime
 citrus, e.g., grapefruit, lemon, lime, orange, tangerine; juice, zest
 citrus, e.g., lemon, lime, (bitter) orange
-citrus, other, e.g., limes, regular oranges
 cocktails, e.g., gin-based, e.g., Pimm’s cup
 coconut (peak: October–November)
 coconut, coconut butter, and coconut milk
@@ -501,7 +405,6 @@ coconut, coconut cream, and coconut milk
 coconut, coconut milk, and coconut oil
 coconut, esp. in desserts and southern India
 collard wraps, i.e., stuffed with tofu, vegetables, etc.
-compotes, fruit, e.g., apple
 cookies, e.g., date/nut, oatmeal/ raisin, raw
 cookies, esp. crisp
 corn (peak: July–August)
@@ -516,7 +419,6 @@ cranberries (peak: autumn/ winter)
 cream and crème fraîche
 cream, crème fraîche, and ice cream
 creams, dessert (e.g., vegan whipped)
-crepes, vegetable, e.g., asparagus
 crudités, esp. milder scallions
 crème anglaise and crème fraîche
 crème de cassis
@@ -533,7 +435,6 @@ curries, curry powder, and curry spices
 curries, esp. Thai
 curry leaves, curry powder, and curry spices
 curry leaves, curry powder, curry spices, and curries
-curry paste, powder, and spices, and curries, e.g., Thai
 curry powder and curries (e.g., Indian)
 curry powder, curry spices, and CURRIES
 curry powder, curry spices, and curries
@@ -545,7 +446,6 @@ daikon (peak: autumn/winter)
 dates (peak: December)
 dates (peak: autumn/winter)
 desserts, creamy (e.g., panna cotta)
-desserts, creamy, e.g., puddings
 desserts, e.g., apple or pear: crisps, crumbles, tarts
 desserts, e.g., creamy (e.g., custards)
 desserts, e.g., filled, frozen, panna cottas, puddings (e.g., rice), sorbets, tarts
@@ -554,14 +454,11 @@ desserts, e.g., “red velvet”
 desserts, esp. chocolate
 desserts, esp. creamy
 desserts, esp. raw
-desserts, frozen, e.g., granitas, sorbets
 desserts, i.e., made with ripe jackfruit
 dill (peak: spring/summer)
 dolmades (stuffed grape leaves)
 dosai, i.e., Indian crêpes
-dried fruit, other, e.g., cherries, currants, plums, raisins
 drinks, e.g., “lemonade”
-drinks, esp. cream- or milk-based, e.g., eggnogs
 drinks, esp. sparkling
 egg dishes: frittatas, omelets, scrambled
 eggplant (peak: August–November)
@@ -570,7 +467,6 @@ eggs, e.g., hard-boiled, esp. deviled
 eggs, esp. hard-boiled
 eggs, esp. scrambled
 escarole (peak: summer/autumn)
-farrottos (farro made in the style of risotto), e.g., with vegetables
 fennel (peak: autumn/winter)
 fennel fronds, fennel pollen, and FENNEL SEEDS
 fennel pollen (peak: spring/summer)
@@ -578,39 +474,15 @@ fennel, fennel pollen, and fennel seeds
 fermented foods and beverages (e.g., miso, tamari, wine)
 figs (peak: August)
 figs (peak: September–October)
-flour, heavier, e.g., buckwheat
 fondues / fondutas
-fruit juice, esp. concentrated, e.g., fruit syrup
 fruit, dried (and unsweetened) or fresh
-fruit, dried, e.g., apricots, cranberries
-fruit, dried, e.g., apricots, cranberries, currants, raisins
-fruit, dried, e.g., apricots, cranberries, plums, raisins
-fruit, dried, e.g., apricots, plums, raisins
-fruit, dried, e.g., cherries, cranberries, raisins
-fruit, dried, e.g., cranberries, currants, raisins
-fruit, dried, e.g., cranberries, raisins
-fruit, dried, e.g., dates, raisins
-fruit, dried, e.g., raisins
 fruit, e.g., dried or fresh, e.g., apples, bananas, clementines, pears
 fruit, esp. berries, citrus, and stone fruit
 fruit, esp. fresh
-fruit, esp. fresh, e.g., cantaloupe, pineapple
 fruit, esp. summer
-fruit, esp. tropical, e.g., mango, pineapple
-fruit, fresh, e.g., apples, bananas, blueberries, strawberries
-fruit, fresh, e.g., bananas
-fruit, fresh, e.g., berries, pineapple
-fruit, other dried, e.g., apricots
-fruit, other dried, e.g., figs
-fruit, tree, e.g., apples, pears
-fruit, tropical, e.g., papaya, pineapple
-fruit, tropical, e.g., pineapple
-fruits, dried, e.g., cranberries
-fruits, dried, e.g., dried apricots, raisins
 fruits, esp. autumn
 fruits, esp. cooked/stewed
 fruits, esp. tropical
-fruits, other tropical, e.g., kiwi, mango, papaya, pineapple, star fruit
 garam masala (Indian spice blend that often includes bay leaf, black pepper, cardamom, cassia/ cinnamon, cloves, coriander, cumin, fennel, and/or nutmeg)
 garlic (peak: August)
 garlic (peak: September)
@@ -619,78 +491,18 @@ ghee (clarified butter)
 ginger, esp. in northern India
 goji berries (peak: summer/ autumn)
 goji berries (peak: summer/autumn)
-graham crackers (whole grain), e.g., with nut butter
-grains, other larger, e.g., barley, millet, rice
-grains, other milder, e.g., cracked wheat, millet, rice
 grains, other, e.g, barley, rice
-grains, other, e.g., barley, quinoa, rice
-grains, other, e.g., barley, rice
-grains, other, e.g., brown rice
-grains, other, e.g., bulgur, corn, oats, quinoa, rice
-grains, other, e.g., oats
-grains, other, e.g., quieter-flavored
-grains, whole, e.g., amaranth, barley, bulgur, oats, quinoa, spelt berries, wheat berries
-grains, whole, e.g., amaranth, spelt
-grains, whole, e.g., barley, brown rice, quinoa
-grains, whole, e.g., barley, bulgur
-grains, whole, e.g., barley, bulgur, farro
-grains, whole, e.g., barley, bulgur, kasha, rice
-grains, whole, e.g., barley, couscous, farro, quinoa
-grains, whole, e.g., barley, couscous, millet, oats
-grains, whole, e.g., barley, couscous, millet, quinoa, rice
-grains, whole, e.g., buckwheat
-grains, whole, e.g., bulgur
-grains, whole, e.g., bulgur, farro, millet, quinoa
-grains, whole, e.g., bulgur, millet
-grains, whole, e.g., bulgur, oats, spelt
-grains, whole, e.g., bulgur, rice
-grains, whole, e.g., couscous
-grains, whole, e.g., farro, millet, wheat berrries
-grains, whole, e.g., farro, quinoa
-grains, whole, e.g., farro, spelt
-grains, whole, e.g., millet
-grains, whole, e.g., quinoa
-grains, whole, e.g., quinoa, spelt
-grains, whole, e.g., quinoa, wheat berries
-grains, whole, e.g., spelt
 granitas, ices, sorbets
 grapefruit (peak: February)
 grapes (peak: September)
 grapes (peak: summer/autumn)
-greens, Asian, e.g., bok choy
-greens, bitter, dark leafy, e.g., beet, dandelion, mustard, turnip
-greens, bitter, e.g., amaranth, beet
-greens, bitter, e.g., beet
-greens, bitter, e.g., beet, mustard
-greens, bitter, e.g., collard, mustard
-greens, bitter, e.g., dandelion, mustard
-greens, bitter, e.g., mustard
-greens, bitter, e.g., mustard, turnip
-greens, bitter, e.g., sautéed
-greens, bitter, e.g., turnips
 greens, bitter, salad
 greens, e.g., bitter (e.g., collard) or salad
-greens, other salad, e.g., mesclun
-greens, other, e.g., bok choy, mizuna
-greens, other, e.g., chard or kale
-greens, other, e.g., collard, dandelion, mustard
 greens, other, e.g., dandelion, milder (e.g., spinach)
-greens, other, e.g., milder, mustard
-greens, salad, e.g., arugula
-greens, salad, e.g., baby chard
-greens, salad, e.g., frisée
-greens, salad, e.g., mesclun
-greens, salad, esp. Asian, e.g., baby bok choy, mizuna, tatsoi
 greens, salad, esp. lighter
-greens, winter, e.g., escarole, radicchio
-greens, winter, e.g., mustard
 guava (peak: summer/autumn)
 guavas (peak: summer/autumn)
-herbs, cooling, e.g., basil, cilantro, dill, fennel, licorice, marjoram, mint
-herbs, delicate, e.g., chervil, chives, parsley, tarragon
 herbs, esp. dried
-herbs, other, e.g., as a blending herb
-herbs, other, e.g., basil, mint, parsley, tarragon
 horseradish (peak: summer/ autumn)
 horseradish (peak: summer/autumn)
 hot chocolate / hot cocoa
@@ -702,8 +514,6 @@ ices/granitas
 icing, e.g., cakes, cupcakes (e.g., carrot, zucchini)
 icings, e.g., for cakes, cupcakes, etc.
 icy desserts, e.g., granitas, sorbets, esp. fruit-flavored
-juice, fruit, e.g., apple, pear
-juice, vegetable, e.g., cauliflower
 jícama
 jícama (peak: winter/spring)
 kale (peak: November–January)
@@ -719,24 +529,19 @@ lamb’s quarters
 lamb’s-quarter
 leeks, esp. with black truffles
 legumes, e.g., beans (e.g., black, kidney, white), black-eyed peas, chickpeas, lentils, split peas
-lemon, Meyer, e.g., juice, zest
-lemon, fresh, e.g., juice
 lemons (peak: January)
 lentils (peak: autumn/winter)
 lettuce wraps, e.g., around firm tofu, vegetables, etc.
 lettuce wraps, e.g., around vegetables, firm tofu, etc.
 lettuce, e.g., green leaf, lamb’s, red leaf
 lettuce, e.g., green leaf, red leaf (peak: summer/autumn)
-lettuce, mild, e.g., Bibb, butter, romaine
 limes (peak: June)
-liqueur, anise-flavored, e.g., Pernod
 liqueurs with anise/licorice flavor, such as Pernod, Ricard, sambuca
 liqueurs, e.g., Cointreau, curaçao, framboise, Grand Marnier, Kirsch
 liqueurs, e.g., berry, brandy, cognac, Cointreau, framboise, Grand Marnier, Kirsch, rum (esp. dark), tequila
 liqueurs, e.g., brandy (e.g., plum)
 liqueurs, e.g., crème de cassis, crème de menthe, Grand Marnier, Kirsch
 liqueurs, fruit (e.g., orange)
-liqueurs, orange, e.g., Cointreau, Grand Marnier
 loaves, e.g., mock “meatloaf”
 lovage (peak: September–October)
 lychees (peak: September–November)
@@ -745,22 +550,13 @@ mangoes (peak: spring/summer)
 masa harina, i.e., ground corn dough
 mashed cauliflower, à la mashed potatoes
 melon, esp. muskmelon
-melon, other, e.g., cantaloupe
-melon, other, e.g., honeydew
 melons, e.g., cantaloupe (peak: August)
 membrillo (quince paste)
-milk, dairy or non-dairy, e.g., rice or soy
 milk, dairy or nondairy (e.g., rice, soy)
-milk, dairy or nondairy, e.g., almond, coconut, hemp, rice, soy
-milk, dairy or nondairy, e.g., almond, rice, soy
-milk, dairy or nondairy, e.g., cashew
-milk, dairy or nondairy, e.g., coconut, soy
-milk, dairy or nondairy, e.g., soy
 milk, e.g., dairy, nondairy (e.g., almond, hemp, soy)
 milk, e.g., goat’s
 milk, e.g., nondairy (almond, coconut, rice)
 milk, e.g., sweetened condensed (e.g., in coffee)
-milk, nondairy, e.g., almond, rice, soy
 mirin, i.e., rice wine
 miso, esp. light
 miso, esp. white
@@ -771,69 +567,20 @@ mushrooms, e.g., enoki, oyster, portobello, shiitake, white noodles, Asian, e.g.
 mushrooms, e.g., portobello “steaks,” with mashed potatoes and gravy
 mushrooms, esp. Asian
 mushrooms, esp. cremini, shiitake
-mushrooms, other, e.g., button, shiitake
-mushrooms, other, e.g., cremini, porcini, shiitake, white
-mushrooms, other, e.g., maitake
-mushrooms, other, e.g., oyster
-mushrooms, other, e.g., oyster, shiitake
-mushrooms, other, e.g., porcini
-mushrooms, other, e.g., portobello
-mushrooms, other, e.g., portobello, shiitake, white
-mushrooms, other, e.g., wild
 mustard seeds, esp. in southern India
 mustard, e.g., Dijon, dry, prepared; mustard seeds
 nectarines (peak: July)
 nettles (peak: spring/summer)
-noodle dishes, Asian, e.g., pad thai
-noodles, Asian rice, e.g., pad thai
-noodles, Asian, e.g., buckwheat
-noodles, Asian, e.g., buckwheat, soba, udon
-noodles, Asian, e.g., chilled, soba
-noodles, Asian, e.g., kelp, rice
-noodles, Asian, e.g., mung bean, udon
-noodles, Asian, e.g., pad thai
-noodles, Asian, e.g., ramen, soba
-noodles, Asian, e.g., rice
-noodles, Asian, e.g., rice noodles
-noodles, Asian, e.g., rice, rice vermicelli, udon
-noodles, Asian, e.g., rice, soba, udon
-noodles, Asian, e.g., shirataki
-noodles, Asian, e.g., soba
-noodles, Asian, e.g., soba, somen
-noodles, Asian, e.g., soba, udon
-noodles, Asian, e.g., somen
-noodles, Asian, e.g., wheat
 noodles, Asian, esp. rice
-noodles, esp. Asian, e.g., soba
 noodles, soba, esp. served hot
 nori rolls (i.e., vegetarian sushi)
 nuts, e.g. almonds, pistachios, walnuts
 nuts, esp. hazelnuts
-nuts, nut butters, and nut milks, e.g., almonds, macadamias
-nuts, other, e.g., almonds, pistachios, walnuts
-nuts, other, e.g., cashews, hazelnuts
-nuts, other, e.g., walnuts
-nuts, raw, e.g., cashews, macadamia
 oatmeal, oats, and oat bran
 oats / oatmeal
 oats, oat bran, oatmeal
 oil, nut (e.g., walnut), olive
-oil, nut, e.g., almond or walnut
-oil, nut, e.g., hazelnut
-oil, nut, e.g., hazelnut, peanut
-oil, nut, e.g., hazelnut, peanut, walnut
-oil, nut, e.g., hazelnut, walnut
-oil, nut, e.g., pecan, walnut
-oil, nut, e.g., pine nut, walnut
-oil, nut, e.g., walnut
-oil, other quieter, e.g., olive
-oil, other, e.g., canola, olive, sunflower
-oil, vegetable, e.g., olive
 oils, e.g., nut, olive (esp. extra-virgin)
-oils, other quieter, e.g., vegetable
-oils, other, e.g., canola, coconut, neutral
-oils, other, e.g., hazelnut, walnut
-oils, other, e.g., nut, olive
 okra (peak: August)
 olives, e.g., black, green; and olive paste
 olives, e.g., black, kalamata, niçoise
@@ -844,17 +591,14 @@ onions (peak: August)
 onions, e.g., grilled and/or red
 onions, esp. caramelized
 onions, esp. red
-onions, green, e.g., scallions
 onions, red (peak: July), Vidalia (peak: June)
 orange, esp. bitter
 oranges, blood (peak: November–February)
 oranges, e.g., mandarin, e.g., juice, zest
-oranges, esp. blood oranges, e.g., juice
 oranges, juice, zest
 oranges, mandarin (peak: January)
 pancakes, as a topping (esp. amber or dark)
 pancakes, e.g., apple/walnut, banana/walnut, blueberry, pumpkin, vegan
-pancakes, savory, e.g., corn, griddle
 papaya (peak: summer/autumn)
 papayas (peak: summer/autumn)
 passion fruit (peak: November–February)
@@ -894,7 +638,6 @@ potatoes, esp. with white truffles
 preserves/jams
 pumpkin (peak: September–December)
 pâtés, e.g., “fish”
-pâtés, vegetarian, e.g., lentil, nut
 quince (peak: October–December)
 radishes, e.g., black (peak: winter/ spring)
 ragoûts
@@ -902,17 +645,13 @@ raspberries (peak: June–August)
 raw foods (e.g., salads)
 rice and “root rice” (a raw alternative to rice)
 rice, basmati, esp. in southern India
-rice, brown, e.g., with cinnamon
 rice, e.g. brown, wild
 rice, e.g., Arborio, carnaroli; and risottos
 rice, e.g., basmati and/or brown
 rice, esp. wild
 risottos, e.g., with vegetables (and optional cheese)
-root vegetables, other, e.g., carrots, celery root, rutabagas, turnips
 root vegetables, other, e.g., carrots, turnips, etc.
 rum, esp. dark
-salad dressings, creamy, e.g., ranch
-salad dressings, esp. cheese-, lemon-, or vinegar-based, e.g., vinaigrettes
 salad, vegan “egg”
 salads, e.g. carrot, Waldorf
 salads, e.g., Niçoise
@@ -948,17 +687,11 @@ sauces, e.g., oyster (vegetarian), peanut
 sauces, e.g., “Bolognese”
 sauces, e.g., “cheese”
 sauces, e.g., “chimichurri”
-sauces, esp. creamy, e.g., alfredo
 sauces, esp. dipping sauces
-sauces, fruit, e.g., raspberry
 scrambles, i.e., tofu
-sea vegetables, other, e.g., hiziki, wakame
 seeds, e.g. pumpkin, sesame
 seeds, e.g., flax, pumpkin, sesame (e.g., black)
 seeds, e.g., pumpkin, sunflower, esp. toasted
-seeds, other, e.g., flax, hemp, poppy
-seeds, other, e.g., flax, pumpkin
-seeds, sesame, e.g., black, white
 seitan, e.g., with a sauce, a starch (e.g., grains, potatoes), and vegetables
 sesame, e.g., oil (esp. toasted), seeds
 sesame, e.g., oil, sauce (tahini), seeds
@@ -968,7 +701,6 @@ shepherd’s pie
 snow peas (peak: June–July)
 snow peas (peak: spring; autumn)
 soups (served very hot)
-soups, chilled, e.g., fruit, gazpacho
 soups, e.g. bean, vegetable
 soups, e.g., Asian, coconut milk–based, vegetarian pho
 soups, e.g., coconut milk–based
@@ -981,61 +713,31 @@ soups, e.g., “creamy,” miso
 soups, e.g., “creamy”
 soups, esp. autumn
 soups, esp. bean, gazpacho, lentil, tomato
-soups/bisques, e.g., potato, pumpkin, sweet potato
 spaghetti and “wheatballs,” with tomato sauce
 spaghetti squash “pasta,” e.g., with tomato sauce
 spanakopita / spinach pie
 spanakopita, i.e., spinach pie
 spices, cooking, e.g., peppercorns, white; turmeric
-spices, warming, e.g., black pepper, cayenne, cinnamon, chili powder, cloves, cumin, mustard powder
 spreads, e.g., vegan “cheese”
 spring rolls, i.e., fried
 sprouts, daikon (peak: spring/summer)
-sprouts, other, e.g., adzuki, lentil
-sprouts, other, e.g., alfalfa
-sprouts, other, e.g., broccoli
-sprouts, other, e.g., clover
-sprouts, other, e.g., radish
 squash, e.g., summer (esp. zucchini), winter (esp. butternut)
 squash, e.g., summer, winter (e.g., butternut)
 squash, e.g., winter, e.g., acorn
-squash, esp. winter, e.g., acorn, butternut
-squash, other winter, e.g., butternut
-squash, summer and esp. winter, e.g., butternut, delicata, kabocha
-squash, summer and winter, e.g., acorn, butternut
-squash, summer and winter, e.g., acorn, butternut, kabocha
-squash, summer and winter, e.g., butternut, delicata
-squash, summer or winter, e.g., butternut
 squash, summer, e.g., yellow, zucchini; and winter, e.g., acorn, butternut
-squash, summer, e.g., zucchini
 squash, winter (esp. amber or dark)
-squash, winter, e.g., acorn
-squash, winter, e.g., acorn, Hubbard
-squash, winter, e.g., acorn, buttercup, butternut, delicata
-squash, winter, e.g., acorn, butternut
-squash, winter, e.g., acorn, butternut, kabocha
-squash, winter, e.g., buttercup, butternut
-squash, winter, e.g., butternut
-squash, winter, e.g., butternut, delicata
-squash, winter, e.g., delicata
-squash, winter, e.g., kabocha
 squash—e.g., acorn, buttercup, butternut, delicata, Hubbard, kabocha (peak: October–December)
 stews (e.g., to thicken)
 stews (served very hot)
-stews, aka tagines, vegetarian, e.g., carrot, chickpea, root vegetable
 stews, esp. dried pears
 stir-fries, e.g., with brown rice, tofu, and/or vegetables
-stock, mushroom, e.g., shiitake
 strawberries (peak: spring/summer)
-stuffed (e.g., with grains) vegetables, e.g., bell peppers, cabbage, eggplant, mushrooms, squash, tomatoes, zucchini
 stuffed baked potatoes / twice-baked potatoes
 stuffed onions, e.g., with cheese, herbs, and/or rice
 sugar (i.e., a pinch)
 sugar (just a pinch)
 sugar, brown, palm
 summer rolls, i.e., not fried
-sushi, vegetarian, e.g., hand rolls, nori rolls
-sushi, vegetarian, e.g., nori rolls
 sweet potatoes (peak: December)
 sweet potatoes (peak: November–January)
 sweetener, esp. evaporated cane juice
@@ -1053,12 +755,10 @@ tomatillos (peak: August)
 tomatoes (peak: September)
 tomatoes, esp. green
 tomatoes, esp. sun-dried
-tomatoes, stuffed, e.g., with rice
 tomatoes, tomato juice, and sun-dried tomatoes
 tomatoes, tomato paste, and tomato puree
 tomatoes, tomato paste, and tomato sauce
 tomatoes, tomato sauces, and sun-dried tomatoes
-tortilla chips, baked, e.g., with salsa
 tortillas (crustless quiches filled with potatoes and/or vegetables)
 trail mix, esp. dried apples
 trail mixes, esp. dried pears
@@ -1073,34 +773,22 @@ vegetables, esp. grilled, kebabs, roasted
 vegetables, esp. in southern India
 vegetables, esp. root
 vegetables, esp. root or winter
-vegetables, esp. root, e.g., turnips
 vegetables, esp. root, sweet
 vegetables, esp. spring
 vegetables, esp. steamed
 vegetables, esp. sweet
 vegetables, milder and/or sweeter
 vegetables, raw, e.g., carrots, celery, cucumber slices, e.g., with dips
-vegetables, root, e.g., beets, celery root, turnips
-vegetables, root, e.g., parsnips, turnips
-vegetables, root, e.g., turnips
 vegetables, root, esp. roasted
 vegetables, root, esp. with white truffles
-vegetables, summer, e.g., corn, tomatoes, zucchini
-vegetables, sweet, e.g., beets, carrots, corn
-vegetables, sweet, e.g., corn, peas
 vegetables, “quieter”
 veggie burgers (e.g., with rice)
 vinegar, e.g., balsamic (black or white), raspberry, red wine, rice wine, sherry
 vinegar, e.g., balsamic, sherry, red/white wine
 vinegar, esp. balsamic, fruit, rice, wine
 vinegar, esp. balsamic, wine
-vinegar, esp. fruit, e.g., apple, raspberry
-vinegar, fruit, e.g., raspberry
-vinegar, other, e.g., balsamic, red wine, white wine
 vinegars, other, e.g., stronger, e.g., red wine, sherry
-vinegars, wine, e.g., red, white
 waffles, as a topping (esp. amber or dark)
-waffles, whole-grain, e.g., with fruit
 wakame (peak: winter/spring)
 water chestnuts (peak: February)
 watercress (peaks: spring, autumn)
@@ -1109,8 +797,6 @@ wheat berry “risotto,” e.g., with vegetables (and optional cheese)
 wheat, e.g., noodles (esp. in northern China)
 wheat, esp. as flour
 wheat, esp. in northern India
-wine, dry to off-dry white, e.g., Alsatian Riesling
-wine, dry, e.g., sherry
 wine, e.g., Beaujolais, Marsala, port, rose, sherry, sparkling (e.g., Champagne), sweet
 wine, e.g., Grüner Veltliner
 wine, e.g., Madeira, Marsala, red, sweet (e.g., port)
@@ -1126,16 +812,9 @@ wine, e.g., sparkling, sweet, e.g., Moscato d’Asti
 wine, e.g., sweet, white, e.g., Moscato d’Asti
 wine, esp. dry red
 wine, esp. dry, red or port
-wine, fortified, e.g., Madeira or Marsala
-wine, red or white; fruity, sparkling, and/or sweet, e.g., Champagne, Prosecco, Sauternes
 wine, red, e.g., dry or sweet, e.g., port
 wine, red, esp. tannic
-wine, rice, e.g., sake
-wine, sparkling, e.g., Champagne
 wine, sparkling, e.g., Champagne; sweet, e.g., ice wine
-wine, sweet, e.g., Banyuls, port, Pedro Ximénez sherry
-wine, sweet, e.g., Madeira, Muscat
-wine, sweet, e.g., Madeira, port, sherry
 yams (peak: December)
 yams (peak: November)
 yams, esp. west African
@@ -1143,10 +822,8 @@ yogurt and frozen yogurt (e.g., as a topping)
 yogurt, e.g., low-fat or sheep’s milk
 yogurt, e.g., strained (aka labneh)
 yogurt, e.g., with fruit (e.g., bananas, berries, peaches), granola
-yogurt, vegan, e.g., nut-based
 za’atar
 zest, e.g., lemon, orange, etc.
-zucchini, stuffed, e.g., with couscous, mushrooms, pine nuts, raisins, rice, ricotta
 “PESTOS” (arugula + garlic + Parmesan + pine nuts)
 “bacon,” i.e., made from smoked portobello mushrooms
 “bacon,” tempeh
@@ -1171,7 +848,6 @@ zucchini, stuffed, e.g., with couscous, mushrooms, pine nuts, raisins, rice, ric
 “meatloaf,” i.e., loaf made with mushrooms and nuts
 “meatloaf,” vegetarian
 “paella,” vegetarian
-“panir” in Indian dishes, e.g., curries, tikka masalas
 “panna cotta,” vegan
 “pestos” (+ garlic + olive oil + Parmesan cheese + pine nuts)
 “pestos” (e.g., fiddleheads + almonds + olive oil + Parmesan)
@@ -1180,7 +856,6 @@ zucchini, stuffed, e.g., with couscous, mushrooms, pine nuts, raisins, rice, ric
 “risottos,” i.e., made with farro, aka FARROTTOS
 “sausage,” e.g., chorizo, Italian
 “sausage,” vegan
-“sausage,” vegan, e.g., Field Roast Italian
 “steaks,” mushroom
 “sushi,” e.g., maki rolls stuffed with quinoa
 “tartares,” e.g., beet (resembling steak tartare)

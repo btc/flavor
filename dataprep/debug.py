@@ -7,6 +7,8 @@ from . import ingredient_pb2
 from . import processor
 from . import parser
 
+from parsec import ParseError
+
 
 class Writer(processor.Processor):
     def __init__(self, root: Path):
@@ -35,8 +37,24 @@ class Writer(processor.Processor):
         f.write_text("\n".join(sorted(iterable)))
 
     def did_visit_ingredients(self, gs):
-        titles = map(lambda x: x.title_original, gs)
+        titles = sorted(map(lambda x: x.title_original, gs))
         self.write_sorted_iterable(titles, "ingredients.unique")
+
+        self.try_parse(titles, "titles")
+
+    def try_parse(self, iterable, title):
+        unparsed = set()
+        parsed = []
+        for elem in iterable:
+            d = {"elem": elem}
+            try:
+                got = parser.composite_parser().parse(elem)
+                d["links"] = [got]
+                parsed.append(d)
+            except ParseError as e:
+                unparsed.add(elem)
+        self.write_linked_data(parsed, title + ".parsed")
+        self.write_sorted_iterable(unparsed, title + ".unparsed")
 
     def run(self, gs):
 
@@ -55,7 +73,7 @@ class Writer(processor.Processor):
         unlinked = set()
         data = []
         for assoc in sorted_assocs:
-            d = {"assoc": assoc}
+            d = {"elem": assoc}
             gids = sorted(self.assoc_to_gid[assoc])
             n = len(self.assoc_to_gid[assoc])
             if n == 0:
@@ -69,18 +87,7 @@ class Writer(processor.Processor):
         self.write_linked_data(data, "assocs.linked")
         self.write_sorted_iterable(unlinked, "assocs.unlinked")
 
-        unparsed = set()
-        data = []
-        for assoc in sorted_assocs:
-            d = {"assoc": assoc}
-            try:
-                got = parser.combined_parser.parse(assoc)
-                d["links"] = [got]
-                data.append(d)
-            except Exception as e:
-                unparsed.add(assoc)
-        self.write_linked_data(data, "assocs.parsed")
-        self.write_sorted_iterable(unparsed, "assocs.unparsed")
+        self.try_parse(sorted_assocs, "assocs")
 
     def write_linked_data(self, data, name):
         g = self.root / (name + ".txt")
@@ -88,11 +95,11 @@ class Writer(processor.Processor):
         buf = StringIO()
         unlinked = set()
         for d in data:
-            assoc = d["assoc"]
+            elem = d["elem"]
             n = len(d["links"])
             if n == 0:
                 continue
-            buf.write(assoc)
+            buf.write(elem)
             buf.write("\n")
             for obj in d["links"]:
                 if isinstance(obj, str):
