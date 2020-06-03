@@ -21,6 +21,7 @@ networkx = "^2.4"
 click = "^7.1.2"
 flamegraph = {git = "https://github.com/evanhempel/python-flamegraph.git"}
 parsec = "^3.5"
+jinja2 = "^2.11.2"
 
 [tool.poetry.dev-dependencies]
 black = "^19.10b0"
