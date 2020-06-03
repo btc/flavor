@@ -7,7 +7,9 @@ from . import ingredient_pb2
 from . import processor
 from . import parser
 
+from jinja2 import Template
 from parsec import ParseError
+import numpy as np
 
 
 class Writer(processor.Processor):
@@ -33,8 +35,23 @@ class Writer(processor.Processor):
 
     def did_compute_cliques(self, cliques):
         num_cliques = len(cliques)
-        largest = max(map(len, cliques))
+        lens = list(map(len, cliques))
+        largest = max(lens)
+        (hist, bins) = np.histogram(lens, density=True, bins=np.arange(3 + largest))
+        pcts = list(map(lambda x: "{:.3%}".format(x), hist))
         print(num_cliques, largest)
+        print(list(zip(bins, pcts)))
+        out = Template(
+            """
+count: {{count}}
+
+{% for elem in histogram %}
+{{ elem[0] }}: {{ elem[1] }}
+{% endfor %}
+        """
+        ).render(count=num_cliques, histogram=list(zip(bins, pcts)))
+        f = self.root / "cliques.txt"
+        f.write_text(out)
 
     def write_sorted_iterable(self, iterable, name):
         f = self.root / (name + ".txt")
