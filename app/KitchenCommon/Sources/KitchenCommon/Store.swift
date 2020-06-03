@@ -25,7 +25,7 @@ public class Store: NSObject {
 
     private let searcher: Indexer
 
-    private let db: SQL
+    private let sql: SQL
     
     private var idToIng = Dictionary<GID, Ingredient>()
     private var titleNormToIng = Dictionary<String, Ingredient>()
@@ -110,7 +110,7 @@ public class Store: NSObject {
     
     public init(db: URL? = nil, searcher: Indexer? = nil) throws {
         let db = try SQL.open(path: db?.absoluteString)
-        self.db = db
+        self.sql = db
         self.searcher = searcher ?? db
         super.init()
         populateDB()
@@ -119,7 +119,7 @@ public class Store: NSObject {
     }
 
     public func close() {
-        db.close()
+        sql.close()
     }
 
     public func findIngredient(withTitleNorm title: String) -> Ingredient? {
@@ -153,14 +153,14 @@ public class Store: NSObject {
     func loadViewModel(forListWithID id: Int64) throws -> ListViewModel {
 
 
-        guard let name = try db.get(list: id)?.get(SQL.List.name) else {
+        guard let name = try sql.get(list: id)?.get(SQL.List.name) else {
             fatalError("FIXME remove this crash")
         }
 
         // NB: this initial implementation is inefficient but that's okay.
         // it is possible to refine it while keeping the "public API"
         // of Combine publishers the same. :pp:
-        let es = try db.allEntries(forList: id, includingRemoved: true)
+        let es = try sql.allEntries(forList: id, includingRemoved: true)
             .reduce(into: Dictionary<Int64, (SQL.Entries.State, Date)>()) { dict, row in
                 let id = try! row.get(SQL.Entries.ingredientID)
                 let state =  SQL.Entries.State(rawValue: try row.get(SQL.Entries.state))
@@ -175,7 +175,7 @@ public class Store: NSObject {
 extension Store: IngredientActionDelegate {
     public func updateEntry(list id: Int64, ingredient g: Int64, state: SQL.Entries.State) throws {
         selected = idToIng[g]
-        try db.updateEntry(list: id, ingredient: g, state: state)
+        try sql.updateEntry(list: id, ingredient: g, state: state)
         listUpdates = try loadViewModel(forListWithID: id)
     }
 
