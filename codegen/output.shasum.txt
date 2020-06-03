@@ -1,2 +1,2 @@
-4.4M	./build/generated/ingredients.protodata.json
-3619716706ab50b13c41406fa9d74db622f23947  ./build/generated/ingredients.protodata.json
+ 14M	./build/generated/ingredients.protodata.json
+972f0320e485e55d401ba3e8727b79c84af27158  ./build/generated/ingredients.protodata.json

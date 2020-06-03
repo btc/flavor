@@ -69,11 +69,23 @@ class AssocProcessor(processor.Processor):
         self.debugger.did_visit_assoc(txt)
 
         # try basic lookup
-        if txt.lower() in self._tokens_to_id:
-            gid = self._tokens_to_id[txt.lower()]
-            g.proto.assocs_ids.append(gid)
+        tokens = [txt.lower()]
+        try:
+            got = parser.composite_parser().parse(txt)
+            tokens.append(got["primary"].lower())
+            for t in got.get("aliases", []):
+                tokens.append(t.lower())
 
-            self.debugger.did_link_assoc(gid, txt)
+        except ParseError as e:
+            pass
+
+        linked = []
+        for token in tokens:
+            if token in self._tokens_to_id:
+                gid = self._tokens_to_id[token]
+                g.proto.assocs_ids.append(gid)
+
+                self.debugger.did_link_assoc(gid, txt)
 
         try:
             got = parser.composite_parser().parse(txt)
@@ -101,6 +113,15 @@ class AssocProcessor(processor.Processor):
         # TODO check that token doesn't already exist (would be a sign of collision)
 
         for g in gs:
+
+            try:
+                data = parser.composite_parser().parse(g.title_original)
+                primary = data["primary"].lower()
+                self._tokens_to_id[primary] = g.id
+                for token in data.get("aliases", []):
+                    self._tokens_to_id[token.lower()] = g.id
+            except ParseError:
+                pass
 
             # TODO dont depend on title_normalized
             self._id_to_title_norm[g.id] = g.title_normalized
