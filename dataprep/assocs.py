@@ -123,28 +123,6 @@ def recipe_sel_to_assoc_htmlstrs(sel):
     return sel.css(".ingredient").extract()
 
 
-class RegexAbstract(object):
-    def __init__(self):
-        self.pattern = re.compile("TODO")
-
-    def preprocess_line(self, line):
-        return line
-
-    def process_match(self, raw_match):
-        return raw_match
-
-    def findall(self, line):
-        return self.pattern.findall(line)
-
-    def execute(self, raw_line):
-        ret = []
-        preprocessed_line = self.preprocess_line(raw_line)
-        matches = self.findall(preprocessed_line)
-        for raw_m in matches:
-            ret.append(self.process_match(raw_m))
-        return ret
-
-
 patterns_to_remove: List[str] = ["<em>", "</em>", "<strong>", "</strong>"]
 chars_to_strip: str = " *"
 
