@@ -10,6 +10,7 @@ from functools import cached_property
 
 from . import debug
 from . import assocs
+from . import cliques
 from . import spices
 from . import ingredient
 from . import ingredient_pb2
@@ -22,11 +23,11 @@ import flamegraph
 class BookProcessor:
     def __init__(self):
         debugger = debug.Writer(Path(__file__).parent)
-        self.debugger = None
         self.delegates = [
             titles.TitleProcessor(),
             assocs.AssocProcessor(debugger),
             spices.SpiceProcessor(),
+            cliques.Processor(debugger),  # depends on assocs
             debugger,
         ]
 
