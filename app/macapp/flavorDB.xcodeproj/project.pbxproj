@@ -703,7 +703,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = spanda.flavordbTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/flavordb.app/Contents/MacOS/flavordb";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/flavorDB.app/Contents/MacOS/flavorDB";
 			};
 			name = Debug;
 		};
@@ -726,7 +726,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = spanda.flavordbTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/flavordb.app/Contents/MacOS/flavordb";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/flavorDB.app/Contents/MacOS/flavorDB";
 			};
 			name = Release;
 		};

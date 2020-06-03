@@ -8,7 +8,7 @@
 
 import XCTest
 import KitchenCommon
-@testable import flavordb
+@testable import flavorDB
 
 class DFSearcherTests: XCTestCase {
 

@@ -7,7 +7,7 @@
 //
 
 import XCTest
-@testable import flavordb
+@testable import flavorDB
 
 class CGRectTests: XCTestCase {
     
