@@ -18,6 +18,30 @@ from . import titles
 
 from parsel import Selector, SelectorList
 import flamegraph
+import pickledb
+
+
+class PickleCache:
+    def __init__(self):
+        f = Path(__file__).parent.parent / "build" / "cache.pickledb"
+        self.db = pickledb.load(f, False)
+        got = self.db.get("mem")
+        if not got:
+            self.mem = {}
+        else:
+            self.mem = got
+
+    def close(self):
+        self.db.set("mem", self.mem)
+        self.db.dump()
+
+    def assoc_txts(self, g, lamb):
+        key = "assoc_txt/{}".format(g.id)
+        val = self.mem.get(key, None)
+        if val is None:
+            val = lamb()
+            self.mem[key] = val
+        return val
 
 
 class BookProcessor:
@@ -33,6 +57,8 @@ class BookProcessor:
 
     def run(self, book_path, json_out):
 
+        cache = PickleCache()
+
         files = read_flavorbible_files(book_path)
 
         recipe_selectors = sorted(
@@ -41,7 +67,8 @@ class BookProcessor:
         )
 
         ingredients = [
-            ingredient.Wrapper(gid, sel) for gid, sel in enumerate(recipe_selectors)
+            ingredient.Wrapper(gid, sel, cache)
+            for gid, sel in enumerate(recipe_selectors)
         ]
 
         for d in self.delegates:
@@ -64,6 +91,8 @@ class BookProcessor:
             print("\n")
             print("JSON size:", len(stringd) / 10 ** 6, "MB")
             print("\n")
+
+        cache.close()
 
 
 def read_flavorbible_files(book_path: str) -> Generator[str, None, None]:

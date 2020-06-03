@@ -35,8 +35,7 @@ class AssocProcessor(processor.Processor):
             self.process_ingredient(g)
 
     def process_ingredient(self, g):
-        for html in assoc_htmls(g.sel):
-            txt = assoc_htmlstr_to_assoc_text(html)
+        for txt in g.assoc_txts():
             if is_affinity(txt):
                 self.process_affinity(txt)
             else:
@@ -113,26 +112,6 @@ class AssocProcessor(processor.Processor):
             token = g.title_normalized
             self._tokens_to_id[token] = gid
             self._id_to_title_norm[gid] = token
-
-
-def assoc_htmls(sel):
-    return recipe_sel_to_assoc_htmlstrs(sel)
-
-
-def recipe_sel_to_assoc_htmlstrs(sel):
-    return sel.css(".ingredient").extract()
-
-
-patterns_to_remove: List[str] = ["<em>", "</em>", "<strong>", "</strong>"]
-chars_to_strip: str = " *"
-
-
-def assoc_htmlstr_to_assoc_text(html):
-    for p in patterns_to_remove:
-        html = html.replace(p, "")
-    sel = Selector(html)
-    ret = sel.css(".ingredient *::text").get()
-    return ret.strip(chars_to_strip)
 
 
 def is_affinity(s):

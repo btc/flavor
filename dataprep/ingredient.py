@@ -14,7 +14,8 @@ from parsel import Selector, SelectorList
 
 
 class Wrapper:
-    def __init__(self, gid, sel):
+    def __init__(self, gid, sel, cache):
+        self.__dict__["cache"] = cache
         self.__dict__["sel"] = sel
         self.__dict__["proto"] = ingredient_pb2.Ingredient()
         self.proto.id = gid
@@ -32,6 +33,10 @@ class Wrapper:
             "div[@class='headnote' or @class='headnoteh']/p"
         ).extract()
 
+    def assoc_txts(self):
+        lamb = lambda: list(map(assoc_htmlstr_to_assoc_text, assoc_htmls(self.sel)))
+        return self.cache.assoc_txts(self, lamb)
+
 
 def raw_html(sel):
     s = sel.extract()
@@ -47,3 +52,24 @@ def remove_imgtag(s):
 
 def ingredient_title(sel):
     return sel.css(".recipe-title span.b1::text").get()
+
+
+def assoc_htmls(sel):
+    return recipe_sel_to_assoc_htmlstrs(sel)
+
+
+def recipe_sel_to_assoc_htmlstrs(sel):
+    return sel.css(".ingredient").extract()
+
+
+patterns_to_remove: List[str] = ["<em>", "</em>", "<strong>", "</strong>"]
+chars_to_strip: str = " *"
+
+
+def assoc_htmlstr_to_assoc_text(html):
+    for p in patterns_to_remove:
+        html = html.replace(p, "")
+    sel = Selector(html)
+    ret = sel.css(".ingredient *::text").get()
+    return ret.strip(chars_to_strip)
+
