@@ -26,13 +26,10 @@ public class Store: NSObject {
     private let searcher: Indexer
 
     private let sql: SQL
-    
-    private var idToIng = Dictionary<GID, Ingredient>()
-    private var titleNormToIng = Dictionary<String, Ingredient>()
-    
-    static public let protos: TransferContainer = Protos
 
-    private var cliqueMemberships = Dictionary<GID, Set<Int>>()
+    private let mem: MemStore
+
+    static public let protos: TransferContainer = Protos
 
     @Published
     private var listUpdates: ListViewModel? {
@@ -45,7 +42,7 @@ public class Store: NSObject {
                     $0.value.0 != .removed ||
                     $0.value.1.timeIntervalSinceNow > -5 // (seconds)
             }
-                .keys.compactMap { idToIng[$0] }
+            .keys.compactMap { mem.findIngredient(withID: $0) }
                 .sorted(by: { $0.titleNormalized < $1.titleNormalized })
         }
     }
@@ -70,51 +67,14 @@ public class Store: NSObject {
         }
     }
 
-    internal func initCliqueMemberships() {
-        for g in Protos.ingredients {
-            cliqueMemberships[g.id] = Set()
-        }
-        for (index, clique) in Protos.cliques.enumerated() {
-            for id in clique.ids {
-                cliqueMemberships[id]?.insert(index)
-            }
-        }
-    }
-
-    public func getCliquesDescriptions(forIngredients gids: GID...) -> [[String]] {
-        return getCliquesDescriptions(forIngredients: gids)
-    }
-
-    public func getCliquesDescriptions(forIngredients gids: [GID]) -> [[String]] {
-
-        let memberships = gids.compactMap { cliqueMemberships[$0] }
-        let union = memberships.reduce(into: Set<Int>()) { result, curr in
-            result.formUnion(curr)
-        }
-        let intersection = memberships.reduce(into: union) { result, curr in
-            result.formIntersection(curr)
-        }
-        let cliques: [[Int64]] = intersection.map { Protos.cliques[$0].ids }
-        return cliques.map { clique in
-            clique.map { id in
-                idToIng[id]!.titleNormalized
-            }.sorted()
-        }
-    }
-    
-    fileprivate func populateDB() {
-        try! searcher.index(ingredients: Store.protos.ingredients)
-        Store.protos.ingredients.forEach { p in idToIng[p.id] = p }
-        Store.protos.ingredients.forEach { p in titleNormToIng[p.titleNormalized] = p }
-    }
     
     public init(db: URL? = nil, searcher: Indexer? = nil) throws {
         let db = try SQL.open(path: db?.absoluteString)
         self.sql = db
         self.searcher = searcher ?? db
+        self.mem = MemStore()
         super.init()
-        populateDB()
-        initCliqueMemberships()
+        try! self.searcher.index(ingredients: MemStore.protos.ingredients)
         listUpdates = try loadViewModel(forListWithID: SQL.idOfInventoryList)
     }
 
@@ -123,7 +83,7 @@ public class Store: NSObject {
     }
 
     public func findIngredient(withTitleNorm title: String) -> Ingredient? {
-        return titleNormToIng[title]
+        return mem.findIngredient(withTitleNorm: title)
     }
 
     public func publisher(
@@ -147,7 +107,7 @@ public class Store: NSObject {
             return Store.protos.ingredients
         }
         let r = try! searcher.search(query: query)
-        return r.map { idToIng[$0]! }
+        return r.compactMap { mem.findIngredient(withID: $0) }
     }
 
     func loadViewModel(forListWithID id: Int64) throws -> ListViewModel {
@@ -170,11 +130,15 @@ public class Store: NSObject {
 
         return ListViewModel(name: name, id: id, entries: es)
     }
+
+    public func getCliquesDescriptions(forIngredients gids: [GID]) -> [[String]] {
+        return mem.getCliquesDescriptions(forIngredients: gids)
+    }
 }
 
 extension Store: IngredientActionDelegate {
     public func updateEntry(list id: Int64, ingredient g: Int64, state: SQL.Entries.State) throws {
-        selected = idToIng[g]
+        selected = mem.findIngredient(withID: g)
         try sql.updateEntry(list: id, ingredient: g, state: state)
         listUpdates = try loadViewModel(forListWithID: id)
     }
