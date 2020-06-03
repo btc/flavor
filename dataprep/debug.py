@@ -31,6 +31,11 @@ class Writer(processor.Processor):
     def did_link_assoc(self, gid, assoc):
         self.assoc_to_gid[assoc].add(gid)
 
+    def did_compute_cliques(self, cliques):
+        num_cliques = len(cliques)
+        largest = max(map(len, cliques))
+        print(num_cliques, largest)
+
     def write_sorted_iterable(self, iterable, name):
         f = self.root / (name + ".txt")
         f.touch(exist_ok=True)
