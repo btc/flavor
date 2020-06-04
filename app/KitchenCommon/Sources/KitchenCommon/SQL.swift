@@ -320,6 +320,7 @@ public class SQL: Indexer {
 
             try db.run(Entries.table.createIndex(Entries.listID))
 
+            // TODO not needed anymore. can probably delete
             try db.run(Assocs.table.create { t in
                 t.column(Assocs.first)
                 t.column(Assocs.second)
