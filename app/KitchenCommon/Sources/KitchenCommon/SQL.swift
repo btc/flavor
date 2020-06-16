@@ -6,8 +6,7 @@
 //  Copyright © 2020 spanda. All rights reserved.
 //
 
-import Cocoa
-
+import Foundation
 import SQLiteMigrationManager
 import SQLite
 
