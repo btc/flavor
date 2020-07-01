@@ -59,4 +59,23 @@ class MemStore: NSObject {
     func findIngredient(withTitleNorm title: String) -> Ingredient? {
         return titleNormToIng[title]
     }
+
+    func findMaxCliques(forIngredients gids: [GID], includingSingles: Bool = false) -> [[GID]] {
+        let subset = Set(gids)
+        let adj = gids.reduce(into: [GID: Set<GID>]()) { adj, gid in
+            adj[gid] = filteredAssocIDs(nodes: subset, gid: gid)
+        }
+        let g = Graph<GID>()
+        g.addEdges(adj)
+        let cliques = g.findCliques()
+        if includingSingles {
+            return cliques
+        }
+        return cliques.filter { $0.count > 1 }
+    }
+
+    private func filteredAssocIDs(nodes gids: Set<GID>, gid: GID) -> Set<GID> {
+        let l = idToIng[gid]!.assocsIds.filter { gids.contains($0) }
+        return Set(l)
+    }
 }
