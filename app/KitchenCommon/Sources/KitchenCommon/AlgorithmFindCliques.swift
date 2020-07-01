@@ -1,13 +1,11 @@
-internal struct Graph<T: Hashable> {
-    let nodes: [T]
-    let adj: [T : Set<T>]
+internal class Graph<T: Hashable> {
 
-    private func foobar(subg: Set<T>, cand: Set<T>) -> T {
-        let foo = subg.reduce(into: [T : Int]()) { d, u in
-            let adj_u = adj[u] ?? []
-            d[u] = cand.intersection(adj_u).count
-        }
-        return foo.max(by: {a,b in a.value<b.value})!.key
+    private var nodes: Set<T>
+    private var adj: [T : Set<T>]
+
+    init() {
+        nodes = []
+        adj = [:]
     }
 
     func findCliques() -> [[T]] {
@@ -16,14 +14,12 @@ internal struct Graph<T: Hashable> {
         }
 
         var out = [[T]]()
-
         var Q: [T?] = [nil]
-
-        var subg = Set<T>(nodes)
-        var cand = Set<T>(nodes)
+        var subg = nodes
+        var cand = nodes
 
         let uu = foobar(subg: subg, cand: cand)
-        var extU = cand.subtracting(adj[uu] ?? [])
+        var extU = cand.subtracting(adj[uu]!)
         // stack: subg, cand, extU
         var stack = [(Set<T>, Set<T>, Set<T>)]()
 
@@ -32,7 +28,7 @@ internal struct Graph<T: Hashable> {
                 let q = extU.popFirst()! // TODO refactor later with guard
                 cand.remove(q)
                 Q[Q.endIndex-1] = q // NB: in py, Q[-1]
-                let adj_q = adj[q] ?? []
+                let adj_q = adj[q]!
                 let subg_q = subg.intersection(adj_q)
                 if subg_q.isEmpty {
                     let copy = Q.map { $0! }
@@ -45,7 +41,7 @@ internal struct Graph<T: Hashable> {
                         subg = subg_q
                         cand = cand_q
                         let u = foobar(subg: subg, cand: cand)
-                        extU = cand.subtracting(adj[u] ?? [])
+                        extU = cand.subtracting(adj[u]!)
                     }
                 }
             } else {
@@ -58,7 +54,38 @@ internal struct Graph<T: Hashable> {
                 extU = tup.2
             }
         }
+        return out
     }
+
+    private func foobar(subg: Set<T>, cand: Set<T>) -> T {
+        let foo = subg.reduce(into: [T : Int]()) { d, u in
+            let adj_u = adj[u]!
+            d[u] = cand.intersection(adj_u).count
+        }
+        return foo.max(by: {a,b in a.value<b.value})!.key
+    }
+
+    func addEdges(_ edges: [T : Set<T>]) {
+        edges.forEach { u, inner in
+            inner.forEach { v in
+                addEdge(u: u, v: v)
+            }
+        }
+    }
+
+    func addEdge(u: T, v: T) {
+        nodes.insert(u)
+        nodes.insert(v)
+        if adj[u] == nil {
+            adj[u] = Set()
+        }
+        if adj[v] == nil {
+            adj[v] = Set()
+        }
+        adj[u]!.insert(v)
+        adj[v]!.insert(u)
+    }
+
 }
 
 /*

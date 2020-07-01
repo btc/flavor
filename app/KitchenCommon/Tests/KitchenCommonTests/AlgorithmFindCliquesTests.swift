@@ -4,10 +4,9 @@ import XCTest
 
 class AlgorithmFindCliquesTests: XCTestCase {
     func testFindCliques() throws {
-        let g = Graph<Int64>(
-            nodes: [1,2,3,4,5],
-            adj: [1: [2,3], 2: [1,3], 3: [1,2], 4: [5], 5:[4]]
-        )
+        let g = Graph<Int64>()
+        let adj: [Int64 : Set<Int64>] = [1: [2,3], 2: [1,3], 3: [1,2], 4: [5], 5:[4]]
+        g.addEdges(adj)
         let results = g.findCliques().map { Set<Int64>($0) }
 
         let expected: [Set<Int64>] = [
@@ -17,7 +16,7 @@ class AlgorithmFindCliquesTests: XCTestCase {
 
         for r in expected {
             if !results.contains(r) {
-                XCTFail("\(r)")
+                XCTFail("\(results) \(r)")
             }
         }
         for r in results {
