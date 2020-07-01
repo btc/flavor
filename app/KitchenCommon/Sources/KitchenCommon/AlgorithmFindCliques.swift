@@ -1,32 +1,31 @@
-internal struct Graph {
-    let nodes: [Int64]
-    let adj: [Int64 : Set<Int64>]
+internal struct Graph<T: Hashable> {
+    let nodes: [T]
+    let adj: [T : Set<T>]
 
-    private func foobar(subg: Set<Int64>, cand: Set<Int64>) -> Int64 {
-        let foo = subg.reduce(into: [Int64 : Int]()) { d, u in
+    private func foobar(subg: Set<T>, cand: Set<T>) -> T {
+        let foo = subg.reduce(into: [T : Int]()) { d, u in
             let adj_u = adj[u] ?? []
             d[u] = cand.intersection(adj_u).count
         }
         return foo.max(by: {a,b in a.value<b.value})!.key
     }
 
-    // TODO use generic type for Int64
-    func findCliques() -> [[Int64]] {
+    func findCliques() -> [[T]] {
         if nodes.count == 0 {
             return []
         }
 
-        var out: [[Int64]] = []
+        var out = [[T]]()
 
-        var Q: [Int64?] = [nil] // NB: py has None as element in initial list
+        var Q: [T?] = [nil]
 
-        var subg = Set<Int64>(nodes)
-        var cand = Set<Int64>(nodes)
+        var subg = Set<T>(nodes)
+        var cand = Set<T>(nodes)
 
         let uu = foobar(subg: subg, cand: cand)
         var extU = cand.subtracting(adj[uu] ?? [])
         // stack: subg, cand, extU
-        var stack = [(Set<Int64>, Set<Int64>, Set<Int64>)]()
+        var stack = [(Set<T>, Set<T>, Set<T>)]()
 
         while true {
             if !extU.isEmpty {
