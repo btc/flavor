@@ -44,7 +44,10 @@ class MemStore: NSObject {
         let intersection = memberships.reduce(into: union) { result, curr in
             result.formIntersection(curr)
         }
-        let cliques: [[Int64]] = intersection.map { Protos.cliques[$0].ids }
+        var cliques: [[Int64]] = intersection.map { Protos.cliques[$0].ids }
+        if cliques.isEmpty {
+            cliques = findMaxCliques(forIngredients: gids)
+        }
         return cliques.map { clique in
             clique.map { id in
                 idToIng[id]!.titleNormalized // TODO maybe use compactMap
@@ -60,18 +63,24 @@ class MemStore: NSObject {
         return titleNormToIng[title]
     }
 
-    func findMaxCliques(forIngredients gids: [GID], includingSingles: Bool = false) -> [[GID]] {
-        let subset = Set(gids)
-        let adj = gids.reduce(into: [GID: Set<GID>]()) { adj, gid in
-            adj[gid] = filteredAssocIDs(nodes: subset, gid: gid)
-        }
+    func findMaxCliques(forIngredients gids: [GID],
+                        includingSingles: Bool = false,
+                        recursive: Bool = false) -> [[GID]] {
         let g = Graph<GID>()
-        g.addEdges(adj)
-        let cliques = g.findCliques()
+        g.addEdges(computeLocalAdjacencyList(gids: gids))
+        let f = recursive ? g.findCliquesRecursive : g.findCliques
+        let cliques = f()
         if includingSingles {
             return cliques
         }
         return cliques.filter { $0.count > 1 }
+    }
+
+    private func computeLocalAdjacencyList(gids: [GID]) -> AdjacencyList<GID> {
+        let subset = Set(gids)
+        return gids.reduce(into: [GID: Set<GID>]()) { adj, gid in
+            adj[gid] = filteredAssocIDs(nodes: subset, gid: gid)
+        }
     }
 
     private func filteredAssocIDs(nodes gids: Set<GID>, gid: GID) -> Set<GID> {
