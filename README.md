@@ -6,6 +6,11 @@
 
 ![alt text][motivation]
 
+- [ ] https://github.com/GoogleCloudPlatform/python-docs-samples/blob/master/endpoints/bookstore-grpc/api_config.yaml
+- [ ] https://medium.com/@adiach3nko/package-management-with-go-modules-the-pragmatic-guide-c831b4eaaf31
+- [ ] https://medium.com/google-cloud/deploying-docker-images-to-cloud-run-using-terraform-ee8ae4ecb72e
+- [ ] https://www.terraform.io/docs/providers/google/r/container_registry.html
+- [ ] GCP SQL
 - [ ] scrape nutrient concentration from html image, enrich proto
 
 [py]: dataprep/scrape.py
