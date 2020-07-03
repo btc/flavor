@@ -1,3 +1,5 @@
+internal typealias AdjacencyList<T: Hashable> = [T : Set<T>]
+
 internal class Graph<T: Hashable> {
 
     private var nodes: Set<T>
