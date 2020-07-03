@@ -8,6 +8,62 @@ internal class Graph<T: Hashable> {
         adj = [:]
     }
 
+    func findCliquesRecursive() -> [[T]] {
+        /*
+         if len(G) == 0:
+             return iter([])
+
+         adj = {u: {v for v in G[u] if v != u} for u in G}
+         Q = []
+
+         def expand(subg, cand):
+             u = max(subg, key=lambda u: len(cand & adj[u]))
+             for q in cand - adj[u]:
+                 cand.remove(q)
+                 Q.append(q)
+                 adj_q = adj[q]
+                 subg_q = subg & adj_q
+                 if not subg_q:
+                     yield Q[:]
+                 else:
+                     cand_q = cand & adj_q
+                     if cand_q:
+                         for clique in expand(subg_q, cand_q):
+                             yield clique
+                 Q.pop()
+
+         return expand(set(G), set(G))
+         */
+        if nodes.count == 0 {
+            return []
+        }
+        var Q: [T] = []
+        func expand (_ subg: Set<T>,_ cand: inout Set<T>) -> [[T]] {
+            var out: [[T]] = []
+            let u = self.foobar(subg: subg, cand: cand)
+            for q in cand.subtracting(self.adj[u]!) {
+                cand.remove(q)
+                Q.append(q)
+                let adj_q = self.adj[q]!
+                let subg_q = subg.intersection(adj_q)
+                if subg_q.isEmpty {
+                    out.append(Q.map { $0 })
+                } else {
+                    var cand_q = cand.intersection(adj_q)
+                    if !cand_q.isEmpty {
+                        for clique in expand(subg_q, &cand_q) {
+                            out.append(clique)
+                        }
+                    }
+                }
+                _ = Q.popLast()
+            }
+            return out
+        }
+        var cpy = nodes
+        return expand(nodes, &cpy)
+    }
+
     func findCliques() -> [[T]] {
         if nodes.count == 0 {
             return []
