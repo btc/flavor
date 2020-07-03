@@ -41,8 +41,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     let store: Store = {
         // TODO cleaner initialization
         let url = dbPath
-        let searcher = DFSearchIndexer()
-        let store = try! Store(db: url, searcher: searcher)
+        let store = try! Store(db: url)
         return store
     }()
 
