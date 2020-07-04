@@ -12,14 +12,14 @@ import KitchenCommon
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
 
-    private let sqlitePath: URL = try! FileManager.default.url(
+    static let sqlitePath: URL = try! FileManager.default.url(
         for: .applicationSupportDirectory,
         in: .userDomainMask,
         appropriateFor: nil,
-        create: false).appendingPathComponent("db.sqlite")
+        create: true).appendingPathComponent("db.sqlite")
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        let s = try! Store(db: sqlitePath)
+        let s = try! Store(db: AppDelegate.sqlitePath)
         // Override point for customization after application launch.
         return true
     }
