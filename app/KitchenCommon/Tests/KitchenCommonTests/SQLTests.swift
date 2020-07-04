@@ -99,7 +99,7 @@ class SQLTests: XCTestCase {
 
         let entry = try db.getEntry(list: id, ingredient: gid)!
 
-        let expected = ListEntryState.available.rawValue.datatypeValue
+        let expected = SQL.Entries.State.available.rawValue
         let got = try entry.get(SQL.Entries.state)
 
         XCTAssertEqual(expected, got)
@@ -137,7 +137,7 @@ class SQLTests: XCTestCase {
         try db.updateEntry(list: lid, ingredient: eid, state: .outOfStock)
         let e = try db.getEntry(list: lid, ingredient: eid)!
         XCTAssertEqual(
-            ListEntryState.outOfStock.rawValue.datatypeValue,
+            SQL.Entries.State.outOfStock.rawValue,
             try e.get(SQL.Entries.state)
         )
     }
