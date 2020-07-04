@@ -1,0 +1,6 @@
+build:
+    roots:
+        - protos
+lint:
+    use:
+        - DEFAULT
