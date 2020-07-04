@@ -64,7 +64,7 @@ class CombinationsViewController: NSViewController, NSTableViewDataSource, NSTab
         publisher = PassthroughSubject()
         super.init(nibName: nil, bundle: nil)
 
-        let txform: ([Ingredient]) -> [String] = { gs in
+        let findCliques: ([Ingredient]) -> [String] = { gs in
             let ids = gs.map { $0.id }
             let results = store.getCliquesDescriptions(forIngredients: ids)
             return results.map { $0.joined(separator: " + ") }
@@ -81,7 +81,7 @@ class CombinationsViewController: NSViewController, NSTableViewDataSource, NSTab
             .compactMap { $0 as? [Any] }
             .map { $0.compactMap { x in x as? Ingredient } } // filter out String elems
             .merge(with: publisher)
-            .map(txform)
+            .map(findCliques)
             .receive(on: RunLoop.main)
             .assign(to: \.descriptions, on: self)
 
