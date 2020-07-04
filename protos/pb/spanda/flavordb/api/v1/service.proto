@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+package pb.spanda.flavordb.api.v1;
+
+import "google/protobuf/timestamp.proto";
+
+service ListSyncService {
+  rpc SyncList (SyncListRequest) returns (SyncListResponse) {
+  }
+}
+
+message SyncListRequest {
+  List list = 1;
+}
+
+message SyncListResponse {
+  bool ok = 1; // if not, retry
+}
+
+message List {
+  message Entry {
+    enum State {
+      STATE_UNSPECIFIED = 0;
+      STATE_AVAILABLE = 1;
+      STATE_OUT_OF_STOCK = 2;
+      STATE_REMOVED = 3;
+    }
+    int64 ingredient_id = 1;
+    int64 list_id = 2;
+    int64 user_id = 3;
+    int64 entry_state = 4;
+    google.protobuf.Timestamp updated_at = 5;
+  }
+  repeated Entry entries = 1;
+}
