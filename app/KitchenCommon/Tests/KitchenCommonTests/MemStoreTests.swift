@@ -4,6 +4,8 @@ import XCTest
 
 class MemStoreTests: XCTestCase {
     func testFindCliques() throws {
+        throw XCTSkip()
+
         let m = MemStore()
         self.measure {
             let g = Protos.ingredients.map { $0.id as GID }
@@ -13,17 +15,68 @@ class MemStoreTests: XCTestCase {
     }
 
     func testTransferContainerCliques() throws {
+        throw XCTSkip()
         let listOfSets = Protos.cliques.map {
-            Set(arrayLiteral: $0)
+            Set($0.ids)
         }
         let sets = Set(listOfSets)
         if sets.count != Protos.cliques.count {
             XCTFail("\(sets.count) \(Protos.cliques.count)")
         }
-        XCTFail(sets.count.description)
+        if sets.count != 350921 {
+            XCTFail()
+        }
+
+        var s = Set<String>()
+        for x in Protos.ingredients {
+            for y in x.assocsIds {
+                let mi = min(x.id, y)
+                let ma = max(x.id, y)
+                let t = "\(mi)+\(ma)"
+                s.insert(t)
+            }
+        }
+        XCTFail(s.count.description)
+        var count = 0
+        for s in sets {
+            if s.count == 1 {
+                count += 1
+            }
+        }
+        if count != 700 {
+            XCTFail(count.description)
+        }
     }
 
+    func testFindCliquesFull() throws {
+        throw XCTSkip()
+
+        let m = MemStore()
+
+        let g = Protos.ingredients.map { $0.id }
+        let iter = m.findMaxCliques(forIngredients: g,
+                                    includingSingles: false,
+                                    recursive: false)
+
+        let recursive = m.findMaxCliques(forIngredients: g,
+                                         includingSingles: false,
+                                         recursive: true)
+        guard lToS(iter) == lToS(recursive) else {
+            XCTFail("\(iter) \(recursive)")
+            return
+        }
+        if iter.count != Protos.cliques.count {
+            XCTFail()
+        }
+        if recursive.count != Protos.cliques.count {
+            XCTFail()
+        }
+    }
+
+
     func testFindCliquesIterativeVersusRecursive() throws {
+        throw XCTSkip()
+
         let m = MemStore()
         let limit: GID = 100
         for i: GID in 0..<limit {
