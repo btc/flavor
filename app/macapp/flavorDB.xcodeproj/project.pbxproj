@@ -28,7 +28,6 @@
 		6BA370F32469359F00860E23 /* DynamicListingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BA370F22469359F00860E23 /* DynamicListingViewController.swift */; };
 		6BA370F524693BB200860E23 /* CGRectTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BA370F424693BB100860E23 /* CGRectTests.swift */; };
 		6BB16EF2246CDCE700108C32 /* KitchenCommon in Frameworks */ = {isa = PBXBuildFile; productRef = 6BB16EF1246CDCE700108C32 /* KitchenCommon */; };
-		6BDDE838246DAC8800EFD3CD /* DFSearcherTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BDDE837246DAC8800EFD3CD /* DFSearcherTests.swift */; };
 		6F5D125B0679F70B65AA24B6 /* Pods_flavordb_flavordbUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2DAFDE837E1B2C3AC661741D /* Pods_flavordb_flavordbUITests.framework */; };
 		79A8810A341F3337F9D2669B /* Pods_flavordbTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1AE8201CB01DBDBDE1DB1BCD /* Pods_flavordbTests.framework */; };
 		9787F84506491244DA513C2C /* Pods_flavordb.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DC56B37E507DE4F2EC27996D /* Pods_flavordb.framework */; };
@@ -98,7 +97,6 @@
 		6BA370F02469248E00860E23 /* HistoryViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryViewController.swift; sourceTree = "<group>"; };
 		6BA370F22469359F00860E23 /* DynamicListingViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DynamicListingViewController.swift; sourceTree = "<group>"; };
 		6BA370F424693BB100860E23 /* CGRectTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CGRectTests.swift; sourceTree = "<group>"; };
-		6BDDE837246DAC8800EFD3CD /* DFSearcherTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DFSearcherTests.swift; sourceTree = "<group>"; };
 		B8990C1DB75DD40CDCF04B65 /* Pods-flavordbTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-flavordbTests.debug.xcconfig"; path = "Target Support Files/Pods-flavordbTests/Pods-flavordbTests.debug.xcconfig"; sourceTree = "<group>"; };
 		C788C7F6F28B1CC5D5869300 /* Pods-flavordb.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-flavordb.debug.xcconfig"; path = "Target Support Files/Pods-flavordb/Pods-flavordb.debug.xcconfig"; sourceTree = "<group>"; };
 		C8BF2AB9F03189B3078155C7 /* Pods-flavordb-flavordbUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-flavordb-flavordbUITests.debug.xcconfig"; path = "Target Support Files/Pods-flavordb-flavordbUITests/Pods-flavordb-flavordbUITests.debug.xcconfig"; sourceTree = "<group>"; };
@@ -214,7 +212,6 @@
 		6B86327B2461ABFD000566F9 /* flavordbTests */ = {
 			isa = PBXGroup;
 			children = (
-				6BDDE837246DAC8800EFD3CD /* DFSearcherTests.swift */,
 				6BA370F424693BB100860E23 /* CGRectTests.swift */,
 				6B86327C2461ABFD000566F9 /* flavordbTests.swift */,
 				6B86327E2461ABFD000566F9 /* Info.plist */,
@@ -339,7 +336,6 @@
 			);
 			mainGroup = 6B86325A2461ABFC000566F9;
 			packageReferences = (
-				6BA370DD2467BF6400860E23 /* XCRemoteSwiftPackageReference "DFSearchKit" */,
 				6BA370EA246886D600860E23 /* XCRemoteSwiftPackageReference "swift-protobuf" */,
 				6B73AEE3246C555F006009A3 /* XCRemoteSwiftPackageReference "SQLite.swift" */,
 				6B73AEE6246C556B006009A3 /* XCRemoteSwiftPackageReference "SQLiteMigrationManager" */,
@@ -477,7 +473,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				6B86327D2461ABFD000566F9 /* flavordbTests.swift in Sources */,
-				6BDDE838246DAC8800EFD3CD /* DFSearcherTests.swift in Sources */,
 				6BA370F524693BB200860E23 /* CGRectTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -821,14 +816,6 @@
 			requirement = {
 				kind = upToNextMajorVersion;
 				minimumVersion = 0.7.0;
-			};
-		};
-		6BA370DD2467BF6400860E23 /* XCRemoteSwiftPackageReference "DFSearchKit" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/dagronf/DFSearchKit";
-			requirement = {
-				branch = master;
-				kind = branch;
 			};
 		};
 		6BA370EA246886D600860E23 /* XCRemoteSwiftPackageReference "swift-protobuf" */ = {
