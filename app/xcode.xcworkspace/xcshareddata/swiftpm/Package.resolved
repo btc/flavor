@@ -2,15 +2,6 @@
   "object": {
     "pins": [
       {
-        "package": "DFSearchKit",
-        "repositoryURL": "https://github.com/dagronf/DFSearchKit",
-        "state": {
-          "branch": "master",
-          "revision": "ba6aa87ec39f9de144dd1b031a3568c26531fd36",
-          "version": null
-        }
-      },
-      {
         "package": "SQLite.swift",
         "repositoryURL": "https://github.com/stephencelis/SQLite.swift.git",
         "state": {
