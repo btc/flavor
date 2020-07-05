@@ -18,6 +18,7 @@ class RootViewController: UITabBarController {
 
         let listsVC = UIViewController()
         listsVC.tabBarItem = UITabBarItem(tabBarSystemItem: .bookmarks, tag: 3)
+        // TODO update title to Lists
 
         let historyVC = UIViewController()
         historyVC.tabBarItem = UITabBarItem(tabBarSystemItem: .history, tag: 4)
