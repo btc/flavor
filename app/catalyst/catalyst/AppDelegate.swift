@@ -9,17 +9,18 @@
 import UIKit
 import KitchenCommon
 
+fileprivate let sqlitePath: URL = try! FileManager.default.url(
+    for: .applicationSupportDirectory,
+    in: .userDomainMask,
+    appropriateFor: nil,
+    create: true).appendingPathComponent("db.sqlite")
+
+let Datastore = try! Store(db: sqlitePath)
+
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
 
-    static let sqlitePath: URL = try! FileManager.default.url(
-        for: .applicationSupportDirectory,
-        in: .userDomainMask,
-        appropriateFor: nil,
-        create: true).appendingPathComponent("db.sqlite")
-
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        let s = try! Store(db: AppDelegate.sqlitePath)
         // Override point for customization after application launch.
         return true
     }
