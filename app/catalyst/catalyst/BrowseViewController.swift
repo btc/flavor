@@ -13,6 +13,16 @@ class BrowseViewController: UIViewController, AutocompleteDelegate {
 
     private let webview = WKWebView(frame: .zero, configuration: WKWebViewConfiguration())
 
+    var publisher: AnyPublisher<[Ingredient], Never>? {
+        didSet {
+            sub = publisher?
+                .assign(to: \.ingredients, on: results)
+        }
+    }
+
+    var sub: AnyCancellable? // TODO handle unsubscription
+
+
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -44,7 +54,7 @@ class BrowseViewController: UIViewController, AutocompleteDelegate {
         navigationItem.hidesSearchBarWhenScrolling = false
 
 
-        let publisher = NotificationCenter.default
+        publisher = NotificationCenter.default
             .publisher(
                 for: UITextField.textDidChangeNotification,
                 object: search?.searchBar.searchTextField)
@@ -58,7 +68,6 @@ class BrowseViewController: UIViewController, AutocompleteDelegate {
             .eraseToAnyPublisher()
 
         results.delegate = self
-        results.publisher = publisher
     }
 
     func didSelectIngredient(_ ingredient: Ingredient) {
@@ -93,15 +102,6 @@ fileprivate class AutocompleteViewController: UITableViewController {
         }
     }
 
-    var publisher: AnyPublisher<[Ingredient], Never>? {
-        didSet {
-            sub = publisher?
-                .assign(to: \.ingredients, on: self)
-        }
-    }
-
-    var sub: AnyCancellable? // TODO handle unsubscription
-
     var delegate: AutocompleteDelegate?
 
     override init(style: UITableView.Style) {
@@ -123,14 +123,10 @@ fileprivate class AutocompleteViewController: UITableViewController {
 
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         var cell = tableView.dequeueReusableCell(withIdentifier: cellIdentifier)
-
-
         if cell == nil {
             cell = UITableViewCell(style: .default, reuseIdentifier: cellIdentifier)
         }
-
         cell?.textLabel?.text = ingredients[indexPath.row].titleOriginal
-
         return cell!
     }
 
