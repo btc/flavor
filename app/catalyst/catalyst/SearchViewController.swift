@@ -1,6 +1,7 @@
 
 import UIKit
 import KitchenCommon
+import WebKit
 import Combine
 import os
 
@@ -10,6 +11,8 @@ class SearchViewController: UIViewController, AutocompleteDelegate {
 
     private let results = AutocompleteViewController(style: .plain)
 
+    private let webview = WKWebView(frame: .zero, configuration: WKWebViewConfiguration())
+
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -18,20 +21,25 @@ class SearchViewController: UIViewController, AutocompleteDelegate {
         navigationItem.title = "Browse Ingredients"
 
         view.backgroundColor = .white
+
+        view.addSubview(webview)
     }
 
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
+
+        webview.frame = view.bounds
     }
 
     func wireUpSearchComponents() {
 
         // NB: TODO FIXME the search queueing is super strange
-        
+
         search = UISearchController(searchResultsController: results)
         search?.searchBar.placeholder = "search by name, e.g. \"kale\""
         search?.searchBar.autocapitalizationType = .none
         search?.searchBar.autocorrectionType = .default
+        search?.automaticallyShowsSearchResultsController = true
         navigationItem.searchController = search
 
         let publisher = NotificationCenter.default
@@ -52,9 +60,20 @@ class SearchViewController: UIViewController, AutocompleteDelegate {
     }
 
     func didSelectIngredient(_ ingredient: Ingredient) {
-        print("didSelect")
         search?.dismiss(animated: true)
         search?.searchBar.searchTextField.text = ""
+        loadIngredientHtml(ingredient)
+    }
+
+    func loadIngredientHtml(_ ingredient: Ingredient) {
+        // css will be injected to provide helpful formatting
+        let cssFile = "<link rel=\"stylesheet\" type=\"text/css\" href=\"stylesheet.css\" />"
+        let url = Bundle.main.resourceURL ?? nil // enables the webview to locate the cssFile
+        let inlineCSS = "<style>body { font-size: 300%; }</style>"
+        webview.loadHTMLString(
+            "<html>\(cssFile)\(inlineCSS)\(ingredient.rawHtml)</html>",
+            baseURL: url
+        )
     }
 }
 
