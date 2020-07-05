@@ -1,31 +1,120 @@
 
 import UIKit
+import KitchenCommon
+import Combine
 import os
 
-class SearchViewController: UIViewController {
-    let search: UISearchController = {
-        let x = UISearchController(searchResultsController: nil)
-        x.searchBar.placeholder = "Search Ingredients"
-        x.searchBar.autocapitalizationType = .none
-        x.searchBar.autocorrectionType = .no
-        return x
-    }()
+class SearchViewController: UIViewController, AutocompleteDelegate {
+
+    private var search: UISearchController?
+
+    private let results = AutocompleteViewController(style: .plain)
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        search.searchResultsUpdater = self
-        navigationItem.title = "Search"
-        navigationItem.searchController = search
+
+        wireUpSearchComponents()
+
+        navigationItem.title = "Browse Ingredients"
+
         view.backgroundColor = .white
     }
 
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
     }
+
+    func wireUpSearchComponents() {
+
+        // NB: TODO FIXME the search queueing is super strange
+        
+        search = UISearchController(searchResultsController: results)
+        search?.searchBar.placeholder = "search by name, e.g. \"kale\""
+        search?.searchBar.autocapitalizationType = .none
+        search?.searchBar.autocorrectionType = .default
+        navigationItem.searchController = search
+
+        let publisher = NotificationCenter.default
+            .publisher(
+                for: UITextField.textDidChangeNotification,
+                object: search?.searchBar.searchTextField)
+            .map(\.object)
+            .map { ($0 as! UISearchTextField) }
+            .map { $0.text }
+            .compactMap({ $0 })
+            .map { Datastore.search($0) }
+            .receive(on: DispatchQueue.main)
+            .merge(with: Just(Store.protos.ingredients))
+            .eraseToAnyPublisher()
+
+        results.delegate = self
+        results.publisher = publisher
+    }
+
+    func didSelectIngredient(_ ingredient: Ingredient) {
+        print("didSelect")
+        search?.dismiss(animated: true)
+        search?.searchBar.searchTextField.text = ""
+    }
 }
 
-extension SearchViewController: UISearchResultsUpdating {
-    func updateSearchResults(for searchController: UISearchController) {
-        os_log("updateSearchResults")
+fileprivate protocol AutocompleteDelegate {
+    func didSelectIngredient(_ ingredient: Ingredient)
+}
+
+fileprivate class AutocompleteViewController: UITableViewController {
+
+    let cellIdentifier = "cell"
+
+    var ingredients = [Ingredient]() {
+        didSet {
+            tableView.reloadData()
+        }
+    }
+
+    var publisher: AnyPublisher<[Ingredient], Never>? {
+        didSet {
+            sub = publisher?
+                .assign(to: \.ingredients, on: self)
+        }
+    }
+
+    var sub: AnyCancellable? // TODO handle unsubscription
+
+    var delegate: AutocompleteDelegate?
+
+    override init(style: UITableView.Style) {
+        super.init(style: style)
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = .gray
+    }
+
+    override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        return ingredients.count
+    }
+
+    override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        var cell = tableView.dequeueReusableCell(withIdentifier: cellIdentifier)
+
+
+        if cell == nil {
+            cell = UITableViewCell(style: .default, reuseIdentifier: cellIdentifier)
+        }
+
+        cell?.textLabel?.text = ingredients[indexPath.row].titleOriginal
+
+        return cell!
+    }
+
+    override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        let g = ingredients[indexPath.row]
+        delegate?.didSelectIngredient(g)
     }
 }
