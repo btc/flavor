@@ -13,7 +13,7 @@ class RootViewController: UITabBarController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        let searchVC = UINavigationController(rootViewController: SearchViewController())
+        let searchVC = UINavigationController(rootViewController: BrowseViewController())
         searchVC.tabBarItem = UITabBarItem(tabBarSystemItem: .search, tag: 1)
 
         let listsVC = UIViewController()
