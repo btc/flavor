@@ -53,6 +53,11 @@ class BrowseViewController: UIViewController, AutocompleteDelegate {
         navigationItem.searchController = search
         navigationItem.hidesSearchBarWhenScrolling = false
 
+        // NB: if this ends up being unbearable, then replace with main
+        let searchOnBackgroundQueue = true
+        let searchQueue = searchOnBackgroundQueue ?
+            DispatchQueue.global(qos: .userInteractive)
+            : DispatchQueue.main
 
         publisher = NotificationCenter.default
             .publisher(
@@ -62,6 +67,7 @@ class BrowseViewController: UIViewController, AutocompleteDelegate {
             .map { ($0 as! UISearchTextField) }
             .map { $0.text }
             .compactMap({ $0 })
+            .receive(on: searchQueue)
             .map { Datastore.search($0) }
             .receive(on: DispatchQueue.main)
             .merge(with: Just(Store.protos.ingredients))
