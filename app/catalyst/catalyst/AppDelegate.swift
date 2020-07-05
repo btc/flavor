@@ -23,7 +23,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         // Override point for customization after application launch.
 
-        // NB: this is a hack to warm up the search functionality on app launch
+        // FIXME: this is a hack to warm up the search functionality on app launch
         DispatchQueue.global(qos: .userInteractive).async {
             _ = Datastore.search("test")
         }
