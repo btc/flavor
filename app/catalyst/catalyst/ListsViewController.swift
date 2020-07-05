@@ -10,22 +10,20 @@ import UIKit
 
 class ListsViewController: UIViewController {
 
+    let table = UITableView()
+
     override func viewDidLoad() {
         super.viewDidLoad()
 
         navigationItem.title = "Lists"
-        // Do any additional setup after loading the view.
+
+        table.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(table)
     }
-    
 
-    /*
-    // MARK: - Navigation
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
 
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
+        table.frame = view.bounds
     }
-    */
-
 }
