@@ -8,11 +8,25 @@
 
 import UIKit
 
-class RootViewController: UIViewController {
+class RootViewController: UITabBarController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .lightGray
-        // Do any additional setup after loading the view.
+
+        let searchVC = UINavigationController(rootViewController: SearchViewController())
+        searchVC.tabBarItem = UITabBarItem(tabBarSystemItem: .search, tag: 1)
+
+        let listsVC = UIViewController()
+        listsVC.tabBarItem = UITabBarItem(tabBarSystemItem: .bookmarks, tag: 3)
+
+        let historyVC = UIViewController()
+        historyVC.tabBarItem = UITabBarItem(tabBarSystemItem: .history, tag: 4)
+
+        viewControllers = [listsVC, searchVC, historyVC]
+        selectedViewController = searchVC
+    }
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
     }
 }
