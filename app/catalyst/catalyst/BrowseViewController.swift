@@ -12,13 +12,6 @@ class BrowseViewController: UIViewController, IngredientTableViewControllerDeleg
 
     private let webview = IngredientDetailView()
 
-    var publisher: AnyPublisher<[Ingredient], Never>? {
-        didSet {
-            sub = publisher?
-                .assign(to: \.ingredients, on: results)
-        }
-    }
-
     var sub: AnyCancellable? // TODO handle unsubscription
 
     override func viewDidLoad() {
@@ -57,7 +50,7 @@ class BrowseViewController: UIViewController, IngredientTableViewControllerDeleg
             DispatchQueue.global(qos: .userInteractive)
             : DispatchQueue.main
 
-        publisher = NotificationCenter.default
+        sub = NotificationCenter.default
             .publisher(
                 for: UITextField.textDidChangeNotification,
                 object: search?.searchBar.searchTextField)
@@ -69,7 +62,7 @@ class BrowseViewController: UIViewController, IngredientTableViewControllerDeleg
             .map { Datastore.search($0) }
             .receive(on: DispatchQueue.main)
             .merge(with: Just(Store.protos.ingredients))
-            .eraseToAnyPublisher()
+            .assign(to: \.ingredients, on: results)
 
         results.delegate = self
     }
