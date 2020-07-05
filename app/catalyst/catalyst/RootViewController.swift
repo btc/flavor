@@ -13,14 +13,13 @@ class RootViewController: UITabBarController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        let listsVC = UIViewController()
+        let listsVC = UINavigationController(rootViewController: ListsViewController())
         listsVC.tabBarItem = UITabBarItem(tabBarSystemItem: .bookmarks, tag: 3)
-        // TODO update title to Lists
 
         let searchVC = UINavigationController(rootViewController: BrowseViewController())
         searchVC.tabBarItem = UITabBarItem(tabBarSystemItem: .search, tag: 1)
 
-        let historyVC = HistoryViewController()
+        let historyVC = UINavigationController(rootViewController: HistoryViewController())
         historyVC.tabBarItem = UITabBarItem(tabBarSystemItem: .history, tag: 4)
 
         viewControllers = [listsVC, searchVC, historyVC]

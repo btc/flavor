@@ -10,31 +10,35 @@ import Combine
 import UIKit
 import KitchenCommon
 
-class HistoryViewController: UINavigationController {
+class HistoryViewController: UIViewController {
 
     let table = IngredientTableViewController()
-
-    init() {
-        super.init(rootViewController: table)
-        table.delegate = self
-    }
-
-    required init?(coder aDecoder: NSCoder) {
-        fatalError("init(coder:) has not been implemented")
-    }
 
     override func viewDidLoad() {
         super.viewDidLoad()
 
+        addChild(table)
+        view.addSubview(table.view)
+        table.delegate = self
         navigationItem.title = "History"
+    }
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        table.view.frame = view.bounds
     }
 }
 
 extension HistoryViewController: IngredientTableViewControllerDelegate {
     func didSelectIngredient(_ ingredient: Ingredient) {
-        let vc = IngredientDetailController(ingredient: ingredient)
-        pushViewController(vc, animated: true)
+
         Datastore.didSelect(ingredient: ingredient)
+
+        guard let nc = navigationController else {
+            fatalError() // TODO remove with logging before any major release
+        }
+        let vc = IngredientDetailController(ingredient: ingredient)
+        nc.pushViewController(vc, animated: true)
     }
 }
 

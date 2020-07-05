@@ -19,6 +19,7 @@
 		6B5FB41A24B1886200F607B8 /* HistoryViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B5FB41924B1886200F607B8 /* HistoryViewController.swift */; };
 		6B5FB41C24B189F100F607B8 /* IngredientTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B5FB41B24B189F100F607B8 /* IngredientTableViewController.swift */; };
 		6B5FB41E24B18BFD00F607B8 /* IngredientDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B5FB41D24B18BFD00F607B8 /* IngredientDetailView.swift */; };
+		6B5FB42024B199B500F607B8 /* ListsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B5FB41F24B199B500F607B8 /* ListsViewController.swift */; };
 		6B6EDACE246DD96E00EC0892 /* KitchenCommon in Frameworks */ = {isa = PBXBuildFile; productRef = 6B6EDACD246DD96E00EC0892 /* KitchenCommon */; };
 		6B6EDAD0246DF00800EC0892 /* RootViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B6EDACF246DF00800EC0892 /* RootViewController.swift */; };
 /* End PBXBuildFile section */
@@ -60,6 +61,7 @@
 		6B5FB41924B1886200F607B8 /* HistoryViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryViewController.swift; sourceTree = "<group>"; };
 		6B5FB41B24B189F100F607B8 /* IngredientTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IngredientTableViewController.swift; sourceTree = "<group>"; };
 		6B5FB41D24B18BFD00F607B8 /* IngredientDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IngredientDetailView.swift; sourceTree = "<group>"; };
+		6B5FB41F24B199B500F607B8 /* ListsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListsViewController.swift; sourceTree = "<group>"; };
 		6B6EDACF246DF00800EC0892 /* RootViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootViewController.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -118,6 +120,7 @@
 				6B5FB41924B1886200F607B8 /* HistoryViewController.swift */,
 				6B5FB41D24B18BFD00F607B8 /* IngredientDetailView.swift */,
 				6B5FB41B24B189F100F607B8 /* IngredientTableViewController.swift */,
+				6B5FB41F24B199B500F607B8 /* ListsViewController.swift */,
 				6B6EDACF246DF00800EC0892 /* RootViewController.swift */,
 				6B2CBFE5246CD582005817F9 /* SceneDelegate.swift */,
 				6B2CBFE9246CD582005817F9 /* Assets.xcassets */,
@@ -297,6 +300,7 @@
 			files = (
 				6B2CBFE4246CD582005817F9 /* AppDelegate.swift in Sources */,
 				6B5FB41E24B18BFD00F607B8 /* IngredientDetailView.swift in Sources */,
+				6B5FB42024B199B500F607B8 /* ListsViewController.swift in Sources */,
 				6B2CBFE6246CD582005817F9 /* SceneDelegate.swift in Sources */,
 				6B5A6B2824ADB73600F9F01F /* BrowseViewController.swift in Sources */,
 				6B5FB41A24B1886200F607B8 /* HistoryViewController.swift in Sources */,
