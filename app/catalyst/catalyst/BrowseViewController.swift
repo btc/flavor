@@ -5,8 +5,8 @@ import WebKit
 import Combine
 import os
 
-class SearchViewController: UIViewController, AutocompleteDelegate {
-
+class BrowseViewController: UIViewController, AutocompleteDelegate {
+    
     private var search: UISearchController?
 
     private let results = AutocompleteViewController(style: .plain)

@@ -14,7 +14,7 @@
 		6B2CBFF0246CD582005817F9 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 6B2CBFEE246CD582005817F9 /* LaunchScreen.storyboard */; };
 		6B2CBFFB246CD583005817F9 /* catalystTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B2CBFFA246CD583005817F9 /* catalystTests.swift */; };
 		6B2CC006246CD583005817F9 /* catalystUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B2CC005246CD583005817F9 /* catalystUITests.swift */; };
-		6B5A6B2824ADB73600F9F01F /* SearchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B5A6B2724ADB73600F9F01F /* SearchViewController.swift */; };
+		6B5A6B2824ADB73600F9F01F /* BrowseViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B5A6B2724ADB73600F9F01F /* BrowseViewController.swift */; };
 		6B5FB41824B177DC00F607B8 /* stylesheet.css in Resources */ = {isa = PBXBuildFile; fileRef = 6B5FB41724B177DC00F607B8 /* stylesheet.css */; };
 		6B6EDACE246DD96E00EC0892 /* KitchenCommon in Frameworks */ = {isa = PBXBuildFile; productRef = 6B6EDACD246DD96E00EC0892 /* KitchenCommon */; };
 		6B6EDAD0246DF00800EC0892 /* RootViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B6EDACF246DF00800EC0892 /* RootViewController.swift */; };
@@ -52,7 +52,7 @@
 		6B2CC005246CD583005817F9 /* catalystUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = catalystUITests.swift; sourceTree = "<group>"; };
 		6B2CC007246CD583005817F9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		6B2CC013246CD5CB005817F9 /* catalyst.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = catalyst.entitlements; sourceTree = "<group>"; };
-		6B5A6B2724ADB73600F9F01F /* SearchViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchViewController.swift; sourceTree = "<group>"; };
+		6B5A6B2724ADB73600F9F01F /* BrowseViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowseViewController.swift; sourceTree = "<group>"; };
 		6B5FB41724B177DC00F607B8 /* stylesheet.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = stylesheet.css; sourceTree = "<group>"; };
 		6B6EDACF246DF00800EC0892 /* RootViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootViewController.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -110,7 +110,7 @@
 				6B2CBFE3246CD582005817F9 /* AppDelegate.swift */,
 				6B6EDACF246DF00800EC0892 /* RootViewController.swift */,
 				6B2CBFE5246CD582005817F9 /* SceneDelegate.swift */,
-				6B5A6B2724ADB73600F9F01F /* SearchViewController.swift */,
+				6B5A6B2724ADB73600F9F01F /* BrowseViewController.swift */,
 				6B2CBFE9246CD582005817F9 /* Assets.xcassets */,
 				6B2CBFEE246CD582005817F9 /* LaunchScreen.storyboard */,
 				6B2CBFF1246CD582005817F9 /* Info.plist */,
@@ -288,7 +288,7 @@
 			files = (
 				6B2CBFE4246CD582005817F9 /* AppDelegate.swift in Sources */,
 				6B2CBFE6246CD582005817F9 /* SceneDelegate.swift in Sources */,
-				6B5A6B2824ADB73600F9F01F /* SearchViewController.swift in Sources */,
+				6B5A6B2824ADB73600F9F01F /* BrowseViewController.swift in Sources */,
 				6B6EDAD0246DF00800EC0892 /* RootViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
