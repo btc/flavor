@@ -41,6 +41,8 @@ class BrowseViewController: UIViewController, AutocompleteDelegate {
         search?.searchBar.autocorrectionType = .default
         search?.automaticallyShowsSearchResultsController = true
         navigationItem.searchController = search
+        navigationItem.hidesSearchBarWhenScrolling = false
+
 
         let publisher = NotificationCenter.default
             .publisher(
