@@ -12,7 +12,7 @@ resource "google_cloud_run_service" "default" {
   template {
     spec {
       containers {
-        image = "gcr.io/cloudrun/hello"
+        image = "gcr.io/flavordb2/syncservice"
       }
     }
   }
