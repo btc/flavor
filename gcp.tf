@@ -25,23 +25,16 @@ resource "google_cloud_run_service" "default" {
 
 resource "google_sql_database" "database" {
   project  = google_project.flavordb.project_id
-  name     = "my-database"
-  instance = google_sql_database_instance.spandaleader.name
+  name     = "flavordb"
+  instance = google_sql_database_instance.db1.name
 }
 
-resource "google_sql_database_instance" "spandaleader" {
-  project = google_project.flavordb.project_id
-  name    = "spandaleader"
-  region  = "us-central1"
+resource "google_sql_database_instance" "db1" {
+  project          = google_project.flavordb.project_id
+  database_version = "POSTGRES_12"
+  name             = "db-1"
+  region           = "us-central1"
   settings {
     tier = "db-f1-micro"
   }
-}
-
-resource "google_sql_user" "users" {
-  project  = google_project.flavordb.project_id
-  instance = google_sql_database_instance.spandaleader.name
-  name     = "test"
-  password = "changeme"
-  // https://console.cloud.google.com/security/secret-manager/secret/api-db-password?project=flavordb2
 }
