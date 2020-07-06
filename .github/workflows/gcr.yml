@@ -23,4 +23,4 @@ jobs:
           project_name: flavordb2
           image_name: syncservice
           image_tag: latest
-          dockerfile: service/Dockerfile.golang 
+          dockerfile: ./service/Dockerfile.golang 
