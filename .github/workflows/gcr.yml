@@ -16,6 +16,8 @@ jobs:
     runs-on: ubuntu-latest
     name: Push to GCR Github Action
     steps:
+      - run: pwd
+      - run: ls
       - uses: RafikFarhad/push-to-gcr-github-action@b272dab187fd30f80b1334f3b8e1b619925dc51a
         with:
           gcloud_service_key: ${{ secrets.GCLOUD_SERVICE_KEY }}
