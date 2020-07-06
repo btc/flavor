@@ -21,18 +21,14 @@ func main() {
 	}
 }
 
-type ListSyncService struct {
-	apiv1.UnimplementedListSyncServiceServer
-}
-
-func NewListSyncService(cfg *config.Config) *ListSyncService {
-	return &ListSyncService{}
-}
-
 func run(cfg *config.Config) error {
+
 	srv := sahaja.NewServer(cfg)
-	service := services.NewListSyncService(cfg)
-	apiv1.RegisterListSyncServiceServer(srv.Grpc(), service)
+
+	apiv1.RegisterListSyncServiceServer(
+		srv.Grpc(), services.NewListSyncService(cfg),
+	)
+
 	if err := srv.Serve(); err != nil {
 		return err
 	}
