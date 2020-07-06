@@ -16,9 +16,12 @@ type DB struct {
 	SQL *sql.DB
 }
 
-func NewDB(c *Config) (*DB, error) {
-	addr := c.Env().DSN
-	db, err := sql.Open(driver, addr)
+type DBConfig interface {
+	DSN() string
+}
+
+func NewDB(c DBConfig) (*DB, error) {
+	db, err := sql.Open(driver, c.DSN())
 	if err != nil {
 		return nil, err
 	}

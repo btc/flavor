@@ -28,8 +28,8 @@ func New(cfg *config.Config) *Config {
 	}
 }
 
-func (cfg *Config) Env() Env {
-	return cfg.env
+func (cfg *Config) DSN() string {
+	return cfg.env.DSN
 }
 
 func (cfg *Config) DB() *DB {
