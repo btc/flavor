@@ -2,6 +2,8 @@ syntax = "proto3";
 
 package pb.spanda.flavordb.api.v1;
 
+option go_package = "pb/spanda/flavordb/api/v1;apiv1";
+
 import "google/protobuf/timestamp.proto";
 
 service ListSyncService {
