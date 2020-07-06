@@ -1,0 +1,26 @@
+# This is a basic workflow to help you get started with Actions
+
+name: CI
+
+# Controls when the action will run. Triggers the workflow on push or pull request
+# events but only for the master branch
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+
+# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    name: Push to GCR Github Action
+    steps:
+      - uses: RafikFarhad/push-to-gcr-github-action@b272dab187fd30f80b1334f3b8e1b619925dc51a
+        with:
+          gcloud_service_key: ${{ secrets.GCLOUD_SERVICE_KEY }}
+          registry: gcr.io
+          project_name: flavordb2
+          image_name: syncservice
+          image_tag: latest
+          dockerfile: service/Dockerfile.golang 
