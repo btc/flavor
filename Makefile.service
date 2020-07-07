@@ -1,0 +1,3 @@
+
+service_compose_%:
+	docker-compose -f ./service/docker-compose.yml $*
