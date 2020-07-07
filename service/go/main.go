@@ -12,11 +12,11 @@ import (
 const namespace = "flavordb"
 
 func main() {
-	cfg, err := sahaja.NewConfig(namespace)
+	cfg, err := config.New(namespace)
 	if err != nil {
 		log.Fatal(err)
 	}
-	if err := run(config.New(cfg)); err != nil {
+	if err := run(cfg); err != nil {
 		cfg.Log().Fatal(err.Error())
 	}
 }
