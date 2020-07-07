@@ -14,6 +14,33 @@ class MemStoreTests: XCTestCase {
         }
     }
 
+    func testMaxCliquesReturnValueCharacteristics() throws {
+        let m = MemStore()
+        let allCliques = m.findMaxCliques(forIngredients: Protos.ingredients.map { $0.id })
+
+        let sizeOfLargestClique = allCliques.map { $0.count }.max()!
+        let numCliques = allCliques.count
+
+        // this test ensures changes the clique algorithms dont go unnoticed
+
+        if sizeOfLargestClique != 15 {
+            XCTFail(sizeOfLargestClique.description)
+        }
+        if numCliques != 19818 {
+            XCTFail(numCliques.description)
+        }
+
+        let sizeOfLargestPrecomputedClique = Protos.cliques.map { $0.ids.count }.max()!
+
+        if sizeOfLargestPrecomputedClique != 19 {
+            XCTFail(sizeOfLargestPrecomputedClique.description)
+        }
+        let numPrecomputedCliques = Protos.cliques.count
+        if numPrecomputedCliques != 350921 {
+            XCTFail(numPrecomputedCliques.description)
+        }
+    }
+
     func testTransferContainerCliques() throws {
         throw XCTSkip()
         let listOfSets = Protos.cliques.map {
