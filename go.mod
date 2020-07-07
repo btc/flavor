@@ -4,6 +4,7 @@ go 1.14
 
 require (
 	github.com/btc/sahaja v0.0.0-00010101000000-000000000000
+	github.com/golang-migrate/migrate/v4 v4.11.0
 	github.com/golang/protobuf v1.4.2
 	github.com/jackc/pgx/v4 v4.7.1
 	github.com/kelseyhightower/envconfig v1.4.0
