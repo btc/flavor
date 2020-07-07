@@ -1,3 +1,5 @@
+include Makefile.service
+
 book = ./book/OEBPS
 json = ./build/generated/ingredients.protodata.json
 sha_txt = ./codegen/output.shasum.txt
