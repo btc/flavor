@@ -2,12 +2,13 @@ package config
 
 import (
 	"github.com/btc/flavordb/service/go/stats"
+	"github.com/btc/sahaja"
 	"github.com/btc/sahaja/config"
 	"github.com/kelseyhightower/envconfig"
 )
 
 type Env struct {
-	DSN string `envconfig:"DSN" default:"TODO"`
+	DSN string `envconfig:"DSN" default:"user=postgres password=postgres host=localhost port=5432 database=postgres sslmode=disable"`
 }
 
 type Config struct {
@@ -18,14 +19,30 @@ type Config struct {
 	env  Env
 }
 
-func New(cfg *config.Config) *Config {
+func New(namespace string) (*Config, error) {
+	scfg, err := sahaja.NewConfig(namespace)
+	if err != nil {
+		return nil, err
+	}
+
 	var env Env
-	envconfig.MustProcess(cfg.Namespace(), &env)
-	return &Config{
-		Config: cfg,
-		tree:   stats.New(cfg.Stats()),
+	if err := envconfig.Process(namespace, &env); err != nil {
+		return nil, err
+	}
+
+	cfg := &Config{
+		Config: scfg,
+		tree:   stats.New(scfg.Stats()),
 		env:    env,
 	}
+
+	db, err := NewDB(cfg)
+	if err != nil {
+		return nil, err
+	}
+	cfg.db = db
+
+	return cfg, nil
 }
 
 func (cfg *Config) DSN() string {

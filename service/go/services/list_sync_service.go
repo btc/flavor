@@ -22,5 +22,5 @@ func NewListSyncService(cfg *config.Config) *ListSyncService {
 
 func (s *ListSyncService) SyncList(
 	ctx context.Context, req *apiv1.SyncListRequest) (*apiv1.SyncListResponse, error) {
-	return s.SyncList(ctx, req)
+	return s.syncList(ctx, req)
 }
