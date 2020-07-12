@@ -40,20 +40,20 @@ internal class Graph<T: Hashable> {
             return []
         }
         var Q: [T] = []
-        func expand (_ subg: Set<T>,_ cand: inout Set<T>) -> [[T]] {
+        func expand (_ subg: inout Set<T>,_ cand: inout Set<T>) -> [[T]] {
             var out: [[T]] = []
             let u = self.foobar(subg: subg, cand: cand)
             for q in cand.subtracting(self.adj[u]!) {
                 cand.remove(q)
                 Q.append(q)
                 let adj_q = self.adj[q]!
-                let subg_q = subg.intersection(adj_q)
+                var subg_q = subg.intersection(adj_q)
                 if subg_q.isEmpty {
                     out.append(Q.map { $0 })
                 } else {
                     var cand_q = cand.intersection(adj_q)
                     if !cand_q.isEmpty {
-                        for clique in expand(subg_q, &cand_q) {
+                        for clique in expand(&subg_q, &cand_q) {
                             out.append(clique)
                         }
                     }
@@ -62,8 +62,9 @@ internal class Graph<T: Hashable> {
             }
             return out
         }
-        var cpy = nodes
-        return expand(nodes, &cpy)
+        var cpy1 = nodes
+        var cpy2 = nodes
+        return expand(&cpy1, &cpy2)
     }
 
     func findCliques() -> [[T]] {
