@@ -20,12 +20,13 @@ class RootViewController: NSViewController {
     let store: Store
     
     let searchVC: SearchViewController
+
+    let cliquesVC: CliquesTableViewController
     
     let listings: ListingStackViewController
 
     let tabVC: NSTabViewController = NSTabViewController()
     let detailVC: DetailViewController
-    let combinationsVC: NSViewController
 
     var indexSub: AnyCancellable?
     
@@ -34,7 +35,7 @@ class RootViewController: NSViewController {
         searchVC = SearchViewController(store: store)
         listings = ListingStackViewController(store: store)
         detailVC = DetailViewController(store: store)
-        combinationsVC = CombinationsViewController(store: store)
+        cliquesVC = CliquesTableViewController(store: store)
 
         super.init(nibName: nil, bundle: nil)
     }
@@ -67,9 +68,9 @@ class RootViewController: NSViewController {
         view.addSubview(listings.view)
 
         tabVC.addTabViewItem(NSTabViewItem(viewController: detailVC))
-        tabVC.addTabViewItem(NSTabViewItem(viewController: combinationsVC))
+        tabVC.addTabViewItem(NSTabViewItem(viewController: cliquesVC))
         tabVC.tabViewItem(for: detailVC)?.label = "View Ingredient Details"
-        tabVC.tabViewItem(for: combinationsVC)?.label = "Explore Flavor Cliques"
+        tabVC.tabViewItem(for: cliquesVC)?.label = "Explore Flavor Cliques"
         tabVC.tabStyle = .segmentedControlOnTop
         addChild(tabVC)
         view.addSubview(tabVC.view)
