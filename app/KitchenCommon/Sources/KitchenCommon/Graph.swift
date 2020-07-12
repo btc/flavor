@@ -42,7 +42,7 @@ internal class Graph<T: Hashable> {
         var Q: [T] = []
         func expand (_ subg: inout Set<T>,_ cand: inout Set<T>) -> [[T]] {
             var out: [[T]] = []
-            let u = self.foobar(subg: subg, cand: cand)
+            let u = self.nodeInSubgWithLargestCandIntersection(subg: subg, cand: cand)
             for q in cand.subtracting(self.adj[u]!) {
                 cand.remove(q)
                 Q.append(q)
@@ -77,7 +77,7 @@ internal class Graph<T: Hashable> {
         var subg = nodes
         var cand = nodes
 
-        let uu = foobar(subg: subg, cand: cand)
+        let uu = nodeInSubgWithLargestCandIntersection(subg: subg, cand: cand)
         var extU = cand.subtracting(adj[uu]!)
         // stack: subg, cand, extU
         var stack = [(Set<T>, Set<T>, Set<T>)]()
@@ -99,7 +99,7 @@ internal class Graph<T: Hashable> {
                         Q.append(nil)
                         subg = subg_q
                         cand = cand_q
-                        let u = foobar(subg: subg, cand: cand)
+                        let u = nodeInSubgWithLargestCandIntersection(subg: subg, cand: cand)
                         extU = cand.subtracting(adj[u]!)
                     }
                 }
@@ -116,12 +116,12 @@ internal class Graph<T: Hashable> {
         return out
     }
 
-    private func foobar(subg: Set<T>, cand: Set<T>) -> T {
-        let foo = subg.reduce(into: [T : Int]()) { d, u in
+    private func nodeInSubgWithLargestCandIntersection(subg: Set<T>, cand: Set<T>) -> T {
+        let counts = subg.reduce(into: [T : Int]()) { d, u in
             let adj_u = adj[u]!
             d[u] = cand.intersection(adj_u).count
         }
-        return foo.max(by: {a,b in a.value<b.value})!.key
+        return counts.max(by: {a,b in a.value<b.value})!.key
     }
 
     func addEdges(_ edges: [T : Set<T>]) {
