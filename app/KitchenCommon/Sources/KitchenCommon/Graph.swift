@@ -132,6 +132,9 @@ internal class Graph<T: Hashable> {
     }
 
     func addEdge(u: T, v: T) {
+        guard u != v else {
+            return
+        }
         nodes.insert(u)
         nodes.insert(v)
         if adj[u] == nil {
