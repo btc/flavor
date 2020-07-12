@@ -23,10 +23,10 @@ class MemStoreTests: XCTestCase {
 
         // this test ensures changes the clique algorithms dont go unnoticed
 
-        if sizeOfLargestClique != 15 {
+        if sizeOfLargestClique != 19 {
             XCTFail(sizeOfLargestClique.description)
         }
-        if numCliques != 19818 {
+        if numCliques != 350881 {
             XCTFail(numCliques.description)
         }
 
