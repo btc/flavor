@@ -16,10 +16,11 @@ class MemStoreTests: XCTestCase {
 
     func testMaxCliquesReturnValueCharacteristics() throws {
         let m = MemStore()
-        let allCliques = m.findMaxCliques(forIngredients: Protos.ingredients.map { $0.id })
+        let allCliques = m.findMaxCliques(forIngredients: Protos.ingredients.map { $0.id }, includingSingles: true)
 
         let sizeOfLargestClique = allCliques.map { $0.count }.max()!
         let numCliques = allCliques.count
+        let sz1Cliques = allCliques.filter { $0.count == 1 }.count
 
         // this test ensures changes the clique algorithms dont go unnoticed
 
