@@ -8,7 +8,8 @@ import (
 )
 
 type Env struct {
-	DSN string `envconfig:"DSN" default:"user=postgres password=postgres host=localhost port=5432 database=postgres sslmode=disable"`
+	DBMigrationsPath string `envconfig:"DB_MIGRATIONS"`
+	DSN              string `envconfig:"DB_DSN" default:"user=postgres password=postgres host=localhost port=5432 database=postgres sslmode=disable"`
 }
 
 type Config struct {
@@ -47,6 +48,10 @@ func New(namespace string) (*Config, error) {
 
 func (cfg *Config) DSN() string {
 	return cfg.env.DSN
+}
+
+func (cfg *Config) DBMigrationsPath() string {
+	return cfg.env.DBMigrationsPath
 }
 
 func (cfg *Config) DB() *DB {
