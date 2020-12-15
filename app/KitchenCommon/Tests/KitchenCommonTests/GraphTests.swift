@@ -28,8 +28,4 @@ class GraphTests: XCTestCase {
             }
         }
     }
-
-    func testFindCliquesIterativeVersusRecursive() throws {
-        
-    }
 }
