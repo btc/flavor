@@ -3,6 +3,11 @@ package config
 import (
 	"context"
 	"database/sql"
+	"fmt"
+
+	"github.com/golang-migrate/migrate/v4"
+	"github.com/golang-migrate/migrate/v4/database/postgres"
+	_ "github.com/golang-migrate/migrate/v4/source/file"
 
 	apiv1 "github.com/btc/flavordb/idlcode/go/pb/spanda/flavordb/api/v1"
 	_ "github.com/jackc/pgx/v4/stdlib"
@@ -13,21 +18,28 @@ const (
 )
 
 type DB struct {
-	SQL *sql.DB
+	SQL    *sql.DB
+	config DBConfig
 }
 
 type DBConfig interface {
 	DSN() string
+	DBMigrationsPath() string
 }
 
 func NewDB(c DBConfig) (*DB, error) {
-	db, err := sql.Open(driver, c.DSN())
+	sql, err := sql.Open(driver, c.DSN())
 	if err != nil {
 		return nil, err
 	}
-	return &DB{
-		SQL: db,
-	}, nil
+	db := &DB{
+		SQL:    sql,
+		config: c,
+	}
+	if err := db.doMigration(false); err != nil {
+		return nil, fmt.Errorf("%w: %s", err, c.DBMigrationsPath())
+	}
+	return db, nil
 }
 
 func (db *DB) ApplyEntries(_ context.Context, es []*apiv1.List_Entry) error {
@@ -35,12 +47,14 @@ func (db *DB) ApplyEntries(_ context.Context, es []*apiv1.List_Entry) error {
 
 		// TODO test only update if input timestamp is more recent
 
+		// TODO use named index/constraint
+
 		const query = `
 INSERT INTO entries(user_id, ingredient_id, list_id, entry_state, updated_at) 
 	VALUES($1, $2, $3, $4, $5)
 ON CONFLICT (user_id, ingredient_id, list_id) DO UPDATE 
 	SET entry_state = $4, updated_at = $5
-		WHERE entries.updated_at < EXCLUDED.updated_at
+	WHERE entries.updated_at < EXCLUDED.updated_at;
 	`
 
 		_, err := db.SQL.Exec(query,
@@ -101,4 +115,21 @@ func (db *DB) dbEntryState(state apiv1.List_Entry_State) int {
 		return 2
 	}
 	return -1
+}
+
+func (db *DB) doMigration(down bool) error {
+	instance, err := postgres.WithInstance(db.SQL, &postgres.Config{})
+	if err != nil {
+		return err
+	}
+	migrations := fmt.Sprintf("file://%s", db.config.DBMigrationsPath())
+	m, err := migrate.NewWithDatabaseInstance(
+		migrations, "postgres", instance)
+	if err != nil {
+		return err
+	}
+	if down {
+		return m.Down()
+	}
+	return m.Up()
 }
