@@ -64,7 +64,7 @@ class MemStore: NSObject {
     }
 
     func findMaxCliques(forIngredients gids: [GID],
-                        includingSingles: Bool = false,
+                        includingSingles: Bool = true,
                         recursive: Bool = false) -> [[GID]] {
         let g = Graph<GID>()
         g.addEdges(computeLocalAdjacencyList(gids: gids))
