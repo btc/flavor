@@ -51,7 +51,9 @@ class CombinationsViewController: NSViewController, NSTableViewDataSource, NSTab
 
     var descriptions: [String] = [] {
         didSet {
-            table.reloadData()
+            DispatchQueue.main.sync {
+                table.reloadData()
+            }
         }
     }
 
@@ -72,7 +74,6 @@ class CombinationsViewController: NSViewController, NSTableViewDataSource, NSTab
 
         // TODO move to did appear etc so not computed when not visible
         sub = store.$selected
-            .subscribe(on: DispatchQueue.global(qos: .background))
             .compactMap { $0 } // drop nil ones
             .map { [$0] } // put in list
             .assign(to: \.objectValue, on: tokens)
@@ -82,7 +83,7 @@ class CombinationsViewController: NSViewController, NSTableViewDataSource, NSTab
             .map { $0.compactMap { x in x as? Ingredient } } // filter out String elems
             .merge(with: publisher)
             .map(findCliques)
-            .receive(on: RunLoop.main)
+            .receive(on: DispatchQueue.global(qos: .userInteractive))
             .assign(to: \.descriptions, on: self)
 
     }

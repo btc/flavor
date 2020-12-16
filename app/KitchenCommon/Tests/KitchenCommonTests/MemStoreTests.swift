@@ -30,6 +30,9 @@ class MemStoreTests: XCTestCase {
         if numCliques != 350881 {
             XCTFail(numCliques.description)
         }
+        if sz1Cliques != 0 {
+               XCTFail(sz1Cliques.description)
+           }
 
         let sizeOfLargestPrecomputedClique = Protos.cliques.map { $0.ids.count }.max()!
 
@@ -39,6 +42,10 @@ class MemStoreTests: XCTestCase {
         let numPrecomputedCliques = Protos.cliques.count
         if numPrecomputedCliques != 350921 {
             XCTFail(numPrecomputedCliques.description)
+        }
+        let sz1PrecomputedCliquesCount = Protos.cliques.filter { $0.ids.count == 1 }.count
+        if sz1PrecomputedCliquesCount != 40 {
+            XCTFail(sz1PrecomputedCliquesCount.description)
         }
     }
 
