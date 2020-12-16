@@ -17,7 +17,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/stephencelis/SQLite.swift.git", from: "0.12.0"),
-        .package(url: "https://github.com/garriguv/SQLiteMigrationManager.swift.git", from: "0.7.0"),
+        .package(url: "https://github.com/garriguv/SQLiteMigrationManager.swift", from: "0.7.0"),
         .package(name: "SwiftProtobuf", url: "https://github.com/apple/swift-protobuf", from: "1.8.0"),
     ],
     targets: [
