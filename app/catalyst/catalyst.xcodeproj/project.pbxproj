@@ -57,7 +57,7 @@
 		6B2CC007246CD583005817F9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		6B2CC013246CD5CB005817F9 /* catalyst.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = catalyst.entitlements; sourceTree = "<group>"; };
 		6B5A6B2724ADB73600F9F01F /* BrowseViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowseViewController.swift; sourceTree = "<group>"; };
-		6B5FB41724B177DC00F607B8 /* stylesheet.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = stylesheet.css; sourceTree = "<group>"; };
+		6B5FB41724B177DC00F607B8 /* stylesheet.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; name = stylesheet.css; path = ../../../book/OEBPS/css/stylesheet.css; sourceTree = "<group>"; };
 		6B5FB41924B1886200F607B8 /* HistoryViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryViewController.swift; sourceTree = "<group>"; };
 		6B5FB41B24B189F100F607B8 /* IngredientTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IngredientTableViewController.swift; sourceTree = "<group>"; };
 		6B5FB41D24B18BFD00F607B8 /* IngredientDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IngredientDetailView.swift; sourceTree = "<group>"; };
