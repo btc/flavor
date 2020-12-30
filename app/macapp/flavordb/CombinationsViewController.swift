@@ -9,6 +9,7 @@
 import Cocoa
 import KitchenCommon
 import Combine
+import SwiftUI
 
 // TODO add the ability to filter/restrict to only items in inventory,
 // both in autocomplete and in results/suggestions
@@ -46,6 +47,16 @@ class CombinationsViewController: NSViewController, NSTableViewDataSource, NSTab
                 identifier: NSUserInterfaceItemIdentifier(rawValue: n))
             return col
             }())
+        return v
+    }()
+
+    let swiftUIListView: NSHostingView<CliqueList> = {
+        var results = [
+            ["apples", "kale"],
+            ["kale", "broccoli"],
+        ]
+        let swiftUIView = CliqueList(results: results)
+        let v = NSHostingView(rootView: swiftUIView)
         return v
     }()
 
@@ -104,6 +115,7 @@ class CombinationsViewController: NSViewController, NSTableViewDataSource, NSTab
         tokens.delegate = self
         view.addSubview(scroll)
         view.addSubview(tokens)
+        view.addSubview(swiftUIListView)
     }
 
     @objc func tokenChanged() {
@@ -115,11 +127,21 @@ class CombinationsViewController: NSViewController, NSTableViewDataSource, NSTab
 
     override func viewDidLayout() {
         super.viewDidLayout()
-        (scroll.frame, tokens.frame) = view.bounds.divided(
+
+       let (remainder, top) = view.bounds.divided(
             view.bounds.height - tokens.intrinsicContentSize.height*2,
             of: view.bounds.height,
             wrt: .minYEdge,
             withPadding: 10)
+
+
+        tokens.frame = top
+
+        (swiftUIListView.frame, scroll.frame) = remainder.divided(
+            remainder.height/2,
+            of: remainder.height,
+            wrt: .minYEdge, withPadding: 10)
+
     }
 
     func numberOfRows(in tableView: NSTableView) -> Int {
