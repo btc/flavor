@@ -132,7 +132,7 @@ public class Store: NSObject {
     }
 
     public func getCliquesDescriptions(forIngredients gids: [GID]) -> [[String]] {
-        return mem.getCliquesDescriptions(forIngredients: gids)
+        return mem.getCliquesDescriptions(forIngredients: gids, omitInputs: true)
     }
 }
 

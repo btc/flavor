@@ -14,7 +14,7 @@ class MemStore: NSObject {
     // (i.e. indices in Protos.cliques)
     private var cliqueMemberships = Dictionary<GID, Set<Int>>()
 
-    public init(db: URL? = nil, searcher: Indexer? = nil) {
+    override init() {
         super.init()
         initDataStructures()
     }
@@ -35,21 +35,32 @@ class MemStore: NSObject {
         return getCliquesDescriptions(forIngredients: gids)
     }
 
-    func getCliquesDescriptions(forIngredients gids: [GID]) -> [[String]] {
+    func getCliquesDescriptions(forIngredients gids: [GID], omitInputs: Bool = false) -> [[String]] {
 
+        // a list of all clique indices for which these gids are members
         let memberships = gids.compactMap { cliqueMemberships[$0] }
+
+        // clique in union iff
         let union = memberships.reduce(into: Set<Int>()) { result, curr in
             result.formUnion(curr)
         }
+
+        // a clique is in the intersection iff all gids are present
         let intersection = memberships.reduce(into: union) { result, curr in
             result.formIntersection(curr)
         }
+
         var cliques: [[Int64]] = intersection.map { Protos.cliques[$0].ids }
+
+        // TODO(btc): why do we compute cliques here?
         if cliques.isEmpty {
             cliques = findMaxCliques(forIngredients: gids)
         }
+        let omit = Set(omitInputs ? gids : [])
         return cliques.map { clique in
-            clique.map { id in
+            clique.filter { gid in
+                !omit.contains(gid)
+            }.map { id in
                 idToIng[id]!.titleNormalized // TODO maybe use compactMap
             }.sorted()
         }
