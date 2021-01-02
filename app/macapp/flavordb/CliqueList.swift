@@ -29,8 +29,6 @@ public struct CliqueList: View {
 
 struct CliqueList_Previews: PreviewProvider {
 
-    static let store = MemStore()
-
     static var results = [
         ["apples", "kale"],
         ["kale", "broccoli"],
