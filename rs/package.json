@@ -3,5 +3,8 @@
   "version": "1.0.0",
   "main": "index.js",
   "author": "btc",
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "@wasm-tool/wasm-pack-plugin": "^1.3.1"
+  }
 }
