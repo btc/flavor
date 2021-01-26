@@ -1,5 +1,5 @@
 [package]
-name = "flavordb"
+name = "rustweb"
 version = "0.1.0"
 authors = ["btc <734339+btc@users.noreply.github.com>"]
 edition = "2018"
