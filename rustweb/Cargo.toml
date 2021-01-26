@@ -5,6 +5,9 @@ authors = ["btc <734339+btc@users.noreply.github.com>"]
 edition = "2018"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+# see app example (frontend) https://github.com/saschagrunert/webapp.rs/tree/master/frontend/src
+# https://medium.com/@saschagrunert/a-web-application-completely-in-rust-6f6bdb6c4471
+# https://github.com/yewstack/yew-wasm-pack-template/blob/master/webpack.config.js
 
 [lib]
 crate-type = ["cdylib", "rlib"]
