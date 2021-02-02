@@ -20,6 +20,7 @@ pub mod etl {
     use std::convert::TryInto;
     use regex::Regex;
     use std::num::TryFromIntError;
+    use anyhow::{Context, Result};
 
     const BOOK_PATH: &str = "../book";
 
@@ -108,7 +109,7 @@ pub mod etl {
                     return Ok(lowered);
                 }
             }
-            Err(Error::TitleNormalization(t.to_owned()))
+            Err(Error::TitleNormalization(t.to_owned()).into())
         };
         let mut out = Vec::new();
         for t in titles {
@@ -209,12 +210,10 @@ pub mod etl {
          */
     }
 
-    pub type Result<T> = std::result::Result<T, Error>;
-
     #[derive(thiserror::Error, Debug)]
     pub enum Error {
         #[error(transparent)]
-        IO(#[from] std::io::Error),
+        IOError(#[from] std::io::Error),
         #[error(transparent)]
         TryFromIntError(#[from] TryFromIntError),
         #[error(transparent)]
@@ -230,7 +229,7 @@ pub mod etl {
         },
         #[error(transparent)]
         Walkdir(#[from] walkdir::Error),
-        #[error("error generating ingredient title: html = {0}")]
+        #[error("error extracting ingredient title from html = {0}")]
         GetTitleHtml(String),
     }
 
