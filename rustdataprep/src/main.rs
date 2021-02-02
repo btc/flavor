@@ -36,7 +36,7 @@ pub mod etl {
 
         let elements = get_elements(&parses);
         let count: i64 = elements.len().try_into()?;
-        let ids: Vec<i64> = (1..count).into_iter().collect();
+        let ids: Vec<i64> = (0..count).into_iter().collect();
         let titles_verbatim = get_titles_verbatim(&elements)?;
         let assocs_html = get_assoc_htmls(&elements)?;
         let titles_norm = normalize_titles(&titles_verbatim)?;
