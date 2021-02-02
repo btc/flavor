@@ -12,20 +12,19 @@ fn main() {
 
 pub mod etl {
     use crate::graph;
-    use scraper::{Html, Selector, ElementRef};
-    use std::{io, fs, fmt};
     use crate::pb;
-    use std::path::PathBuf;
-    use walkdir::{WalkDir, DirEntry};
-    use std::convert::TryInto;
-    use regex::Regex;
-    use std::num::TryFromIntError;
     use anyhow::{Context, Result};
+    use regex::Regex;
+    use scraper::{ElementRef, Html, Selector};
+    use std::convert::TryInto;
+    use std::num::TryFromIntError;
+    use std::path::PathBuf;
+    use std::{fmt, fs, io};
+    use walkdir::{DirEntry, WalkDir};
 
     const BOOK_PATH: &str = "../book";
 
     pub fn run() -> Result<()> {
-
         let paths = {
             let mut p = filepaths(BOOK_PATH)?;
             p.sort();
@@ -58,49 +57,44 @@ pub mod etl {
     }
 
     fn files_to_strings(paths: &[PathBuf]) -> std::result::Result<Vec<String>, io::Error> {
-        return paths
-            .into_iter()
-            .map(fs::read_to_string)
-            .collect();
+        return paths.into_iter().map(fs::read_to_string).collect();
     }
 
     fn parse_html(strings: &[String]) -> Vec<Html> {
-        return strings
-            .iter()
-            .map(|s| Html::parse_document(&s))
-            .collect();
+        return strings.iter().map(|s| Html::parse_document(&s)).collect();
     }
-
 
     fn is_spice() { // TODO
-        /*
-        TODO SPICES
-        ===========
-        let static spices = "spices_raw.json"
+                    /*
+                    TODO SPICES
+                    ===========
+                    let static spices = "spices_raw.json"
 
-        # TODO dont depend on title_normalized as it is just for vanity
-        current impl: g.title_norm in self.spices
-        # TODO right now, "parsley, generally italian" should be reduced down
-        to parsley, so dropping what comes after the comma.
-        # TODO also try reversing what's before and after the comma
-         */
+                    # TODO dont depend on title_normalized as it is just for vanity
+                    current impl: g.title_norm in self.spices
+                    # TODO right now, "parsley, generally italian" should be reduced down
+                    to parsley, so dropping what comes after the comma.
+                    # TODO also try reversing what's before and after the comma
+                     */
     }
 
-    fn normalize_titles(titles: & Vec<String>) -> Result<Vec<String>> {
+    fn normalize_titles(titles: &Vec<String>) -> Result<Vec<String>> {
         let drop_parens = Regex::new(r"([^\(]+) \(")?;
-        let drop_in_general = Regex::new( r"(.+)—IN GENERAL")?;
+        let drop_in_general = Regex::new(r"(.+)—IN GENERAL")?;
         let f = |t| -> Result<String> {
             for caps in drop_parens.captures_iter(t) {
-                let wo_parens = caps.get(1)
-                    .ok_or(Error::RegexCapture{
+                let wo_parens = caps
+                    .get(1)
+                    .ok_or(Error::RegexCapture {
                         op: "drop parens".to_owned(),
                         str: t.to_owned(),
                     })?
                     .as_str();
 
                 for caps in drop_in_general.captures_iter(wo_parens) {
-                    let wo_in_general = caps.get(1)
-                        .ok_or(Error::RegexCapture{
+                    let wo_in_general = caps
+                        .get(1)
+                        .ok_or(Error::RegexCapture {
                             op: "drop `in general`".to_owned(),
                             str: t.to_owned(),
                         })?
@@ -119,9 +113,8 @@ pub mod etl {
         Ok(out)
     }
 
-    fn get_elements(parses: & Vec<Html>) -> Vec<ElementRef> {
-        let sel = Selector::parse(".recipe")
-            .unwrap(); // TODO
+    fn get_elements(parses: &Vec<Html>) -> Vec<ElementRef> {
+        let sel = Selector::parse(".recipe").unwrap(); // TODO
         let mut out = Vec::new();
         for parse in parses {
             for elem in parse.select(&sel) {
@@ -133,8 +126,7 @@ pub mod etl {
     }
 
     fn get_assoc_htmls(elems: &[ElementRef]) -> Result<Vec<Vec<String>>> {
-        let sel = Selector::parse(".ingredient")
-            .unwrap(); // TODO
+        let sel = Selector::parse(".ingredient").unwrap(); // TODO
         let f = |elem: &ElementRef| {
             let mut inner = Vec::new();
             for assoc in elem.select(&sel) {
@@ -156,23 +148,20 @@ pub mod etl {
     }
 
     fn get_titles_verbatim(elems: &[ElementRef]) -> Result<Vec<String>> {
-        let sel = Selector::parse(".recipe-title span.b1")
-            .unwrap();// TODO
+        let sel = Selector::parse(".recipe-title span.b1").unwrap(); // TODO
         let mut out: Vec<String> = Vec::new();
         for (i, elem) in elems.iter().enumerate() {
             let name = elem
                 .select(&sel)
                 .next()
-                .ok_or(Error::GetTitleHtml{
+                .ok_or(Error::GetTitleHtml {
                     index: i,
                     html: elem.html(),
                 })
-                .context(
-                    format!(
-                        "last successful title was {}",
-                        out.last().unwrap_or( &"<NIL>".to_string()).clone(),
-                    )
-                )?
+                .context(format!(
+                    "last successful title was {}",
+                    out.last().unwrap_or(&"<NIL>".to_string()).clone(),
+                ))?
                 .inner_html();
 
             out.push(name);
@@ -193,7 +182,8 @@ pub mod etl {
     }
 
     fn is_xhtml(entry: &DirEntry) -> bool {
-        entry.file_name()
+        entry
+            .file_name()
             .to_str()
             .map(|s| s.ends_with("xhtml"))
             .unwrap_or(false)
@@ -208,7 +198,7 @@ pub mod etl {
         pub fn cliques(&self) -> Vec<pb::Clique> {
             let mut cliques = Vec::new();
             for clique in self.graph.find_cliques() {
-                cliques.push(pb::Clique{ids: clique});
+                cliques.push(pb::Clique { ids: clique });
             }
             return cliques;
         }
@@ -234,17 +224,11 @@ pub mod etl {
         #[error("ingredient has no assocs")]
         IngredientHasNoAssocs,
         #[error("failed to capture regex group (op {op:?}, str {str:?})")]
-        RegexCapture {
-            op: String,
-            str: String,
-        },
+        RegexCapture { op: String, str: String },
         #[error(transparent)]
         Walkdir(#[from] walkdir::Error),
         #[error("error extracting ingredient (0-index: {index}) title from html:\n{html}")]
-        GetTitleHtml {
-            index: usize,
-            html: String,
-        }
+        GetTitleHtml { index: usize, html: String },
     }
 
     #[cfg(test)]
@@ -254,9 +238,7 @@ pub mod etl {
         #[test]
         fn test_readfiles() {
             let htmls = filepaths(BOOK_PATH).unwrap();
-            let files = htmls
-                .into_iter()
-                .map(|p| fs::read_to_string(&p));
+            let files = htmls.into_iter().map(|p| fs::read_to_string(&p));
             assert_eq!(100, files.len());
         }
 
@@ -280,7 +262,6 @@ pub mod etl {
                 _ => {}
             }
         }
-
     }
 }
 
@@ -291,10 +272,10 @@ pub mod pb {
 pub mod graph {
 
     #[derive(Default)]
-    pub struct Graph { } // TODO
+    pub struct Graph {} // TODO
 
     impl Graph {
-        pub fn add_node(&mut self, n: i64) {}  // TODO
+        pub fn add_node(&mut self, n: i64) {} // TODO
         pub fn add_edge(&mut self, u: i64, v: i64) {} // TODO
         pub fn find_cliques(&self) -> Vec<Vec<i64>> {
             return Vec::default(); // TODO
