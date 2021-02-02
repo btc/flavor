@@ -163,7 +163,7 @@ pub mod etl {
                 .next()
                 .ok_or(Error::GetTitleHtml{
                     index: i,
-                    html: elem.html().to_owned(),
+                    html: elem.html(),
                 })
                 .context(
                     format!(
