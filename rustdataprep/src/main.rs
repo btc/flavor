@@ -1,7 +1,7 @@
 use std::process::exit;
 
 fn main() {
-    match flavordb::run() {
+    match etl::run() {
         Err(e) => {
             println!("{}", e);
             exit(1);
@@ -10,20 +10,20 @@ fn main() {
     }
 }
 
-pub mod flavordb {
-    use std::error::Error;
+pub mod etl {
     use crate::graph;
     use scraper::{Html, Selector, ElementRef};
-    use std::{io, fs, mem};
+    use std::{io, fs, fmt};
     use crate::pb;
     use std::path::PathBuf;
     use walkdir::{WalkDir, DirEntry};
     use std::convert::TryInto;
     use regex::Regex;
+    use std::num::TryFromIntError;
 
     const BOOK_PATH: &str = "../book";
 
-    pub fn run() -> Result<(), Box<dyn Error>> {
+    pub fn run() -> Result<()> {
 
         let paths = {
             let mut p = filepaths(BOOK_PATH)?;
@@ -55,7 +55,7 @@ pub mod flavordb {
         Ok(())
     }
 
-    fn files_to_strings(paths: &[PathBuf]) -> Result<Vec<String>, io::Error> {
+    fn files_to_strings(paths: &[PathBuf]) -> std::result::Result<Vec<String>, io::Error> {
         return paths
             .into_iter()
             .map(fs::read_to_string)
@@ -84,23 +84,31 @@ pub mod flavordb {
          */
     }
 
-    fn normalize_titles(titles: & Vec<String>) -> Result<Vec<String>, Box<dyn Error>> {
+    fn normalize_titles(titles: & Vec<String>) -> Result<Vec<String>> {
         let drop_parens = Regex::new(r"([^\(]+) \(")?;
         let drop_in_general = Regex::new( r"(.+)—IN GENERAL")?;
-        let f = |t| {
+        let f = |t| -> Result<String> {
             for caps in drop_parens.captures_iter(t) {
                 let wo_parens = caps.get(1)
-                    .ok_or(format!("err dropping parens from title: {}", t))?.as_str();
+                    .ok_or(Error::RegexCapture{
+                        op: "drop parens".to_owned(),
+                        str: t.to_owned(),
+                    })?
+                    .as_str();
 
                 for caps in drop_in_general.captures_iter(wo_parens) {
                     let wo_in_general = caps.get(1)
-                        .ok_or(format!("err dropping `in general` from title: {}", t))?.as_str();
+                        .ok_or(Error::RegexCapture{
+                            op: "drop `in general`".to_owned(),
+                            str: t.to_owned(),
+                        })?
+                        .as_str();
 
                     let lowered = wo_in_general.to_lowercase();
                     return Ok(lowered);
                 }
             }
-            Err(format!("failed to normalize title: {}", t))
+            Err(Error::TitleNormalization(t.to_owned()))
         };
         let mut out = Vec::new();
         for t in titles {
@@ -121,7 +129,7 @@ pub mod flavordb {
         out
     }
 
-    fn get_assoc_htmls(elems: &[ElementRef]) -> Result<Vec<Vec<String>>, String> {
+    fn get_assoc_htmls(elems: &[ElementRef]) -> Result<Vec<Vec<String>>> {
         let sel = Selector::parse(".ingredient")
             .unwrap(); // TODO
         let f = |elem: &ElementRef| {
@@ -133,7 +141,7 @@ pub mod flavordb {
             if inner.is_empty() {
                 // TODO maybe we want the title for debugging,
                 // or maybe return an error that includes the index of the erroneous element
-                return Err(String::from("ingredient has no assoc htmls"));
+                return Err(Error::IngredientHasNoAssocs);
             }
             Ok(inner)
         };
@@ -144,7 +152,7 @@ pub mod flavordb {
         Ok(v)
     }
 
-    fn get_titles_verbatim(elems: &[ElementRef]) -> Result<Vec<String>, String> {
+    fn get_titles_verbatim(elems: &[ElementRef]) -> Result<Vec<String>> {
         let sel = Selector::parse(".recipe-title span.b1")
             .unwrap();// TODO
         let mut out = Vec::new();
@@ -152,7 +160,7 @@ pub mod flavordb {
             let name = elem
                 .select(&sel)
                 .next()
-                .ok_or("error generating ingredient titles")?
+                .ok_or(Error::GetTitleHtml(elem.inner_html().to_owned()))?
                 .inner_html();
 
             out.push(name);
@@ -160,20 +168,16 @@ pub mod flavordb {
         Ok(out)
     }
 
-    fn filepaths(book_path: &str) -> Result<Vec<PathBuf>, walkdir::Error> {
-        let mut v = Vec::new();
-        for entry in WalkDir::new(book_path)
-            .into_iter() {
-            match entry {
-                Ok(e) => {
-                    if is_xhtml(&e) {
-                        v.push(e.path().to_owned());
-                    }
-                },
-                Err(e) => return Err(e),
-            }
-        }
-        return Ok(v);
+    // TODO convert collect calls to collect vec where appropriate?
+
+    fn filepaths(book_path: &str) -> Result<Vec<PathBuf>> {
+        Ok(WalkDir::new(book_path)
+            .into_iter()
+            .collect::<std::result::Result<Vec<_>, walkdir::Error>>()?
+            .iter()
+            .filter(|e| is_xhtml(&e))
+            .map(|e| e.path().to_owned())
+            .collect())
     }
 
     fn is_xhtml(entry: &DirEntry) -> bool {
@@ -203,6 +207,31 @@ pub mod flavordb {
         }
 
          */
+    }
+
+    pub type Result<T> = std::result::Result<T, Error>;
+
+    #[derive(thiserror::Error, Debug)]
+    pub enum Error {
+        #[error(transparent)]
+        IO(#[from] std::io::Error),
+        #[error(transparent)]
+        TryFromIntError(#[from] TryFromIntError),
+        #[error(transparent)]
+        Regex(#[from] regex::Error),
+        #[error("failed to normalize title ({0})")]
+        TitleNormalization(String),
+        #[error("ingredient has no assocs")]
+        IngredientHasNoAssocs,
+        #[error("failed to capture regex group (op {op:?}, str {str:?})")]
+        RegexCapture {
+            op: String,
+            str: String,
+        },
+        #[error(transparent)]
+        Walkdir(#[from] walkdir::Error),
+        #[error("error generating ingredient title: html = {0}")]
+        GetTitleHtml(String),
     }
 
     #[cfg(test)]
