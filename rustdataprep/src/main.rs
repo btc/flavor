@@ -3,7 +3,7 @@ use std::process::exit;
 fn main() {
     match etl::run() {
         Err(e) => {
-            println!("{}", e);
+            eprintln!("Error: {:?}", e);
             exit(1);
         }
         _ => {}
