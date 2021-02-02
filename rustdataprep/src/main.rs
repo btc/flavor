@@ -256,6 +256,18 @@ pub mod etl {
                 Err(e) => println!("{}", e),
             }
         }
+
+        #[test]
+        fn test_run() {
+            match run() {
+                Err(e) => {
+                    eprintln!("Error: {:?}", e);
+                    panic!("");
+                }
+                _ => {}
+            }
+        }
+
     }
 }
 
