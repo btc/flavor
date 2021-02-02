@@ -161,7 +161,15 @@ pub mod etl {
             let name = elem
                 .select(&sel)
                 .next()
-                .ok_or(Error::GetTitleHtml{index: i, html: elem.inner_html().to_owned()})?
+                .ok_or(Error::GetTitleHtml{
+                    index: i,
+                    html: elem.html().to_owned(),
+                })
+                .context(
+                    format!(
+                        "last successful title was {}",
+                        out.last().unwrap_or( &"<NIL>".to_string()).clone(),
+                    )
                 )?
                 .inner_html();
 
@@ -230,8 +238,11 @@ pub mod etl {
         },
         #[error(transparent)]
         Walkdir(#[from] walkdir::Error),
-        #[error("error extracting ingredient title from html = {0}")]
-        GetTitleHtml(String),
+        #[error("error extracting ingredient (0-index: {index}) title from html:\n{html}")]
+        GetTitleHtml {
+            index: usize,
+            html: String,
+        }
     }
 
     #[cfg(test)]
