@@ -157,11 +157,12 @@ pub mod etl {
         let sel = Selector::parse(".recipe-title span.b1")
             .unwrap();// TODO
         let mut out = Vec::new();
-        for elem in elems {
+        for (i, elem) in elems.iter().enumerate() {
             let name = elem
                 .select(&sel)
                 .next()
-                .ok_or(Error::GetTitleHtml(elem.inner_html().to_owned()))?
+                .ok_or(Error::GetTitleHtml{index: i, html: elem.inner_html().to_owned()})?
+                )?
                 .inner_html();
 
             out.push(name);
