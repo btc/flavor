@@ -156,7 +156,7 @@ pub mod etl {
     fn get_titles_verbatim(elems: &[ElementRef]) -> Result<Vec<String>> {
         let sel = Selector::parse(".recipe-title span.b1")
             .unwrap();// TODO
-        let mut out = Vec::new();
+        let mut out: Vec<String> = Vec::new();
         for (i, elem) in elems.iter().enumerate() {
             let name = elem
                 .select(&sel)
