@@ -1,65 +1,163 @@
-pub mod graph {
+use std::process::exit;
 
-    #[derive(Default)]
-    pub struct Graph { } // TODO
-
-    impl Graph {
-        pub fn add_node(&mut self, n: i64) {}  // TODO
-        pub fn add_edge(&mut self, u: i64, v: i64) {} // TODO
-        pub fn find_cliques(&self) -> Vec<Vec<i64>> {
-            return Vec::default(); // TODO
+fn main() {
+    match flavordb::run() {
+        Err(e) => {
+            println!("{}", e);
+            exit(1);
         }
+        _ => {}
     }
 }
 
 pub mod flavordb {
     use std::error::Error;
-    use scraper::{Html, Selector};
-    use std::{io, fs};
+    use crate::graph;
+    use scraper::{Html, Selector, ElementRef};
+    use std::{io, fs, mem};
     use crate::pb;
-    use crate::visitors;
-    use crate::parse;
     use std::path::PathBuf;
     use walkdir::{WalkDir, DirEntry};
+    use std::convert::TryInto;
+    use regex::Regex;
 
     const BOOK_PATH: &str = "../book";
 
     pub fn run() -> Result<(), Box<dyn Error>> {
 
-        let mut paths = filepaths(BOOK_PATH)?;
-        paths.sort();
+        let paths = {
+            let mut p = filepaths(BOOK_PATH)?;
+            p.sort();
+            p
+        };
+        let strings = files_to_strings(&paths)?;
+        let parses = parse_html(&strings);
 
-        let files: Result<Vec<String>, io::Error> = paths
+        let elements = get_elements(&parses);
+        let count: i64 = elements.len().try_into()?;
+        let ids: Vec<i64> = (1..count).into_iter().collect();
+        let titles_verbatim = get_titles_verbatim(&elements)?;
+        let assocs_html = get_assoc_htmls(&elements)?;
+        let titles_norm = normalize_titles(&titles_verbatim)?;
+        let assocs_ids: Vec<Vec<i64>>;
+        let titles_short: Vec<String>;
+        let cliques: Vec<pb::Clique>;
+        let raw_html: Vec<String>;
+        let is_spice: Vec<bool>;
+        let spice_timing: Vec<String>;
+
+        let mut container = pb::TransferContainer::default();
+        let clique_visitor = Cliques::default();
+
+        let mut cliques = clique_visitor.cliques();
+        container.cliques.append(&mut cliques);
+
+        Ok(())
+    }
+
+    fn files_to_strings(paths: &[PathBuf]) -> Result<Vec<String>, io::Error> {
+        return paths
             .into_iter()
             .map(fs::read_to_string)
             .collect();
+    }
 
-        let visitors: Vec<Box<dyn parse::Visitor>> = Vec::new();
-        let mut parser = parse::Parser::new();
+    fn parse_html(strings: &[String]) -> Vec<Html> {
+        return strings
+            .iter()
+            .map(|s| Html::parse_document(&s))
+            .collect();
+    }
 
-        let cliques = visitors::Cliques::default();
-        let assocs = visitors::Assocs::default();
 
-        parser.visitors.push(Box::new(assocs));
-        parser.visitors.push(Box::new(cliques));
-
+    fn is_spice() { // TODO
         /*
-        let recipes: Vec<Recipe> = files?
-            .into_iter()
-            .map(parse_recipes).flatten().collect();
+        TODO SPICES
+        ===========
+        let static spices = "spices_raw.json"
 
-        println!("num recipes: {}", recipes.len());
+        # TODO dont depend on title_normalized as it is just for vanity
+        current impl: g.title_norm in self.spices
+        # TODO right now, "parsley, generally italian" should be reduced down
+        to parsley, so dropping what comes after the comma.
+        # TODO also try reversing what's before and after the comma
          */
+    }
 
-        let ingredients = Vec::new();
-        let mut container = pb::TransferContainer::default();
-        for g in ingredients {
-            container.ingredients.push(g);
+    fn normalize_titles(titles: & Vec<String>) -> Result<Vec<String>, Box<dyn Error>> {
+        let drop_parens = Regex::new(r"([^\(]+) \(")?;
+        let drop_in_general = Regex::new( r"(.+)—IN GENERAL")?;
+        let f = |t| {
+            for caps in drop_parens.captures_iter(t) {
+                let wo_parens = caps.get(1)
+                    .ok_or(format!("err dropping parens from title: {}", t))?.as_str();
+
+                for caps in drop_in_general.captures_iter(wo_parens) {
+                    let wo_in_general = caps.get(1)
+                        .ok_or(format!("err dropping `in general` from title: {}", t))?.as_str();
+
+                    let lowered = wo_in_general.to_lowercase();
+                    return Ok(lowered);
+                }
+            }
+            Err(format!("failed to normalize title: {}", t))
+        };
+        let mut out = Vec::new();
+        for t in titles {
+            out.push(f(t)?);
         }
-        for mut v in visitors {
-            v.visit_container(&mut container);
+        Ok(out)
+    }
+
+    fn get_elements(parses: & Vec<Html>) -> Vec<ElementRef> {
+        let sel = Selector::parse(".recipe")
+            .unwrap(); // TODO
+        let mut out = Vec::new();
+        for parse in parses {
+            for elem in parse.select(&sel) {
+                out.push(elem);
+            }
         }
-        return Ok(())
+        out
+    }
+
+    fn get_assoc_htmls(elems: &[ElementRef]) -> Result<Vec<Vec<String>>, String> {
+        let sel = Selector::parse(".ingredient")
+            .unwrap(); // TODO
+        let f = |elem: &ElementRef| {
+            let mut inner = Vec::new();
+            for assoc in elem.select(&sel) {
+                let s = assoc.inner_html();
+                inner.push(s);
+            }
+            if inner.is_empty() {
+                // TODO maybe we want the title for debugging,
+                // or maybe return an error that includes the index of the erroneous element
+                return Err(String::from("ingredient has no assoc htmls"));
+            }
+            Ok(inner)
+        };
+        let mut v = Vec::new();
+        for elem in elems {
+            v.push(f(elem)?);
+        }
+        Ok(v)
+    }
+
+    fn get_titles_verbatim(elems: &[ElementRef]) -> Result<Vec<String>, String> {
+        let sel = Selector::parse(".recipe-title span.b1")
+            .unwrap();// TODO
+        let mut out = Vec::new();
+        for elem in elems {
+            let name = elem
+                .select(&sel)
+                .next()
+                .ok_or("error generating ingredient titles")?
+                .inner_html();
+
+            out.push(name);
+        }
+        Ok(out)
     }
 
     fn filepaths(book_path: &str) -> Result<Vec<PathBuf>, walkdir::Error> {
@@ -85,6 +183,28 @@ pub mod flavordb {
             .unwrap_or(false)
     }
 
+    #[derive(Default)]
+    pub struct Cliques {
+        graph: graph::Graph,
+    }
+
+    impl Cliques {
+        pub fn cliques(&self) -> Vec<pb::Clique> {
+            let mut cliques = Vec::new();
+            for clique in self.graph.find_cliques() {
+                cliques.push(pb::Clique{ids: clique});
+            }
+            return cliques;
+        }
+        /*
+        self.graph.add_node(g.id);
+        for &v in &g.assocs_ids {
+            self.graph.add_edge(g.id, v);
+        }
+
+         */
+    }
+
     #[cfg(test)]
     mod tests {
         use super::*;
@@ -94,7 +214,7 @@ pub mod flavordb {
             let htmls = filepaths(BOOK_PATH).unwrap();
             let files = htmls
                 .into_iter()
-                .map(|p|fs::read_to_string(&p));
+                .map(|p| fs::read_to_string(&p));
             assert_eq!(100, files.len());
         }
 
@@ -114,169 +234,16 @@ pub mod pb {
     include!(concat!(env!("OUT_DIR"), "/flavordb.rs"));
 }
 
-pub mod visitors {
-    use crate::graph;
-    use crate::parse;
-    use crate::pb;
+pub mod graph {
 
     #[derive(Default)]
-    pub struct Assocs {
-    }
+    pub struct Graph { } // TODO
 
-    impl parse::Visitor for Assocs {
-        fn visit_ingredient(&mut self, parse: &parse::Ingredient, pb: &mut pb::Ingredient) {
-            // TODO go through affinities and assocs
+    impl Graph {
+        pub fn add_node(&mut self, n: i64) {}  // TODO
+        pub fn add_edge(&mut self, u: i64, v: i64) {} // TODO
+        pub fn find_cliques(&self) -> Vec<Vec<i64>> {
+            return Vec::default(); // TODO
         }
-    }
-
-    #[derive(Default)]
-    pub struct Cliques {
-        graph: graph::Graph,
-    }
-
-    impl parse::Visitor for Cliques {
-        fn visit_ingredient(&mut self, _: &parse::Ingredient, g: &mut pb::Ingredient) {
-            self.graph.add_node(g.id);
-            for &v in &g.assocs_ids {
-                self.graph.add_edge(g.id, v);
-            }
-        }
-
-        fn visit_container(&mut self, pb: &mut pb::TransferContainer) {
-            for clique in self.graph.find_cliques() {
-                pb.cliques.push(pb::Clique{ids: clique});
-            }
-        }
-    }
-
-    /*
-    TODO SPICES
-    ===========
-    let static spices = "spices_raw.json"
-
-    # TODO dont depend on title_normalized as it is just for vanity
-    current impl: g.title_norm in self.spices
-    # TODO right now, "parsley, generally italian" should be reduced down
-    to parsley, so dropping what comes after the comma.
-    # TODO also try reversing what's before and after the comma
-     */
-}
-
-mod parse {
-
-    use crate::pb;
-    use std::error::Error;
-    use scraper::{Html, Selector, ElementRef};
-    use walkdir::{WalkDir, DirEntry};
-
-    pub trait Visitor {
-        fn visit_ingredient(&mut self, parse: &Ingredient, pb: &mut pb::Ingredient) {}
-        fn visit_assoc(&mut self, text: &str, rating: u8) {}
-        fn visit_affinity(&mut self, text: &str) {}
-        fn visit_container(&mut self, pb: &mut pb::TransferContainer) {}
-    }
-
-    pub struct Parser {
-        next_id: i64,
-        pub visitors: Vec<Box<dyn Visitor>>,
-        sel_ingredient: Selector,
-        sel_assoc_htmls: Selector,
-        sel_ing_title: Selector,
-    }
-
-    impl Parser {
-
-        pub fn new() -> Self {
-
-            // TODO find alternative way to handle errors for these selector parses
-            Self{
-                next_id: 1,
-                visitors: vec![],
-                sel_ingredient: Selector::parse(".recipe")
-                    .unwrap(),
-                sel_assoc_htmls: Selector::parse( ".ingredient" )
-                    .unwrap(),
-                sel_ing_title: Selector::parse( ".recipe-title span.b1" )
-                    .unwrap(),
-            }
-        }
-
-        pub fn parse(&mut self, file: String) -> Result<(), Box<dyn Error>> {
-
-            let parse = Html::parse_document(&file);
-
-            for ingredient_elem in parse.select(&self.sel_ingredient) {
-
-                let mut g = Ingredient{
-                    id: self.next_id,
-                    sel: ingredient_elem,
-                };
-                self.next_id += 1;
-
-
-                // TODO ID generation
-                // TODO visit ingredient
-                let title = ingredient_elem
-                    .select(&self.sel_ing_title)
-                    .next()
-                    .unwrap() // TODO map_err?
-                    .inner_html();
-                for assoc_elem in ingredient_elem.select(&self.sel_assoc_htmls) {
-                    // TODO visit assoc
-                    let text = assoc_elem.inner_html();
-                }
-            }
-
-            Ok(())
-        }
-    }
-
-    pub struct Ingredient<'a> {
-        id: i64,
-        sel: ElementRef<'a>,
-    }
-
-    impl Ingredient<'_> {
-        pub fn title_normalized() -> String { // TODO ref?
-            // m = re.match(\"([^\(]+) \(\", title) grp1
-            // m = re.match(\"(.+)—IN GENERAL\", title) grp1
-            // title.lower()
-            // TODO
-            "TODO".to_string()
-        }
-
-        // TODO pub fn spices() ?
-    }
-
-    /*
-    ID GENERATION
-    =============
-    must happen before visitors receive data
-
-    PROTO WRITES
-    ============
-        int64 id = 1;
-            - TODO. happens when? NB: depends on id generation
-        bool is_spice = 2;
-        string title_original = 3;
-        string title_normalized = 4;
-        repeated int64 assocs_ids = 5;
-        repeated Assoc assocs = 9;
-        string raw_html = 8;
-        string spice_timing_string = 10;
-     */
-}
-
-use std::process::exit;
-
-fn main() {
-    match flavordb::run() {
-        Err(e) => {
-            println!("{}", e);
-            exit(1);
-        }
-        _ => {}
     }
 }
-
-

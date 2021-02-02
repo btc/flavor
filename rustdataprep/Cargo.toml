@@ -14,7 +14,7 @@ scraper = "*"
 walkdir = "2"
 prost = "0.7"
 bytes = "*"
-
+regex = "1"
 
 [build-dependencies]
 prost-build = { version = "0.7" }
