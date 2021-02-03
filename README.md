@@ -1,6 +1,7 @@
 | :leaves: |
 |:-:|
 | [Python Entrypoint][py] |
+| [Rust Entrypoint][etl] |
 | [Swift macOS Entrypoint][swift] |
 | :fallen_leaf: |
 
@@ -13,6 +14,7 @@
 - [ ] GCP SQL
 - [ ] scrape nutrient concentration from html image, enrich proto
 
+[etl]: etl/src/main.rs
 [py]: dataprep/scrape.py
 [swift]: app/macapp/flavordb/AppDelegate.swift
 [motivation]: docs/motivation.png
