@@ -13,6 +13,12 @@
 1. `cargo test`
 1. edit some code in etl
 
+| :book: | :flashlight: |
+|:-:|:-:|
+| main.rs | the entrypoint of the executable |
+| lib.rs | where most of the code and tests live |
+| graph.rs | a graph data structure with implementations of max cliques |
+
 # Misc Links and TODOs
 
 - [ ] https://github.com/GoogleCloudPlatform/python-docs-samples/blob/master/endpoints/bookstore-grpc/api_config.yaml
