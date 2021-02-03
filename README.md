@@ -10,6 +10,7 @@
 # Rust Getting Started
 
 1. Install Rust https://www.rust-lang.org/tools/install
+1. Clone this repo. (Anywhere you'd like.)
 1. run `cargo test`
 
 | :book: | :flashlight: |
