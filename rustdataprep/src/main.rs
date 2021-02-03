@@ -10,26 +10,26 @@ fn main() {
     }
 }
 
-
 pub mod etl {
     use crate::graph;
     use crate::pb;
     use anyhow::{Context, Result};
+    use lazy_static::lazy_static;
+    use literal::{set, SetLiteral};
     use regex::Regex;
     use scraper::{ElementRef, Html, Selector};
+    use std::collections::HashSet;
     use std::convert::TryInto;
     use std::num::TryFromIntError;
-    use std::path::{PathBuf};
+    use std::path::PathBuf;
     use std::{fmt, fs, io};
     use walkdir::{DirEntry, WalkDir};
-    use lazy_static::lazy_static;
 
     const BOOK_PATH: &str = "../book";
 
     // type Result<T> = std::result::Result<T, Error>;
 
     pub fn run() -> Result<()> {
-
         preamble();
 
         let paths = file_paths_sorted(BOOK_PATH)?;
@@ -42,13 +42,14 @@ pub mod etl {
         assert_eq!(700, ids.len());
         let titles_verbatim = get_titles_verbatim(&elements)?;
         let titles_norm = normalize_titles(&titles_verbatim)?;
+        let raw_html: Vec<String>;
         let assocs_html = get_assoc_htmls(&elements)?;
         let assocs_ids: Vec<Vec<i64>>;
         let titles_short: Vec<String>;
         let cliques: Vec<pb::Clique>;
-        let raw_html: Vec<String>;
         let is_spice: Vec<bool>;
         let spice_timing: Vec<String>;
+        let canonical_names = canonical_names(&titles_verbatim);
 
         let mut container = pb::TransferContainer::default();
         let clique_visitor = Cliques::default();
@@ -59,8 +60,31 @@ pub mod etl {
         Ok(())
     }
 
+    fn canonical_names(titles_og: &[String]) -> Vec<HashSet<String>> {
+        /*
+                # TODO
+        #
+        # for ingredient with title:
+        # APPLES (and APPLE CIDER, APPLE JUICE and/or APPLESAUCE)
+        # index tokens: apples, apple cider, apple juice, applesauce to GID
+        # TODO check that token doesn't already exist (would be a sign of collision)
+
+        # if g.title contains (aka .*) or (see also .*) as in
+        #
+        # RADISHES—IN GENERAL (see also DAIKON)
+        # SESAME SEEDS—IN GENERAL (aka GOMA)
+        # SQUASH, WINTER—IN GENERAL, OR MIXED SQUASHES (see also PUMPKIN; SQUASH, ACORN; SQUASH, BUTTERCUP; SQUASH, BUTTERNUT; SQUASH, DELICATA; SQUASH, HUBBARD; SQUASH, KABOCHA)
+        #
+        # then treat GOMA as an alternative title for the purpose of linking assocs
+        # so the assoc title extractor should return a list of tokens for indexing
+
+         */
+        return titles_og.iter().map(|s| set! {s.to_owned()}).collect();
+    }
+
     fn preamble() {
-        println!(r#"
+        println!(
+            r#"
    __ _                       _____  ____
   / _| |                     |  __ \|  _ \
  | |_| | __ ___   _____  _ __| |  | | |_) |
@@ -68,7 +92,8 @@ pub mod etl {
  | | | | (_| |\ V / (_) | |  | |__| | |_) |
  |_| |_|\__,_| \_/ \___/|_|  |_____/|____/
 
-        "#);
+        "#
+        );
     }
 
     fn files_to_strings(paths: &[PathBuf]) -> std::result::Result<Vec<String>, io::Error> {
@@ -141,8 +166,7 @@ pub mod etl {
         };
         let mut v = Vec::new();
         for (i, elem) in elems.iter().enumerate() {
-            let val = f(elem)
-                .context(format!("0-index: {}", i))?;
+            let val = f(elem).context(format!("0-index: {}", i))?;
             v.push(val);
         }
         Ok(v)
@@ -254,7 +278,8 @@ pub mod etl {
     #[cfg(test)]
     mod tests {
         use super::*;
-        use anyhow::{anyhow};
+        use anyhow::anyhow;
+        use literal::{set, SetLiteral};
 
         #[test]
         fn test_readfiles() {
@@ -281,7 +306,7 @@ pub mod etl {
                     eprintln!("Error: {:?}", e);
                     panic!("");
                 }
-                _ => Ok(())
+                _ => Ok(()),
             }
         }
 
@@ -296,6 +321,32 @@ pub mod etl {
             for test_case in cases {
                 let out = normalize_titles(&vec![test_case.0.to_owned()])?;
                 if let out = out.first().ok_or(anyhow!("w/e"))? {
+                    assert_eq!(out, test_case.1);
+                    continue;
+                }
+            }
+            Ok(())
+        }
+
+        #[test]
+        #[ignore]
+        fn test_canonical_names() -> Result<(), anyhow::Error> {
+            let cases: Vec<(&str, HashSet<&str>)> = vec![
+                ("APPLES (and APPLE CIDER, APPLE JUICE and/or APPLESAUCE)",
+                 set!{"apples", "apple cider", "apple juice", "applesauce"}),
+                ("SESAME SEEDS—IN GENERAL (aka GOMA)",
+                 set!{"sesame seeds", "goma"}),
+                ("SQUASH, WINTER—IN GENERAL, OR MIXED SQUASHES (see also PUMPKIN; SQUASH, ACORN; SQUASH, BUTTERCUP; SQUASH, BUTTERNUT; SQUASH, DELICATA; SQUASH, HUBBARD; SQUASH, KABOCHA)",
+                  set!{
+                  "squash, winter", "winter squash", "mixed squashes", "pumpkin",
+                 "squash, acorn", "acorn squash", "squash, buttercup", "buttercup squash",
+                 "squash, butternut", "butternut squash", "squash, delicata", "delicata squash",
+                 "squash, hubbard", "hubbard squash", "squash, kabocha", "kabocha squash" }),
+            ];
+            for test_case in cases {
+                let out = canonical_names(&vec![test_case.0.to_owned()]);
+                if let out = out.first().ok_or(anyhow!("w/e"))? {
+                    let out: HashSet<&str> = out.iter().map(|s| s.as_str()).collect();
                     assert_eq!(out, test_case.1);
                     continue;
                 }
