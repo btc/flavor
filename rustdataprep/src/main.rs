@@ -10,6 +10,7 @@ fn main() {
     }
 }
 
+
 pub mod etl {
     use crate::graph;
     use crate::pb;
@@ -21,12 +22,16 @@ pub mod etl {
     use std::path::PathBuf;
     use std::{fmt, fs, io};
     use walkdir::{DirEntry, WalkDir};
+    use lazy_static::lazy_static;
 
     const BOOK_PATH: &str = "../book";
 
     // type Result<T> = std::result::Result<T, Error>;
 
     pub fn run() -> Result<()> {
+
+        preamble();
+
         let paths = {
             let mut p = filepaths(BOOK_PATH)?;
             p.sort();
@@ -40,8 +45,8 @@ pub mod etl {
         let ids: Vec<i64> = (0..count).into_iter().collect();
         assert_eq!(700, ids.len());
         let titles_verbatim = get_titles_verbatim(&elements)?;
-        let assocs_html = get_assoc_htmls(&elements)?;
         let titles_norm = normalize_titles(&titles_verbatim)?;
+        let assocs_html = get_assoc_htmls(&elements)?;
         let assocs_ids: Vec<Vec<i64>>;
         let titles_short: Vec<String>;
         let cliques: Vec<pb::Clique>;
@@ -56,6 +61,18 @@ pub mod etl {
         container.cliques.append(&mut cliques);
 
         Ok(())
+    }
+
+    fn preamble() {
+        println!(r#"
+   __ _                       _____  ____
+  / _| |                     |  __ \|  _ \
+ | |_| | __ ___   _____  _ __| |  | | |_) |
+ |  _| |/ _` \ \ / / _ \| '__| |  | |  _ <
+ | | | | (_| |\ V / (_) | |  | |__| | |_) |
+ |_| |_|\__,_| \_/ \___/|_|  |_____/|____/
+
+        "#);
     }
 
     fn files_to_strings(paths: &[PathBuf]) -> std::result::Result<Vec<String>, io::Error> {
@@ -81,36 +98,20 @@ pub mod etl {
     }
 
     fn normalize_titles(titles: &Vec<String>) -> Result<Vec<String>> {
-        let drop_parens = Regex::new(r"([^\(]+) \(")?;
-        let drop_in_general = Regex::new(r"(.+)—IN GENERAL")?;
-        let f = |t| -> Result<String> {
-            for caps in drop_parens.captures_iter(t) {
-                let wo_parens = caps
-                    .get(1)
-                    .ok_or(Error::RegexCapture {
-                        op: "drop parens".to_owned(),
-                        str: t.to_owned(),
-                    })?
-                    .as_str();
-
-                for caps in drop_in_general.captures_iter(wo_parens) {
-                    let wo_in_general = caps
-                        .get(1)
-                        .ok_or(Error::RegexCapture {
-                            op: "drop `in general`".to_owned(),
-                            str: t.to_owned(),
-                        })?
-                        .as_str();
-
-                    let lowered = wo_in_general.to_lowercase();
-                    return Ok(lowered);
-                }
-            }
-            Err(Error::TitleNormalization(t.to_owned()).into())
+        lazy_static! {
+            static ref drop_parens: Regex = Regex::new(r"([^\(]+) \(").unwrap();
+            static ref drop_in_general: Regex = Regex::new(r"(.+)—IN GENERAL").unwrap();
+        }
+        let f = |input: &str| -> String {
+            let input = drop_parens.capture_first_group_or_default(input);
+            let input = drop_in_general.capture_first_group_or_default(&input);
+            let input = input.to_lowercase();
+            let input = input.trim();
+            return input.to_string();
         };
         let mut out = Vec::new();
         for t in titles {
-            out.push(f(t)?);
+            out.push(f(t));
         }
         Ok(out)
     }
@@ -215,6 +216,23 @@ pub mod etl {
          */
     }
 
+    trait CaptureExt {
+        fn capture_first_group_or_default(&self, s: &str) -> String;
+    }
+
+    impl CaptureExt for Regex {
+        fn capture_first_group_or_default(&self, s: &str) -> String {
+            let caps = self.captures(s);
+            let out = if caps.is_some() {
+                let caps = caps.unwrap(); // safe because we first check `is_some()`
+                caps.get(1).map_or(s, |m| m.as_str())
+            } else {
+                s
+            };
+            out.to_string()
+        }
+    }
+
     #[derive(thiserror::Error, Debug)]
     pub enum Error {
         #[error(transparent)]
@@ -238,6 +256,7 @@ pub mod etl {
     #[cfg(test)]
     mod tests {
         use super::*;
+        use anyhow::{anyhow};
 
         #[test]
         fn test_readfiles() {
@@ -257,14 +276,33 @@ pub mod etl {
         }
 
         #[test]
-        fn test_run() {
+        #[ignore]
+        fn test_run() -> Result<(), String> {
             match run() {
                 Err(e) => {
                     eprintln!("Error: {:?}", e);
                     panic!("");
                 }
-                _ => {}
+                _ => Ok(())
             }
+        }
+
+        #[test]
+        fn test_normalize_titles() -> Result<(), anyhow::Error> {
+            let cases = vec![
+                ("Acai—IN GENERAL (a)", "acai"),
+                ("ACAI", "acai"),
+                ("Acai ", "acai"),
+                ("Acai (acai) ", "acai"),
+            ];
+            for test_case in cases {
+                let out = normalize_titles(&vec![test_case.0.to_owned()])?;
+                if let out = out.first().ok_or(anyhow!("w/e"))? {
+                    assert_eq!(out, test_case.1);
+                    continue;
+                }
+            }
+            Ok(())
         }
     }
 }
