@@ -3,7 +3,7 @@ use std::process::exit;
 fn main() {
     match etl::run() {
         Err(e) => {
-            eprintln!("Error: {:?}", e);
+            eprintln!("Error: {:#?}", e);
             exit(1);
         }
         _ => {}
@@ -23,6 +23,8 @@ pub mod etl {
     use walkdir::{DirEntry, WalkDir};
 
     const BOOK_PATH: &str = "../book";
+
+    // type Result<T> = std::result::Result<T, Error>;
 
     pub fn run() -> Result<()> {
         let paths = {
@@ -141,8 +143,10 @@ pub mod etl {
             Ok(inner)
         };
         let mut v = Vec::new();
-        for elem in elems {
-            v.push(f(elem)?);
+        for (i, elem) in elems.iter().enumerate() {
+            let val = f(elem)
+                .context(format!("0-index: {}", i))?;
+            v.push(val);
         }
         Ok(v)
     }
