@@ -19,7 +19,7 @@ pub mod etl {
     use scraper::{ElementRef, Html, Selector};
     use std::convert::TryInto;
     use std::num::TryFromIntError;
-    use std::path::PathBuf;
+    use std::path::{PathBuf};
     use std::{fmt, fs, io};
     use walkdir::{DirEntry, WalkDir};
     use lazy_static::lazy_static;
@@ -32,11 +32,7 @@ pub mod etl {
 
         preamble();
 
-        let paths = {
-            let mut p = filepaths(BOOK_PATH)?;
-            p.sort();
-            p
-        };
+        let paths = file_paths_sorted(BOOK_PATH)?;
         let strings = files_to_strings(&paths)?;
         let parses = parse_html(&strings);
 
@@ -176,14 +172,16 @@ pub mod etl {
 
     // TODO convert collect calls to collect vec where appropriate?
 
-    fn filepaths(book_path: &str) -> Result<Vec<PathBuf>> {
-        Ok(WalkDir::new(book_path)
+    fn file_paths_sorted(book_path: &str) -> Result<Vec<PathBuf>> {
+        let mut paths: Vec<PathBuf> = WalkDir::new(book_path)
             .into_iter()
             .collect::<std::result::Result<Vec<_>, walkdir::Error>>()?
             .iter()
             .filter(|e| is_xhtml(&e))
             .map(|e| e.path().to_owned())
-            .collect())
+            .collect();
+        paths.sort();
+        Ok(paths)
     }
 
     fn is_xhtml(entry: &DirEntry) -> bool {
@@ -260,14 +258,14 @@ pub mod etl {
 
         #[test]
         fn test_readfiles() {
-            let htmls = filepaths(BOOK_PATH).unwrap();
+            let htmls = file_paths_sorted(BOOK_PATH).unwrap();
             let files = htmls.into_iter().map(|p| fs::read_to_string(&p));
             assert_eq!(100, files.len());
         }
 
         #[test]
         fn test_filepaths() {
-            let htmls = filepaths(BOOK_PATH);
+            let htmls = file_paths_sorted(BOOK_PATH);
             let expected_num_files = 100;
             match htmls {
                 Ok(htmls) => assert_eq!(expected_num_files, htmls.len()),
