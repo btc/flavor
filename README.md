@@ -10,8 +10,7 @@
 # Rust Getting Started
 
 1. Install Rust https://www.rust-lang.org/tools/install
-1. `cargo test`
-1. edit some code in etl
+1. run `cargo test`
 
 | :book: | :flashlight: |
 |:-:|:--|
