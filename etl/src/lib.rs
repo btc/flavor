@@ -1,8 +1,8 @@
-use std::{fmt, fs, io};
 use std::collections::HashSet;
 use std::convert::TryInto;
 use std::num::TryFromIntError;
 use std::path::PathBuf;
+use std::{fmt, fs, io};
 
 use anyhow::{Context, Result};
 use lazy_static::lazy_static;
@@ -11,8 +11,8 @@ use regex::Regex;
 use scraper::{ElementRef, Html, Selector};
 use walkdir::{DirEntry, WalkDir};
 
-mod pb;
 mod graph;
+mod pb;
 
 const BOOK_PATH: &str = "../book";
 
@@ -94,24 +94,24 @@ fn parse_html(strings: &[String]) -> Vec<Html> {
 }
 
 fn is_spice() { // TODO
-    /*
-    TODO SPICES
-    ===========
-    let static spices = "spices_raw.json"
+                /*
+                TODO SPICES
+                ===========
+                let static spices = "spices_raw.json"
 
-    # TODO dont depend on title_normalized as it is just for vanity
-    current impl: g.title_norm in self.spices
-    # TODO right now, "parsley, generally italian" should be reduced down
-    to parsley, so dropping what comes after the comma.
-    # TODO also try reversing what's before and after the comma
-     */
+                # TODO dont depend on title_normalized as it is just for vanity
+                current impl: g.title_norm in self.spices
+                # TODO right now, "parsley, generally italian" should be reduced down
+                to parsley, so dropping what comes after the comma.
+                # TODO also try reversing what's before and after the comma
+                 */
 }
 
 fn normalize_titles(titles: &Vec<String>) -> Result<Vec<String>> {
     lazy_static! {
-            static ref drop_parens: Regex = Regex::new(r"([^\(]+) \(").unwrap();
-            static ref drop_in_general: Regex = Regex::new(r"(.+)—IN GENERAL").unwrap();
-        }
+        static ref drop_parens: Regex = Regex::new(r"([^\(]+) \(").unwrap();
+        static ref drop_in_general: Regex = Regex::new(r"(.+)—IN GENERAL").unwrap();
+    }
     let f = |input: &str| -> String {
         let input = drop_parens.capture_first_group_or_default(input);
         let input = drop_in_general.capture_first_group_or_default(&input);
