@@ -1,8 +1,8 @@
+use std::{fmt, fs, io};
 use std::collections::HashSet;
 use std::convert::TryInto;
 use std::num::TryFromIntError;
 use std::path::PathBuf;
-use std::{fmt, fs, io};
 
 use anyhow::{Context, Result};
 use lazy_static::lazy_static;
@@ -13,6 +13,7 @@ use walkdir::{DirEntry, WalkDir};
 
 mod graph;
 mod pb;
+mod combinators;
 
 const BOOK_PATH: &str = "../book";
 
@@ -50,6 +51,11 @@ pub fn run() -> Result<()> {
 }
 
 fn canonical_names(titles_og: &[String]) -> Vec<HashSet<String>> {
+    // TODO: import nom. create an initial parser that can handle some simple case
+    //
+    // https://github.com/Geal/nom
+    //
+
     /*
             # TODO
     #
