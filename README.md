@@ -1,8 +1,7 @@
 | :leaves: |
 |:-:|
-| [Python Entrypoint][py] |
-| [Rust Entrypoint][etl] |
-| [Swift macOS Entrypoint][swift] |
+| [Rust](#rust-getting-started) |
+| [mac][mac] |
 | :fallen_leaf: |
 
 ![alt text][motivation]
@@ -29,6 +28,10 @@ ETL is executed as a Rust binary that operates on the ebook. The book exists und
 | lib.rs | where most of the code and tests live |
 | graph.rs | a graph data structure with implementations of max cliques |
 
+# mac and iOS Getting Started
+
+TODO
+
 # Misc Links and TODOs
 
 - [ ] https://github.com/GoogleCloudPlatform/python-docs-samples/blob/master/endpoints/bookstore-grpc/api_config.yaml
@@ -38,8 +41,7 @@ ETL is executed as a Rust binary that operates on the ebook. The book exists und
 - [ ] GCP SQL
 - [ ] scrape nutrient concentration from html image, enrich proto
 
-[etl]: etl/src/main.rs
-[py]: dataprep/scrape.py
+[mac]: #mac-and-ios-getting-started
 [swift]: app/macapp/flavordb/AppDelegate.swift
 [motivation]: docs/motivation.png
 [cart]: https://github.com/Carthage/Carthage#adding-frameworks-to-an-application
