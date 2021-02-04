@@ -1,23 +1,21 @@
 | :leaves: |
 |:-:|
-| [rust](#rust-getting-started) |
+| [rust](#rust) |
 | [mac][mac] |
 | :fallen_leaf: |
 
 ![alt text][motivation]
 
-# Rust Getting Started
-
+# Rust
+## getting started
 1. Install Rust https://www.rust-lang.org/tools/install
 1. Clone this repo. (Anywhere you'd like.)
 1. run `cargo test`
 
-# Rust Next Steps
-
+## next steps
 Right now, there is one usage of Rust. It's the ETL pipeline that transforms the e-book into rich dataset. This code lives under the `etl` subdirectory.
 
 ## etl
-
 (ETL stands for “extract, transform, and load.”)
 
 ETL is executed as a Rust binary that operates on the ebook. The book exists under the `book` subdirectory. The entrypoint is in `main.rs`. The ETL operations are implemented in `lib.rs`. (NB: Tests live alongside the code.)
