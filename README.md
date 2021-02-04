@@ -3,7 +3,7 @@
 | :leaves: |
 |:-:|
 | [rust](#rust) |
-| [mac][mac] |
+| [mac](#mac) |
 | :fallen_leaf: |
 
 ---
@@ -28,18 +28,9 @@ ETL is executed as a Rust binary that operates on the ebook. The book exists und
 | graph.rs | a graph data structure with implementations of max cliques |
 
 ---
-# mac and iOS Getting Started
+# mac
 
 TODO
-
-# Misc Links and TODOs
-
-- [ ] https://github.com/GoogleCloudPlatform/python-docs-samples/blob/master/endpoints/bookstore-grpc/api_config.yaml
-- [ ] https://medium.com/@adiach3nko/package-management-with-go-modules-the-pragmatic-guide-c831b4eaaf31
-- [ ] https://medium.com/google-cloud/deploying-docker-images-to-cloud-run-using-terraform-ee8ae4ecb72e
-- [ ] https://www.terraform.io/docs/providers/google/r/container_registry.html
-- [ ] GCP SQL
-- [ ] scrape nutrient concentration from html image, enrich proto
 
 [mac]: #mac-and-ios-getting-started
 [swift]: app/macapp/flavordb/AppDelegate.swift
