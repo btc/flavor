@@ -1,6 +1,6 @@
 | :leaves: |
 |:-:|
-| [Rust](#rust-getting-started) |
+| [rust](#rust-getting-started) |
 | [mac][mac] |
 | :fallen_leaf: |
 
