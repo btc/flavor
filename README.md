@@ -1,7 +1,7 @@
 ![alt text][motivation]
 
 ---
-# Rust
+# RUST
 ## getting started
 1. Install Rust https://www.rust-lang.org/tools/install
 1. Clone this repo. (Anywhere you'd like.)
