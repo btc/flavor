@@ -19,6 +19,7 @@ regex = "1"
 thiserror = "1.0.23"
 lazy_static = "1.4.0"
 literal = "0.2.0"
+nom = "6.1.0"
 
 [build-dependencies]
 prost-build = { version = "0.7" }
