@@ -27,6 +27,7 @@ pub fn run() -> Result<()> {
     let parses = parse_html(&strings);
 
     let elements = get_elements(&parses);
+    assert_eq!(700, elements.len());
     let count: i64 = elements.len().try_into()?;
     let ids: Vec<i64> = (0..count).into_iter().collect();
     assert_eq!(700, ids.len());
@@ -48,6 +49,17 @@ pub fn run() -> Result<()> {
     container.cliques.append(&mut cliques);
 
     Ok(())
+}
+
+pub fn get_some_titles() -> Result<Vec<String>> {
+    let paths = &file_paths_sorted(BOOK_PATH)?[11..12];
+    assert_eq!(1, paths.len());
+    let strings = files_to_strings(paths)?;
+    let parses = parse_html(&strings);
+    let elements = get_elements(&parses);
+    assert_eq!(14, elements.len());
+    let titles_verbatim = get_titles_verbatim(&elements)?;
+    Ok(titles_verbatim)
 }
 
 fn canonical_names(titles_og: &[String]) -> Vec<HashSet<String>> {
@@ -140,7 +152,6 @@ fn get_elements(parses: &Vec<Html>) -> Vec<ElementRef> {
             out.push(elem);
         }
     }
-    assert_eq!(700, out.len());
     out
 }
 
