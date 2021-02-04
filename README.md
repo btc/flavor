@@ -25,7 +25,7 @@ ETL is executed as a Rust binary that operates on the ebook. The book exists und
 
 | | usage |
 |:-:|:--|
-| max cliques | used to compute |
+| max cliques | graph algorithm used to compute cliques |
 | regex | used to extract text from strings |
 | parser combinators | more sophisticated. helpful for more challenging extraction tasks |
 
