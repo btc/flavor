@@ -1,11 +1,5 @@
 ![alt text][motivation]
 
-| :leaves: |
-|:-:|
-| [rust](#rust) |
-| [mac](#mac) |
-| :fallen_leaf: |
-
 ---
 # Rust
 ## getting started
@@ -16,7 +10,7 @@
 ## next steps
 Right now, there is one usage of Rust. It's the ETL pipeline that transforms the e-book into rich dataset. This code lives under the `etl` subdirectory.
 
-## etl
+## ETL
 (ETL stands for “extract, transform, and load.”)
 
 ETL is executed as a Rust binary that operates on the ebook. The book exists under the `book` subdirectory. The entrypoint is in `main.rs`. The ETL operations are implemented in `lib.rs`. (NB: Tests live alongside the code.)
@@ -27,10 +21,15 @@ ETL is executed as a Rust binary that operates on the ebook. The book exists und
 | lib.rs | where most of the code and tests live |
 | graph.rs | a graph data structure with implementations of max cliques |
 
----
-# mac
 
-TODO
+<!---
+---
+| :leaves: |
+|:-:|
+| [rust](#rust) |
+| [mac](#mac) |
+| :fallen_leaf: |
+-->
 
 [mac]: #mac-and-ios-getting-started
 [swift]: app/macapp/flavordb/AppDelegate.swift
