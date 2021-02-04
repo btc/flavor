@@ -21,6 +21,11 @@ ETL is executed as a Rust binary that operates on the ebook. The book exists und
 | lib.rs | where most of the code and tests live |
 | graph.rs | a graph data structure with implementations of max cliques |
 
+# THEORY ETC
+
+| | usage |
+| | |
+| max cliques | used to compute 
 
 <!---
 ---
