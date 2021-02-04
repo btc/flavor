@@ -8,7 +8,7 @@
 1. run `cargo test`
 
 ## next steps
-Right now, there is one usage of Rust. It's the ETL pipeline that transforms the e-book into rich dataset. This code lives under the `etl` subdirectory.
+Right now, there is one usage of Rust. It's the ETL pipeline that transforms the e-book into a rich dataset. This code lives under the `etl` subdirectory.
 
 # ETL
 (ETL stands for “extract, transform, and load.”)
