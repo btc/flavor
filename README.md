@@ -1,10 +1,10 @@
+![alt text][motivation]
+
 | :leaves: |
 |:-:|
 | [rust](#rust) |
 | [mac][mac] |
 | :fallen_leaf: |
-
-![alt text][motivation]
 
 ---
 # Rust
