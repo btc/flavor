@@ -55,7 +55,8 @@ fn example1_basic(input: &str) -> IResult<&str, ParseResult> {
     return Ok((input, ParseResult::from(out)));
 }
 
-fn post_qualified(input: &str) -> IResult<&str, ParseResult> {
+// recognizes ingredients in format "pepper, bell" or "palm, hearts of"
+fn qualified(input: &str) -> IResult<&str, ParseResult> {
     let (input, (base, _, _, qualifier)) = alt((
         tuple((word, tag(","), multispace1, word2)),
         tuple((word, tag(","), multispace1, word)),
@@ -84,9 +85,7 @@ fn eg(input: &str) -> IResult<&str, &str> {
 
 #[cfg(test)]
 mod tests {
-
     use super::*;
-    use crate::get_some_titles;
     use anyhow::anyhow;
     use literal::{set, SetLiteral};
     use std::collections::HashSet;
@@ -98,7 +97,7 @@ mod tests {
     type CombinatorStr = fn(&str) -> IResult<&str, &str>;
 
     #[test]
-    fn test_post_qualified() -> anyhow::Result<()> {
+    fn test_qualified() -> anyhow::Result<()> {
         let cases: Vec<TestCase> = vec![
             ("pepper, bell", set! {"bell pepper", "pepper, bell"}),
             (
@@ -106,11 +105,11 @@ mod tests {
                 set! {"hearts of palm", "palm, hearts of"},
             ),
         ];
-        return run_test_cases_on_combinator(post_qualified, cases.as_slice());
+        return run_test_cases_on_combinator(qualified, cases.as_slice());
     }
 
     #[test]
-    fn test_combinator_example1basic() -> anyhow::Result<()> {
+    fn test_example1basic() -> anyhow::Result<()> {
         let cases: Vec<TestCase> = vec![
             ("e.g. curry", set! {"curry"}),
             ("e.g.    curry", set! {"curry"}),
@@ -119,7 +118,7 @@ mod tests {
     }
 
     #[test]
-    fn test_combinator_word() -> anyhow::Result<()> {
+    fn test_word() -> anyhow::Result<()> {
         let cases: Vec<TestCasePrimitive> =
             vec![("pepper", "pepper"), ("LAMB’S-QUARTER", "LAMB’S-QUARTER")];
         return run_test_cases_on_str_combinator(word, cases.as_slice());
@@ -144,3 +143,4 @@ mod tests {
         Ok(())
     }
 }
+// TODO let top-level combinator use complete( to transform incomplete to err
