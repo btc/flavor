@@ -7,23 +7,46 @@ use nom::bytes::complete::take_while;
 use nom::character::complete::multispace1;
 use nom::sequence::tuple;
 use nom::IResult;
+use std::collections::HashSet;
 
-fn ingredient_title(input: &str) -> IResult<&str, String> {
-    example1_basic(input)
+#[derive(Default)]
+struct ParseResult {
+    names: HashSet<String>,
 }
 
-fn example1_basic(input: &str) -> IResult<&str, String> {
+impl ParseResult {
+    fn from(s: &str) -> Self {
+        let mut p = ParseResult::default();
+        p.insert(s);
+        p
+    }
+
+    fn insert(&mut self, s: &str) -> &mut ParseResult {
+        self.names.insert(s.to_owned());
+        self
+    }
+}
+
+type Combinator = fn(&str) -> IResult<&str, ParseResult>;
+
+fn ingredient_title(input: &str) -> IResult<&str, &str> {
+    take_while(is_alphabetic)(input)
+}
+
+fn example1_basic(input: &str) -> IResult<&str, ParseResult> {
     let (input, _) = eg(input)?;
     let (input, _) = multispace1(input)?;
-    let (input, token) = take_while(is_alphabetic)(input)?;
-
-    Ok((input, token.to_string()))
+    let (input, out) = take_while(is_alphabetic)(input)?;
+    return Ok((input, ParseResult::from(out)));
 }
 
-fn example1_basic2(input: &str) -> IResult<&str, String> {
+fn example1_basic2(input: &str) -> IResult<&str, &str> {
     let (input, (_, _, token)) = tuple((eg, multispace1, take_while(is_alphabetic)))(input)?;
+    Ok((input, token))
+}
 
-    Ok((input, token.to_string()))
+fn post_qualified(input: &str) -> IResult<&str, ParseResult> {
+    Ok((input, ParseResult::default()))
 }
 
 fn eg(input: &str) -> IResult<&str, &str> {
@@ -40,31 +63,35 @@ mod tests {
     use super::*;
     use crate::get_some_titles;
     use anyhow::anyhow;
+    use literal::{set, SetLiteral};
+    use std::collections::HashSet;
 
-    #[test]
-    fn test_combinator_example1basic() {
-        let cases = [("e.g. curry", "curry"), ("e.g.    curry", "curry")];
-        for test_case in cases.iter() {
-            let expected = Ok(("", test_case.1.to_string()));
-            let got = example1_basic(test_case.0);
-            assert_eq!(expected, got);
+    type TestCase = (&'static str, HashSet<&'static str>);
 
-            assert_eq!(example1_basic(test_case.0), example1_basic2(test_case.0));
-        }
+    fn as_strings(hash: &HashSet<&str>) -> HashSet<String> {
+        hash.iter().map(|s| s.to_string()).collect()
     }
 
     #[test]
-    fn test_some_titles() -> anyhow::Result<()>{
-        let titles = get_some_titles()?;
-        for t in titles {
-            let t = t.to_owned();
-            let (_, got) = ingredient_title(&t)
-                .map_err(|e|
-                    anyhow!(e.to_string())
-                )?;
-            println!("{:?}", got);
-            assert!(!got.is_empty());
-            assert_eq!("foo", got);
+    fn test_post_qualified() -> anyhow::Result<()> {
+        let cases: Vec<TestCase> = vec![("pepper, bell", set! {"bell pepper", "pepper, bell"})];
+        return run_test_cases_on_combinator(post_qualified, &cases);
+    }
+
+    #[test]
+    fn test_combinator_example1basic() -> anyhow::Result<()> {
+        let cases: Vec<TestCase> = vec![
+            ("e.g. curry", set! {"curry"}),
+            ("e.g.    curry", set! {"curry"}),
+        ];
+        return run_test_cases_on_combinator(example1_basic, &cases);
+    }
+
+    // a helper function
+    fn run_test_cases_on_combinator(f: Combinator, cases: &[TestCase]) -> anyhow::Result<()> {
+        for test_case in cases {
+            let (_, result) = f(&test_case.0)?;
+            assert_eq!(as_strings(&test_case.1), result.names);
         }
         Ok(())
     }
