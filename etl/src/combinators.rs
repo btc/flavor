@@ -5,11 +5,13 @@
 use nom::bytes::complete::tag;
 use nom::bytes::complete::take_while;
 use nom::character::complete::multispace1;
-use nom::sequence::tuple;
+use nom::sequence::{tuple, separated_pair};
 use nom::IResult;
 use std::cmp::Eq;
 use std::collections::HashSet;
 use std::convert::From;
+use nom::combinator::recognize;
+use nom::branch::alt;
 
 #[derive(Default, Debug)]
 struct ParseResult {
@@ -54,7 +56,10 @@ fn example1_basic(input: &str) -> IResult<&str, ParseResult> {
 }
 
 fn post_qualified(input: &str) -> IResult<&str, ParseResult> {
-    let (input, (base, _, _, qualifier)) = tuple((word, tag(","), multispace1, word))(input)?;
+    let (input, (base, _, _, qualifier)) = alt((
+        tuple((word, tag(","), multispace1, word2)),
+        tuple((word, tag(","), multispace1, word)),
+    ))(input)?;
     let mut r = ParseResult::from(format!("{} {}", qualifier, base));
     r.insert(format!("{}, {}", base, qualifier));
     Ok((input, r))
@@ -67,6 +72,11 @@ fn word(input: &str) -> IResult<&str, &str> {
     let (input, out) = take_while(is_valid)(input)?;
     Ok((input, out.into()))
 }
+
+fn word2(input: &str) -> IResult<&str, &str> {
+    recognize(separated_pair(word, multispace1, word))(input)
+}
+
 
 fn eg(input: &str) -> IResult<&str, &str> {
     tag("e.g.")(input)
@@ -89,7 +99,13 @@ mod tests {
 
     #[test]
     fn test_post_qualified() -> anyhow::Result<()> {
-        let cases: Vec<TestCase> = vec![("pepper, bell", set! {"bell pepper", "pepper, bell"})];
+        let cases: Vec<TestCase> = vec![
+            ("pepper, bell", set! {"bell pepper", "pepper, bell"}),
+            (
+                "palm, hearts of",
+                set! {"hearts of palm", "palm, hearts of"},
+            ),
+        ];
         return run_test_cases_on_combinator(post_qualified, cases.as_slice());
     }
 
