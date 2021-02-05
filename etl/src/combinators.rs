@@ -2,16 +2,16 @@
 // nom impl details: https://github.com/Geal/nom/tree/master/doc
 // nom combinators: https://github.com/Geal/nom/blob/master/doc/choosing_a_combinator.md
 
+use nom::branch::alt;
 use nom::bytes::complete::tag;
 use nom::bytes::complete::take_while;
-use nom::character::complete::multispace1;
-use nom::sequence::{tuple, separated_pair};
+use nom::character::complete::{multispace0, multispace1};
+use nom::combinator::{map, recognize};
+use nom::sequence::{separated_pair, tuple};
 use nom::IResult;
 use std::cmp::Eq;
 use std::collections::HashSet;
 use std::convert::From;
-use nom::combinator::recognize;
-use nom::branch::alt;
 
 #[derive(Default, Debug)]
 struct ParseResult {
@@ -55,6 +55,32 @@ fn example1_basic(input: &str) -> IResult<&str, ParseResult> {
     return Ok((input, ParseResult::from(out)));
 }
 
+fn and_ing(i: &str) -> IResult<&str, ParseResult> {
+    let (i, (_, _, ing)) = tuple((tag("and"), multispace1, ingredient))(i)?;
+    Ok((i, ing))
+}
+
+fn or_ing(i: &str) -> IResult<&str, ParseResult> {
+    let (i, (_, _, ing)) = tuple((tag("or"), multispace1, ingredient))(i)?;
+    Ok((i, ing))
+}
+
+fn ingredient(i: &str) -> IResult<&str, ParseResult> {
+    let (i, out) = alt((
+        map(
+            recognize(tuple((word, multispace1, word, multispace1, word))),
+            ParseResult::from,
+        ),
+        map(
+            recognize(tuple((word, multispace1, word))),
+            ParseResult::from,
+        ),
+        qualified,
+        map(word, ParseResult::from),
+    ))(i)?;
+    Ok((i, out))
+}
+
 // recognizes ingredients in format "pepper, bell" or "palm, hearts of"
 fn qualified(input: &str) -> IResult<&str, ParseResult> {
     let (input, (base, _, _, qualifier)) = alt((
@@ -78,7 +104,6 @@ fn word2(input: &str) -> IResult<&str, &str> {
     recognize(separated_pair(word, multispace1, word))(input)
 }
 
-
 fn eg(input: &str) -> IResult<&str, &str> {
     tag("e.g.")(input)
 }
@@ -95,6 +120,51 @@ mod tests {
     type TestCasePrimitive = (&'static str, &'static str);
     type Combinator = fn(&str) -> IResult<&str, ParseResult>;
     type CombinatorStr = fn(&str) -> IResult<&str, &str>;
+
+    #[test]
+    fn test_or_ing() -> anyhow::Result<()> {
+        let cases: Vec<TestCase> = vec![
+            ("or light blue cheese", set! {"light blue cheese"}),
+            ("or blue cheese", set! {"blue cheese"}),
+            ("or cheese", set! {"cheese"}),
+            ("or pepper, bell", set! {"bell pepper", "pepper, bell"}),
+            (
+                "or palm, hearts of",
+                set! {"hearts of palm", "palm, hearts of"},
+            ),
+        ];
+        return run_test_cases_on_combinator(or_ing, cases.as_slice());
+    }
+
+    #[test]
+    fn test_and_ing() -> anyhow::Result<()> {
+        let cases: Vec<TestCase> = vec![
+            ("and light blue cheese", set! {"light blue cheese"}),
+            ("and blue cheese", set! {"blue cheese"}),
+            ("and cheese", set! {"cheese"}),
+            ("and pepper, bell", set! {"bell pepper", "pepper, bell"}),
+            (
+                "and palm, hearts of",
+                set! {"hearts of palm", "palm, hearts of"},
+            ),
+        ];
+        return run_test_cases_on_combinator(and_ing, cases.as_slice());
+    }
+
+    #[test]
+    fn test_ingredient() -> anyhow::Result<()> {
+        let cases: Vec<TestCase> = vec![
+            ("light blue cheese", set! {"light blue cheese"}),
+            ("blue cheese", set! {"blue cheese"}),
+            ("cheese", set! {"cheese"}),
+            ("pepper, bell", set! {"bell pepper", "pepper, bell"}),
+            (
+                "palm, hearts of",
+                set! {"hearts of palm", "palm, hearts of"},
+            ),
+        ];
+        return run_test_cases_on_combinator(ingredient, cases.as_slice());
+    }
 
     #[test]
     fn test_qualified() -> anyhow::Result<()> {
