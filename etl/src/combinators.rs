@@ -7,11 +7,14 @@ use nom::bytes::complete::tag;
 use nom::bytes::complete::take_while;
 use nom::character::complete::{multispace0, multispace1};
 use nom::combinator::{map, recognize};
-use nom::sequence::{separated_pair, tuple};
+use nom::error::{context, ErrorKind, ParseError};
+use nom::sequence::{separated_pair, tuple, preceded};
 use nom::IResult;
 use std::cmp::Eq;
 use std::collections::HashSet;
 use std::convert::From;
+use std::ops::Add;
+use nom::Err::Error;
 
 #[derive(Default, Debug)]
 struct ParseResult {
@@ -31,6 +34,21 @@ impl From<String> for ParseResult {
         let mut p = ParseResult::default();
         p.insert(s);
         p
+    }
+}
+
+impl Add for ParseResult {
+    type Output = Self;
+
+    fn add(self, other: Self) -> Self {
+        let mut ret = ParseResult::default();
+        for x in self.names {
+            ret.insert(x);
+        }
+        for x in other.names {
+            ret.insert(x);
+        }
+        return ret;
     }
 }
 
@@ -55,13 +73,36 @@ fn example1_basic(input: &str) -> IResult<&str, ParseResult> {
     return Ok((input, ParseResult::from(out)));
 }
 
+fn aka(i: &str) -> IResult<&str, ParseResult> {
+    let (i, result) = context(
+        "aka",
+        alt((
+                preceded(tag("aka "), conjunction),
+                preceded(tag("aka "), ingredient),
+            )))(i)?;
+    Ok((i, result))
+}
+
+fn conjunction(i: &str) -> IResult<&str, ParseResult> {
+    let (i, (fst, _, snd)) = context(
+        "conjunction",
+        alt((tuple((ingredient, multispace1, and_ing)), tuple((ingredient, multispace1, or_ing)))),
+    )(i)?;
+    let combined = fst + snd;
+    Ok((i, combined))
+}
+
 fn and_ing(i: &str) -> IResult<&str, ParseResult> {
-    let (i, (_, _, ing)) = tuple((tag("and"), multispace1, ingredient))(i)?;
+    let (i, (_, _, ing)) = context(
+        "and ingredient",
+        tuple((tag("and"), multispace1, ingredient)),
+    )(i)?;
     Ok((i, ing))
 }
 
 fn or_ing(i: &str) -> IResult<&str, ParseResult> {
-    let (i, (_, _, ing)) = tuple((tag("or"), multispace1, ingredient))(i)?;
+    let (i, (_, _, ing)) =
+        context("or ingredient", tuple((tag("or"), multispace1, ingredient)))(i)?;
     Ok((i, ing))
 }
 
@@ -81,6 +122,7 @@ fn ingredient(i: &str) -> IResult<&str, ParseResult> {
     Ok((i, out))
 }
 
+
 // recognizes ingredients in format "pepper, bell" or "palm, hearts of"
 fn qualified(input: &str) -> IResult<&str, ParseResult> {
     let (input, (base, _, _, qualifier)) = alt((
@@ -93,6 +135,11 @@ fn qualified(input: &str) -> IResult<&str, ParseResult> {
 }
 
 fn word(input: &str) -> IResult<&str, &str> {
+    if input.starts_with("or ") || input.starts_with("and ") {
+        let e = nom::error::Error{input, code: nom::error::ErrorKind::ParseTo};
+        let r = nom::Err::Error(e);
+        return Err(r);
+    }
     fn is_valid(c: char) -> bool {
         c.is_alphabetic() || c == '’' || c == '-'
     }
@@ -115,11 +162,60 @@ mod tests {
     use literal::{set, SetLiteral};
     use std::collections::HashSet;
     use std::fmt::Debug;
+    use nom::error::VerboseError;
 
     type TestCase = (&'static str, HashSet<&'static str>);
     type TestCasePrimitive = (&'static str, &'static str);
     type Combinator = fn(&str) -> IResult<&str, ParseResult>;
     type CombinatorStr = fn(&str) -> IResult<&str, &str>;
+
+    #[test]
+    fn test_aka() -> anyhow::Result<()> {
+        let cases: Vec<TestCase> = vec![
+            (
+                "aka nice green eggs or light blue cheese",
+                set! {"nice green eggs", "light blue cheese"},
+            ),
+            (
+                "aka green eggs or blue cheese",
+                set! {"green eggs", "blue cheese"},
+            ),
+            ("aka eggs or cheese", set! {"eggs", "cheese"}),
+            (
+                "aka eggs, green or pepper, bell",
+                set! {"eggs, green", "green eggs", "bell pepper", "pepper, bell"},
+            ),
+            (
+                "aka eggs, nice green or palm, hearts of",
+                set! {"nice green eggs", "eggs, nice green", "hearts of palm", "palm, hearts of"},
+            ),
+        ];
+        return run_test_cases_on_combinator(aka, cases.as_slice());
+    }
+
+    #[test]
+    fn test_conjunction() -> anyhow::Result<()> {
+        let cases: Vec<TestCase> = vec![
+            (
+                "nice green eggs or light blue cheese",
+                set! {"nice green eggs", "light blue cheese"},
+            ),
+            (
+                "green eggs or blue cheese",
+                set! {"green eggs", "blue cheese"},
+            ),
+            ("eggs or cheese", set! {"eggs", "cheese"}),
+            (
+                "eggs, green or pepper, bell",
+                set! {"eggs, green", "green eggs", "bell pepper", "pepper, bell"},
+            ),
+            (
+                "eggs, nice green or palm, hearts of",
+                set! {"nice green eggs", "eggs, nice green", "hearts of palm", "palm, hearts of"},
+            ),
+        ];
+        return run_test_cases_on_combinator(conjunction, cases.as_slice());
+    }
 
     #[test]
     fn test_or_ing() -> anyhow::Result<()> {
@@ -196,8 +292,17 @@ mod tests {
 
     fn run_test_cases_on_combinator(f: Combinator, cases: &[TestCase]) -> anyhow::Result<()> {
         for test_case in cases {
-            let (_, result) = f(&test_case.0)?;
-            assert_eq!(test_case.1, result.names_as_refs());
+            match f(&test_case.0) {
+                Err(e) => {
+                    println!("test case: {:#?}", test_case);
+                    println!("parsed verbose: {:#?}", e);
+                    return Err(anyhow!(e))
+                },
+                _ => {
+                    let (_, result) = f(&test_case.0)?;
+                    assert_eq!(test_case.1, result.names_as_refs());
+                }
+            }
         }
         Ok(())
     }
