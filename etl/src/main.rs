@@ -1,3 +1,6 @@
+#![allow(dead_code)]
+#![allow(warnings, unused)]
+
 use std::process::exit;
 
 fn main() {

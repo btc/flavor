@@ -8,13 +8,18 @@ use nom::bytes::complete::take_while;
 use nom::character::complete::{multispace0, multispace1};
 use nom::combinator::{map, recognize};
 use nom::error::{context, ErrorKind, ParseError};
-use nom::sequence::{separated_pair, tuple, preceded};
+use nom::multi::separated_list1;
+use nom::sequence::{preceded, separated_pair, terminated, tuple};
+use nom::Err::Error;
 use nom::IResult;
 use std::cmp::Eq;
 use std::collections::HashSet;
 use std::convert::From;
+use std::iter::FromIterator;
 use std::ops::Add;
-use nom::Err::Error;
+use lazy_static::lazy_static;
+
+use crate::food_data::new_trie;
 
 #[derive(Default, Debug)]
 struct ParseResult {
@@ -33,6 +38,24 @@ impl From<String> for ParseResult {
     fn from(s: String) -> Self {
         let mut p = ParseResult::default();
         p.insert(s);
+        p
+    }
+}
+
+impl From<(ParseResult, ParseResult)> for ParseResult {
+    fn from((a, b): (ParseResult, ParseResult)) -> Self {
+        a + b
+    }
+}
+
+impl FromIterator<ParseResult> for ParseResult {
+    fn from_iter<I: IntoIterator<Item = ParseResult>>(iter: I) -> Self {
+        let mut p = ParseResult::default();
+        for other in iter {
+            for elem in other.names {
+                p.insert(elem);
+            }
+        }
         p
     }
 }
@@ -73,20 +96,48 @@ fn example1_basic(input: &str) -> IResult<&str, ParseResult> {
     return Ok((input, ParseResult::from(out)));
 }
 
+fn see_also(i: &str) -> IResult<&str, ParseResult> {
+    // NB: some of these can be combined into alts
+    // but maybe it's clearer this way at the cost of a little more backtracking
+    alt((
+        preceded(tag("see also "), conjunction),
+        preceded(tag("see also similar "), ingredient),
+        preceded(tag("see also "), ingredient),
+        preceded(tag("see also "), terminated(ingredient_list, tag(", etc."))),
+        preceded(
+            tag("see also "),
+            map(
+                separated_pair(ingredient_list, tag(", "), and_ing),
+                ParseResult::from,
+            ),
+        ),
+        preceded(tag("see also "), ingredient_list),
+        preceded(tag("see "), ingredient_list),
+        preceded(tag("see "), ingredient),
+    ))(i)
+}
+
+fn ingredient_list(i: &str) -> IResult<&str, ParseResult> {
+    let (i, vec) = separated_list1(tag(", "), ingredient)(i)?;
+    // we can unwrap because list1 matches at least one?
+    let r = ParseResult::from_iter(vec);
+    Ok((i, r))
+}
+
 fn aka(i: &str) -> IResult<&str, ParseResult> {
-    let (i, result) = context(
-        "aka",
-        alt((
-                preceded(tag("aka "), conjunction),
-                preceded(tag("aka "), ingredient),
-            )))(i)?;
-    Ok((i, result))
+    alt((
+        preceded(tag("aka "), conjunction),
+        preceded(tag("aka "), ingredient),
+    ))(i)
 }
 
 fn conjunction(i: &str) -> IResult<&str, ParseResult> {
     let (i, (fst, _, snd)) = context(
         "conjunction",
-        alt((tuple((ingredient, multispace1, and_ing)), tuple((ingredient, multispace1, or_ing)))),
+        alt((
+            tuple((ingredient, multispace1, and_ing)),
+            tuple((ingredient, multispace1, or_ing)),
+        )),
     )(i)?;
     let combined = fst + snd;
     Ok((i, combined))
@@ -122,21 +173,37 @@ fn ingredient(i: &str) -> IResult<&str, ParseResult> {
     Ok((i, out))
 }
 
-
 // recognizes ingredients in format "pepper, bell" or "palm, hearts of"
 fn qualified(input: &str) -> IResult<&str, ParseResult> {
+    lazy_static! {
+        static ref TRIE: trie_rs::Trie<u8> = new_trie();
+    }
     let (input, (base, _, _, qualifier)) = alt((
         tuple((word, tag(","), multispace1, word2)),
         tuple((word, tag(","), multispace1, word)),
     ))(input)?;
+    let qualified_form = format!("{}, {}", base, qualifier);
+
+    if TRIE.predictive_search(&qualified_form).is_empty() {
+        let e = nom::error::Error {
+            input,
+            code: nom::error::ErrorKind::ParseTo,
+        };
+        let r = nom::Err::Error(e);
+        return Err(r);
+    }
+
     let mut r = ParseResult::from(format!("{} {}", qualifier, base));
-    r.insert(format!("{}, {}", base, qualifier));
+    r.insert(qualified_form);
     Ok((input, r))
 }
 
 fn word(input: &str) -> IResult<&str, &str> {
     if input.starts_with("or ") || input.starts_with("and ") {
-        let e = nom::error::Error{input, code: nom::error::ErrorKind::ParseTo};
+        let e = nom::error::Error {
+            input,
+            code: nom::error::ErrorKind::ParseTo,
+        };
         let r = nom::Err::Error(e);
         return Err(r);
     }
@@ -160,14 +227,61 @@ mod tests {
     use super::*;
     use anyhow::anyhow;
     use literal::{set, SetLiteral};
+    use nom::error::VerboseError;
     use std::collections::HashSet;
     use std::fmt::Debug;
-    use nom::error::VerboseError;
 
     type TestCase = (&'static str, HashSet<&'static str>);
     type TestCasePrimitive = (&'static str, &'static str);
     type Combinator = fn(&str) -> IResult<&str, ParseResult>;
     type CombinatorStr = fn(&str) -> IResult<&str, &str>;
+
+    #[test]
+    fn test_see_also() -> anyhow::Result<()> {
+        let cases: Vec<TestCase> = vec![
+            (
+                "see also nice green eggs and light blue cheese",
+                set! {"nice green eggs", "light blue cheese"},
+            ),
+            ("see also similar green eggs", set! {"green eggs"}),
+            ("see also eggs", set! {"eggs"}),
+            (
+                // NB it tries to match ingredients before ingredient lists. i would like it to try to match the comma as a list before matching the comma as a qualifier for the ingredient
+                "see also eggs, peppers, etc.",
+                set! {"eggs", "peppers"},
+            ),
+            (
+                "eggs, nice green; palm, hearts of",
+                set! {"nice green eggs", "eggs, nice green", "hearts of palm", "palm, hearts of"},
+            ),
+        ];
+        return run_test_cases_on_combinator(see_also, cases.as_slice());
+    }
+
+    #[test]
+    fn test_ingredient_list() -> anyhow::Result<()> {
+        let cases: Vec<TestCase> = vec![
+            (
+                "nice green eggs, light blue cheese",
+                set! {"nice green eggs", "light blue cheese"},
+            ),
+            (
+                "green eggs, blue cheese",
+                set! {"green eggs", "blue cheese"},
+            ),
+            // NB: if semi-colon, then treat comma-separated as qualified. otherwise, comma denotes ingredient list
+            ("eggs, cheese", set! {"eggs", "cheese"}),
+            (
+                "eggs, green; pepper, bell",
+                set! {"eggs, green", "green eggs", "bell pepper", "pepper, bell"},
+            ),
+            (
+                "eggs, nice green; palm, hearts of",
+                set! {"nice green eggs", "eggs, nice green", "hearts of palm", "palm, hearts of"},
+            ),
+        ];
+        return run_test_cases_on_combinator(ingredient_list, cases.as_slice());
+    }
 
     #[test]
     fn test_aka() -> anyhow::Result<()> {
@@ -296,8 +410,8 @@ mod tests {
                 Err(e) => {
                     println!("test case: {:#?}", test_case);
                     println!("parsed verbose: {:#?}", e);
-                    return Err(anyhow!(e))
-                },
+                    return Err(anyhow!(e));
+                }
                 _ => {
                     let (_, result) = f(&test_case.0)?;
                     assert_eq!(test_case.1, result.names_as_refs());
