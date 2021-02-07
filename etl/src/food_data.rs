@@ -59,6 +59,11 @@ mod food_data {
 }
 
 const TITLES_SUPPLEMENTARY: &str = r#"
+pepper, bell
+palm, hearts of
+eggs, green
+eggs, nice green
+
 abiyuch, raw
 acerola juice, raw
 acerola, (west indian cherry), raw

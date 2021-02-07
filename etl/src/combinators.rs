@@ -2,6 +2,7 @@
 // nom impl details: https://github.com/Geal/nom/tree/master/doc
 // nom combinators: https://github.com/Geal/nom/blob/master/doc/choosing_a_combinator.md
 
+use lazy_static::lazy_static;
 use nom::branch::alt;
 use nom::bytes::complete::tag;
 use nom::bytes::complete::take_while;
@@ -17,7 +18,6 @@ use std::collections::HashSet;
 use std::convert::From;
 use std::iter::FromIterator;
 use std::ops::Add;
-use lazy_static::lazy_static;
 
 use crate::food_data::new_trie;
 
@@ -96,29 +96,38 @@ fn example1_basic(input: &str) -> IResult<&str, ParseResult> {
     return Ok((input, ParseResult::from(out)));
 }
 
+fn leftside(i: &str) -> IResult<&str, ParseResult> {}
+
 fn see_also(i: &str) -> IResult<&str, ParseResult> {
     // NB: some of these can be combined into alts
     // but maybe it's clearer this way at the cost of a little more backtracking
     alt((
-        preceded(tag("see also "), conjunction),
+        //  "see also eggs, peppers, etc.",
+        // "eggs, nice green; palm, hearts of",
         preceded(tag("see also similar "), ingredient),
-        preceded(tag("see also "), ingredient),
-        preceded(tag("see also "), terminated(ingredient_list, tag(", etc."))),
         preceded(
             tag("see also "),
-            map(
-                separated_pair(ingredient_list, tag(", "), and_ing),
-                ParseResult::from,
-            ),
+            alt((
+                terminated(ingredient_list, tag(", etc.")),
+                conjunction,
+                map(
+                    separated_pair(ingredient_list, tag(", "), and_ing),
+                    ParseResult::from,
+                ),
+                ingredient_list,
+                ingredient,
+            )),
         ),
-        preceded(tag("see also "), ingredient_list),
-        preceded(tag("see "), ingredient_list),
-        preceded(tag("see "), ingredient),
+        preceded(tag("see "), alt((ingredient_list, ingredient))),
     ))(i)
 }
 
 fn ingredient_list(i: &str) -> IResult<&str, ParseResult> {
-    let (i, vec) = separated_list1(tag(", "), ingredient)(i)?;
+    // "eggs, green; pepper, bell",
+    let (i, vec) = alt((
+        separated_list1(tag("; "), qualified),
+        separated_list1(tag(", "), ingredient),
+    ))(i)?;
     // we can unwrap because list1 matches at least one?
     let r = ParseResult::from_iter(vec);
     Ok((i, r))
@@ -199,7 +208,7 @@ fn qualified(input: &str) -> IResult<&str, ParseResult> {
 }
 
 fn word(input: &str) -> IResult<&str, &str> {
-    if input.starts_with("or ") || input.starts_with("and ") {
+    if input.starts_with("or ") || input.starts_with("and ") || input.starts_with("etc.") {
         let e = nom::error::Error {
             input,
             code: nom::error::ErrorKind::ParseTo,
@@ -251,9 +260,10 @@ mod tests {
                 set! {"eggs", "peppers"},
             ),
             (
-                "eggs, nice green; palm, hearts of",
+                "see also eggs, nice green; palm, hearts of",
                 set! {"nice green eggs", "eggs, nice green", "hearts of palm", "palm, hearts of"},
             ),
+            ("see eggplant, bokchoy", set! {"eggplant", "bokchoy"}),
         ];
         return run_test_cases_on_combinator(see_also, cases.as_slice());
     }
@@ -379,6 +389,7 @@ mod tests {
     #[test]
     fn test_qualified() -> anyhow::Result<()> {
         let cases: Vec<TestCase> = vec![
+            ("eggs, green", set! {"eggs, green", "green eggs"}),
             ("pepper, bell", set! {"bell pepper", "pepper, bell"}),
             (
                 "palm, hearts of",
@@ -408,12 +419,13 @@ mod tests {
         for test_case in cases {
             match f(&test_case.0) {
                 Err(e) => {
-                    println!("test case: {:#?}", test_case);
-                    println!("parsed verbose: {:#?}", e);
+                    eprintln!("test case: {:#?}", test_case);
+                    eprintln!("parsed verbose: {:#?}", e);
                     return Err(anyhow!(e));
                 }
                 _ => {
-                    let (_, result) = f(&test_case.0)?;
+                    let (remainder, result) = f(&test_case.0)?;
+                    assert_eq!("", remainder);
                     assert_eq!(test_case.1, result.names_as_refs());
                 }
             }
