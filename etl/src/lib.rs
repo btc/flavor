@@ -1,8 +1,11 @@
-use std::{fmt, fs, io};
+#![allow(dead_code)]
+#![allow(warnings, unused)]
+
 use std::collections::HashSet;
 use std::convert::TryInto;
 use std::num::TryFromIntError;
 use std::path::PathBuf;
+use std::{fmt, fs, io};
 
 use anyhow::{Context, Result};
 use lazy_static::lazy_static;
@@ -11,9 +14,10 @@ use regex::Regex;
 use scraper::{ElementRef, Html, Selector};
 use walkdir::{DirEntry, WalkDir};
 
+mod combinators;
+mod food_data;
 mod graph;
 mod pb;
-mod combinators;
 
 const BOOK_PATH: &str = "../book";
 

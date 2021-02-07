@@ -1,4 +1,3 @@
-
 extern crate prost_build;
 
 fn main() {
