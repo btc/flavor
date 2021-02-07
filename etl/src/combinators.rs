@@ -2,12 +2,13 @@
 // nom impl details: https://github.com/Geal/nom/tree/master/doc
 // nom combinators: https://github.com/Geal/nom/blob/master/doc/choosing_a_combinator.md
 
+use crate::food_data::new_trie;
 use lazy_static::lazy_static;
 use nom::branch::alt;
 use nom::bytes::complete::tag;
 use nom::bytes::complete::take_while;
 use nom::character::complete::{multispace0, multispace1};
-use nom::combinator::{map, recognize};
+use nom::combinator::{complete, map, recognize};
 use nom::error::{context, ErrorKind, ParseError};
 use nom::multi::separated_list1;
 use nom::sequence::{preceded, separated_pair, terminated, tuple};
@@ -16,14 +17,20 @@ use nom::IResult;
 use std::cmp::Eq;
 use std::collections::HashSet;
 use std::convert::From;
+use std::fmt;
+use std::fmt::Debug;
 use std::iter::FromIterator;
 use std::ops::Add;
-
-use crate::food_data::new_trie;
 
 #[derive(Default, Debug)]
 struct ParseResult {
     names: HashSet<String>,
+}
+
+impl fmt::Display for ParseResult {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        self.names.fmt(f)
+    }
 }
 
 impl From<&str> for ParseResult {
@@ -96,7 +103,50 @@ fn example1_basic(input: &str) -> IResult<&str, ParseResult> {
     return Ok((input, ParseResult::from(out)));
 }
 
-fn leftside(i: &str) -> IResult<&str, ParseResult> {}
+fn complete_title(i: &str) -> IResult<&str, ParseResult> {
+    let (remainder, output) = alt((
+        conjunction,
+        map(
+            separated_pair(ing_in_general, tag(", "), or_ing),
+            ParseResult::from,
+        ),
+        ing_in_general,
+        map(
+            // TODO: this is duplicated in see also. consider refactoring
+            separated_pair(ingredient_list, tag(", "), and_ing),
+            ParseResult::from,
+        ),
+        ingredient,
+    ))(i)?;
+    if remainder.is_empty() {
+        return Ok(("", output));
+    }
+
+    // TODO extract
+    let e = nom::error::Error {
+        input: i,
+        code: nom::error::ErrorKind::Complete,
+    };
+    let r = nom::Err::Error(e);
+    return Err(r);
+}
+
+fn leftside(i: &str) -> IResult<&str, ParseResult> {
+    alt((
+        conjunction,
+        map(
+            separated_pair(ing_in_general, tag(", "), or_ing),
+            ParseResult::from,
+        ),
+        ing_in_general,
+        map(
+            // TODO: this is duplicated in see also. consider refactoring
+            separated_pair(ingredient_list, tag(", "), and_ing),
+            ParseResult::from,
+        ),
+        ingredient,
+    ))(i)
+}
 
 fn see_also(i: &str) -> IResult<&str, ParseResult> {
     // NB: some of these can be combined into alts
@@ -164,6 +214,10 @@ fn or_ing(i: &str) -> IResult<&str, ParseResult> {
     let (i, (_, _, ing)) =
         context("or ingredient", tuple((tag("or"), multispace1, ingredient)))(i)?;
     Ok((i, ing))
+}
+
+fn ing_in_general(i: &str) -> IResult<&str, ParseResult> {
+    terminated(ingredient, alt((tag("—in general"), tag(", in general"))))(i)
 }
 
 fn ingredient(i: &str) -> IResult<&str, ParseResult> {
@@ -244,6 +298,53 @@ mod tests {
     type TestCasePrimitive = (&'static str, &'static str);
     type Combinator = fn(&str) -> IResult<&str, ParseResult>;
     type CombinatorStr = fn(&str) -> IResult<&str, &str>;
+
+    #[test]
+    fn test_complete_title() -> anyhow::Result<()> {
+        let cases: Vec<TestCase> = vec![
+            (
+                "nice green eggs and light blue cheese",
+                set! {"nice green eggs", "light blue cheese"},
+            ),
+            (
+                "garlic, onions, chives, and oil",
+                set! {"garlic", "onions", "chives", "oil"},
+            ),
+            ("lemon", set! {"lemon"}),
+            ("eggs—in general", set! {"eggs"}),
+            ("garlic, in general", set! {"garlic"}),
+            // TODO add valid qualifiers ("beans, black", set! {"beans, black", "black, beans"}),
+        ];
+        return run_test_cases_on_combinator(complete_title, cases.as_slice());
+    }
+
+    #[test]
+    fn test_leftside() -> anyhow::Result<()> {
+        let cases: Vec<TestCase> = vec![
+            (
+                "nice green eggs and light blue cheese",
+                set! {"nice green eggs", "light blue cheese"},
+            ),
+            (
+                "garlic, onions, chives, and oil",
+                set! {"garlic", "onions", "chives", "oil"},
+            ),
+            ("lemon", set! {"lemon"}),
+            ("eggs—in general", set! {"eggs"}),
+            ("garlic, in general", set! {"garlic"}),
+            // TODO add valid qualifiers ("beans, black", set! {"beans, black", "black, beans"}),
+        ];
+        return run_test_cases_on_combinator(leftside, cases.as_slice());
+    }
+
+    #[test]
+    fn test_ing_in_general() -> anyhow::Result<()> {
+        let cases: Vec<TestCase> = vec![
+            ("eggs—in general", set! {"eggs"}),
+            ("garlic, in general", set! {"garlic"}),
+        ];
+        return run_test_cases_on_combinator(ing_in_general, cases.as_slice());
+    }
 
     #[test]
     fn test_see_also() -> anyhow::Result<()> {
@@ -423,9 +524,12 @@ mod tests {
                     eprintln!("parsed verbose: {:#?}", e);
                     return Err(anyhow!(e));
                 }
-                _ => {
-                    let (remainder, result) = f(&test_case.0)?;
-                    assert_eq!("", remainder);
+                Ok((remainder, result)) => {
+                    assert_eq!(
+                        "", remainder,
+                        "remainder is expected to be empty. NB, result is: '{}'",
+                        result
+                    );
                     assert_eq!(test_case.1, result.names_as_refs());
                 }
             }
