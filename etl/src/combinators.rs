@@ -10,8 +10,8 @@ use nom::bytes::complete::take_while;
 use nom::character::complete::{multispace0, multispace1};
 use nom::combinator::{complete, map, recognize};
 use nom::error::{context, ErrorKind, ParseError};
-use nom::multi::separated_list1;
-use nom::sequence::{preceded, separated_pair, terminated, tuple};
+use nom::multi::{many0, separated_list1};
+use nom::sequence::{delimited, pair, preceded, separated_pair, terminated, tuple};
 use nom::Err::Error;
 use nom::IResult;
 use std::cmp::Eq;
@@ -105,21 +105,18 @@ fn example1_basic(input: &str) -> IResult<&str, ParseResult> {
 
 fn complete_title(i: &str) -> IResult<&str, ParseResult> {
     let (remainder, output) = alt((
-        conjunction,
         map(
-            separated_pair(ing_in_general, tag(", "), or_ing),
+            separated_pair(
+                leftside,
+                multispace1,
+                delimited(tag("("), parenthesized, tag(")")),
+            ),
             ParseResult::from,
         ),
-        ing_in_general,
-        map(
-            // TODO: this is duplicated in see also. consider refactoring
-            separated_pair(ingredient_list, tag(", "), and_ing),
-            ParseResult::from,
-        ),
-        ingredient,
+        leftside,
     ))(i)?;
-    if remainder.is_empty() {
-        return Ok(("", output));
+    if remainder.is_empty() || true {
+        return Ok((remainder, output));
     }
 
     // TODO extract
@@ -145,6 +142,25 @@ fn leftside(i: &str) -> IResult<&str, ParseResult> {
             ParseResult::from,
         ),
         ingredient,
+    ))(i)
+}
+
+fn parenthesized(i: &str) -> IResult<&str, ParseResult> {
+    alt((
+        map(
+            separated_pair(see_also, tag(", e.g., "), ingredient_list),
+            ParseResult::from,
+        ),
+        map(
+            separated_pair(see_also, tag("; "), ingredient),
+            ParseResult::from,
+        ),
+        map(
+            separated_pair(alt((aka, and_ing)), tag("; "), see_also),
+            ParseResult::from,
+        ),
+        see_also,
+        aka,
     ))(i)
 }
 
@@ -191,13 +207,10 @@ fn aka(i: &str) -> IResult<&str, ParseResult> {
 }
 
 fn conjunction(i: &str) -> IResult<&str, ParseResult> {
-    let (i, (fst, _, snd)) = context(
-        "conjunction",
-        alt((
-            tuple((ingredient, multispace1, and_ing)),
-            tuple((ingredient, multispace1, or_ing)),
-        )),
-    )(i)?;
+    let (i, (fst, _, snd)) = alt((
+        tuple((ingredient, multispace1, and_ing)),
+        tuple((ingredient, multispace1, or_ing)),
+    ))(i)?;
     let combined = fst + snd;
     Ok((i, combined))
 }
@@ -222,14 +235,8 @@ fn ing_in_general(i: &str) -> IResult<&str, ParseResult> {
 
 fn ingredient(i: &str) -> IResult<&str, ParseResult> {
     let (i, out) = alt((
-        map(
-            recognize(tuple((word, multispace1, word, multispace1, word))),
-            ParseResult::from,
-        ),
-        map(
-            recognize(tuple((word, multispace1, word))),
-            ParseResult::from,
-        ),
+        map(word3, ParseResult::from),
+        map(word2, ParseResult::from),
         qualified,
         map(word, ParseResult::from),
     ))(i)?;
@@ -262,7 +269,11 @@ fn qualified(input: &str) -> IResult<&str, ParseResult> {
 }
 
 fn word(input: &str) -> IResult<&str, &str> {
-    if input.starts_with("or ") || input.starts_with("and ") || input.starts_with("etc.") {
+    if input.starts_with("or ")
+        || input.starts_with("and ")
+        || input.starts_with("e.g.")
+        || input.starts_with("etc.")
+    {
         let e = nom::error::Error {
             input,
             code: nom::error::ErrorKind::ParseTo,
@@ -277,8 +288,40 @@ fn word(input: &str) -> IResult<&str, &str> {
     Ok((input, out.into()))
 }
 
-fn word2(input: &str) -> IResult<&str, &str> {
-    recognize(separated_pair(word, multispace1, word))(input)
+fn word3(i: &str) -> IResult<&str, &str> {
+    let (j, fst) = word2(i)?;
+    let (k, ws) = multispace1(j)?;
+    let (m, snd) = word(k)?;
+    if !snd.is_empty() {
+        let start = 0;
+        let end = fst.len() + ws.len() + snd.len();
+        let joined = &i[start..end]; // a slice of i which is fst.len + space.len + snd.len chars long
+        return Ok((m, joined));
+    }
+    let e = nom::error::Error {
+        input: i,
+        code: nom::error::ErrorKind::Tag,
+    };
+    let r = nom::Err::Error(e);
+    return Err(r);
+}
+
+fn word2(i: &str) -> IResult<&str, &str> {
+    let (j, fst) = word(i)?;
+    let (k, ws) = multispace1(j)?;
+    let (m, snd) = word(k)?;
+    if !snd.is_empty() {
+        let start = 0;
+        let end = fst.len() + ws.len() + snd.len();
+        let joined = &i[start..end]; // a slice of i which is fst.len + space.len + snd.len chars long
+        return Ok((m, joined));
+    }
+    let e = nom::error::Error {
+        input: i,
+        code: nom::error::ErrorKind::Tag,
+    };
+    let r = nom::Err::Error(e);
+    return Err(r);
 }
 
 fn eg(input: &str) -> IResult<&str, &str> {
@@ -288,9 +331,12 @@ fn eg(input: &str) -> IResult<&str, &str> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::get_some_titles;
     use anyhow::anyhow;
     use literal::{set, SetLiteral};
+    use nom::error::ErrorKind::ParseTo;
     use nom::error::VerboseError;
+    use nom::multi::separated_list0;
     use std::collections::HashSet;
     use std::fmt::Debug;
 
@@ -300,11 +346,39 @@ mod tests {
     type CombinatorStr = fn(&str) -> IResult<&str, &str>;
 
     #[test]
+    #[ignore]
+    fn test_complete_title_on_real_data() -> anyhow::Result<()> {
+        let titles = get_some_titles()?;
+        for input in titles {
+            let lower = input.to_lowercase();
+            match complete_title(&lower) {
+                Err(e) => {
+                    return Err(anyhow!("error: {}", e));
+                }
+                Ok((remainder, result)) => {
+                    assert_eq!(
+                        "", remainder,
+                        "remainder is expected to be empty. NB, input was '{}' and result is: '{}'",
+                        input, result,
+                    );
+                }
+            }
+        }
+        Ok(())
+    }
+
+    #[test]
     fn test_complete_title() -> anyhow::Result<()> {
         let cases: Vec<TestCase> = vec![
+            ("apple (aka applepear)", set! {"apple", "applepear"}),
+            ("ACHIOTE SEEDS", set! {"achiote seeds"}),
             (
-                "nice green eggs and light blue cheese",
-                set! {"nice green eggs", "light blue cheese"},
+                "ACHIOTE SEEDS (aka ANNATO SEEDS)",
+                set! {"achiote seeds", "annato seeds"},
+            ),
+            (
+                "nice green eggs and light blue cheese (see also carrots)",
+                set! {"nice green eggs", "light blue cheese", "carrots"},
             ),
             (
                 "garlic, onions, chives, and oil",
@@ -313,6 +387,10 @@ mod tests {
             ("lemon", set! {"lemon"}),
             ("eggs—in general", set! {"eggs"}),
             ("garlic, in general", set! {"garlic"}),
+            (
+                "garlic, in general (aka black garlic)",
+                set! {"black garlic", "garlic"},
+            ),
             // TODO add valid qualifiers ("beans, black", set! {"beans, black", "black, beans"}),
         ];
         return run_test_cases_on_combinator(complete_title, cases.as_slice());
@@ -335,6 +413,27 @@ mod tests {
             // TODO add valid qualifiers ("beans, black", set! {"beans, black", "black, beans"}),
         ];
         return run_test_cases_on_combinator(leftside, cases.as_slice());
+    }
+
+    #[test]
+    fn test_parenthesized() -> anyhow::Result<()> {
+        let cases: Vec<TestCase> = vec![
+            ("AKA ANNATO SEEDS", set! {"annato seeds"}),
+            ("see also carrots", set! {"carrots"}),
+            (
+                "see also carrots, e.g., eggs, ham",
+                set! {"eggs", "ham", "carrots"},
+            ),
+            ("see also carrots; eggs", set! {"eggs", "carrots"}),
+            (
+                "see also carrots, apples, and sticks",
+                set! {"carrots", "apples", "sticks"},
+            ),
+            ("aka apples", set! {"apples"}),
+            ("aka apples; see also sticks", set! {"apples", "sticks"}),
+            ("and apples; see also sticks", set! {"apples", "sticks"}),
+        ];
+        return run_test_cases_on_combinator(parenthesized, cases.as_slice());
     }
 
     #[test]
@@ -483,6 +582,7 @@ mod tests {
                 "palm, hearts of",
                 set! {"hearts of palm", "palm, hearts of"},
             ),
+            ("apple", set! {"apple"}),
         ];
         return run_test_cases_on_combinator(ingredient, cases.as_slice());
     }
@@ -511,24 +611,47 @@ mod tests {
 
     #[test]
     fn test_word() -> anyhow::Result<()> {
-        let cases: Vec<TestCasePrimitive> =
-            vec![("pepper", "pepper"), ("LAMB’S-QUARTER", "LAMB’S-QUARTER")];
+        let cases: Vec<TestCasePrimitive> = vec![
+            ("pepper", "pepper"),
+            ("apple ", "apple"),
+            ("LAMB’S-QUARTER", "LAMB’S-QUARTER"),
+        ];
         return run_test_cases_on_str_combinator(word, cases.as_slice());
+    }
+
+    #[test]
+    fn test_word2() -> anyhow::Result<()> {
+        let cases: Vec<TestCasePrimitive> = vec![("red pepper", "red pepper"), ("a b c", "a b")];
+        run_test_cases_on_str_combinator(word2, cases.as_slice())?;
+
+        /*
+        let expected_failures = vec![
+            "apple ",
+        ];
+        for input in expected_failures {
+            match word2(input) {
+                Err(_) => {} // ok
+                Ok((rem, got)) => panic!("expected Err but got '{}' for '{}'", got, input),
+            }
+        }
+
+         */
+
+        Ok(())
     }
 
     fn run_test_cases_on_combinator(f: Combinator, cases: &[TestCase]) -> anyhow::Result<()> {
         for test_case in cases {
-            match f(&test_case.0) {
+            let input = test_case.0.to_lowercase();
+            match f(&input) {
                 Err(e) => {
-                    eprintln!("test case: {:#?}", test_case);
-                    eprintln!("parsed verbose: {:#?}", e);
-                    return Err(anyhow!(e));
+                    return Err(anyhow!("input was: '{}'; err: {}", input, e));
                 }
                 Ok((remainder, result)) => {
                     assert_eq!(
                         "", remainder,
-                        "remainder is expected to be empty. NB, result is: '{}'",
-                        result
+                        "remainder is expected to be empty. NB, input was '{}' and result is: '{}'",
+                        test_case.0, result,
                     );
                     assert_eq!(test_case.1, result.names_as_refs());
                 }
