@@ -9,7 +9,7 @@ use nom::bytes::complete::tag;
 use nom::bytes::complete::take_while;
 use nom::character::complete::{multispace0, multispace1};
 use nom::combinator::{complete, map, recognize};
-use nom::error::{context, ErrorKind, ParseError};
+use nom::error::{ErrorKind, ParseError};
 use nom::multi::{many0, separated_list1};
 use nom::sequence::{delimited, pair, preceded, separated_pair, terminated, tuple};
 use nom::Err::Error;
@@ -96,13 +96,6 @@ impl ParseResult {
     }
 }
 
-fn example1_basic(input: &str) -> IResult<&str, ParseResult> {
-    let (input, _) = eg(input)?;
-    let (input, _) = multispace1(input)?;
-    let (input, out) = word(input)?;
-    return Ok((input, ParseResult::from(out)));
-}
-
 fn complete_title(i: &str) -> IResult<&str, ParseResult> {
     let (remainder, output) = alt((
         map(
@@ -115,7 +108,7 @@ fn complete_title(i: &str) -> IResult<&str, ParseResult> {
         ),
         leftside,
     ))(i)?;
-    if remainder.is_empty() || true {
+    if remainder.is_empty() {
         return Ok((remainder, output));
     }
 
@@ -216,17 +209,11 @@ fn conjunction(i: &str) -> IResult<&str, ParseResult> {
 }
 
 fn and_ing(i: &str) -> IResult<&str, ParseResult> {
-    let (i, (_, _, ing)) = context(
-        "and ingredient",
-        tuple((tag("and"), multispace1, ingredient)),
-    )(i)?;
-    Ok((i, ing))
+    preceded(tag("and "), ingredient)(i)
 }
 
 fn or_ing(i: &str) -> IResult<&str, ParseResult> {
-    let (i, (_, _, ing)) =
-        context("or ingredient", tuple((tag("or"), multispace1, ingredient)))(i)?;
-    Ok((i, ing))
+    preceded(tag("or "), ingredient)(i)
 }
 
 fn ing_in_general(i: &str) -> IResult<&str, ParseResult> {
@@ -268,12 +255,16 @@ fn qualified(input: &str) -> IResult<&str, ParseResult> {
     Ok((input, r))
 }
 
+fn word3(i: &str) -> IResult<&str, &str> {
+    recognize(tuple((word2, multispace1, word)))(i)
+}
+
+fn word2(i: &str) -> IResult<&str, &str> {
+    recognize(tuple((word, multispace1, word)))(i)
+}
+
 fn word(input: &str) -> IResult<&str, &str> {
-    if input.starts_with("or ")
-        || input.starts_with("and ")
-        || input.starts_with("e.g.")
-        || input.starts_with("etc.")
-    {
+    if input.is_empty() || starts_with_keyword(input) {
         let e = nom::error::Error {
             input,
             code: nom::error::ErrorKind::ParseTo,
@@ -285,47 +276,25 @@ fn word(input: &str) -> IResult<&str, &str> {
         c.is_alphabetic() || c == '’' || c == '-'
     }
     let (input, out) = take_while(is_valid)(input)?;
+    if out.is_empty() {
+        let e = nom::error::Error {
+            input,
+            code: nom::error::ErrorKind::ParseTo,
+        };
+        let r = nom::Err::Error(e);
+        return Err(r);
+    }
     Ok((input, out.into()))
 }
 
-fn word3(i: &str) -> IResult<&str, &str> {
-    let (j, fst) = word2(i)?;
-    let (k, ws) = multispace1(j)?;
-    let (m, snd) = word(k)?;
-    if !snd.is_empty() {
-        let start = 0;
-        let end = fst.len() + ws.len() + snd.len();
-        let joined = &i[start..end]; // a slice of i which is fst.len + space.len + snd.len chars long
-        return Ok((m, joined));
+fn starts_with_keyword(s: &str) -> bool {
+    const KEYWORDS: [&str; 4] = ["or ", "and ", "e.g.", "etc."];
+    for kw in &KEYWORDS {
+        if s.starts_with(kw) {
+            return true;
+        }
     }
-    let e = nom::error::Error {
-        input: i,
-        code: nom::error::ErrorKind::Tag,
-    };
-    let r = nom::Err::Error(e);
-    return Err(r);
-}
-
-fn word2(i: &str) -> IResult<&str, &str> {
-    let (j, fst) = word(i)?;
-    let (k, ws) = multispace1(j)?;
-    let (m, snd) = word(k)?;
-    if !snd.is_empty() {
-        let start = 0;
-        let end = fst.len() + ws.len() + snd.len();
-        let joined = &i[start..end]; // a slice of i which is fst.len + space.len + snd.len chars long
-        return Ok((m, joined));
-    }
-    let e = nom::error::Error {
-        input: i,
-        code: nom::error::ErrorKind::Tag,
-    };
-    let r = nom::Err::Error(e);
-    return Err(r);
-}
-
-fn eg(input: &str) -> IResult<&str, &str> {
-    tag("e.g.")(input)
+    return false;
 }
 
 #[cfg(test)]
@@ -597,16 +566,8 @@ mod tests {
                 set! {"hearts of palm", "palm, hearts of"},
             ),
         ];
-        return run_test_cases_on_combinator(qualified, cases.as_slice());
-    }
-
-    #[test]
-    fn test_example1basic() -> anyhow::Result<()> {
-        let cases: Vec<TestCase> = vec![
-            ("e.g. curry", set! {"curry"}),
-            ("e.g.    curry", set! {"curry"}),
-        ];
-        return run_test_cases_on_combinator(example1_basic, cases.as_slice());
+        run_test_cases_on_combinator(qualified, cases.as_slice())?;
+        Ok(())
     }
 
     #[test]
@@ -641,6 +602,8 @@ mod tests {
     }
 
     fn run_test_cases_on_combinator(f: Combinator, cases: &[TestCase]) -> anyhow::Result<()> {
+        f("").expect_err("expected empty input to result in an error");
+        f("&*(&*(").expect_err("expected empty input to result in an error");
         for test_case in cases {
             let input = test_case.0.to_lowercase();
             match f(&input) {
@@ -664,6 +627,7 @@ mod tests {
         f: CombinatorStr,
         cases: &[TestCasePrimitive],
     ) -> anyhow::Result<()> {
+        f("").expect_err("expected empty input to return an error");
         for test_case in cases {
             let (_, result) = f(&test_case.0)?;
             assert_eq!(test_case.1, result);
@@ -671,4 +635,3 @@ mod tests {
         Ok(())
     }
 }
-// TODO let top-level combinator use complete( to transform incomplete to err
