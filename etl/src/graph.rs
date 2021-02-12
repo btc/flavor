@@ -1,18 +1,31 @@
-use std::collections::{HashSet, HashMap};
+use std::collections::{HashMap, HashSet};
+use std::hash::Hash;
 
 #[derive(Default)]
-pub struct Graph<T> where T: Default {
+pub struct Graph<T>
+where
+    T: Default,
+{
     nodes: HashSet<T>,
     adj: HashMap<T, HashSet<T>>,
 }
 
-impl<T: Default> Graph<T> {
+impl<T: Default + Hash + Eq + Copy> Graph<T> {
     pub fn new() -> Self {
         Self::default()
     }
-    
-    pub fn add_node(&mut self, n: i64) {} // TODO
-    pub fn add_edge(&mut self, u: i64, v: i64) {} // TODO
+
+    pub fn add_node(&mut self, n: T) {} // TODO
+
+    pub fn add_edge(&mut self, u: T, v: T) {
+        if u == v {
+            return;
+        }
+        self.nodes.insert(u);
+        self.nodes.insert(v);
+        self.adj.entry(u).or_default().insert(v);
+        self.adj.entry(v).or_default().insert(u);
+    }
 
     // Returns all maximal cliques in an undirected graph.
     pub fn find_cliques(&self) -> Vec<Vec<i64>> {
