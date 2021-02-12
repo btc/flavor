@@ -1,7 +1,16 @@
-#[derive(Default)]
-pub struct Graph {} // TODO
+use std::collections::{HashSet, HashMap};
 
-impl Graph {
+#[derive(Default)]
+pub struct Graph<T> where T: Default {
+    nodes: HashSet<T>,
+    adj: HashMap<T, HashSet<T>>,
+}
+
+impl<T: Default> Graph<T> {
+    pub fn new() -> Self {
+        Self::default()
+    }
+    
     pub fn add_node(&mut self, n: i64) {} // TODO
     pub fn add_edge(&mut self, u: i64, v: i64) {} // TODO
 
@@ -14,21 +23,16 @@ impl Graph {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::get_some_titles;
     use anyhow::anyhow;
     use literal::{set, SetLiteral};
-    use nom::error::ErrorKind::ParseTo;
-    use nom::error::VerboseError;
-    use nom::multi::separated_list0;
     use std::collections::HashSet;
     use std::fmt::Debug;
     use std::hash::Hash;
     use std::iter::FromIterator;
-    use std::panic::resume_unwind;
 
     #[test]
     fn test_find_cliques() -> anyhow::Result<()> {
-        let mut g = Graph {};
+        let mut g = Graph::<i64>::new();
         let adj = vec![
             (1, vec![2, 3]),
             (2, vec![1, 3]),
