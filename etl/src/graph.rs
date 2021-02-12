@@ -15,8 +15,6 @@ impl<T: Default + Hash + Eq + Copy> Graph<T> {
         Self::default()
     }
 
-    pub fn add_node(&mut self, n: T) {} // TODO
-
     pub fn add_edge(&mut self, u: T, v: T) {
         if u == v {
             return;
@@ -29,8 +27,28 @@ impl<T: Default + Hash + Eq + Copy> Graph<T> {
 
     // Returns all maximal cliques in an undirected graph.
     pub fn find_cliques(&self) -> Vec<Vec<i64>> {
-        return Vec::default(); // TODO
+        if self.nodes.len() == 0 {
+            return vec![];
+        }
+        let out = Vec::<Vec<T>>::new();
+        let q: Vec<Option<T>> = Vec::new();
+        let subg = self.nodes.clone();
+        let cand = self.nodes.clone();
+        let uu = self.node_in_subg_with_largest_cand_intersection(subg, cand);
+        return Vec::default();
     }
+
+    fn node_in_subg_with_largest_cand_intersection(&self, subg: HashSet<T>, cand: HashSet<T>) -> T {
+        let counts = subg.iter().fold(HashMap::<T, usize>::new(), |mut acc, &u| {
+            let adj_u = self.adj.get(&u).unwrap(); // it is guaranteed u in adj
+            let count = cand.intersection(adj_u).collect::<Vec<&T>>().len();
+            *acc.entry(u).or_default() = count;
+            acc
+        });
+        return counts.iter().max_by(|a, b| a.1.cmp(b.1)).unwrap().0.clone();
+    }
+
+    fn clo(&self) {}
 }
 
 #[cfg(test)]
