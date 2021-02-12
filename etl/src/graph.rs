@@ -4,7 +4,63 @@ pub struct Graph {} // TODO
 impl Graph {
     pub fn add_node(&mut self, n: i64) {} // TODO
     pub fn add_edge(&mut self, u: i64, v: i64) {} // TODO
+
+    // Returns all maximal cliques in an undirected graph.
     pub fn find_cliques(&self) -> Vec<Vec<i64>> {
         return Vec::default(); // TODO
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::get_some_titles;
+    use anyhow::anyhow;
+    use literal::{set, SetLiteral};
+    use nom::error::ErrorKind::ParseTo;
+    use nom::error::VerboseError;
+    use nom::multi::separated_list0;
+    use std::collections::HashSet;
+    use std::fmt::Debug;
+    use std::hash::Hash;
+    use std::iter::FromIterator;
+    use std::panic::resume_unwind;
+
+    #[test]
+    fn test_find_cliques() -> anyhow::Result<()> {
+        let mut g = Graph {};
+        let adj = vec![
+            (1, vec![2, 3]),
+            (2, vec![1, 3]),
+            (3, vec![1, 2]),
+            (4, vec![5]),
+            (5, vec![4]),
+        ];
+        let expected: Vec<HashSet<i64>> = vec![set! {1,2,3}, set! {4,5}];
+        for node in adj {
+            for edge in node.1 {
+                g.add_edge(node.0, edge);
+            }
+        }
+        let results = g.find_cliques();
+        let to_set = |x: &Vec<i64>| HashSet::<i64>::from_iter(x.clone());
+        let results: Vec<HashSet<i64>> = results.iter().map(to_set).collect();
+        for r in &expected {
+            assert!(
+                results.contains(&r),
+                "expected {:?} to contain {:?}",
+                results,
+                r
+            );
+        }
+        for r in results {
+            assert!(
+                expected.contains(&r),
+                "expected {:?} to contain {:?}",
+                expected,
+                r
+            );
+        }
+        Ok(())
     }
 }
