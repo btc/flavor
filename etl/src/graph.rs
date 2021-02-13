@@ -1,3 +1,4 @@
+use std::collections::VecDeque;
 use std::collections::{HashMap, HashSet};
 use std::hash::Hash;
 
@@ -26,19 +27,62 @@ impl<T: Default + Hash + Eq + Copy> Graph<T> {
     }
 
     // Returns all maximal cliques in an undirected graph.
-    pub fn find_cliques(&self) -> Vec<Vec<i64>> {
+    pub fn find_cliques(&self) -> Vec<Vec<T>> {
         if self.nodes.len() == 0 {
             return vec![];
         }
-        let out = Vec::<Vec<T>>::new();
-        let q: Vec<Option<T>> = Vec::new();
-        let subg = self.nodes.clone();
-        let cand = self.nodes.clone();
-        let uu = self.node_in_subg_with_largest_cand_intersection(subg, cand);
-        return Vec::default();
+        let mut out = Vec::<Vec<T>>::new();
+        let mut Q: Vec<Option<T>> = vec![None];
+        let mut subg = self.nodes.clone();
+        let mut cand = self.nodes.clone();
+        let uu = self.node_in_subg_with_largest_cand_intersection(&subg, &cand);
+        let mut ext_u: VecDeque<T> = cand.difference(&self.adj[&uu]).copied().collect();
+        let mut stack: Vec<(HashSet<T>, HashSet<T>, VecDeque<T>)> = Vec::new();
+
+        loop {
+            if !ext_u.is_empty() {
+                let q = ext_u.pop_front().unwrap(); // NB: !is_empty
+                cand.remove(&q);
+                {
+                    let idx = Q.len() - 1;
+                    let entry = Q.get_mut(idx).unwrap();
+                    *entry = Some(q);
+                }
+                let adj_q = self.adj.get(&q).unwrap();
+                let subg_q: Vec<T> = subg.intersection(adj_q).copied().collect();
+                if subg_q.is_empty() {
+                    let v: Vec<T> = Q.iter().map(|x| x.unwrap()).collect();
+                    out.push(v);
+                } else {
+                    let cand_q: Vec<T> = cand.intersection(adj_q).copied().collect();
+                    if !cand_q.is_empty() {
+                        &stack.push((subg, cand, ext_u));
+                        Q.push(None);
+                        subg = subg_q.iter().copied().collect();
+                        cand = cand_q.iter().copied().collect();
+                        let u = self.node_in_subg_with_largest_cand_intersection(&subg, &cand);
+                        ext_u = cand.difference(&self.adj[&u]).copied().collect();
+                    }
+                }
+            } else {
+                Q.pop();
+                if let Some(tup) = stack.pop() {
+                    subg = tup.0;
+                    cand = tup.1;
+                    ext_u = tup.2;
+                } else {
+                    return out;
+                }
+            }
+        }
+        return out;
     }
 
-    fn node_in_subg_with_largest_cand_intersection(&self, subg: HashSet<T>, cand: HashSet<T>) -> T {
+    fn node_in_subg_with_largest_cand_intersection(
+        &self,
+        subg: &HashSet<T>,
+        cand: &HashSet<T>,
+    ) -> T {
         let counts = subg.iter().fold(HashMap::<T, usize>::new(), |mut acc, &u| {
             let adj_u = self.adj.get(&u).unwrap(); // it is guaranteed u in adj
             let count = cand.intersection(adj_u).collect::<Vec<&T>>().len();
