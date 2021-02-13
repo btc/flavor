@@ -1,5 +1,6 @@
 use std::collections::VecDeque;
 use std::collections::{HashMap, HashSet};
+use literal::{set, SetLiteral};
 use std::hash::Hash;
 
 #[derive(Default)]
@@ -91,36 +92,37 @@ impl<T: Default + Hash + Eq + Copy> Graph<T> {
         });
         return counts.iter().max_by(|a, b| a.1.cmp(b.1)).unwrap().0.clone();
     }
+}
 
-    fn clo(&self) {}
+pub fn new_test_graph() -> (Graph<i64>, Vec<HashSet<i64>>) {
+    let mut g = Graph::<i64>::new();
+    let adj = vec![
+        (1, vec![2, 3]),
+        (2, vec![1, 3]),
+        (3, vec![1, 2]),
+        (4, vec![5]),
+        (5, vec![4]),
+    ];
+    let expected: Vec<HashSet<i64>> = vec![set! {1,2,3}, set! {4,5}];
+    for node in adj {
+        for edge in node.1 {
+            g.add_edge(node.0, edge);
+        }
+    }
+    (g, expected)
 }
 
 #[cfg(test)]
-mod tests {
+pub mod tests {
     use super::*;
     use anyhow::anyhow;
-    use literal::{set, SetLiteral};
     use std::collections::HashSet;
     use std::fmt::Debug;
     use std::hash::Hash;
     use std::iter::FromIterator;
 
-    #[test]
     fn test_find_cliques() -> anyhow::Result<()> {
-        let mut g = Graph::<i64>::new();
-        let adj = vec![
-            (1, vec![2, 3]),
-            (2, vec![1, 3]),
-            (3, vec![1, 2]),
-            (4, vec![5]),
-            (5, vec![4]),
-        ];
-        let expected: Vec<HashSet<i64>> = vec![set! {1,2,3}, set! {4,5}];
-        for node in adj {
-            for edge in node.1 {
-                g.add_edge(node.0, edge);
-            }
-        }
+        let (g, expected) = new_test_graph();
         let results = g.find_cliques();
         let to_set = |x: &Vec<i64>| HashSet::<i64>::from_iter(x.clone());
         //let results: Vec<HashSet<i64>> = results.iter().map(to_set).collect();
