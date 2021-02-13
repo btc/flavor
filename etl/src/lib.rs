@@ -42,15 +42,12 @@ pub fn run() -> Result<()> {
     let assocs_html = get_assoc_htmls(&elements)?;
     let assocs_ids: Vec<Vec<i64>>;
     let titles_short: Vec<String>;
-    let cliques: Vec<pb::Clique>;
     let is_spice: Vec<bool>;
     let spice_timing: Vec<String>;
 
     let mut container = pb::TransferContainer::default();
-    let clique_visitor = Cliques::default();
 
-    let mut cliques = clique_visitor.cliques();
-    container.cliques.append(&mut cliques);
+    container.cliques.append(&mut cliques());
 
     Ok(())
 }
@@ -226,26 +223,19 @@ fn is_xhtml(entry: &DirEntry) -> bool {
         .unwrap_or(false)
 }
 
-#[derive(Default)]
-pub struct Cliques {
-    graph: graph::Graph<i64>,
-}
-
-impl Cliques {
-    pub fn cliques(&self) -> Vec<pb::Clique> {
-        let mut cliques = Vec::new();
-        for clique in self.graph.find_cliques() {
-            cliques.push(pb::Clique { ids: clique.iter().cloned().collect() });
-        }
-        return cliques;
-    }
-    /*
+pub fn cliques() -> Vec<pb::Clique> {
+    /* TODO
     self.graph.add_node(g.id);
     for &v in &g.assocs_ids {
         self.graph.add_edge(g.id, v);
     }
-
      */
+    let graph = graph::Graph::new();
+    let mut cliques = Vec::new();
+    for clique in graph.find_cliques() {
+        cliques.push(pb::Clique { ids: clique.iter().cloned().collect() });
+    }
+    return cliques;
 }
 
 trait CaptureExt {
