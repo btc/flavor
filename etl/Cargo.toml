@@ -22,7 +22,14 @@ literal = "0.2.0"
 nom = "6"
 trie-rs = "*"
 
+[dev-dependencies]
+criterion = "0.3"
+
 [build-dependencies]
 prost-build = { version = "0.7" }
 quickcheck = "1"
 quickcheck_macros = "1"
+
+[[bench]]
+name = "find_cliques"
+harness = false

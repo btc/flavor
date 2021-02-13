@@ -16,7 +16,7 @@ use walkdir::{DirEntry, WalkDir};
 
 mod combinators;
 mod food_data;
-mod graph;
+pub mod graph;
 mod pb;
 
 const BOOK_PATH: &str = "../book";
