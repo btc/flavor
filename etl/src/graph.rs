@@ -27,11 +27,11 @@ impl<T: Default + Hash + Eq + Copy> Graph<T> {
     }
 
     // Returns all maximal cliques in an undirected graph.
-    pub fn find_cliques(&self) -> Vec<Vec<T>> {
+    pub fn find_cliques(&self) -> Vec<HashSet<T>> {
         if self.nodes.len() == 0 {
             return vec![];
         }
-        let mut out = Vec::<Vec<T>>::new();
+        let mut out = Vec::<HashSet<T>>::new();
         let mut Q: Vec<Option<T>> = vec![None];
         let mut subg = self.nodes.clone();
         let mut cand = self.nodes.clone();
@@ -51,7 +51,7 @@ impl<T: Default + Hash + Eq + Copy> Graph<T> {
                 let adj_q = self.adj.get(&q).unwrap();
                 let subg_q: Vec<T> = subg.intersection(adj_q).copied().collect();
                 if subg_q.is_empty() {
-                    let v: Vec<T> = Q.iter().map(|x| x.unwrap()).collect();
+                    let v: HashSet<T> = Q.iter().map(|x| x.unwrap()).collect();
                     out.push(v);
                 } else {
                     let cand_q: Vec<T> = cand.intersection(adj_q).copied().collect();
@@ -123,7 +123,7 @@ mod tests {
         }
         let results = g.find_cliques();
         let to_set = |x: &Vec<i64>| HashSet::<i64>::from_iter(x.clone());
-        let results: Vec<HashSet<i64>> = results.iter().map(to_set).collect();
+        //let results: Vec<HashSet<i64>> = results.iter().map(to_set).collect();
         for r in &expected {
             assert!(
                 results.contains(&r),
