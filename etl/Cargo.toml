@@ -21,6 +21,7 @@ lazy_static = "1.4.0"
 literal = "0.2.0"
 nom = "6"
 trie-rs = "*"
+itertools = "*"
 
 [dev-dependencies]
 criterion = "0.3"
