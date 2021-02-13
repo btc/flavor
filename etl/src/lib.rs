@@ -36,6 +36,7 @@ pub fn run() -> Result<()> {
     let ids: Vec<i64> = (0..count).into_iter().collect();
     assert_eq!(700, ids.len());
     let titles_verbatim = get_titles_verbatim(&elements)?;
+    let canonical_names = names_for_matching(&titles_verbatim);
     let titles_norm = normalize_titles(&titles_verbatim)?;
     let raw_html: Vec<String>;
     let assocs_html = get_assoc_htmls(&elements)?;
@@ -44,7 +45,6 @@ pub fn run() -> Result<()> {
     let cliques: Vec<pb::Clique>;
     let is_spice: Vec<bool>;
     let spice_timing: Vec<String>;
-    let canonical_names = canonical_names(&titles_verbatim);
 
     let mut container = pb::TransferContainer::default();
     let clique_visitor = Cliques::default();
@@ -66,7 +66,7 @@ pub fn get_some_titles() -> Result<Vec<String>> {
     Ok(titles_verbatim)
 }
 
-fn canonical_names(titles_og: &[String]) -> Vec<HashSet<String>> {
+fn names_for_matching(titles_og: &[String]) -> Vec<HashSet<String>> {
     // TODO: import nom. create an initial parser that can handle some simple case
     //
     // https://github.com/Geal/nom
@@ -228,14 +228,14 @@ fn is_xhtml(entry: &DirEntry) -> bool {
 
 #[derive(Default)]
 pub struct Cliques {
-    graph: graph::Graph,
+    graph: graph::Graph<i64>,
 }
 
 impl Cliques {
     pub fn cliques(&self) -> Vec<pb::Clique> {
         let mut cliques = Vec::new();
         for clique in self.graph.find_cliques() {
-            cliques.push(pb::Clique { ids: clique });
+            cliques.push(pb::Clique { ids: clique.iter().cloned().collect() });
         }
         return cliques;
     }
@@ -355,7 +355,7 @@ mod tests {
                  "squash, hubbard", "hubbard squash", "squash, kabocha", "kabocha squash" }),
         ];
         for test_case in cases {
-            let out = canonical_names(&vec![test_case.0.to_owned()]);
+            let out = names_for_matching(&vec![test_case.0.to_owned()]);
             if let out = out.first().ok_or(anyhow!("w/e"))? {
                 let out: HashSet<&str> = out.iter().map(|s| s.as_str()).collect();
                 assert_eq!(out, test_case.1);
