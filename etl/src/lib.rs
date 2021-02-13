@@ -8,6 +8,7 @@ use std::path::PathBuf;
 use std::{fmt, fs, io};
 
 use anyhow::{Context, Result};
+use itertools::izip;
 use lazy_static::lazy_static;
 use literal::{set, SetLiteral};
 use regex::Regex;
@@ -31,6 +32,7 @@ pub fn run() -> Result<()> {
     let parses = parse_html(&strings);
 
     let elements = get_elements(&parses);
+    // TODO write elements to file(s)
     assert_eq!(700, elements.len());
     let count: i64 = elements.len().try_into()?;
     let ids: Vec<i64> = (0..count).into_iter().collect();
@@ -39,7 +41,7 @@ pub fn run() -> Result<()> {
     let canonical_names = names_for_matching(&titles_verbatim);
     let titles_norm = normalize_titles(&titles_verbatim)?;
     let raw_html: Vec<String>;
-    let assocs_html = get_assoc_htmls(&elements)?;
+    let assocs_html = get_assoc_htmls(&titles_verbatim, &elements)?;
     let assocs_ids: Vec<Vec<i64>>;
     let titles_short: Vec<String>;
     let is_spice: Vec<bool>;
@@ -156,24 +158,25 @@ fn get_elements(parses: &Vec<Html>) -> Vec<ElementRef> {
     out
 }
 
-fn get_assoc_htmls(elems: &[ElementRef]) -> Result<Vec<Vec<String>>> {
+fn get_assoc_htmls(titles: &[String], elems: &[ElementRef]) -> Result<Vec<Vec<String>>> {
     let sel = Selector::parse(".ingredient").unwrap(); // TODO
-    let f = |elem: &ElementRef| {
+    let f = |title: &str, elem: &ElementRef| {
         let mut inner = Vec::new();
         for assoc in elem.select(&sel) {
             let s = assoc.inner_html();
             inner.push(s);
         }
         if inner.is_empty() {
-            // TODO maybe we want the title for debugging,
-            // or maybe return an error that includes the index of the erroneous element
-            return Err(Error::IngredientHasNoAssocs);
+            return Err(Error::IngredientHasNoAssocs {
+                title: title.to_string(),
+                html: elem.html(),
+            });
         }
         Ok(inner)
     };
     let mut v = Vec::new();
-    for (i, elem) in elems.iter().enumerate() {
-        let val = f(elem).context(format!("0-index: {}", i))?;
+    for (i, (title, elem)) in izip!(titles, elems).enumerate() {
+        let val = f(title, elem).context(format!("0-index: {}", i))?;
         v.push(val);
     }
     Ok(v)
@@ -233,7 +236,9 @@ pub fn cliques() -> Vec<pb::Clique> {
     let graph = graph::Graph::new();
     let mut cliques = Vec::new();
     for clique in graph.find_cliques() {
-        cliques.push(pb::Clique { ids: clique.iter().cloned().collect() });
+        cliques.push(pb::Clique {
+            ids: clique.iter().cloned().collect(),
+        });
     }
     return cliques;
 }
@@ -265,8 +270,8 @@ pub enum Error {
     Regex(#[from] regex::Error),
     #[error("failed to normalize title ({0})")]
     TitleNormalization(String),
-    #[error("ingredient has no assocs")]
-    IngredientHasNoAssocs,
+    #[error("ingredient {title:?} has no assocs. html: {html:?}")]
+    IngredientHasNoAssocs { title: String, html: String },
     #[error("failed to capture regex group (op {op:?}, str {str:?})")]
     RegexCapture { op: String, str: String },
     #[error(transparent)]
