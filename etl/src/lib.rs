@@ -32,27 +32,30 @@ pub fn run() -> Result<()> {
     let paths = file_paths_sorted(BOOK_PATH)?;
     let strings = files_to_strings(&paths)?;
     let parses = parse_html(&strings);
+
     let (parse_indices, elements) = get_elements(&parses);
+    assert_eq!(700, elements.len());
+    debug_write_elements_html(&elements)?;
+
     let titles_verbatim = get_titles_verbatim(&elements)?;
     debug_write_lines(DEBUG_TITLES_PATH, &titles_verbatim)?;
-    let parse_errors_by_elem = (); // TODO
-    debug_write_elements_html(&elements)?;
-    assert_eq!(700, elements.len());
+
+    let assocs_html = get_assoc_htmls(&titles_verbatim, &elements);
+    let mut count_wo_assocs = debug_get_err_count(&assocs_html);
+    assert_eq!(318, count_wo_assocs);
+
+    let canonical_names = names_for_matching(&titles_verbatim);
+    let titles_norm = normalize_titles(&titles_verbatim)?;
+
     let count: i64 = elements.len().try_into()?;
     let ids: Vec<i64> = (0..count).into_iter().collect();
     assert_eq!(700, ids.len());
-    let canonical_names = names_for_matching(&titles_verbatim);
-    let titles_norm = normalize_titles(&titles_verbatim)?;
     let raw_html: Vec<String>;
-    let assocs_html = get_assoc_htmls(&titles_verbatim, &elements);
-
-    let mut count_wo_assocs = debug_err_count(&assocs_html);
-    assert_eq!(318, count_wo_assocs);
-
     let assocs_ids: Vec<Vec<i64>>;
     let titles_short: Vec<String>;
     let is_spice: Vec<bool>;
     let spice_timing: Vec<String>;
+    let parse_errors_by_elem = (); // TODO
 
     let mut container = pb::TransferContainer::default();
 
@@ -61,7 +64,7 @@ pub fn run() -> Result<()> {
     Ok(())
 }
 
-fn debug_err_count<T>(v: &[Result<T>]) -> usize {
+fn debug_get_err_count<T>(v: &[Result<T>]) -> usize {
     let mut count = 0;
     for (i, x) in v.iter().enumerate() {
         match x {
