@@ -21,6 +21,8 @@ pub mod graph;
 mod pb;
 
 const BOOK_PATH: &str = "../book";
+const DEBUG_ELEMENTS_PATH: &str = "../debug/etl/elements";
+const DEBUG_TITLES_PATH: &str = "../debug/etl/titles-verbatim.txt";
 
 // type Result<T> = std::result::Result<T, Error>;
 
@@ -30,18 +32,23 @@ pub fn run() -> Result<()> {
     let paths = file_paths_sorted(BOOK_PATH)?;
     let strings = files_to_strings(&paths)?;
     let parses = parse_html(&strings);
-
-    let elements = get_elements(&parses);
-    // TODO write elements to file(s)
+    let (parse_indices, elements) = get_elements(&parses);
+    let titles_verbatim = get_titles_verbatim(&elements)?;
+    debug_write_lines(DEBUG_TITLES_PATH, &titles_verbatim)?;
+    let parse_errors_by_elem = (); // TODO
+    debug_write_elements_html(&elements)?;
     assert_eq!(700, elements.len());
     let count: i64 = elements.len().try_into()?;
     let ids: Vec<i64> = (0..count).into_iter().collect();
     assert_eq!(700, ids.len());
-    let titles_verbatim = get_titles_verbatim(&elements)?;
     let canonical_names = names_for_matching(&titles_verbatim);
     let titles_norm = normalize_titles(&titles_verbatim)?;
     let raw_html: Vec<String>;
-    let assocs_html = get_assoc_htmls(&titles_verbatim, &elements)?;
+    let assocs_html = get_assoc_htmls(&titles_verbatim, &elements);
+
+    let mut count_wo_assocs = debug_err_count(&assocs_html);
+    assert_eq!(318, count_wo_assocs);
+
     let assocs_ids: Vec<Vec<i64>>;
     let titles_short: Vec<String>;
     let is_spice: Vec<bool>;
@@ -54,12 +61,40 @@ pub fn run() -> Result<()> {
     Ok(())
 }
 
+fn debug_err_count<T>(v: &[Result<T>]) -> usize {
+    let mut count = 0;
+    for (i, x) in v.iter().enumerate() {
+        match x {
+            Err(e) => {
+                // println!("{}", e);
+                count = count + 1;
+            }
+            Ok(_) => {}
+        }
+    }
+    count
+}
+
+fn debug_write_lines(path: &str, xs: &[String]) -> anyhow::Result<()> {
+    let out = xs.join("\n");
+    fs::write(path, out)?;
+    Ok(())
+}
+
+fn debug_write_elements_html(xs: &Vec<ElementRef>) -> anyhow::Result<()> {
+    for (i, x) in xs.iter().enumerate() {
+        let path = format!("{0}/{1}.xhtml", DEBUG_ELEMENTS_PATH, i);
+        fs::write(&path, x.html())?;
+    }
+    Ok(())
+}
+
 pub fn get_some_titles() -> Result<Vec<String>> {
     let paths = &file_paths_sorted(BOOK_PATH)?[11..12];
     assert_eq!(1, paths.len());
     let strings = files_to_strings(paths)?;
     let parses = parse_html(&strings);
-    let elements = get_elements(&parses);
+    let (_, elements) = get_elements(&parses);
     assert_eq!(14, elements.len());
     let titles_verbatim = get_titles_verbatim(&elements)?;
     Ok(titles_verbatim)
@@ -147,18 +182,20 @@ fn normalize_titles(titles: &Vec<String>) -> Result<Vec<String>> {
     Ok(out)
 }
 
-fn get_elements(parses: &Vec<Html>) -> Vec<ElementRef> {
+fn get_elements(parses: &Vec<Html>) -> (Vec<usize>, Vec<ElementRef>) {
     let sel = Selector::parse(".recipe").unwrap(); // TODO
     let mut out = Vec::new();
-    for parse in parses {
+    let mut idxs = Vec::new();
+    for (i, parse) in parses.iter().enumerate() {
         for elem in parse.select(&sel) {
             out.push(elem);
+            idxs.push(i);
         }
     }
-    out
+    (idxs, out)
 }
 
-fn get_assoc_htmls(titles: &[String], elems: &[ElementRef]) -> Result<Vec<Vec<String>>> {
+fn get_assoc_htmls(titles: &[String], elems: &[ElementRef]) -> Vec<Result<Vec<String>>> {
     let sel = Selector::parse(".ingredient").unwrap(); // TODO
     let f = |title: &str, elem: &ElementRef| {
         let mut inner = Vec::new();
@@ -176,10 +213,10 @@ fn get_assoc_htmls(titles: &[String], elems: &[ElementRef]) -> Result<Vec<Vec<St
     };
     let mut v = Vec::new();
     for (i, (title, elem)) in izip!(titles, elems).enumerate() {
-        let val = f(title, elem).context(format!("0-index: {}", i))?;
+        let val = f(title, elem).context(format!("0-index: {}", i));
         v.push(val);
     }
-    Ok(v)
+    v
 }
 
 fn get_titles_verbatim(elems: &[ElementRef]) -> Result<Vec<String>> {
