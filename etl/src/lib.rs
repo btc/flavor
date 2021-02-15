@@ -1,21 +1,26 @@
-#![allow(dead_code)]
-#![allow(warnings, unused)]
+// #![allow(dead_code)]
+// #![allow(warnings, unused)]
+
+// TODO how many titles are in the A-Z index?
+// what is the status of the assocs errors?
+// TODO convert collect calls to collect vec where appropriate?
 
 use std::collections::HashSet;
 use std::convert::TryInto;
 use std::num::TryFromIntError;
 use std::path::PathBuf;
-use std::{fmt, fs, io};
+use std::{fs, io};
 
 use anyhow::{Context, Result};
-use itertools::izip;
+use itertools::{izip};
 use lazy_static::lazy_static;
 use literal::{set, SetLiteral};
-use log::{debug, error, info, warn};
+use log::{error, info, warn};
 use regex::Regex;
 use scraper::{ElementRef, Html, Selector};
 use std::iter::FromIterator;
 use walkdir::{DirEntry, WalkDir};
+use std::path::Path;
 
 mod combinators;
 mod food_data;
@@ -27,28 +32,27 @@ const DEBUG_ELEMENTS_PATH: &str = "../debug/etl/elements";
 const DEBUG_TITLES_PATH: &str = "../debug/etl/titles-verbatim.txt";
 const DEBUG_UNUSED_FILES: &str = "../debug/etl/unused-files.txt";
 
-// type Result<T> = std::result::Result<T, Error>;
-
 pub fn run() -> Result<()> {
     pretty_env_logger::init();
     preamble();
 
-    let start = std::time::Instant::now();
     let paths = file_paths_sorted(BOOK_PATH)?;
-    info!("num paths: {}", paths.len());
     let strings = files_to_strings(&paths)?;
-    info!("parsing...");
+    let start = std::time::Instant::now();
     let parses = parse_html(&strings);
-    info!("parsed. {:?}", start.elapsed());
+    info!("parsed in {:?}", start.elapsed());
 
     let (parse_indices, elements) = get_elements(&parses);
 
-    let unused = unused_files(parse_indices, paths);
-    debug_write_lines(DEBUG_UNUSED_FILES, &unused)?;
-
-    // TODO: time the parsing stage
-    // TODO: figure out which html files have no elements.
-    //      filter these out from subsequent runs to speed up times.
+    let unused = unused_files(&parse_indices, &paths);
+    if unused.len() > 0 {
+        info!("num files: {}", &paths.len());
+        warn!(
+            "NB: {} unused files. writing their names to disk",
+            unused.len()
+        );
+        debug_write_lines(DEBUG_UNUSED_FILES, &unused)?;
+    }
 
     assert_eq!(700, elements.len());
     debug_write_elements_html(&elements)?;
@@ -57,21 +61,21 @@ pub fn run() -> Result<()> {
     debug_write_lines(DEBUG_TITLES_PATH, &titles_verbatim)?;
 
     let assocs_html = get_assoc_htmls(&titles_verbatim, &elements);
-    let mut count_wo_assocs = debug_get_err_count(&assocs_html);
+    let count_wo_assocs = debug_get_err_count(&assocs_html);
     assert_eq!(318, count_wo_assocs);
 
-    let canonical_names = names_for_matching(&titles_verbatim);
-    let titles_norm = normalize_titles(&titles_verbatim)?;
+    let _canonical_names = names_for_matching(&titles_verbatim);
+    let _titles_norm = normalize_titles(&titles_verbatim)?;
 
     let count: i64 = elements.len().try_into()?;
     let ids: Vec<i64> = (0..count).into_iter().collect();
     assert_eq!(700, ids.len());
-    let raw_html: Vec<String>;
-    let assocs_ids: Vec<Vec<i64>>;
-    let titles_short: Vec<String>;
-    let is_spice: Vec<bool>;
-    let spice_timing: Vec<String>;
-    let parse_errors_by_elem = (); // TODO
+    let _raw_html: Vec<String>;
+    let _assocs_ids: Vec<Vec<i64>>;
+    let _titles_short: Vec<String>;
+    let _is_spice: Vec<bool>;
+    let _spice_timing: Vec<String>;
+    let _parse_errors_by_elem = (); // TODO
 
     let mut container = pb::TransferContainer::default();
 
@@ -80,8 +84,8 @@ pub fn run() -> Result<()> {
     Ok(())
 }
 
-fn unused_files(used_indices: Vec<usize>, paths: Vec<PathBuf>) -> Vec<String> {
-    let used_indices = HashSet::<usize>::from_iter(used_indices.into_iter());
+fn unused_files(used_indices: &[usize], paths: &[PathBuf]) -> Vec<String> {
+    let used_indices = HashSet::<&usize>::from_iter(used_indices.iter());
     paths
         .iter()
         .enumerate()
@@ -92,9 +96,9 @@ fn unused_files(used_indices: Vec<usize>, paths: Vec<PathBuf>) -> Vec<String> {
 
 fn debug_get_err_count<T>(v: &[Result<T>]) -> usize {
     let mut count = 0;
-    for (i, x) in v.iter().enumerate() {
+    for (_i, x) in v.iter().enumerate() {
         match x {
-            Err(e) => {
+            Err(_e) => {
                 // println!("{}", e);
                 count = count + 1;
             }
@@ -270,17 +274,20 @@ fn get_titles_verbatim(elems: &[ElementRef]) -> Result<Vec<String>> {
     Ok(out)
 }
 
-// TODO convert collect calls to collect vec where appropriate?
-
 fn file_paths_sorted(book_path: &str) -> Result<Vec<PathBuf>> {
-    let exclude = files_to_skip();
+    let book_path = package_rel_path(book_path);
+    let exclude = files_to_skip()?;
+    let to_string = |e: &PathBuf| {
+        // NB: this assumes path is UTF-8 which is true for the etl use-case
+        e.to_str().unwrap().to_string()
+    };
     let mut paths: Vec<PathBuf> = WalkDir::new(book_path)
         .into_iter()
         .collect::<std::result::Result<Vec<_>, walkdir::Error>>()?
         .iter()
         .filter(|e| is_xhtml(&e))
         .map(|e| e.path().to_owned())
-        .filter(|e| !exclude.contains(&e.to_str().unwrap()))
+        .filter(|e| !exclude.contains(&to_string(e)))
         .collect();
     paths.sort();
     Ok(paths)
@@ -311,71 +318,15 @@ pub fn cliques() -> Vec<pb::Clique> {
     return cliques;
 }
 
-fn files_to_skip() -> HashSet<&'static str> {
-    static FILES: &str = r#"
-../book/OEBPS/A-Z.xhtml
-../book/OEBPS/acknowledgements.xhtml
-../book/OEBPS/ad-card.xhtml
-../book/OEBPS/appendix001.xhtml
-../book/OEBPS/appendix003.xhtml
-../book/OEBPS/appendix004.xhtml
-../book/OEBPS/chapter001.xhtml
-../book/OEBPS/chapter001a.xhtml
-../book/OEBPS/chapter002.xhtml
-../book/OEBPS/chapter002a.xhtml
-../book/OEBPS/chapter003.xhtml
-../book/OEBPS/chapter003b.xhtml
-../book/OEBPS/chapter003d.xhtml
-../book/OEBPS/chapter003f.xhtml
-../book/OEBPS/chapter003h.xhtml
-../book/OEBPS/chapter003j.xhtml
-../book/OEBPS/chapter003l.xhtml
-../book/OEBPS/chapter003n.xhtml
-../book/OEBPS/chapter003va1.xhtml
-../book/OEBPS/chapter003vb.xhtml
-../book/OEBPS/chapter003vd.xhtml
-../book/OEBPS/chapter003ve1.xhtml
-../book/OEBPS/chapter003vf.xhtml
-../book/OEBPS/chapter003vg1.xhtml
-../book/OEBPS/chapter003vh1.xhtml
-../book/OEBPS/chapter003vh3.xhtml
-../book/OEBPS/chapter003vi.xhtml
-../book/OEBPS/chapter003vl.xhtml
-../book/OEBPS/chapter003vm1.xhtml
-../book/OEBPS/chapter003vn1.xhtml
-../book/OEBPS/chapter003vn3.xhtml
-../book/OEBPS/chapter003vn5.xhtml
-../book/OEBPS/chapter004a.xhtml
-../book/OEBPS/chapter004c.xhtml
-../book/OEBPS/chapter004e.xhtml
-../book/OEBPS/chapter004g.xhtml
-../book/OEBPS/chapter004i.xhtml
-../book/OEBPS/chapter004k.xhtml
-../book/OEBPS/chapter004m.xhtml
-../book/OEBPS/chapter004o.xhtml
-../book/OEBPS/chapter004q.xhtml
-../book/OEBPS/chapter004s.xhtml
-../book/OEBPS/chapter004u.xhtml
-../book/OEBPS/chapter004w.xhtml
-../book/OEBPS/chapter004y.xhtml
-../book/OEBPS/chapter004za.xhtml
-../book/OEBPS/copyright.xhtml
-../book/OEBPS/cover.xhtml
-../book/OEBPS/dedication.xhtml
-../book/OEBPS/epigraph.xhtml
-../book/OEBPS/epigraph1.xhtml
-../book/OEBPS/introduction.xhtml
-../book/OEBPS/newsletterSignup.xhtml
-../book/OEBPS/personblurb.xhtml
-../book/OEBPS/preface003.xhtml
-../book/OEBPS/preface004.xhtml
-../book/OEBPS/preface005.xhtml
-../book/OEBPS/titlepage.xhtml
-../book/OEBPS/toc.xhtml
-../book/OEBPS/welcome.xhtml
-   "#;
-    let lines = FILES.lines();
-    return HashSet::from_iter(lines.into_iter());
+fn files_to_skip() -> Result<HashSet<String>> {
+    let f = fs::read_to_string(DEBUG_UNUSED_FILES)?;
+    let lines = f.lines().into_iter().map(|s| s.to_string());
+    Ok(HashSet::from_iter(lines.into_iter()))
+}
+
+fn package_rel_path(path: &str) -> PathBuf {
+    Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join(path)
 }
 
 trait CaptureExt {
@@ -466,6 +417,41 @@ mod tests {
                 continue;
             }
         }
+        Ok(())
+    }
+
+    fn select_html_az_title() -> Selector {
+        Selector::parse("tr td.oc a").unwrap()
+    }
+
+    #[test]
+    fn test_a_to_z_extraction_all_titles() -> Result<(), anyhow::Error> {
+        let from = package_rel_path("../book/OEBPS/A-Z.xhtml");
+        let f = fs::read_to_string(from)?;
+        let doc = Html::parse_document(&f);
+        let sel = select_html_az_title();
+
+        let selection = doc.select(&sel);
+        let titles: Vec<String> = selection
+            .into_iter()
+            .map(|e|e.inner_html())
+            .collect();
+        assert_eq!(829, titles.len());
+        Ok(())
+    }
+
+
+    #[test]
+    fn test_a_to_z_extraction_simple() -> Result<(), anyhow::Error> {
+        let from = package_rel_path("../book/OEBPS/A-Z.xhtml");
+        let f = fs::read_to_string(from)?;
+        let doc = Html::parse_document(&f);
+        let sel = select_html_az_title();
+
+        let selection = doc.select(&sel);
+        let last = &selection.into_iter().last().unwrap();
+        let txt = last.inner_html();
+        assert_eq!("ZUCCHINI BLOSSOMS", txt);
         Ok(())
     }
 
