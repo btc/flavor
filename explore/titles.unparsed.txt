@@ -30,10 +30,10 @@ Parenthesized
 SEE_ALSO
     : see also CONJUNCTION
     | see also similar Ingredient
-    | see also Ingredient
     | see also INGREDIENT_LIST, etc.
     | see also INGREDIENT_LIST, AND_ING
     | see also INGREDIENT_LIST
+    | see also Ingredient
     | see INGREDIENT_LIST
     | see Ingredient
     ;

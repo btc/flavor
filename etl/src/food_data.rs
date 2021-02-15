@@ -1,4 +1,4 @@
-use trie_rs::{TrieBuilder, Trie};
+use trie_rs::{Trie, TrieBuilder};
 
 pub fn new_trie() -> Trie<u8> {
     let mut t = TrieBuilder::new();
@@ -12,16 +12,15 @@ pub fn new_trie() -> Trie<u8> {
 mod food_data {
     use super::*;
     use anyhow::anyhow;
-    use literal::{set, SetLiteral};
     use nom::bytes::complete::{tag, take_until};
-    use nom::character::complete::anychar;
+    
     use nom::combinator::map;
-    use nom::error::VerboseError;
+    
     use nom::multi::separated_list1;
     use nom::sequence::delimited;
     use nom::IResult;
-    use std::collections::HashSet;
-    use std::fmt::Debug;
+    
+    
     use std::fs;
 
     #[test]
@@ -33,7 +32,7 @@ mod food_data {
             )(i)
         }
 
-        let line = "~01141~^~0100~^~Egg, turkey, whole, fresh, raw~^~EGG,TURKEY,WHL,FRSH,RAW~^~~^~~^~~^~Shell~^12^~~^6.25^4.36^9.02^3.68";
+        let _line = "~01141~^~0100~^~Egg, turkey, whole, fresh, raw~^~EGG,TURKEY,WHL,FRSH,RAW~^~~^~~^~~^~Shell~^12^~~^6.25^4.36^9.02^3.68";
         let name = "/Users/btc/Projects/src/flavordb/etl/food_data.txt";
         let out_file = "/Users/btc/Projects/src/flavordb/etl/food_data.parsed.txt";
         let file = fs::read_to_string(name)?;
@@ -44,7 +43,7 @@ mod food_data {
         }
 
         let data = output.join("\n");
-        fs::write(out_file, data);
+        fs::write(out_file, data)?;
 
         Ok(())
     }
@@ -59,6 +58,7 @@ mod food_data {
 }
 
 const TITLES_SUPPLEMENTARY: &str = r#"
+almonds, marcona
 pepper, bell
 palm, hearts of
 eggs, green
