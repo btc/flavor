@@ -1,6 +1,6 @@
+use literal::{set, SetLiteral};
 use std::collections::VecDeque;
 use std::collections::{HashMap, HashSet};
-use literal::{set, SetLiteral};
 use std::hash::Hash;
 
 #[derive(Default)]
@@ -76,7 +76,6 @@ impl<T: Default + Hash + Eq + Copy> Graph<T> {
                 }
             }
         }
-        return out;
     }
 
     fn node_in_subg_with_largest_cand_intersection(
@@ -115,16 +114,16 @@ pub fn new_test_graph() -> (Graph<i64>, Vec<HashSet<i64>>) {
 #[cfg(test)]
 pub mod tests {
     use super::*;
-    use anyhow::anyhow;
+    
     use std::collections::HashSet;
-    use std::fmt::Debug;
-    use std::hash::Hash;
+    
+    
     use std::iter::FromIterator;
 
     fn test_find_cliques() -> anyhow::Result<()> {
         let (g, expected) = new_test_graph();
         let results = g.find_cliques();
-        let to_set = |x: &Vec<i64>| HashSet::<i64>::from_iter(x.clone());
+        let _to_set = |x: &Vec<i64>| HashSet::<i64>::from_iter(x.clone());
         //let results: Vec<HashSet<i64>> = results.iter().map(to_set).collect();
         for r in &expected {
             assert!(

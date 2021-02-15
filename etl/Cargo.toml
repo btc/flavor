@@ -22,6 +22,8 @@ literal = "0.2.0"
 nom = "6"
 trie-rs = "*"
 itertools = "*"
+log = "0.4"
+pretty_env_logger = "*"
 
 [dev-dependencies]
 criterion = "0.3"
