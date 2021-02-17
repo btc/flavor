@@ -24,6 +24,7 @@ mod food_data {
     use std::fs;
 
     #[test]
+    #[ignore]
     fn test_convert_file() -> anyhow::Result<()> {
         fn food_desc_line(i: &str) -> IResult<&str, &str> {
             map(
