@@ -12,7 +12,7 @@ use std::path::PathBuf;
 use std::{fs, io};
 
 use anyhow::{Context, Result};
-use itertools::{izip};
+use itertools::{izip, Itertools};
 use lazy_static::lazy_static;
 use literal::{set, SetLiteral};
 use log::{error, info, warn};

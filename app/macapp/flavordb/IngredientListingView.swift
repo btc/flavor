@@ -31,6 +31,9 @@ class IngredientListingView: NSView {
     // TODO try view-based: https://github.com/eonil/CocoaProgrammaticHowtoCollection/blob/2a2611cc751a1a7784570efae57e86adf40c29bb/ComponentUsages/NSTableViewExample/main.swift
     let table: NSTableView = {
         let v = NSTableView()
+        if #available(macOS 16.0, *) {
+            v.style = .fullWidth
+        }
         v.headerView = nil
         v.gridColor = .lightGray
         v.gridStyleMask = .solidHorizontalGridLineMask

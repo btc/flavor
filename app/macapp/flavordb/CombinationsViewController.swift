@@ -49,10 +49,32 @@ class CombinationsViewController: NSViewController, NSTableViewDataSource, NSTab
                  })
              }
          }
+
+
+     whoami
+     oam
+     wh
+     oam
+     i
+     whi
+     wowoiww
+     wwiowow
+     wwoiwow
+     wowiwwo
+     wowiwow
+     iwhoam
+     oam
+     iwh
+     
+
+
      }
      */
     let table: NSTableView = {
         let v = NSTableView()
+        if #available(macOS 11, *) {
+            v.style = .fullWidth
+        }
         v.headerView = nil
         v.gridColor = .lightGray
         v.gridStyleMask = .solidHorizontalGridLineMask
@@ -106,7 +128,7 @@ class CombinationsViewController: NSViewController, NSTableViewDataSource, NSTab
         tokenSub = tokens.publisher(for: \.objectValue, options: .new)
             .compactMap { $0 as? [Any] }
             .map { $0.compactMap { x in x as? Ingredient } } // filter out String elems
-            .merge(with: publisher.debounce(for: .milliseconds(1), scheduler: RunLoop.main))
+            .merge(with: publisher.debounce(for: debounce, scheduler: RunLoop.main))
             .map(findCliques)
             .receive(on: DispatchQueue.global(qos: .userInteractive))
             .assign(to: \.descriptions, on: self)
