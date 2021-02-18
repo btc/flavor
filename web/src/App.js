@@ -1,24 +1,27 @@
 import logo from './logo.svg';
 import './App.css';
+import { Switch, Route, Link, BrowserRouter } from 'react-router-dom';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          WELCOME TO FLAVOR DB
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          BEGIN
-        </a>
-      </header>
-    </div>
+    <BrowserRouter>
+      <Switch>
+        <Route path="/main">
+          this is main
+        </Route>
+        <Route path="/">
+          <div className="App">
+            <header className="App-header">
+              <img src={logo} className="App-logo" alt="logo" />
+              <p>
+                WELCOME TO FLAVOR DB
+              </p>
+              <Link to="/main">BEGIN</Link>
+            </header>
+          </div>
+        </Route>
+      </Switch>
+    </BrowserRouter>
   );
 }
 
