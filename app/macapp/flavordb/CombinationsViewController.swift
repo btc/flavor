@@ -36,6 +36,21 @@ class CombinationsViewController: NSViewController, NSTableViewDataSource, NSTab
     }()
 
     // TODO try view-based: https://github.com/eonil/CocoaProgrammaticHowtoCollection/blob/2a2611cc751a1a7784570efae57e86adf40c29bb/ComponentUsages/NSTableViewExample/main.swift
+    // TODO
+    /*
+     public var body: some View {
+         List(self.results, id: \.self) { r in
+             ForEach(r.indices, id: \.self) { i in
+                 if i != 0 { // between elements
+                     Text("+")
+                 }
+                 Button(action: { print("clicked \(r[i])!")}, label: {
+                     Text(r[i])
+                 })
+             }
+         }
+     }
+     */
     let table: NSTableView = {
         let v = NSTableView()
         v.headerView = nil
@@ -47,16 +62,6 @@ class CombinationsViewController: NSViewController, NSTableViewDataSource, NSTab
                 identifier: NSUserInterfaceItemIdentifier(rawValue: n))
             return col
             }())
-        return v
-    }()
-
-    let swiftUIListView: NSHostingView<CliqueList> = {
-        var results = [
-            ["apples", "kale"],
-            ["kale", "broccoli"],
-        ]
-        let swiftUIView = CliqueList(results: results)
-        let v = NSHostingView(rootView: swiftUIView)
         return v
     }()
 
@@ -89,10 +94,19 @@ class CombinationsViewController: NSViewController, NSTableViewDataSource, NSTab
             .map { [$0] } // put in list
             .assign(to: \.objectValue, on: tokens)
 
+        // NB: the `tokenChanged()` callback is abused by being called for ALL
+        // TokenFieldDelegate methods. performance issues are mitigated by
+        // only triggering the publisher after activity ceases. this value has
+        // not been measured. it is only a back of the envelope estimation.
+        // 1 ms is probably not perceptible by the user
+        // and 1 ms is probably way longer than the time between invocations of
+        // the method.
+        let debounce: RunLoop.SchedulerTimeType.Stride = .milliseconds(1)
+
         tokenSub = tokens.publisher(for: \.objectValue, options: .new)
             .compactMap { $0 as? [Any] }
             .map { $0.compactMap { x in x as? Ingredient } } // filter out String elems
-            .merge(with: publisher)
+            .merge(with: publisher.debounce(for: .milliseconds(1), scheduler: RunLoop.main))
             .map(findCliques)
             .receive(on: DispatchQueue.global(qos: .userInteractive))
             .assign(to: \.descriptions, on: self)
@@ -115,7 +129,6 @@ class CombinationsViewController: NSViewController, NSTableViewDataSource, NSTab
         tokens.delegate = self
         view.addSubview(scroll)
         view.addSubview(tokens)
-        view.addSubview(swiftUIListView)
     }
 
     @objc func tokenChanged() {
@@ -137,11 +150,7 @@ class CombinationsViewController: NSViewController, NSTableViewDataSource, NSTab
 
         tokens.frame = top
 
-        (swiftUIListView.frame, scroll.frame) = remainder.divided(
-            remainder.height/2,
-            of: remainder.height,
-            wrt: .minYEdge, withPadding: 10)
-
+        scroll.frame = remainder
     }
 
     func numberOfRows(in tableView: NSTableView) -> Int {
@@ -156,6 +165,7 @@ class CombinationsViewController: NSViewController, NSTableViewDataSource, NSTab
 
 extension CombinationsViewController: NSTokenFieldDelegate, NSTokenFieldCellDelegate {
     func tokenField(_ tokenField: NSTokenField, completionsForSubstring substring: String, indexOfToken tokenIndex: Int, indexOfSelectedItem selectedIndex: UnsafeMutablePointer<Int>?) -> [Any]? {
+        tokenChanged()
         let results = store.search(substring).map { $0.titleNormalized }
         if let first = results.first {
             selectedIndex?.pointee = first.starts(with: substring) ? 0 : -1
@@ -164,6 +174,7 @@ extension CombinationsViewController: NSTokenFieldDelegate, NSTokenFieldCellDele
     }
 
     func tokenField(_ tokenField: NSTokenField, displayStringForRepresentedObject representedObject: Any) -> String? {
+        tokenChanged()
         guard let g = representedObject as? Ingredient else {
             guard let s = representedObject as? String else { return nil }
             return s
@@ -173,6 +184,7 @@ extension CombinationsViewController: NSTokenFieldDelegate, NSTokenFieldCellDele
     }
 
     func tokenField(_ tokenField: NSTokenField, representedObjectForEditing editingString: String) -> Any? {
+        tokenChanged()
         if let found = store.findIngredient(withTitleNorm: editingString) {
             return found
         }
@@ -180,6 +192,7 @@ extension CombinationsViewController: NSTokenFieldDelegate, NSTokenFieldCellDele
     }
 
     func tokenField(_ tokenField: NSTokenField, styleForRepresentedObject representedObject: Any) -> NSTokenField.TokenStyle {
+        tokenChanged()
         return .default
     }
 
