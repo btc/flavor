@@ -1,6 +1,12 @@
 ![alt text][motivation]
 
 ---
+
+TODO links to Basecamp
+Discord
+Figma
+
+---
 # RUST
 ## getting started
 1. Install Rust https://www.rust-lang.org/tools/install
