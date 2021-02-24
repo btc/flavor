@@ -2,6 +2,9 @@
 <Workspace
    version = "1.0">
    <FileRef
+      location = "group:mobile/mobile.xcodeproj">
+   </FileRef>
+   <FileRef
       location = "group:phone/phone.xcodeproj">
    </FileRef>
    <FileRef
