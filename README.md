@@ -4,8 +4,11 @@
 
 TODO links to Basecamp
 Discord: https://discord.gg/ZyyWMWBH
+
 Basecamp: https://3.basecamp.com/4989531/buckets/20889696/questionnaires/3479060290
+
 Figma: https://www.figma.com/file/kMzZ2PSjAURY9ikHp5KFmf/Flavor-DB-(Brain-%2B-Sage-version)?node-id=0%3A1
+
 JIRA: https://flavordb.atlassian.net/issues/?filter=10001
 
 ---
