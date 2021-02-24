@@ -5,6 +5,9 @@
       location = "group:multiplat/multiplat.xcodeproj">
    </FileRef>
    <FileRef
+      location = "group:mobile/mobile.xcodeproj">
+   </FileRef>
+   <FileRef
       location = "group:catalyst/catalyst.xcodeproj">
    </FileRef>
    <FileRef
