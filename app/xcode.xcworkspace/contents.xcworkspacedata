@@ -5,6 +5,9 @@
       location = "group:multiplat/multiplat.xcodeproj">
    </FileRef>
    <FileRef
+      location = "group:mac2/mac2.xcodeproj">
+   </FileRef>
+   <FileRef
       location = "group:mobile/mobile.xcodeproj">
    </FileRef>
    <FileRef
