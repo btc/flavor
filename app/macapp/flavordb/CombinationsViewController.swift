@@ -106,7 +106,7 @@ class CombinationsViewController: NSViewController, NSTableViewDataSource, NSTab
         tokenSub = tokens.publisher(for: \.objectValue, options: .new)
             .compactMap { $0 as? [Any] }
             .map { $0.compactMap { x in x as? Ingredient } } // filter out String elems
-            .merge(with: publisher.debounce(for: .milliseconds(1), scheduler: RunLoop.main))
+            .merge(with: publisher.debounce(for: debounce, scheduler: RunLoop.main))
             .map(findCliques)
             .receive(on: DispatchQueue.global(qos: .userInteractive))
             .assign(to: \.descriptions, on: self)
