@@ -89,6 +89,11 @@ public class Store: NSObject {
         return mem.findIngredient(withTitleNorm: title)
     }
 
+
+    public func findIngredient(withID gid: GID) -> Ingredient? {
+        return mem.findIngredient(withID: gid)
+    }
+
     public func publisher(
         forList id: Int64) -> AnyPublisher<ListViewModel, Never> {
 
