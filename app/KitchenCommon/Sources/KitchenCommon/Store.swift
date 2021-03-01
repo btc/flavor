@@ -95,6 +95,10 @@ public class Store: NSObject, ObservableObject {
         return mem.getIntersection(forIngredients: gids)
     }
 
+    public func findIngredient(withID gid: GID) -> Ingredient? {
+        return mem.findIngredient(withID: gid)
+    }
+
     public func publisher(
         forList id: Int64) -> AnyPublisher<ListViewModel, Never> {
 
