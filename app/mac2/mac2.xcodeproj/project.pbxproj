@@ -571,7 +571,7 @@
 				6BF30E0225EC032100BB65F5 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Debug;
 		};
 		6BF30E0325EC032100BB65F5 /* Build configuration list for PBXNativeTarget "mac2" */ = {
 			isa = XCConfigurationList;
@@ -580,7 +580,7 @@
 				6BF30E0525EC032100BB65F5 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Debug;
 		};
 		6BF30E0625EC032100BB65F5 /* Build configuration list for PBXNativeTarget "mac2Tests" */ = {
 			isa = XCConfigurationList;
@@ -589,7 +589,7 @@
 				6BF30E0825EC032100BB65F5 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Debug;
 		};
 		6BF30E0925EC032100BB65F5 /* Build configuration list for PBXNativeTarget "mac2UITests" */ = {
 			isa = XCConfigurationList;
@@ -598,7 +598,7 @@
 				6BF30E0B25EC032100BB65F5 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
 
