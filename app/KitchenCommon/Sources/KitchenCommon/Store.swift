@@ -52,14 +52,14 @@ public class Store: NSObject {
 
     @Published
     public private(set) var history = [Ingredient]()
-    
+
     @Published
     public var selected: Ingredient? {
         didSet(prev) {
             guard let s = selected else {
                 return
             }
-            
+
             if let i = history.firstIndex(where: { $0.id == s.id }) {
                 history.remove(at: i)
             }
@@ -67,12 +67,15 @@ public class Store: NSObject {
         }
     }
 
-    
+
     public init(db: URL? = nil, searcher: Indexer? = nil) throws {
         let db = try SQL.open(path: db?.absoluteString)
         self.sql = db
         self.searcher = searcher ?? db
+
+        // TODO can do background initialization of memstore?
         self.mem = MemStore()
+
         super.init()
         try! self.searcher.index(ingredients: MemStore.protos.ingredients)
         listUpdates = try loadViewModel(forListWithID: SQL.idOfInventoryList)
@@ -88,7 +91,7 @@ public class Store: NSObject {
 
     public func publisher(
         forList id: Int64) -> AnyPublisher<ListViewModel, Never> {
-        
+
         return $listUpdates.compactMap { $0 }
             .filter { $0.id == id }
             .eraseToAnyPublisher()
