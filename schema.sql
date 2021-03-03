@@ -19,13 +19,13 @@ CREATE TABLE affinities (
     PRIMARY KEY (src, dst, datasource)
 );
 
-CREATE TABLE families (
+CREATE TABLE variety_groups (
     id INTEGER PRIMARY KEY,
     name VARCHAR NOT NULL
 );
 
-CREATE TABLE family_ingredient (
-    family INTEGER NOT NULL references families(id) ON DELETE CASCADE,
+CREATE TABLE variety_groups_ingredients (
+    variety_group INTEGER NOT NULL references variety_groups(id) ON DELETE CASCADE,
     ingredient INTEGER NOT NULL references ingredients(id) ON DELETE CASCADE, 
 
     PRIMARY KEY (parent, child)
@@ -44,10 +44,10 @@ INSERT INTO datasources (id, name) VALUES
 insert into ingredients (id, name) VALUES 
     (3, "potatoes, blue");
 
-insert into families (id, name) VALUES 
+insert into variety_groups (id, name) VALUES 
     (4, "potatoes");
 
-insert into families (family, ingredient) VALUES 
+insert into variety_groups_ingredients (variety_group, ingredient) VALUES 
     (4, 3);
 
 # TODO potatoes points to X, Y, Z ingredients
