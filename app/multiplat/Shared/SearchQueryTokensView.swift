@@ -15,8 +15,10 @@ struct SearchQueryTokensView: View {
         HStack {
             ForEach(tokens, id: \.id) { g in
                 Button(action: {
-                    tokens.removeAll {
-                        $0.id == g.id
+                    withAnimation {
+                        tokens.removeAll {
+                            $0.id == g.id
+                        }
                     }
                 }, label: {
                     Text(g.titleNormalized)
