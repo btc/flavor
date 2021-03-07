@@ -30,3 +30,13 @@ func testIngredients() -> [Ingredient] {
     b.id = 1
     return [a, b]
 }
+
+var i: Int64 = 0
+
+func ing(_ s: String) -> Ingredient {
+    i += 1
+    var g = Ingredient()
+    g.titleNormalized = s
+    g.id = i
+    return g
+}
