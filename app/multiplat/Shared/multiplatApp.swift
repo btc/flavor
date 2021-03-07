@@ -1,0 +1,32 @@
+//
+//  multiplatApp.swift
+//  Shared
+//
+//  Created by Brian Tiger Chow on 3/3/21.
+//
+
+import SwiftUI
+import KitchenCommon
+
+@main
+struct multiplatApp: App {
+    @StateObject private var store = try! Store()
+
+    var body: some Scene {
+        WindowGroup {
+            ContentView()
+                .environmentObject(store)
+        }
+    }
+}
+
+func testIngredients() -> [Ingredient] {
+    var a = Ingredient()
+    a.titleNormalized = "banana"
+    a.id = 0
+
+    var b = Ingredient()
+    b.titleNormalized = "honey"
+    b.id = 1
+    return [a, b]
+}
