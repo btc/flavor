@@ -8,6 +8,7 @@
 
 import Foundation
 import Combine
+import SwiftUI
 
 public protocol Indexer {
     func index(ingredients: [Ingredient]) throws
@@ -21,7 +22,7 @@ public protocol IngredientActionDelegate {
 
 public typealias GID = Int64
 
-public class Store: NSObject {
+public class Store: NSObject, ObservableObject {
 
     private let searcher: Indexer
 
