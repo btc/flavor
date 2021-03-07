@@ -66,11 +66,17 @@ struct SearchView: View {
             .padding()
         }
     }
-    
+
     func didTapIngredientRowEntry(_ g: Ingredient) {
-        if !searchSelection.contains(g) { searchSelection.append(g) }
+        if !searchSelection.contains(g) {
+            withAnimation {
+                searchSelection.append(g)
+                // NB(btc): perf ought not be a concern for the expected, modest array sizes
+                searchSelection.sort { $0.titleNormalized < $1.titleNormalized }
+            }
+        }
     }
-    
+
     func presentDetailView(_ g: Ingredient) {
         // present the detail view for the ingredient
     }
