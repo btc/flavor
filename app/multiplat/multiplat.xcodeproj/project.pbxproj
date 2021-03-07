@@ -23,6 +23,8 @@
 		6B7C387525EF62CF00AF497F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6B7C384925EF62CF00AF497F /* Assets.xcassets */; };
 		6B7C388A25EF62E900AF497F /* KitchenCommon in Frameworks */ = {isa = PBXBuildFile; productRef = 6B7C388925EF62E900AF497F /* KitchenCommon */; };
 		6B7C389025EF634900AF497F /* KitchenCommon in Frameworks */ = {isa = PBXBuildFile; productRef = 6B7C388F25EF634900AF497F /* KitchenCommon */; };
+		6B9B28D825F4949000B1E611 /* DetailsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B9B28D725F4949000B1E611 /* DetailsSheet.swift */; };
+		6B9B28D925F4949000B1E611 /* DetailsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B9B28D725F4949000B1E611 /* DetailsSheet.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -60,6 +62,7 @@
 		6B7C386925EF62CF00AF497F /* Tests macOS.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Tests macOS.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		6B7C386D25EF62CF00AF497F /* Tests_macOS.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tests_macOS.swift; sourceTree = "<group>"; };
 		6B7C386F25EF62CF00AF497F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		6B9B28D725F4949000B1E611 /* DetailsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailsSheet.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -115,6 +118,7 @@
 				6B7C384725EF62CE00AF497F /* multiplatApp.swift */,
 				6B7C384825EF62CE00AF497F /* ContentView.swift */,
 				6B0E97D125F4836A00198DDC /* SearchView.swift */,
+				6B9B28D725F4949000B1E611 /* DetailsSheet.swift */,
 				6B0E97BF25F480E500198DDC /* SearchQueryTokensView.swift */,
 				6B279A3425F40FFD00D75FDC /* SearchBar.swift */,
 				6B7C384925EF62CF00AF497F /* Assets.xcassets */,
@@ -340,6 +344,7 @@
 			files = (
 				6B0E97D225F4836A00198DDC /* SearchView.swift in Sources */,
 				6B7C387225EF62CF00AF497F /* ContentView.swift in Sources */,
+				6B9B28D825F4949000B1E611 /* DetailsSheet.swift in Sources */,
 				6B0E97C025F480E500198DDC /* SearchQueryTokensView.swift in Sources */,
 				6B7C387025EF62CF00AF497F /* multiplatApp.swift in Sources */,
 				6B279A3525F40FFD00D75FDC /* SearchBar.swift in Sources */,
@@ -352,6 +357,7 @@
 			files = (
 				6B0E97D325F4836A00198DDC /* SearchView.swift in Sources */,
 				6B7C387325EF62CF00AF497F /* ContentView.swift in Sources */,
+				6B9B28D925F4949000B1E611 /* DetailsSheet.swift in Sources */,
 				6B0E97C125F480E500198DDC /* SearchQueryTokensView.swift in Sources */,
 				6B7C387125EF62CF00AF497F /* multiplatApp.swift in Sources */,
 				6B279A3625F40FFD00D75FDC /* SearchBar.swift in Sources */,
