@@ -68,6 +68,10 @@ struct SearchView: View {
     }
 
     func didTapIngredientRowEntry(_ g: Ingredient) {
+        addToSelection(g)
+    }
+
+    func addToSelection(_ g: Ingredient) {
         if !searchSelection.contains(g) {
             withAnimation {
                 searchSelection.append(g)
