@@ -1,6 +1,6 @@
 import SwiftUI
 import KitchenCommon
-
+import SwiftUIX
 
 // construct a list so that when state changes
 // the value is read
@@ -18,43 +18,64 @@ import KitchenCommon
 
 struct SearchView: View {
     @EnvironmentObject private var store: Store
-
+    
     @State private var query = ""
     @State private var searchSelection: [Ingredient] = testIngredients()
     @State private var results: [Ingredient] = testIngredients()
     @State var inPresentationMode = true
     @State var subjectOfDetails: Ingredient? = nil
+    @State var isEditing = false
+    
     var sheetIsPresented: Binding<Bool> {
         Binding(get: {
             subjectOfDetails != nil
-        }) { (newVal) in
-
-        }
+        }) { _ in }
     }
-
+    
     var body: some View {
         VStack(alignment: .leading) {
-
-            SearchBar(text: $query)
-
-            SearchQueryTokensView(tokens: $searchSelection)
-                .padding(.horizontal, 10)
-                .padding(.top, 6)
-
-            Divider()
-
-            resultsList
+            
+            SearchBar("Search...", text: $query, isEditing: $isEditing)
+                .showsCancelButton(isEditing)
+            
+            if isEditing {
+                Spacer()
+                
+                List(results, id: \.id) { g in
+                    // TODO fix lack of highlighting
+                    HStack {
+                        Text(g.titleNormalized)
+                        Spacer()
+                    }
+                    .contentShape(Rectangle())
+                    .onTapGesture {
+                        addToSelection(g)
+                        query = ""
+                        isEditing = false
+                        UIApplication.shared.endEditing()
+                    }
+                }
+            } else {
+                SearchQueryTokensView(tokens: $searchSelection)
+                    .padding(.horizontal, 10)
+                
+                Divider()
+                
+                resultsList
+            }
         }
     }
     
     var resultsList: some View {
         ZStack(alignment: .bottomTrailing) {
-
+            
+            // TODO remove row when selected
+            
             List(results, id: \.id) { g in
                 HStack {
                     Text(g.titleNormalized)
                         .font(inPresentationMode ? .largeTitle : .none)
-                        // TODO font bold if presentation mode
+                    // TODO font bold if presentation mode
                     Spacer()
                 }
                 .contentShape(Rectangle())
@@ -65,7 +86,7 @@ struct SearchView: View {
                     subjectOfDetails = g
                 }
             }
-
+            
             presentationModeToggle
                 .padding()
         }
@@ -76,7 +97,7 @@ struct SearchView: View {
             subjectOfDetails.map { DetailsSheet(ingredient: $0) }
         }
     }
-
+    
     var presentationModeToggle: some View {
         Button(action: {
             inPresentationMode.toggle()
@@ -89,7 +110,7 @@ struct SearchView: View {
                 .cornerRadius(3)
         })
     }
-
+    
     func addToSelection(_ g: Ingredient) {
         if !searchSelection.contains(g) {
             withAnimation {
