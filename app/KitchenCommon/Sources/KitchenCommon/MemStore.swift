@@ -31,6 +31,20 @@ class MemStore: NSObject {
         }
     }
 
+    func getIntersection(forIngredients gids: [GID]) -> [Ingredient] {
+        var isect = Set<Int64>()
+        for g in gids {
+            let assocs = idToIng[g]!.assocsIds
+            if isect.isEmpty {
+                assocs.forEach { id in isect.insert(id) }
+            } else {
+                let other = Set(assocs)
+                isect = isect.intersection(other)
+            }
+        }
+        return isect.map { id in idToIng[id]! }
+    }
+
     func getCliquesDescriptions(forIngredients gids: GID...) -> [[String]] {
         return getCliquesDescriptions(forIngredients: gids)
     }
