@@ -90,6 +90,11 @@ public class Store: NSObject, ObservableObject {
         return mem.findIngredient(withTitleNorm: title)
     }
 
+    // returns the intersecting ingredients for the given set sorted lexico
+    public func getIntersection(_ gids: [GID]) -> [Ingredient] {
+        return mem.getIntersection(forIngredients: gids)
+    }
+
     public func publisher(
         forList id: Int64) -> AnyPublisher<ListViewModel, Never> {
 

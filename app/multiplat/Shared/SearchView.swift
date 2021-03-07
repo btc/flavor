@@ -22,6 +22,7 @@ struct SearchView: View {
     @State private var query = ""
     @State private var searchSelection: [Ingredient] = testIngredients()
     @State private var results: [Ingredient] = testIngredients()
+    @State private var completions: [Ingredient] = []
     @State var inPresentationMode = true
     @State var subjectOfDetails: Ingredient? = nil
     @State var isEditing = false
@@ -41,7 +42,7 @@ struct SearchView: View {
             if isEditing {
                 Spacer()
                 
-                List(results, id: \.id) { g in
+                List(completions, id: \.id) { g in
                     // TODO fix lack of highlighting
                     HStack {
                         Text(g.titleNormalized)
@@ -62,6 +63,16 @@ struct SearchView: View {
                 Divider()
                 
                 resultsList
+            }
+        }
+        .onChange(of: query) { value in
+            DispatchQueue.global(qos: .userInteractive).async {
+                completions = store.search(value)
+            }
+        }
+        .onChange(of: searchSelection) { value in
+            DispatchQueue.global(qos: .userInteractive).async {
+                results = store.getIntersection(value.map { $0.id })
             }
         }
     }
