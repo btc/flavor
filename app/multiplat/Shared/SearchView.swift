@@ -50,19 +50,23 @@ struct SearchView: View {
     var resultsList: some View {
         ZStack(alignment: .bottomTrailing) {
 
-            List {
-                ForEach(results, id: \.id) { g in
-                    Button(g.titleNormalized) {
-                        didTapIngredientRowEntry(g)
-                    }
-                    .font(inPresentationMode ? .largeTitle : .none)
-                    .onLongPressGesture {
-                        subjectOfDetails = g
-                    }
+            List(results, id: \.id) { g in
+                HStack {
+                    Text(g.titleNormalized)
+                        .font(inPresentationMode ? .largeTitle : .none)
+                        // TODO font bold if presentation mode
+                    Spacer()
+                }
+                .contentShape(Rectangle())
+                .onTapGesture {
+                    addToSelection(g)
+                }
+                .onLongPressGesture {
+                    subjectOfDetails = g
                 }
             }
 
-            presentationToggle
+            presentationModeToggle
                 .padding()
         }
         .sheet(isPresented: sheetIsPresented,
@@ -73,7 +77,7 @@ struct SearchView: View {
         }
     }
 
-    var presentationToggle: some View {
+    var presentationModeToggle: some View {
         Button(action: {
             inPresentationMode.toggle()
         }, label: {
@@ -86,10 +90,6 @@ struct SearchView: View {
         })
     }
 
-    func didTapIngredientRowEntry(_ g: Ingredient) {
-        addToSelection(g)
-    }
-
     func addToSelection(_ g: Ingredient) {
         if !searchSelection.contains(g) {
             withAnimation {
@@ -100,8 +100,6 @@ struct SearchView: View {
         }
     }
 }
-
-
 
 struct SearchView_Previews: PreviewProvider {
     static var previews: some View {
