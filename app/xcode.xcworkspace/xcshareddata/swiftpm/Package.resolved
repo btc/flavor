@@ -27,6 +27,15 @@
           "revision": "7790acf0a81d08429cb20375bf42a8c7d279c5fe",
           "version": "1.8.0"
         }
+      },
+      {
+        "package": "SwiftUIX",
+        "repositoryURL": "https://github.com/SwiftUIX/SwiftUIX",
+        "state": {
+          "branch": "master",
+          "revision": "de4f9913a1636f24e5a7d073a374c8cc3ca74001",
+          "version": null
+        }
       }
     ]
   },
