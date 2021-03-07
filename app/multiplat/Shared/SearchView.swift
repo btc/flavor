@@ -23,6 +23,14 @@ struct SearchView: View {
     @State private var searchSelection: [Ingredient] = testIngredients()
     @State private var results: [Ingredient] = testIngredients()
     @State var inPresentationMode = true
+    @State var subjectOfDetails: Ingredient? = nil
+    var sheetIsPresented: Binding<Bool> {
+        Binding(get: {
+            subjectOfDetails != nil
+        }) { (newVal) in
+
+        }
+    }
 
     var body: some View {
         VStack(alignment: .leading) {
@@ -49,22 +57,33 @@ struct SearchView: View {
                     }
                     .font(inPresentationMode ? .largeTitle : .none)
                     .onLongPressGesture {
-                        presentDetailView(g)
+                        subjectOfDetails = g
                     }
                 }
             }
 
-            Button(action: {
-                inPresentationMode.toggle()
-            }, label: {
-                Image(systemName: "textformat.size")
-                    .font(.title)
-                    .foregroundColor(inPresentationMode ? .white : .gray)
-                    .padding(3)
-                    .background(inPresentationMode ? Color.blue.opacity(0.7) : Color.clear)
-            })
-            .padding()
+            presentationToggle
+                .padding()
         }
+        .sheet(isPresented: sheetIsPresented,
+               onDismiss: {
+                subjectOfDetails = nil
+               }) {
+            subjectOfDetails.map { DetailsSheet(ingredient: $0) }
+        }
+    }
+
+    var presentationToggle: some View {
+        Button(action: {
+            inPresentationMode.toggle()
+        }, label: {
+            Image(systemName: "textformat.size")
+                .font(.title)
+                .foregroundColor(inPresentationMode ? .white : .gray)
+                .padding(5.0)
+                .background(inPresentationMode ? Color.blue.opacity(0.6) : Color.clear)
+                .cornerRadius(3)
+        })
     }
 
     func didTapIngredientRowEntry(_ g: Ingredient) {
@@ -79,10 +98,6 @@ struct SearchView: View {
                 searchSelection.sort { $0.titleNormalized < $1.titleNormalized }
             }
         }
-    }
-
-    func presentDetailView(_ g: Ingredient) {
-        // present the detail view for the ingredient
     }
 }
 
