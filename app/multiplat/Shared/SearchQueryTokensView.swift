@@ -10,7 +10,7 @@ import KitchenCommon
 
 struct SearchQueryTokensView: View {
     @Binding var tokens: [Ingredient]
-
+    
     var body: some View {
         HStack {
             ForEach(tokens, id: \.id) { g in

@@ -18,30 +18,30 @@ import KitchenCommon
 
 struct SearchView: View {
     @EnvironmentObject private var store: Store
-
+    
     @State private var query = ""
     @State private var searchSelection: [Ingredient] = testIngredients()
     @State private var results: [Ingredient] = testIngredients()
     @State var inPresentationMode = true
-
+    
     var body: some View {
         VStack(alignment: .leading) {
-
+            
             SearchBar(text: $query)
-
+            
             SearchQueryTokensView(tokens: $searchSelection)
                 .padding(.horizontal, 10)
                 .padding(.top, 6)
-
+            
             Divider()
-
+            
             resultsList
         }
     }
     
     var resultsList: some View {
         ZStack(alignment: .bottomTrailing) {
-
+            
             List {
                 ForEach(results, id: \.id) { g in
                     Button(g.titleNormalized) {
@@ -53,7 +53,7 @@ struct SearchView: View {
                     }
                 }
             }
-
+            
             Button(action: {
                 inPresentationMode.toggle()
             }, label: {
@@ -66,11 +66,11 @@ struct SearchView: View {
             .padding()
         }
     }
-
+    
     func didTapIngredientRowEntry(_ g: Ingredient) {
         if !searchSelection.contains(g) { searchSelection.append(g) }
     }
-
+    
     func presentDetailView(_ g: Ingredient) {
         // present the detail view for the ingredient
     }
