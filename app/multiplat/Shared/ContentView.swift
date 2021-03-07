@@ -26,7 +26,7 @@ import SwiftUI
 import KitchenCommon
 
 struct ContentView: View {
-
+    
     var body: some View {
         SearchView()
     }
