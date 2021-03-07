@@ -40,3 +40,11 @@ func ing(_ s: String) -> Ingredient {
     g.id = i
     return g
 }
+
+#if canImport(UIKit)
+extension UIApplication {
+    func endEditing() {
+        sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+    }
+}
+#endif
