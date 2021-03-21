@@ -104,9 +104,6 @@ struct SearchView: View {
                 SearchQueryTokensView(tokens: $searchSelection)
                     .padding(.horizontal, 10)
 
-                // TODO use something else. this looks weird with row dividers
-                Divider()
-
                 resultsList
             }
         }
@@ -146,9 +143,9 @@ struct SearchView: View {
                         Text("you can also try removing an ingredient")
                     }
 
-                    // TODO action: add to collection
-                    // TODO action: suggest a removal
-                    // TODO action: contribute a new pairing
+                // TODO action: add to collection
+                // TODO action: suggest a removal
+                // TODO action: contribute a new pairing
                 case 1:
                     Text("just 1 more suggestion")
                 default:
