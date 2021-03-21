@@ -26,9 +26,21 @@ import SwiftUI
 import KitchenCommon
 
 struct ContentView: View {
-    
+    // TODO double tap search to focus the field
+
     var body: some View {
-        SearchView()
+        TabView {
+            SearchView()
+                .tabItem {
+                    Image(systemName: "magnifyingglass")
+                    Text("Explore")
+                }
+            SavedView()
+                .tabItem {
+                    Image(systemName: "bookmark")
+                    Text("Saved")
+                }
+        }
     }
 }
 
