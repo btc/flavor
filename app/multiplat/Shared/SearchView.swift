@@ -47,9 +47,6 @@ struct SearchView: View {
     // list of completions for the query
     @State private var completions: [Ingredient] = []
 
-    // determines whether text is large or small
-    @State var inPresentationMode = true
-
     // the ingredient to show the details of
     @State var subjectOfDetails: Ingredient? = nil
 
@@ -165,12 +162,7 @@ struct SearchView: View {
                     suggestions
 
                     ForEach(searchSelection.isEmpty ? Store.protos.ingredients : results, id: \.id) { g in
-                        HStack {
-                            Text(g.titleNormalized)
-                                .font(inPresentationMode ? .largeTitle : .none)
-                            // TODO font bold if presentation mode
-                            Spacer()
-                        }
+                        Text(g.titleNormalized)
                         .contentShape(Rectangle())
                         .onTapGesture {
                             addToSelection(g)
@@ -181,12 +173,6 @@ struct SearchView: View {
                     }
                 }
             }
-
-
-            presentationModeToggle
-                .padding()
-
-
         }
         .sheet(isPresented: sheetIsPresented,
                onDismiss: {
@@ -194,19 +180,6 @@ struct SearchView: View {
                }) {
             subjectOfDetails.map { DetailsSheet(ingredient: $0) }
         }
-    }
-
-    var presentationModeToggle: some View {
-        Button(action: {
-            inPresentationMode.toggle()
-        }, label: {
-            Image(systemName: "textformat.size")
-                .font(.title)
-                .foregroundColor(inPresentationMode ? .white : .gray)
-                .padding(5.0)
-                .background(inPresentationMode ? Color.blue.opacity(0.6) : Color.clear)
-                .cornerRadius(3)
-        })
     }
 
     func addToSelection(_ g: Ingredient) {
@@ -223,7 +196,6 @@ struct SearchView: View {
 
 struct SearchView_Previews: PreviewProvider {
     static var previews: some View {
-        SearchView(inPresentationMode: false, isEditing: false)
-        SearchView(inPresentationMode: true)
+        SearchView(isEditing: false)
     }
 }
