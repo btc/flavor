@@ -162,7 +162,13 @@ struct SearchView: View {
                     suggestions
 
                     ForEach(searchSelection.isEmpty ? Store.protos.ingredients : results, id: \.id) { g in
-                        Text(g.titleNormalized)
+
+                        // NB: HStack and Spacer make the full row tappable
+                        HStack {
+                            Text(g.titleNormalized)
+                            Spacer()
+                        }
+
                         .contentShape(Rectangle())
                         .onTapGesture {
                             addToSelection(g)
