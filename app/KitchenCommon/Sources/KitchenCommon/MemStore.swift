@@ -16,7 +16,10 @@ class MemStore: NSObject {
 
     override init() {
         super.init()
-        initDataStructures()
+        // NB: this is a bug! DONT COMMIT TO GIT
+        DispatchQueue.global(qos: .userInteractive).async {
+            self.initDataStructures()
+        }
     }
 
     private func initDataStructures() {
@@ -31,6 +34,7 @@ class MemStore: NSObject {
         }
     }
 
+    // TODO prevent cycles
     func getIntersection(forIngredients gids: [GID]) -> [Ingredient] {
         var isect = Set<Int64>()
         for g in gids {

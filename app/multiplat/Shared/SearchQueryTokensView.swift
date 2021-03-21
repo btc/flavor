@@ -8,9 +8,13 @@
 import SwiftUI
 import KitchenCommon
 
+// TODO long-press to open sheet
+// TODO split to multiple rows if overflow
+// 
+
 struct SearchQueryTokensView: View {
     @Binding var tokens: [Ingredient]
-    
+
     var body: some View {
         HStack {
             ForEach(tokens, id: \.id) { g in
@@ -21,13 +25,16 @@ struct SearchQueryTokensView: View {
                         }
                     }
                 }, label: {
+                    #if os(macOS)
                     Text(g.titleNormalized)
-                        .font(.body)
+                    #else
+                    Text(g.titleNormalized)
                         .padding(.vertical, 3)
                         .padding(.horizontal, 12.0)
-                        .background(Color(UIColor.systemBlue))
+                        .background(Color(.systemBlue))
                         .cornerRadius(12)
                         .foregroundColor(.white)
+                    #endif
                 })
             }
         }
