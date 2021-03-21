@@ -155,7 +155,7 @@ struct SearchView: View {
             }
 
         }
-        .padding()
+        .padding(.leading, 10)
     }
 
     var resultsList: some View {
