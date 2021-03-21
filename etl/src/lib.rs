@@ -26,6 +26,7 @@ mod combinators;
 mod food_data;
 pub mod graph;
 mod pb;
+mod line_parsing;
 
 const BOOK_PATH: &str = "../book";
 const DEBUG_ELEMENTS_PATH: &str = "../debug/etl/elements";
@@ -39,6 +40,7 @@ pub fn run() -> Result<()> {
     let paths = file_paths_sorted(BOOK_PATH)?;
     let strings = files_to_strings(&paths)?;
     let start = std::time::Instant::now();
+    let new_parses = line_parsing::parse_lines(&strings);
     let parses = parse_html(&strings);
     info!("parsed in {:?}", start.elapsed());
 
