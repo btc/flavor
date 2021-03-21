@@ -210,12 +210,12 @@ struct SearchView: View {
 
     func addToSelection(_ g: Ingredient) {
         if !searchSelection.contains(g) {
-            withAnimation {
+
                 previousSelections.append(searchSelection)
                 searchSelection.append(g)
                 // NB(btc): perf ought not be a concern for the expected, modest array sizes
                 searchSelection.sort { $0.titleNormalized < $1.titleNormalized }
-            }
+            
         }
     }
 }
