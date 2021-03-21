@@ -39,3 +39,6 @@ clean:
 graph:
 	./vendor/FlameGraph/flamegraph.pl ./build/perf.log > $(flame)
 	open -a Safari $(flame)
+
+uniques:
+	@git log --date=short --pretty=format:"%ad" | uniq | sort | wc -l
