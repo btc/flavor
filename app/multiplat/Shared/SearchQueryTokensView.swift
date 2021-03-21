@@ -10,7 +10,8 @@ import KitchenCommon
 
 // TODO long-press to open sheet
 // TODO split to multiple rows if overflow
-// 
+// https://fivestars.blog/swiftui/flexible-swiftui.html
+// https://www.codingwithjeff.org/blog/flowing-grid-layout-swiftui/
 
 struct SearchQueryTokensView: View {
     @Binding var tokens: [Ingredient]
