@@ -11,6 +11,8 @@
 		6B0E97C125F480E500198DDC /* SearchQueryTokensView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B0E97BF25F480E500198DDC /* SearchQueryTokensView.swift */; };
 		6B0E97D225F4836A00198DDC /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B0E97D125F4836A00198DDC /* SearchView.swift */; };
 		6B0E97D325F4836A00198DDC /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B0E97D125F4836A00198DDC /* SearchView.swift */; };
+		6B1ABFA925F74DE500D66230 /* SwiftUIX in Frameworks */ = {isa = PBXBuildFile; productRef = 6B1ABFA825F74DE500D66230 /* SwiftUIX */; };
+		6B66704E26031735006DEA15 /* SavedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B66704D26031735006DEA15 /* SavedView.swift */; };
 		6B7C386325EF62CF00AF497F /* Tests_iOS.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B7C386225EF62CF00AF497F /* Tests_iOS.swift */; };
 		6B7C386E25EF62CF00AF497F /* Tests_macOS.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B7C386D25EF62CF00AF497F /* Tests_macOS.swift */; };
 		6B7C387025EF62CF00AF497F /* multiplatApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B7C384725EF62CE00AF497F /* multiplatApp.swift */; };
@@ -46,6 +48,7 @@
 /* Begin PBXFileReference section */
 		6B0E97BF25F480E500198DDC /* SearchQueryTokensView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchQueryTokensView.swift; sourceTree = "<group>"; };
 		6B0E97D125F4836A00198DDC /* SearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchView.swift; sourceTree = "<group>"; };
+		6B66704D26031735006DEA15 /* SavedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedView.swift; sourceTree = "<group>"; };
 		6B7C384725EF62CE00AF497F /* multiplatApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = multiplatApp.swift; sourceTree = "<group>"; };
 		6B7C384825EF62CE00AF497F /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		6B7C384925EF62CF00AF497F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -78,6 +81,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				6B7C389025EF634900AF497F /* KitchenCommon in Frameworks */,
+				6B1ABFA925F74DE500D66230 /* SwiftUIX in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -101,6 +105,7 @@
 		6B7C384125EF62CE00AF497F = {
 			isa = PBXGroup;
 			children = (
+				6B66704D26031735006DEA15 /* SavedView.swift */,
 				6B7C384625EF62CE00AF497F /* Shared */,
 				6B7C385025EF62CF00AF497F /* iOS */,
 				6B7C385725EF62CF00AF497F /* macOS */,
@@ -216,6 +221,7 @@
 			name = "multiplat (macOS)";
 			packageProductDependencies = (
 				6B7C388F25EF634900AF497F /* KitchenCommon */,
+				6B1ABFA825F74DE500D66230 /* SwiftUIX */,
 			);
 			productName = "multiplat (macOS)";
 			productReference = 6B7C385625EF62CF00AF497F /* multiplat.app */;
@@ -344,6 +350,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				6B66704E26031735006DEA15 /* SavedView.swift in Sources */,
 				6B0E97D225F4836A00198DDC /* SearchView.swift in Sources */,
 				6B7C387225EF62CF00AF497F /* ContentView.swift in Sources */,
 				6B9B28D825F4949000B1E611 /* DetailsSheet.swift in Sources */,
@@ -514,7 +521,8 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = "";
+				CURRENT_PROJECT_VERSION = 4;
+				DEVELOPMENT_TEAM = 976H852GCK;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = iOS/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
@@ -522,7 +530,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = flavordb.multiplat;
+				PRODUCT_BUNDLE_IDENTIFIER = spanda.fdb.alpha;
 				PRODUCT_NAME = multiplat;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = iphoneos;
@@ -538,7 +546,8 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = "";
+				CURRENT_PROJECT_VERSION = 4;
+				DEVELOPMENT_TEAM = 976H852GCK;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = iOS/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
@@ -546,7 +555,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = flavordb.multiplat;
+				PRODUCT_BUNDLE_IDENTIFIER = spanda.fdb.alpha;
 				PRODUCT_NAME = multiplat;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = iphoneos;
@@ -565,6 +574,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = 976H852GCK;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = macOS/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -585,9 +595,10 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = macOS/macOS.entitlements;
-				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = 976H852GCK;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = macOS/Info.plist;
@@ -750,6 +761,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		6B1ABFA825F74DE500D66230 /* SwiftUIX */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6B9B28DE25F4A07600B1E611 /* XCRemoteSwiftPackageReference "SwiftUIX" */;
+			productName = SwiftUIX;
+		};
 		6B7C388925EF62E900AF497F /* KitchenCommon */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = KitchenCommon;
