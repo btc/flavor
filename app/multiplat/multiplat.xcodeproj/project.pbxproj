@@ -105,7 +105,6 @@
 		6B7C384125EF62CE00AF497F = {
 			isa = PBXGroup;
 			children = (
-				6B66704D26031735006DEA15 /* SavedView.swift */,
 				6B7C384625EF62CE00AF497F /* Shared */,
 				6B7C385025EF62CF00AF497F /* iOS */,
 				6B7C385725EF62CF00AF497F /* macOS */,
@@ -123,6 +122,7 @@
 				6B7C384825EF62CE00AF497F /* ContentView.swift */,
 				6B0E97D125F4836A00198DDC /* SearchView.swift */,
 				6B9B28D725F4949000B1E611 /* DetailsSheet.swift */,
+				6B66704D26031735006DEA15 /* SavedView.swift */,
 				6B0E97BF25F480E500198DDC /* SearchQueryTokensView.swift */,
 				6B7C384925EF62CF00AF497F /* Assets.xcassets */,
 			);
