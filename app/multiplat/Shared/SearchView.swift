@@ -161,30 +161,32 @@ struct SearchView: View {
         ZStack(alignment: .bottomTrailing) {
 
             VStack(alignment: .leading) {
+                List {
+                    suggestions
 
-                suggestions
-
-                List(searchSelection.isEmpty ? Store.protos.ingredients : results, id: \.id) { g in
-                    HStack {
-                        Text(g.titleNormalized)
-                            .font(inPresentationMode ? .largeTitle : .none)
-                        // TODO font bold if presentation mode
-                        Spacer()
-                    }
-                    .contentShape(Rectangle())
-                    .onTapGesture {
-                        addToSelection(g)
-                    }
-                    .onLongPressGesture {
-                        subjectOfDetails = g
+                    ForEach(searchSelection.isEmpty ? Store.protos.ingredients : results, id: \.id) { g in
+                        HStack {
+                            Text(g.titleNormalized)
+                                .font(inPresentationMode ? .largeTitle : .none)
+                            // TODO font bold if presentation mode
+                            Spacer()
+                        }
+                        .contentShape(Rectangle())
+                        .onTapGesture {
+                            addToSelection(g)
+                        }
+                        .onLongPressGesture {
+                            subjectOfDetails = g
+                        }
                     }
                 }
-
             }
 
 
             presentationModeToggle
                 .padding()
+
+
         }
         .sheet(isPresented: sheetIsPresented,
                onDismiss: {
@@ -210,11 +212,11 @@ struct SearchView: View {
     func addToSelection(_ g: Ingredient) {
         if !searchSelection.contains(g) {
 
-                previousSelections.append(searchSelection)
-                searchSelection.append(g)
-                // NB(btc): perf ought not be a concern for the expected, modest array sizes
-                searchSelection.sort { $0.titleNormalized < $1.titleNormalized }
-            
+            previousSelections.append(searchSelection)
+            searchSelection.append(g)
+            // NB(btc): perf ought not be a concern for the expected, modest array sizes
+            searchSelection.sort { $0.titleNormalized < $1.titleNormalized }
+
         }
     }
 }
