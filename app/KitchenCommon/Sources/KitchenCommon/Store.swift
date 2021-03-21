@@ -147,11 +147,6 @@ public class Store: NSObject, ObservableObject {
     public func getCliquesDescriptions(forIngredients gids: [GID]) -> [[String]] {
         return mem.getCliquesDescriptions(forIngredients: gids, omitInputs: true)
     }
-
-    // returns the intersecting ingredients for the given set sorted lexico
-    public func getIntersection(_ gids: [GID]) -> [Ingredient] {
-        return mem.getIntersection(forIngredients: gids)
-    }
 }
 
 extension Store: IngredientActionDelegate {
