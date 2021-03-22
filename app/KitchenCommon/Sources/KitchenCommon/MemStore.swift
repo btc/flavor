@@ -39,13 +39,15 @@ class MemStore: NSObject {
         for g in gids {
             let assocs = idToIng[g]!.assocsIds
             if isect.isEmpty {
-                assocs.forEach { id in isect.insert(id) }
+                assocs.forEach { isect.insert($0) }
             } else {
                 let other = Set(assocs)
                 isect = isect.intersection(other)
             }
         }
         return isect.map { id in idToIng[id]! }
+            .sorted { $0.titleNormalized < $1.titleNormalized }
+            .filter { !gids.contains($0.id) }
     }
 
     func getCliquesDescriptions(forIngredients gids: GID...) -> [[String]] {
