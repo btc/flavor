@@ -116,11 +116,7 @@ struct SearchView: View {
                     results = Store.protos.ingredients
                     return
                 }
-                // TODO(btc): this is not the ideal place to de-dupe entries
-                // a hack for now
                 results = store.getIntersection(value.map { $0.id })
-                    .sorted { $0.titleNormalized < $1.titleNormalized }
-                    .filter { !value.contains($0) }
             }
         }
     }
