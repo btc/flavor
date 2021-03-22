@@ -17,8 +17,9 @@ class MemStore: NSObject {
     override init() {
         super.init()
         // NB: this is a bug! DONT COMMIT TO GIT
+        self.initDataStructures()
+
         DispatchQueue.global(qos: .userInteractive).async {
-            self.initDataStructures()
         }
     }
 
@@ -35,19 +36,36 @@ class MemStore: NSObject {
     }
 
     func getIntersection(forIngredients gids: [GID]) -> [Ingredient] {
-        var isect = Set<Int64>()
-        for g in gids {
-            let assocs = idToIng[g]!.assocsIds
-            if isect.isEmpty {
-                assocs.forEach { isect.insert($0) }
-            } else {
-                let other = Set(assocs)
-                isect = isect.intersection(other)
-            }
+        // a list of all clique indices for which these gids are members
+        let memberships = gids.compactMap { cliqueMemberships[$0] }
+
+        // clique in union iff
+        let union = memberships.reduce(into: Set<Int>()) { result, curr in
+            result.formUnion(curr)
         }
-        return isect.map { id in idToIng[id]! }
-            .sorted { $0.titleNormalized < $1.titleNormalized }
-            .filter { !gids.contains($0.id) }
+
+        // a clique is in the intersection iff all gids are present
+        let intersection = memberships.reduce(into: union) { result, curr in
+            result.formIntersection(curr)
+        }
+
+        let cliques: [[Int64]] = intersection.map { Protos.cliques[$0].ids }
+
+        let set = cliques.reduce(into: Set<Int64>()) { result, curr in
+            curr.forEach {
+                result.insert($0)
+            }
+        }.map {
+            idToIng[$0]!
+        }
+        let list = Array(set)
+            .filter {
+                !gids.contains($0.id)
+            }
+            .sorted {
+                $0.titleNormalized < $1.titleNormalized
+            }
+        return list
     }
 
     func getCliquesDescriptions(forIngredients gids: GID...) -> [[String]] {
