@@ -1,9 +1,10 @@
 
 
 import SwiftUI
+import KitchenCommon
 
 struct TagCloudView: View {
-    var tags: [String]
+    @Binding var tokens: [Ingredient]
 
     @State private var totalHeight
           = CGFloat.zero       // << variant for ScrollView/List
@@ -24,7 +25,7 @@ struct TagCloudView: View {
         var height = CGFloat.zero
 
         return ZStack(alignment: .topLeading) {
-            ForEach(self.tags, id: \.self) { tag in
+            ForEach(self.tokens, id: \.id) { tag in
                 self.item(for: tag)
                     .padding([.horizontal, .vertical], 4)
                     .alignmentGuide(.leading, computeValue: { d in
@@ -34,7 +35,7 @@ struct TagCloudView: View {
                             height -= d.height
                         }
                         let result = width
-                        if tag == self.tags.last! {
+                        if tag == self.tokens.last! {
                             width = 0 //last item
                         } else {
                             width -= d.width
@@ -43,7 +44,7 @@ struct TagCloudView: View {
                     })
                     .alignmentGuide(.top, computeValue: {d in
                         let result = height
-                        if tag == self.tags.last! {
+                        if tag == self.tokens.last! {
                             height = 0 // last item
                         }
                         return result
@@ -52,13 +53,25 @@ struct TagCloudView: View {
         }.background(viewHeightReader($totalHeight))
     }
 
-    private func item(for text: String) -> some View {
-        Text(text)
-            .padding(.all, 5)
-            .font(.body)
-            .background(Color.blue)
-            .foregroundColor(Color.white)
-            .cornerRadius(5)
+    private func item(for g: Ingredient) -> some View {
+        Button(action: {
+            withAnimation {
+                tokens.removeAll {
+                    $0.id == g.id
+                }
+            }
+        }, label: {
+            #if os(macOS)
+            Text(g.titleNormalized)
+            #else
+            Text(g.titleNormalized)
+                .padding(.vertical, 3)
+                .padding(.horizontal, 12.0)
+                .background(Color(.systemBlue))
+                .cornerRadius(12)
+                .foregroundColor(.white)
+            #endif
+        })
     }
 
     private func viewHeightReader(_ binding: Binding<CGFloat>) -> some View {
@@ -76,11 +89,7 @@ struct TestTagCloudView : View {
     var body: some View {
         VStack {
             Text("Header").font(.largeTitle)
-            TagCloudView(tags: ["Ninetendo", "XBox", "PlayStation", "PlayStation 2", "PlayStation 3", "PlayStation 4"])
-            Text("Some other text")
-            Divider()
-            Text("Some other cloud")
-            TagCloudView(tags: ["Apple", "Google", "Amazon", "Microsoft", "Oracle", "Facebook"])
+            // TODO preview
         }
     }
 }
