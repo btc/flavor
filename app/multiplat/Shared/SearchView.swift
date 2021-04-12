@@ -98,7 +98,7 @@ struct SearchView: View {
                     }
                 }
             } else {
-                SearchQueryTokensView(tokens: $searchSelection)
+                TagCloudView(tokens: $searchSelection)
                     .padding(.horizontal, 10)
 
                 resultsList
