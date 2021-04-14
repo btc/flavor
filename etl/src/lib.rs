@@ -375,19 +375,22 @@ mod tests {
 
     use super::*;
 
+    fn assert_num_files(got: usize) {
+        assert!(got == 100 || got == 40);
+    }
+
     #[test]
     fn test_readfiles() {
         let htmls = file_paths_sorted(BOOK_PATH).unwrap();
         let files = htmls.into_iter().map(|p| fs::read_to_string(&p));
-        assert_eq!(100, files.len());
+        assert_num_files(files.len());
     }
 
     #[test]
     fn test_filepaths() {
         let htmls = file_paths_sorted(BOOK_PATH);
-        let expected_num_files = 100;
         match htmls {
-            Ok(htmls) => assert_eq!(expected_num_files, htmls.len()),
+            Ok(htmls) => assert_num_files(htmls.len()),
             Err(e) => println!("{}", e),
         }
     }
