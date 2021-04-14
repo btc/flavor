@@ -38,3 +38,15 @@ fn is_title(s: &str) -> bool {
     // using parser library?
     false
 }
+
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use anyhow::anyhow;
+
+    #[test]
+    fn test_lines() -> anyhow::Result<()> {
+        Ok(())
+    }
+}
