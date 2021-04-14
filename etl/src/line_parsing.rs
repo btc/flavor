@@ -1,5 +1,5 @@
 
-#[derive(Copy, Clone)]
+#[derive(Clone)]
 pub(crate) struct IngredientHtml<'a> {
     title: &'a str,
     lines: Vec<&'a str>,
@@ -17,7 +17,7 @@ pub(crate) fn parse_lines(files: &[String]) -> Vec<IngredientHtml> {
                 }
             } else {
                 if is_title(line) {
-                    out.push(curr);
+                    out.push(curr.clone());
                     in_recipe = true;
                     // save line to struct
                     // curr.title = line;
