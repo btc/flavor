@@ -376,6 +376,8 @@ mod tests {
     use super::*;
 
     fn assert_num_files(got: usize) {
+        // TODO: may need to report more information.
+        // 40 if exclusion information is cached. 100 otherwise.
         assert!(got == 100 || got == 40);
     }
 
