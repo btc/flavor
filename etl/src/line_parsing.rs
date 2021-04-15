@@ -1,3 +1,5 @@
+use std::collections::HashSet;
+use itertools::Itertools;
 
 #[derive(Clone, Default)]
 pub(crate) struct IngredientHtml<'a> {
@@ -9,15 +11,11 @@ pub(crate) struct IngredientHtml<'a> {
 
 pub(crate) fn parse_lines(files: &[String]) -> (Vec<usize>, Vec<IngredientHtml>) {
 
-    let mut indices = Vec::new();
+    let mut indices = HashSet::<usize>::new();
     let mut out = Vec::new();
+    let mut curr = IngredientHtml::default();
 
-    for f in files {
-
-        // at start of file, we are _not_ in a recipe
-        let mut in_recipe = false;
-
-        let mut curr = IngredientHtml::default();
+    for (i, f) in files.iter().enumerate() {
 
         let mut in_headnote = false;
         let mut in_affinities = false;
@@ -25,18 +23,23 @@ pub(crate) fn parse_lines(files: &[String]) -> (Vec<usize>, Vec<IngredientHtml>)
         for line in f.lines() {
 
             if is_title(line) {
+                // TODO refactor to extract common method. there are complications
+                // around lifetime and borrowing, so don't get too worked up if
+                // it doesn't go as planned.
                 if !curr.title.is_empty() {
+                    indices.insert(i);
                     out.push(curr.clone());
                     curr = IngredientHtml::default();
+                    in_affinities = false;
                 }
                 curr.title = line;
             }
 
             if is_assoc_or_affinity(line) {
                 if in_affinities {
-                    &curr.affinities.push(line);
+                    curr.affinities.push(line);
                 } else {
-                    &curr.assocs.push(line);
+                    curr.assocs.push(line);
                 }
             }
 
@@ -46,19 +49,20 @@ pub(crate) fn parse_lines(files: &[String]) -> (Vec<usize>, Vec<IngredientHtml>)
             }
 
             // NB: function remains in affinities until next recipe
-            in_affinities = is_affinities_delim_start(line);
+            in_affinities = in_affinities || is_affinities_delim_start(line);
 
             // NB: remains in headnote for just one line
             in_headnote = is_headnote_delim_start(line);
         }
 
         if !curr.title.is_empty() {
+            indices.insert(i);
             out.push(curr.clone());
             curr = IngredientHtml::default();
             in_affinities = false;
         }
     }
-    (indices, out)
+    (indices.into_iter().sorted().collect(), out)
 }
 
 fn is_headnote_delim_start(s: &str) -> bool {
