@@ -61,16 +61,12 @@ struct TagCloudView: View {
                 }
             }
         }, label: {
-            #if os(macOS)
-            Text(g.titleNormalized)
-            #else
             Text(g.titleNormalized)
                 .padding(.vertical, 3)
                 .padding(.horizontal, 12.0)
-                .background(Color(.systemBlue))
+                .background(Color(.systemBlue)) // TODO: use Sage's color
                 .cornerRadius(12)
                 .foregroundColor(.white)
-            #endif
         })
     }
 
