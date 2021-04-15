@@ -40,7 +40,8 @@ pub fn run() -> Result<()> {
     let paths = file_paths_sorted(BOOK_PATH)?;
     let strings = files_to_strings(&paths)?;
     let start = std::time::Instant::now();
-    let new_parses = line_parsing::parse_lines(&strings);
+    let (parse_indices, htmls) = line_parsing::parse_lines(&strings);
+    assert_eq!(824, htmls.len());
     let parses = parse_html(&strings);
     info!("parsed in {:?}", start.elapsed());
 
