@@ -3,10 +3,10 @@ use itertools::Itertools;
 
 #[derive(Clone, Default)]
 pub(crate) struct IngredientHtml<'a> {
-    title: &'a str,
-    headnotes: Vec<&'a str>,
-    assocs: Vec<&'a str>,
-    affinities: Vec<&'a str>,
+    pub title: &'a str,
+    pub headnotes: Vec<&'a str>,
+    pub assocs: Vec<&'a str>,
+    pub affinities: Vec<&'a str>,
 }
 
 pub(crate) fn parse_lines(files: &[String]) -> (Vec<usize>, Vec<IngredientHtml>) {
