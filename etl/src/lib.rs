@@ -39,13 +39,15 @@ pub fn run() -> Result<()> {
 
     let paths = file_paths_sorted(BOOK_PATH)?;
     let strings = files_to_strings(&paths)?;
+
     let start = std::time::Instant::now();
     let (parse_indices, htmls) = line_parsing::parse_lines(&strings);
-    assert_eq!(824, htmls.len());
-    let parses = parse_html(&strings);
     info!("parsed in {:?}", start.elapsed());
+    assert_eq!(824, htmls.len());
 
-    let (parse_indices, elements) = get_elements(&parses);
+    let count: i64 = htmls.len().try_into()?;
+    let ids: Vec<i64> = (0..count).into_iter().collect();
+    assert_eq!(htmls.len(), ids.len());
 
     let unused = unused_files(&parse_indices, &paths);
     if unused.len() > 0 {
@@ -57,32 +59,37 @@ pub fn run() -> Result<()> {
         debug_write_lines(DEBUG_UNUSED_FILES, &unused)?;
     }
 
-    assert_eq!(700, elements.len());
-    debug_write_elements_html(&elements)?;
+    // TODO get titles from the htmls
+    // let titles_verbatim = get_titles_verbatim(&elements)?;
+    // debug_write_lines(DEBUG_TITLES_PATH, &titles_verbatim)?;
 
-    let titles_verbatim = get_titles_verbatim(&elements)?;
-    debug_write_lines(DEBUG_TITLES_PATH, &titles_verbatim)?;
+    // TODO get assocs from the htmls
+    // let assocs_html = get_assoc_htmls(&titles_verbatim, &elements);
 
-    let assocs_html = get_assoc_htmls(&titles_verbatim, &elements);
-    let count_wo_assocs = debug_get_err_count(&assocs_html);
-    assert_eq!(318, count_wo_assocs);
+    // lets find out how many are missing assocs now
+    // let count_wo_assocs = debug_get_err_count(&assocs_html);
+    // assert_eq!(318, count_wo_assocs);
 
-    let _canonical_names = names_for_matching(&titles_verbatim);
-    let _titles_norm = normalize_titles(&titles_verbatim)?;
+    // TODO get the names for matching from the titles
+    // let _canonical_names = names_for_matching(&titles_verbatim);
 
-    let count: i64 = elements.len().try_into()?;
-    let ids: Vec<i64> = (0..count).into_iter().collect();
-    assert_eq!(700, ids.len());
-    let _raw_html: Vec<String>;
+    // TODO compute normalized titles
+    // let _titles_norm = normalize_titles(&titles_verbatim)?;
+
+    /* TODO determine whether to include these additional things
     let _assocs_ids: Vec<Vec<i64>>;
     let _titles_short: Vec<String>;
     let _is_spice: Vec<bool>;
     let _spice_timing: Vec<String>;
     let _parse_errors_by_elem = (); // TODO
+     */
 
     let mut container = pb::TransferContainer::default();
 
-    container.cliques.append(&mut cliques());
+    // TODO write data to container. what data do you ask?
+    // well, we need assocs. my head isn't totally clear and things aren't
+    // coming to mind. it makes sense to sit and reset and figure things out.
+    // it will probably make more sense
 
     Ok(())
 }
