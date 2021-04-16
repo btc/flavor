@@ -12,7 +12,7 @@ use std::path::PathBuf;
 use std::{fs, io};
 
 use anyhow::{Context, Result};
-use itertools::{izip};
+use itertools::{izip, Itertools};
 use lazy_static::lazy_static;
 use literal::{set, SetLiteral};
 use log::{error, info, warn};
@@ -34,13 +34,13 @@ const DEBUG_TITLES_PATH: &str = "../debug/etl/titles-verbatim.txt";
 const DEBUG_UNUSED_FILES: &str = "../debug/etl/unused-files.txt";
 
 pub fn run() -> Result<()> {
+    let start = std::time::Instant::now();
     pretty_env_logger::init();
     preamble();
 
     let paths = file_paths_sorted(BOOK_PATH)?;
     let strings = files_to_strings(&paths)?;
 
-    let start = std::time::Instant::now();
     let (parse_indices, htmls) = line_parsing::parse_lines(&strings);
     info!("parsed in {:?}", start.elapsed());
     assert_eq!(824, htmls.len());
@@ -59,9 +59,18 @@ pub fn run() -> Result<()> {
         debug_write_lines(DEBUG_UNUSED_FILES, &unused)?;
     }
 
-    // TODO get titles from the htmls
-    // let titles_verbatim = get_titles_verbatim(&elements)?;
-    // debug_write_lines(DEBUG_TITLES_PATH, &titles_verbatim)?;
+    let titles_raw: Vec<&str> = htmls
+        .iter().map(|x| x.title).collect();
+    let titles_htmls: Vec<Html> = titles_raw
+        .iter().map(|t| Html::parse_document(t)).collect();
+    let titles_elems: Vec<ElementRef> = titles_htmls
+        .iter().map(|doc| doc.root_element()).collect();
+    let titles_verbatim = get_titles_verbatim(&titles_elems)?;
+
+    let titles_verbatim_sorted: Vec<String> = titles_verbatim.into_iter().sorted().collect();
+    debug_write_lines(DEBUG_TITLES_PATH, &titles_verbatim_sorted)?;
+
+    info!("titles in {:?}", start.elapsed());
 
     // TODO get assocs from the htmls
     // let assocs_html = get_assoc_htmls(&titles_verbatim, &elements);
@@ -91,6 +100,7 @@ pub fn run() -> Result<()> {
     // coming to mind. it makes sense to sit and reset and figure things out.
     // it will probably make more sense
 
+    info!("done in {:?}", start.elapsed());
     Ok(())
 }
 
