@@ -23,7 +23,7 @@ use std::iter::FromIterator;
 use std::ops::Add;
 
 #[derive(Default, Debug)]
-struct ParseResult {
+pub(crate) struct ParseResult {
     names: HashSet<String>,
 }
 
@@ -91,12 +91,12 @@ impl ParseResult {
         self.names.insert(s);
     }
 
-    fn names_as_refs(&self) -> HashSet<&str> {
+    pub(crate) fn names_as_refs(&self) -> HashSet<&str> {
         self.names.iter().map(|s| s.as_ref()).collect()
     }
 }
 
-fn complete_title(i: &str) -> IResult<&str, ParseResult> {
+pub(crate) fn complete_title(i: &str) -> IResult<&str, ParseResult> {
     let (remainder, output) = alt((
         fallback, // why need to be first?
         map(

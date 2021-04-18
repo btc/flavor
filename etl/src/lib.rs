@@ -11,7 +11,7 @@ use std::num::TryFromIntError;
 use std::path::PathBuf;
 use std::{fs, io};
 
-use anyhow::{Context, Result};
+use anyhow::{anyhow, Context, Result};
 use itertools::{izip, Itertools};
 use lazy_static::lazy_static;
 use literal::{set, SetLiteral};
@@ -22,6 +22,7 @@ use std::iter::FromIterator;
 use walkdir::{DirEntry, WalkDir};
 use std::path::Path;
 use crate::line_parsing::IngredientHtml;
+use crate::combinators::complete_title;
 
 mod combinators;
 mod food_data;
@@ -98,7 +99,11 @@ pub fn run() -> Result<()> {
         .iter().map(|x|x.assocs.len()).sum();
     assert_eq!(29931, total_num_assocs);
 
-    // TODO get assocs from the htmls
+    // for each ingredient, write it's assocs to file
+
+    // for each ingredient, for each of its raw assocs,
+    // we would like to transform it into a set of associations
+    // into
     // let assocs_html = get_assoc_htmls(&titles_verbatim, &elements);
 
     // lets find out how many are missing assocs now
@@ -171,8 +176,25 @@ fn debug_write_elements_html(xs: &Vec<ElementRef>) -> anyhow::Result<()> {
 fn debug_write_assocs(xs: &Vec<IngredientHtml>) -> anyhow::Result<()> {
     fs::create_dir_all(DEBUG_ASSOCS_PATH)?;
     for (i, x) in xs.iter().enumerate() {
+
         let path = format!("{}/{:0>4}.xhtml", DEBUG_ASSOCS_PATH, i);
-        fs::write(&path, x.assocs.join("\n"))?;
+
+        let foo: Result<Vec<String>> = x.assocs.to_owned()
+            .into_iter().map(|x| {
+            // TODO parse HTML to extract text
+            // TODO NB: discards the emphasis
+            complete_title(x)
+                .map_err(|e| anyhow!("error: {}", e))
+        })
+            .map_ok(|(_,r)| {
+                r.names_as_refs().iter().join(" / ")
+            })
+            .try_collect();
+
+        match foo {
+            Ok(f) => fs::write(&path, f.join("\n"))?,
+            Err(e) => return Err(e),
+        }
     }
     Ok(())
 }
