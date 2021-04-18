@@ -57,7 +57,7 @@ pub fn run() -> Result<()> {
             "NB: {} unused files. writing their names to disk",
             unused.len()
         );
-        debug_write_lines(DEBUG_UNUSED_FILES, &unused)?;
+        debug_write_lines_sorted(DEBUG_UNUSED_FILES, &unused)?;
     }
 
     let titles_raw: Vec<&str> = htmls
@@ -82,13 +82,12 @@ pub fn run() -> Result<()> {
         .collect();
     assert_eq!(187, titles_without_assocs.len());
     assert_eq!(637, htmls.len() - titles_without_assocs.len());
+    debug_write_lines_sorted(DEBUG_TITLES_WO_ASSOCS_PATH, &titles_without_assocs)?;
 
-    let titles_verbatim_sorted: Vec<String> = titles_verbatim.into_iter().sorted().collect();
-    debug_write_lines(DEBUG_TITLES_PATH, &titles_verbatim_sorted)?;
+    debug_write_lines_sorted(DEBUG_TITLES_PATH, &titles_verbatim)?;
 
     info!("titles in {:?}", start.elapsed());
 
-    debug_write_lines(DEBUG_TITLES_WO_ASSOCS_PATH, &titles_without_assocs)?;
 
     // TODO get assocs from the htmls
     // let assocs_html = get_assoc_htmls(&titles_verbatim, &elements);
@@ -144,8 +143,9 @@ fn debug_get_err_count<T>(v: &[Result<T>]) -> usize {
     count
 }
 
-fn debug_write_lines(path: &str, xs: &[String]) -> anyhow::Result<()> {
-    let out = xs.join("\n");
+fn debug_write_lines_sorted(path: &str, xs: &[String]) -> anyhow::Result<()> {
+    let sorted: Vec<String> = xs.to_vec().into_iter().sorted().collect();
+    let out = sorted.join("\n");
     fs::write(path, out)?;
     Ok(())
 }
