@@ -21,6 +21,7 @@ use scraper::{ElementRef, Html, Selector};
 use std::iter::FromIterator;
 use walkdir::{DirEntry, WalkDir};
 use std::path::Path;
+use crate::line_parsing::IngredientHtml;
 
 mod combinators;
 mod food_data;
@@ -30,6 +31,7 @@ mod line_parsing;
 
 const BOOK_PATH: &str = "../book";
 const DEBUG_ELEMENTS_PATH: &str = "../debug/etl/elements";
+const DEBUG_ASSOCS_PATH: &str = "../debug/etl/assocs";
 const DEBUG_TITLES_NORM_PATH: &str = "../debug/etl/titles-norm.txt";
 const DEBUG_TITLES_PATH: &str = "../debug/etl/titles-verbatim.txt";
 const DEBUG_TITLES_WO_ASSOCS_PATH: &str = "../debug/etl/titles-woassocs.txt";
@@ -89,6 +91,8 @@ pub fn run() -> Result<()> {
     debug_write_lines_sorted(DEBUG_TITLES_NORM_PATH, &titles_norm)?;
 
     info!("titles in {:?}", start.elapsed());
+
+    debug_write_assocs(&htmls)?;
 
     let total_num_assocs: usize = htmls
         .iter().map(|x|x.assocs.len()).sum();
@@ -159,6 +163,16 @@ fn debug_write_elements_html(xs: &Vec<ElementRef>) -> anyhow::Result<()> {
     for (i, x) in xs.iter().enumerate() {
         let path = format!("{0}/{1}.xhtml", DEBUG_ELEMENTS_PATH, i);
         fs::write(&path, x.html())?;
+    }
+    Ok(())
+}
+
+
+fn debug_write_assocs(xs: &Vec<IngredientHtml>) -> anyhow::Result<()> {
+    fs::create_dir_all(DEBUG_ASSOCS_PATH)?;
+    for (i, x) in xs.iter().enumerate() {
+        let path = format!("{}/{:0>4}.xhtml", DEBUG_ASSOCS_PATH, i);
+        fs::write(&path, x.assocs.join("\n"))?;
     }
     Ok(())
 }
@@ -238,6 +252,14 @@ fn is_spice() { // TODO
 }
 
 fn normalize_titles(titles: &Vec<String>) -> Result<Vec<String>> {
+    let mut out = Vec::new();
+    for t in titles {
+        out.push(normalize_title(t));
+    }
+    Ok(out)
+}
+
+fn normalize_title(title: &str) -> String {
     lazy_static! {
         static ref drop_parens: Regex = Regex::new(r"([^\(]+) \(").unwrap();
         static ref drop_in_general: Regex = Regex::new(r"(.+)—IN GENERAL").unwrap();
@@ -249,11 +271,7 @@ fn normalize_titles(titles: &Vec<String>) -> Result<Vec<String>> {
         let input = input.trim();
         return input.to_string();
     };
-    let mut out = Vec::new();
-    for t in titles {
-        out.push(f(t));
-    }
-    Ok(out)
+    f(title)
 }
 
 fn get_elements(parses: &Vec<Html>) -> (Vec<usize>, Vec<ElementRef>) {
