@@ -30,6 +30,7 @@ mod line_parsing;
 
 const BOOK_PATH: &str = "../book";
 const DEBUG_ELEMENTS_PATH: &str = "../debug/etl/elements";
+const DEBUG_TITLES_NORM_PATH: &str = "../debug/etl/titles-norm.txt";
 const DEBUG_TITLES_PATH: &str = "../debug/etl/titles-verbatim.txt";
 const DEBUG_TITLES_WO_ASSOCS_PATH: &str = "../debug/etl/titles-woassocs.txt";
 const DEBUG_UNUSED_FILES: &str = "../debug/etl/unused-files.txt";
@@ -67,7 +68,7 @@ pub fn run() -> Result<()> {
     let titles_elems: Vec<ElementRef> = titles_htmls
         .iter().map(|doc| doc.root_element()).collect();
     let titles_verbatim = get_titles_verbatim(&titles_elems)?;
-    let _titles_norm = normalize_titles(&titles_verbatim)?;
+    let titles_norm = normalize_titles(&titles_verbatim)?;
     assert_eq!(824, titles_verbatim.len());
 
     // indices without assocs ought to be considered as aliases,
@@ -85,6 +86,7 @@ pub fn run() -> Result<()> {
     debug_write_lines_sorted(DEBUG_TITLES_WO_ASSOCS_PATH, &titles_without_assocs)?;
 
     debug_write_lines_sorted(DEBUG_TITLES_PATH, &titles_verbatim)?;
+    debug_write_lines_sorted(DEBUG_TITLES_NORM_PATH, &titles_norm)?;
 
     info!("titles in {:?}", start.elapsed());
 
