@@ -88,6 +88,9 @@ pub fn run() -> Result<()> {
 
     info!("titles in {:?}", start.elapsed());
 
+    let total_num_assocs: usize = htmls
+        .iter().map(|x|x.assocs.len()).sum();
+    assert_eq!(29931, total_num_assocs);
 
     // TODO get assocs from the htmls
     // let assocs_html = get_assoc_htmls(&titles_verbatim, &elements);
