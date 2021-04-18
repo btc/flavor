@@ -31,6 +31,7 @@ mod line_parsing;
 const BOOK_PATH: &str = "../book";
 const DEBUG_ELEMENTS_PATH: &str = "../debug/etl/elements";
 const DEBUG_TITLES_PATH: &str = "../debug/etl/titles-verbatim.txt";
+const DEBUG_TITLES_WO_ASSOCS_PATH: &str = "../debug/etl/titles-woassocs.txt";
 const DEBUG_UNUSED_FILES: &str = "../debug/etl/unused-files.txt";
 
 pub fn run() -> Result<()> {
@@ -66,11 +67,28 @@ pub fn run() -> Result<()> {
     let titles_elems: Vec<ElementRef> = titles_htmls
         .iter().map(|doc| doc.root_element()).collect();
     let titles_verbatim = get_titles_verbatim(&titles_elems)?;
+    let _titles_norm = normalize_titles(&titles_verbatim)?;
+    assert_eq!(824, titles_verbatim.len());
+
+    // indices without assocs ought to be considered as aliases,
+    // perhaps using the same parsing techniques as used on assocs
+    let indices_without_assocs: Vec<usize> = htmls
+        .iter().enumerate()
+        .filter(|(_, x)| x.assocs.len() == 0)
+        .map(|(i,_)| i)
+        .collect();
+    let titles_without_assocs: Vec<String> = indices_without_assocs
+        .iter().map(|&i| titles_verbatim[i].clone())
+        .collect();
+    assert_eq!(187, titles_without_assocs.len());
+    assert_eq!(637, htmls.len() - titles_without_assocs.len());
 
     let titles_verbatim_sorted: Vec<String> = titles_verbatim.into_iter().sorted().collect();
     debug_write_lines(DEBUG_TITLES_PATH, &titles_verbatim_sorted)?;
 
     info!("titles in {:?}", start.elapsed());
+
+    debug_write_lines(DEBUG_TITLES_WO_ASSOCS_PATH, &titles_without_assocs)?;
 
     // TODO get assocs from the htmls
     // let assocs_html = get_assoc_htmls(&titles_verbatim, &elements);
@@ -82,8 +100,6 @@ pub fn run() -> Result<()> {
     // TODO get the names for matching from the titles
     // let _canonical_names = names_for_matching(&titles_verbatim);
 
-    // TODO compute normalized titles
-    // let _titles_norm = normalize_titles(&titles_verbatim)?;
 
     /* TODO determine whether to include these additional things
     let _assocs_ids: Vec<Vec<i64>>;
