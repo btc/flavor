@@ -8,10 +8,12 @@ use nom::branch::alt;
 use nom::bytes::complete::tag;
 use nom::bytes::complete::take_while;
 use nom::character::complete::multispace1;
-use nom::combinator::{map, recognize};
+use nom::combinator::{map, recognize, all_consuming};
 use nom::error::{ErrorKind, ParseError};
 use nom::multi::{separated_list1};
 use nom::sequence::{delimited, preceded, separated_pair, terminated, tuple};
+use nom::Finish;
+use anyhow::anyhow;
 
 use nom::IResult;
 
@@ -94,32 +96,36 @@ impl ParseResult {
     pub(crate) fn names_as_refs(&self) -> HashSet<&str> {
         self.names.iter().map(|s| s.as_ref()).collect()
     }
+
+    pub(crate) fn names(&self) -> HashSet<String> {
+        self.names.iter().map(|s| s.to_owned()).collect()
+    }
+}
+
+pub(crate) fn parse_assoc_html(i: &str) -> anyhow::Result<ParseResult> {
+
+    let (_, result) = complete_title(i).finish()
+        .map_err(|e| anyhow!("error: {}", e.input))?;
+
+    Ok(result)
 }
 
 pub(crate) fn complete_title(i: &str) -> IResult<&str, ParseResult> {
+
     let (remainder, output) = alt((
-        fallback, // why need to be first?
-        map(
+        all_consuming(fallback), // why need to be first?
+        all_consuming(map(
             separated_pair(
                 leftside,
                 multispace1,
                 delimited(tag("("), parenthesized, tag(")")),
             ),
             ParseResult::from,
-        ),
-        leftside,
+        )),
+        all_consuming(leftside),
     ))(i)?;
-    if remainder.is_empty() {
-        return Ok((remainder, output));
-    }
 
-    // TODO extract
-    let e = nom::error::Error {
-        input: i,
-        code: nom::error::ErrorKind::Complete,
-    };
-    let r = nom::Err::Error(e);
-    return Err(r);
+    Ok((remainder, output))
 }
 
 #[derive(Debug, PartialEq)]
@@ -703,6 +709,7 @@ mod tests {
 
         Ok(())
     }
+
 
     fn run_test_cases_on_combinator(f: Combinator, cases: &[TestCase]) -> anyhow::Result<()> {
         f("").expect_err("expected empty input to result in an error");
