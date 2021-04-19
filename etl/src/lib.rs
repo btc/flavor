@@ -5,26 +5,27 @@
 // what is the status of the assocs errors?
 // TODO convert collect calls to collect vec where appropriate?
 
+use std::{fs, io};
 use std::collections::HashSet;
 use std::convert::TryInto;
+use std::iter::FromIterator;
 use std::num::TryFromIntError;
+use std::path::Path;
 use std::path::PathBuf;
-use std::{fs, io};
 
-use rayon::prelude::*;
 use anyhow::{anyhow, Context, Result};
-use itertools::{izip, Itertools};
+use itertools::{Itertools, izip};
 use lazy_static::lazy_static;
 use literal::{set, SetLiteral};
 use log::{error, info, warn};
+use nom::lib::std::collections::HashMap;
+use rayon::prelude::*;
 use regex::Regex;
 use scraper::{ElementRef, Html, Selector};
-use std::iter::FromIterator;
 use walkdir::{DirEntry, WalkDir};
-use std::path::Path;
-use crate::line_parsing::IngredientHtml;
+
 use crate::combinators::{complete_title, parse_assoc_html, ParseResult};
-use nom::lib::std::hash::Hash;
+use crate::line_parsing::IngredientHtml;
 
 mod combinators;
 mod food_data;
@@ -33,7 +34,6 @@ mod pb;
 mod line_parsing;
 
 const BOOK_PATH: &str = "../book";
-const DEBUG_ELEMENTS_PATH: &str = "../debug/etl/elements";
 const DEBUG_ASSOCS_PATH: &str = "../debug/etl/assocs";
 const DEBUG_ASSOCS_SAMPLE_PATH: &str = "../debug/etl/assocs.first.parsed.txt";
 const DEBUG_ASSOCS_SAMPLE_RAW_PATH: &str = "../debug/etl/assocs.first.raw.txt";
@@ -90,7 +90,7 @@ pub fn run() -> Result<()> {
     let indices_without_assocs: Vec<usize> = htmls
         .iter().enumerate()
         .filter(|(_, x)| x.assocs.len() == 0)
-        .map(|(i,_)| i)
+        .map(|(i, _)| i)
         .collect();
 
     let titles_without_assocs: Vec<String> = indices_without_assocs
@@ -107,18 +107,18 @@ pub fn run() -> Result<()> {
     info!("titles by {:?}", start.elapsed());
 
     let num_assocs_found: usize = htmls
-        .iter().map(|x|x.assocs.len()).sum();
+        .iter().map(|x| x.assocs.len()).sum();
     assert_eq!(num_assocs, num_assocs_found);
 
     let assocs_raw_stripped: Vec<Vec<String>> = htmls
         .iter().map(|html| {
-            html.assocs.iter()
-                .map(|&assoc| {
-                    strip_tags(assoc)
-                        .to_lowercase()
-                }
-                ).collect()
-        })
+        html.assocs.iter()
+            .map(|&assoc| {
+                strip_tags(assoc)
+                    .to_lowercase()
+            }
+            ).collect()
+    })
         .collect();
 
     info!("assocs stripped by {:?}", start.elapsed());
@@ -192,58 +192,11 @@ fn unused_files(used_indices: &[usize], paths: &[PathBuf]) -> Vec<String> {
         .collect::<Vec<String>>()
 }
 
-fn debug_get_err_count<T>(v: &[Result<T>]) -> usize {
-    let mut count = 0;
-    for (_i, x) in v.iter().enumerate() {
-        match x {
-            Err(_e) => {
-                // println!("{}", e);
-                count = count + 1;
-            }
-            Ok(_) => {}
-        }
-    }
-    count
-}
 
 fn debug_write_lines_sorted(path: &str, xs: &[String]) -> anyhow::Result<()> {
     let sorted: Vec<String> = xs.to_vec().into_iter().sorted().collect();
     let out = sorted.join("\n");
     fs::write(path, out)?;
-    Ok(())
-}
-
-fn debug_write_elements_html(xs: &Vec<ElementRef>) -> anyhow::Result<()> {
-    for (i, x) in xs.iter().enumerate() {
-        let path = format!("{0}/{1}.xhtml", DEBUG_ELEMENTS_PATH, i);
-        fs::write(&path, x.html())?;
-    }
-    Ok(())
-}
-
-fn debug_write_assocs(xs: &Vec<IngredientHtml>) -> anyhow::Result<()> {
-    fs::create_dir_all(DEBUG_ASSOCS_PATH)?;
-    for (i, x) in xs.iter().enumerate() {
-
-        let path = format!("{}/{:0>4}.xhtml", DEBUG_ASSOCS_PATH, i);
-
-        let foo: Result<Vec<String>> = x.assocs.to_owned()
-            .into_iter().map(|x| {
-            // TODO parse HTML to extract text
-            // TODO NB: discards the emphasis
-            complete_title(x)
-                .map_err(|e| anyhow!("error: {}", e))
-        })
-            .map_ok(|(_,r)| {
-                r.names_as_refs().iter().join(" / ")
-            })
-            .try_collect();
-
-        match foo {
-            Ok(f) => fs::write(&path, f.join("\n"))?,
-            Err(e) => return Err(e),
-        }
-    }
     Ok(())
 }
 
@@ -276,7 +229,6 @@ fn names_for_matching(titles_og: &[String]) -> Vec<HashSet<String>> {
     #
     # RADISHES—IN GENERAL (see also DAIKON)
     # SESAME SEEDS—IN GENERAL (aka GOMA)
-    # SQUASH, WINTER—IN GENERAL, OR MIXED SQUASHES (see also PUMPKIN; SQUASH, ACORN; SQUASH, BUTTERCUP; SQUASH, BUTTERNUT; SQUASH, DELICATA; SQUASH, HUBBARD; SQUASH, KABOCHA)
     #
     # then treat GOMA as an alternative title for the purpose of linking assocs
     # so the assoc title extractor should return a list of tokens for indexing
@@ -335,17 +287,17 @@ fn parse_html(strings: &[String]) -> Vec<Html> {
 }
 
 fn is_spice() { // TODO
-                /*
-                TODO SPICES
-                ===========
-                let static spices = "spices_raw.json"
+    /*
+    TODO SPICES
+    ===========
+    let static spices = "spices_raw.json"
 
-                # TODO dont depend on title_normalized as it is just for vanity
-                current impl: g.title_norm in self.spices
-                # TODO right now, "parsley, generally italian" should be reduced down
-                to parsley, so dropping what comes after the comma.
-                # TODO also try reversing what's before and after the comma
-                 */
+    # TODO dont depend on title_normalized as it is just for vanity
+    current impl: g.title_norm in self.spices
+    # TODO right now, "parsley, generally italian" should be reduced down
+    to parsley, so dropping what comes after the comma.
+    # TODO also try reversing what's before and after the comma
+     */
 }
 
 fn normalize_titles(titles: &Vec<String>) -> Result<Vec<String>> {
@@ -595,7 +547,7 @@ mod tests {
         let selection = doc.select(&sel);
         let titles: Vec<String> = selection
             .into_iter()
-            .map(|e|e.inner_html())
+            .map(|e| e.inner_html())
             .collect();
         assert_eq!(829, titles.len());
         Ok(())
@@ -638,11 +590,11 @@ mod tests {
     fn test_canonical_names() -> Result<(), anyhow::Error> {
         let cases: Vec<(&str, HashSet<&str>)> = vec![
             ("APPLES (and APPLE CIDER, APPLE JUICE and/or APPLESAUCE)",
-             set!{"apples", "apple cider", "apple juice", "applesauce"}),
+             set! {"apples", "apple cider", "apple juice", "applesauce"}),
             ("SESAME SEEDS—IN GENERAL (aka GOMA)",
-             set!{"sesame seeds", "goma"}),
+             set! {"sesame seeds", "goma"}),
             ("SQUASH, WINTER—IN GENERAL, OR MIXED SQUASHES (see also PUMPKIN; SQUASH, ACORN; SQUASH, BUTTERCUP; SQUASH, BUTTERNUT; SQUASH, DELICATA; SQUASH, HUBBARD; SQUASH, KABOCHA)",
-             set!{
+             set! {
                   "squash, winter", "winter squash", "mixed squashes", "pumpkin",
                  "squash, acorn", "acorn squash", "squash, buttercup", "buttercup squash",
                  "squash, butternut", "butternut squash", "squash, delicata", "delicata squash",
