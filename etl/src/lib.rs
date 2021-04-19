@@ -62,8 +62,9 @@ pub fn run() -> Result<()> {
     assert_eq!(num_titles, htmls.len());
 
     let count: i64 = htmls.len().try_into()?;
-    let ids: Vec<i64> = (0..count).into_iter().collect();
+    let ids: Vec<i64> = (1..count + 1).into_iter().collect();
     assert_eq!(htmls.len(), ids.len());
+    assert_eq!(1, ids[0]);
 
     let unused = unused_files(&parse_indices, &paths);
     if unused.len() > 0 {
