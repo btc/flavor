@@ -110,14 +110,15 @@ pub fn run() -> Result<()> {
         .iter().map(|x| x.assocs.len()).sum();
     assert_eq!(num_assocs, num_assocs_found);
 
+    let preprocess_assoc_for_parsing = |&assoc| {
+        strip_tags(assoc)
+            .to_lowercase()
+    };
     let assocs_raw_stripped: Vec<Vec<String>> = htmls
         .iter().map(|html| {
         html.assocs.iter()
-            .map(|&assoc| {
-                strip_tags(assoc)
-                    .to_lowercase()
-            }
-            ).collect()
+            .map(preprocess_assoc_for_parsing)
+            .collect()
     })
         .collect();
 
