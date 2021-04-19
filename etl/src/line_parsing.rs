@@ -62,7 +62,6 @@ pub(crate) fn parse_lines(files: &[String]) -> (Vec<usize>, Vec<IngredientHtml>)
             in_affinities = false;
         }
     }
-    out.sort_by_key(|x|x.title);
     (indices.into_iter().sorted().collect(), out)
 }
 
