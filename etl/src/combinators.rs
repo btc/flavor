@@ -105,7 +105,16 @@ impl ParseResult {
 pub(crate) fn parse_assoc_html(i: &str) -> anyhow::Result<ParseResult> {
 
     let (_, result) = complete_title(i).finish()
-        .map_err(|e| anyhow!("error: {}", e.input))?;
+        .map_err(|e| {
+            let prefix = i.strip_suffix(e.input).unwrap_or("NULL");
+            if prefix.is_empty() {
+                return anyhow!("~> {}", e.input);
+            } else {
+                return anyhow!("{1}~~X~~>{0}",
+                    e.input, prefix,
+                );
+            }
+        })?;
 
     Ok(result)
 }
