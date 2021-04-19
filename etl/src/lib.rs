@@ -11,6 +11,7 @@ use std::num::TryFromIntError;
 use std::path::PathBuf;
 use std::{fs, io};
 
+use rayon::prelude::*;
 use anyhow::{anyhow, Context, Result};
 use itertools::{izip, Itertools};
 use lazy_static::lazy_static;
@@ -22,7 +23,8 @@ use std::iter::FromIterator;
 use walkdir::{DirEntry, WalkDir};
 use std::path::Path;
 use crate::line_parsing::IngredientHtml;
-use crate::combinators::complete_title;
+use crate::combinators::{complete_title, parse_assoc_html, ParseResult};
+use nom::lib::std::hash::Hash;
 
 mod combinators;
 mod food_data;
@@ -33,6 +35,8 @@ mod line_parsing;
 const BOOK_PATH: &str = "../book";
 const DEBUG_ELEMENTS_PATH: &str = "../debug/etl/elements";
 const DEBUG_ASSOCS_PATH: &str = "../debug/etl/assocs";
+const DEBUG_ASSOCS_SAMPLE_PATH: &str = "../debug/etl/assocs.first.parsed.txt";
+const DEBUG_ASSOCS_SAMPLE_RAW_PATH: &str = "../debug/etl/assocs.first.raw.txt";
 const DEBUG_TITLES_NORM_PATH: &str = "../debug/etl/titles-norm.txt";
 const DEBUG_TITLES_PATH: &str = "../debug/etl/titles-verbatim.txt";
 const DEBUG_TITLES_WO_ASSOCS_PATH: &str = "../debug/etl/titles-woassocs.txt";
@@ -46,9 +50,14 @@ pub fn run() -> Result<()> {
     let paths = file_paths_sorted(BOOK_PATH)?;
     let strings = files_to_strings(&paths)?;
 
+    let num_titles = 824;
+    let num_assocs = 29931;
+    let assocs_per_title = 36;
+    assert_eq!(assocs_per_title, num_assocs / num_titles);
+
     let (parse_indices, htmls) = line_parsing::parse_lines(&strings);
-    info!("parsed in {:?}", start.elapsed());
-    assert_eq!(824, htmls.len());
+    info!("parsed by {:?}", start.elapsed());
+    assert_eq!(num_titles, htmls.len());
 
     let count: i64 = htmls.len().try_into()?;
     let ids: Vec<i64> = (0..count).into_iter().collect();
@@ -72,7 +81,7 @@ pub fn run() -> Result<()> {
         .iter().map(|doc| doc.root_element()).collect();
     let titles_verbatim = get_titles_verbatim(&titles_elems)?;
     let titles_norm = normalize_titles(&titles_verbatim)?;
-    assert_eq!(824, titles_verbatim.len());
+    assert_eq!(num_titles, titles_verbatim.len());
 
     // indices without assocs ought to be considered as aliases,
     // perhaps using the same parsing techniques as used on assocs
@@ -81,23 +90,64 @@ pub fn run() -> Result<()> {
         .filter(|(_, x)| x.assocs.len() == 0)
         .map(|(i,_)| i)
         .collect();
+
     let titles_without_assocs: Vec<String> = indices_without_assocs
         .iter().map(|&i| titles_verbatim[i].clone())
         .collect();
+
     assert_eq!(187, titles_without_assocs.len());
     assert_eq!(637, htmls.len() - titles_without_assocs.len());
-    debug_write_lines_sorted(DEBUG_TITLES_WO_ASSOCS_PATH, &titles_without_assocs)?;
 
+    debug_write_lines_sorted(DEBUG_TITLES_WO_ASSOCS_PATH, &titles_without_assocs)?;
     debug_write_lines_sorted(DEBUG_TITLES_PATH, &titles_verbatim)?;
     debug_write_lines_sorted(DEBUG_TITLES_NORM_PATH, &titles_norm)?;
 
-    info!("titles in {:?}", start.elapsed());
+    info!("titles by {:?}", start.elapsed());
 
-    debug_write_assocs(&htmls)?;
-
-    let total_num_assocs: usize = htmls
+    let num_assocs_found: usize = htmls
         .iter().map(|x|x.assocs.len()).sum();
-    assert_eq!(29931, total_num_assocs);
+    assert_eq!(num_assocs, num_assocs_found);
+
+    let assocs_raw_stripped: Vec<Vec<String>> = htmls
+        .iter().map(|html| {
+            html.assocs.iter()
+                .map(|&assoc| {
+                    strip_tags(assoc)
+                        .to_lowercase()
+                }
+                ).collect()
+        })
+        .collect();
+
+    info!("assocs stripped by {:?}", start.elapsed());
+
+    let first_raw: &Vec<String> = assocs_raw_stripped.first().unwrap();
+    debug_write_lines_sorted(DEBUG_ASSOCS_SAMPLE_RAW_PATH, &first_raw)?;
+
+    let assocs_results: Vec<Vec<Result<ParseResult>>> = assocs_raw_stripped
+        .par_iter()
+        .map(|g| g.iter().map(|s| parse_assoc_html(s)).collect())
+        .collect();
+
+    info!("assocs parsed by {:?}", start.elapsed());
+
+    let (ok, err) = assocs_results
+        .into_iter()
+        .flatten()
+        .partition::<Vec<_>,_>(Result::is_ok);
+    assert_eq!(21285, ok.len());
+    assert_eq!(8646, err.len());
+    assert_eq!(num_assocs, ok.len() + err.len());
+
+    /*
+    let first_parsed: Vec<String> = assocs_results.first().unwrap()
+        .iter()
+        .map(|x|x.as_ref().unwrap())
+        .map(|x|x.iter().join(" | "))
+        .collect();
+    debug_write_lines_sorted(DEBUG_ASSOCS_SAMPLE_PATH, &first_parsed)?;
+
+     */
 
     // for each ingredient, write it's assocs to file
 
@@ -129,7 +179,7 @@ pub fn run() -> Result<()> {
     // coming to mind. it makes sense to sit and reset and figure things out.
     // it will probably make more sense
 
-    info!("done in {:?}", start.elapsed());
+    info!("done by {:?}", start.elapsed());
     Ok(())
 }
 
@@ -171,7 +221,6 @@ fn debug_write_elements_html(xs: &Vec<ElementRef>) -> anyhow::Result<()> {
     }
     Ok(())
 }
-
 
 fn debug_write_assocs(xs: &Vec<IngredientHtml>) -> anyhow::Result<()> {
     fs::create_dir_all(DEBUG_ASSOCS_PATH)?;
@@ -249,6 +298,33 @@ fn preamble() {
 
         "#
     );
+}
+
+// transforms...
+// "<p>cheese and <strong>eggs</strong></p>"
+// to
+// "cheese and eggs"
+fn strip_tags(s: &str) -> String {
+    let mut within_tag = false;
+    let mut out = String::new();
+    for ch in s.chars() {
+
+        // enter tag state anytime '<' is encountered
+        if ch == '<' {
+            within_tag = true;
+        }
+
+        // write chars if not in tag state
+        if !within_tag {
+            out.push(ch);
+        }
+
+        // exit if '>' is encountered
+        if ch == '>' {
+            within_tag = false;
+        }
+    }
+    return out;
 }
 
 fn files_to_strings(paths: &[PathBuf]) -> std::result::Result<Vec<String>, io::Error> {
@@ -538,6 +614,23 @@ mod tests {
         let last = &selection.into_iter().last().unwrap();
         let txt = last.inner_html();
         assert_eq!("ZUCCHINI BLOSSOMS", txt);
+        Ok(())
+    }
+
+
+    #[test]
+    fn test_strip_tags() -> anyhow::Result<()> {
+        let cases: Vec<(&str, &str)> = vec![
+            ("<em><p>cheese</p></em> and eggs", "cheese and eggs"),
+            ("cheese and eggs", "cheese and eggs"),
+            ("<p>cheese and eggs</p>", "cheese and eggs"),
+            ("<>cheese and eggs</p>", "cheese and eggs"),
+            ("<p>cheese and <strong>eggs</strong></p>", "cheese and eggs"),
+        ];
+        for case in cases {
+            let got = strip_tags(case.0);
+            assert_eq!(case.1, got);
+        }
         Ok(())
     }
 
