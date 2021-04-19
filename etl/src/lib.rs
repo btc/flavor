@@ -171,26 +171,42 @@ pub fn run() -> Result<()> {
         .collect();
     debug_write_lines_sorted(DEBUG_ASSOCS_PARSED_ERR_PATH, &errs)?;
 
-    // TODO emit the full assoc string to the error file
+
+    /*
+    now that assocs are parsed in a proportion which is pretty substantial...
+    must match them to titles to create the graph.
+
+    create a list of stringsets which identify a particular ingredient
+    for all assocs, if any of the parsed names match a term in another stringset
+    then the two ingredients are connected. 1) the ingredient owning the assoc and
+    2) the ingredient represented by the string set.
+
+    maybe instead of list of sets, it's a hashtable (term -> ID)
+    then
+
+    maybe a hashtable of terms for matching
+    term -> set of IDs
+    then scan assocs and add
+
+
+    two ingredients are connected if an assoc term matches a title term
+     */
+
+    let title_terms: HashMap<&str, i64> = HashMap::new();
 
     // TODO get the names for matching from the titles
     // let _canonical_names = names_for_matching(&titles_verbatim);
 
-
-    /* TODO determine whether to include these additional things
-    let _assocs_ids: Vec<Vec<i64>>;
-    let _titles_short: Vec<String>;
-    let _is_spice: Vec<bool>;
-    let _spice_timing: Vec<String>;
-    let _parse_errors_by_elem = (); // TODO
-     */
-
-    let mut container = pb::TransferContainer::default();
+    let container = pb::TransferContainer::default();
 
     // TODO write data to container. what data do you ask?
+    // titles in order by ID
     // well, we need assocs. my head isn't totally clear and things aren't
     // coming to mind. it makes sense to sit and reset and figure things out.
     // it will probably make more sense
+
+    // TODO define proto: map<int64, string> titles = N;
+    // TODO define proto: repeated float matrix = N;
 
     elapsed("done");
     Ok(())
