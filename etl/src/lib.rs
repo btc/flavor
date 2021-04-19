@@ -46,6 +46,9 @@ const DEBUG_UNUSED_FILES: &str = "../debug/etl/unused-files.txt";
 
 pub fn run() -> Result<()> {
     let start = std::time::Instant::now();
+    let elapsed = |event: &str| {
+        info!("{} by {:?}", event, start.elapsed());
+    };
     pretty_env_logger::init();
     preamble();
 
@@ -58,7 +61,7 @@ pub fn run() -> Result<()> {
     assert_eq!(assocs_per_title, num_assocs / num_titles);
 
     let (parse_indices, htmls) = line_parsing::parse_lines(&strings);
-    info!("parsed by {:?}", start.elapsed());
+    elapsed("parsed");
     assert_eq!(num_titles, htmls.len());
 
     let count: i64 = htmls.len().try_into()?;
@@ -105,7 +108,7 @@ pub fn run() -> Result<()> {
     debug_write_lines_sorted(DEBUG_TITLES_PATH, &titles_verbatim)?;
     debug_write_lines_sorted(DEBUG_TITLES_NORM_PATH, &titles_norm)?;
 
-    info!("titles by {:?}", start.elapsed());
+    elapsed("titles");
 
     let num_assocs_found: usize = htmls
         .iter().map(|x| x.assocs.len()).sum();
@@ -123,7 +126,7 @@ pub fn run() -> Result<()> {
     })
         .collect();
 
-    info!("assocs stripped by {:?}", start.elapsed());
+    elapsed("assocs stripped");
 
     let first_raw: &Vec<String> = assocs_raw_stripped.first().unwrap();
     debug_write_lines_sorted(DEBUG_ASSOCS_SAMPLE_RAW_PATH, &first_raw)?;
@@ -133,7 +136,7 @@ pub fn run() -> Result<()> {
         .map(|g| g.iter().map(|s| parse_assoc_html(s)).collect())
         .collect();
 
-    info!("assocs parsed by {:?}", start.elapsed());
+    elapsed("assocs parsed");
 
     let ids_assocs: Vec<(i64, &ParseResult)> = assocs_results.iter()
         .map(filter_oks)
@@ -142,6 +145,7 @@ pub fn run() -> Result<()> {
         .map(zipcopy)
         .flatten()
         .collect();
+    elapsed("assocs zipped");
 
     let (ok, err) = &assocs_results
         .into_iter()
@@ -188,7 +192,7 @@ pub fn run() -> Result<()> {
     // coming to mind. it makes sense to sit and reset and figure things out.
     // it will probably make more sense
 
-    info!("done by {:?}", start.elapsed());
+    elapsed("done");
     Ok(())
 }
 
