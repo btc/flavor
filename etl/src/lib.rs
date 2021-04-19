@@ -37,6 +37,8 @@ const DEBUG_ELEMENTS_PATH: &str = "../debug/etl/elements";
 const DEBUG_ASSOCS_PATH: &str = "../debug/etl/assocs";
 const DEBUG_ASSOCS_SAMPLE_PATH: &str = "../debug/etl/assocs.first.parsed.txt";
 const DEBUG_ASSOCS_SAMPLE_RAW_PATH: &str = "../debug/etl/assocs.first.raw.txt";
+const DEBUG_ASSOCS_PARSED_ERR_PATH: &str = "../debug/etl/assocs.parsed.err.txt";
+const DEBUG_ASSOCS_PARSED_OK_PATH: &str = "../debug/etl/assocs.parsed.ok.txt";
 const DEBUG_TITLES_NORM_PATH: &str = "../debug/etl/titles-norm.txt";
 const DEBUG_TITLES_PATH: &str = "../debug/etl/titles-verbatim.txt";
 const DEBUG_TITLES_WO_ASSOCS_PATH: &str = "../debug/etl/titles-woassocs.txt";
@@ -139,26 +141,23 @@ pub fn run() -> Result<()> {
     assert_eq!(8646, err.len());
     assert_eq!(num_assocs, ok.len() + err.len());
 
-    /*
-    let first_parsed: Vec<String> = assocs_results.first().unwrap()
+    let oks: Vec<String> = ok
         .iter()
-        .map(|x|x.as_ref().unwrap())
-        .map(|x|x.iter().join(" | "))
+        .map(|x| x.as_ref().unwrap())
+        .map(|x| x.names().iter().sorted().join(" | "))
+        .unique()
         .collect();
-    debug_write_lines_sorted(DEBUG_ASSOCS_SAMPLE_PATH, &first_parsed)?;
+    debug_write_lines_sorted(DEBUG_ASSOCS_PARSED_OK_PATH, &oks)?;
 
-     */
+    let errs: Vec<String> = err
+        .iter()
+        .map(|x| x.as_ref().unwrap_err())
+        .map(|x| x.to_string())
+        .unique()
+        .collect();
+    debug_write_lines_sorted(DEBUG_ASSOCS_PARSED_ERR_PATH, &errs)?;
 
-    // for each ingredient, write it's assocs to file
-
-    // for each ingredient, for each of its raw assocs,
-    // we would like to transform it into a set of associations
-    // into
-    // let assocs_html = get_assoc_htmls(&titles_verbatim, &elements);
-
-    // lets find out how many are missing assocs now
-    // let count_wo_assocs = debug_get_err_count(&assocs_html);
-    // assert_eq!(318, count_wo_assocs);
+    // TODO emit the full assoc string to the error file
 
     // TODO get the names for matching from the titles
     // let _canonical_names = names_for_matching(&titles_verbatim);

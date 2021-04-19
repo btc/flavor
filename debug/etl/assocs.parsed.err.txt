@@ -1,0 +1,3971 @@
+error:  (+ bell peppers + garlic + onions + tomatoes + zucchini)
+error:  (although this works better as a gelatin substitute)
+error:  (american) cuisine
+error:  (canned or fresh) and tomato paste, puree, sauce, etc.
+error:  (carrots + celery + onions)
+error:  (celery + carrots + onions)
+error:  (clarified butter)
+error:  (crustless quiches filled with potatoes and/or vegetables)
+error:  (dried and fresh), apple cider, and apple juice
+error:  (e.g., as a crust)
+error:  (e.g., as a topping)
+error:  (e.g., avocado + cucumber)
+error:  (e.g., coffee, tea)
+error:  (e.g., dijon) and mustard seeds (e.g., black)
+error:  (e.g., focaccia) and bread crumbs
+error:  (e.g., indian)
+error:  (e.g., miso, tamari, wine)
+error:  (e.g., salads)
+error:  (e.g., thai)
+error:  (e.g., to thicken)
+error:  (e.g., walnut), olive
+error:  (e.g., wild) and rice stuffing
+error:  (e.g., with cheese or nut butter) and applesauce
+error:  (e.g., with grains) vegetables, e.g., bell peppers, cabbage, eggplant, mushrooms, squash, tomatoes, zucchini
+error:  (e.g., with rice)
+error:  (e.g., zucchini + almonds)
+error:  (egyptian spice blend of almonds + coriander + cumin + salt + sesame seeds + sumac)
+error:  (esp. amber or dark)
+error:  (esp. dark) and cocoa
+error:  (esp. dried apples)
+error:  (esp. fuyu)
+error:  (esp. hachiya)
+error:  (esp. older leaves)
+error:  (esp. thai) and chili pepper paste
+error:  (except japanese)
+error:  (farro made in the style of risotto), e.g., with vegetables
+error:  (fermented)
+error:  (for yellow color)
+error:  (for yellow/orange color)
+error:  (french) cuisine
+error:  (i.e., a pinch)
+error:  (i.e., beans + cheese + salsa + tortillas or tortilla chips + optional egg)
+error:  (i.e., garlic mayonnaise)
+error:  (i.e., sautés)
+error:  (i.e., stews)
+error:  (i.e., tarragon + chervil + chives + parsley)
+error:  (i.e., vegetarian sushi)
+error:  (including cherry tomatoes), tomato juice, and tomato paste
+error:  (including jerusalem)
+error:  (indian spice blend that often includes bay leaf, black pepper, cardamom, cassia/ cinnamon, cloves, coriander, cumin, fennel, and/or nutmeg)
+error:  (just a pinch)
+error:  (like popcorn)
+error:  (mustard fruits)
+error:  (native ingredient)
+error:  (one of the “three sisters”)
+error:  (or cinnamon)
+error:  (or tofu) rancheros: eggs on tortillas with dairy or vegan cheese, pico de gallo, guacamole, and (cashew) sour cream
+error:  (peak: april)
+error:  (peak: april), shiitake
+error:  (peak: april–june)
+error:  (peak: august)
+error:  (peak: august–november)
+error:  (peak: august–september)
+error:  (peak: autumn/ winter)
+error:  (peak: autumn/winter)
+error:  (peak: december)
+error:  (peak: february)
+error:  (peak: january)
+error:  (peak: july)
+error:  (peak: july–august)
+error:  (peak: july–december)
+error:  (peak: july–october)
+error:  (peak: june)
+error:  (peak: june–august)
+error:  (peak: june–december)
+error:  (peak: june–july)
+error:  (peak: march)
+error:  (peak: may)
+error:  (peak: november)
+error:  (peak: november–february)
+error:  (peak: november–january)
+error:  (peak: october)
+error:  (peak: october–december)
+error:  (peak: october–january)
+error:  (peak: october–november)
+error:  (peak: september)
+error:  (peak: september–december)
+error:  (peak: september–november)
+error:  (peak: september–october)
+error:  (peak: spring)
+error:  (peak: spring/summer)
+error:  (peak: spring; autumn)
+error:  (peak: summer)
+error:  (peak: summer/ autumn)
+error:  (peak: summer/autumn)
+error:  (peak: winter/spring)
+error:  (peaks: spring, autumn)
+error:  (quince paste)
+error:  (season lentils with taco spices)
+error:  (served very hot)
+error:  (sesame seeds + salt, in an 8:1 ratio)
+error:  (stuffed grape leaves)
+error:  (traditional)
+error:  (u.s.) cuisine
+error:  (use fine grain)
+error:  (use large grain)
+error:  (whole grain), e.g., with nut butter
+error:  *apples and apple juice
+error:  + almond milk + banana + cinnamon + vanilla
+error:  + almonds + cinnamon + honey + peanut butter + vanilla
+error:  + almonds + honey
+error:  + almonds + oat flour + oil
+error:  + apricots + arugula
+error:  + artichokes + leeks + pizza
+error:  + balsamic vinegar + strawberries
+error:  + basil + parmesan cheese + pasta + pine nuts
+error:  + blueberries + lemon
+error:  + cacao nibs + coconut + coconut milk
+error:  + carrots + lemongrass + soups
+error:  + chestnuts + honey
+error:  + chocolate + strawberries
+error:  + cinnamon + coconut oil + oats + pecans
+error:  + coconut + graham cracker crumbs + pecans
+error:  + coconut milk + galangal + lemongrass
+error:  + coconut milk + peanuts + tofu
+error:  + dates + vanilla + walnuts
+error:  + dried fruit + honey
+error:  + egg + herbs + parmesan cheese + pies
+error:  + fava beans + lemon + pasta
+error:  + figs + honey + pistachios
+error:  + figs + walnuts
+error:  + garlic + hemp seeds + herbs + lemon juice
+error:  + ginger + lemongrass + lime
+error:  + graham cracker crumbs (+ orange juice)
+error:  + greens + pasta
+error:  + honey + lemon + sour cream
+error:  + peas + thyme
+error:  + rice + turmeric
+error:  + sage + zucchini blossoms
+error:  / brunch, e.g., coffee cake, french toast, pancakes
+error:  / cacao
+error:  / cacao nibs
+error:  / cajun cuisine, in which the chayote is known as mirliton
+error:  / cocoa /
+error:  / cornmeal
+error:  / fondutas
+error:  / ghee
+error:  / hot cocoa
+error:  / oatmeal
+error:  / potato pancakes
+error:  / seeds
+error:  / spinach pie
+error:  / twice-baked potatoes
+error:  [+ annatto seeds + coconut milk + garlic]
+error:  [+ chipotle chiles + cinnamon + garlic + orange juice + oregano]
+error:  [+ cumin + garlic + orange juice + oregano]
+error:  agave nectar
+error:  allspice
+error:  almonds
+error:  almonds and almond milk
+error:  and preserves
+error:  and “root rice” (a raw alternative to rice)
+error:  and “wheatballs,” with tomato sauce
+error:  apples
+error:  apples and apple juice
+error:  apples, apple cider, and apple juice
+error:  apples, baked
+error:  apricots, e.g., dried
+error:  artichokes
+error:  arugula
+error:  asian cuisines
+error:  avocado
+error:  bananas
+error:  barley
+error:  basil
+error:  bay leaf
+error:  beans, adzuki
+error:  beans, e.g., adzuki, cannellini, dried, lima
+error:  beans, e.g., cannellini, fava, flageolet, green, white
+error:  beans, e.g., fava
+error:  bell peppers, e.g., red
+error:  berries, e.g., blackberries, blueberries, gooseberries, raspberries, strawberries
+error:  blueberries
+error:  bread, e.g., rye
+error:  breakfast dishes, e.g., french toast, pancakes, waffles
+error:  broccoli
+error:  brussels sprouts
+error:  butter
+error:  buttermilk
+error:  cabbage
+error:  carrots
+error:  cauliflower
+error:  celery root
+error:  cheese, e.g., blue, cream, goat, gruyère, parmesan
+error:  cheese, e.g., feta, goat (esp. fresh), gorgonzola, parmesan
+error:  cheese, e.g., feta, grana padano, parmesan, pecorino, ricotta
+error:  cheesecake
+error:  cherries
+error:  chia seeds
+error:  chickpeas
+error:  chicory
+error:  chiles, e.g., jalapeño
+error:  chili paste
+error:  chives
+error:  chocolate
+error:  cilantro
+error:  cinnamon
+error:  cloves
+error:  cob
+error:  cocoa
+error:  coconut and coconut milk
+error:  coriander
+error:  corn (peak: july–august)
+error:  couscous
+error:  cream
+error:  croquettes
+error:  croutons, e.g., pumpernickel, rye
+error:  crudités
+error:  crème fraîche
+error:  cumin
+error:  dates
+error:  desserts
+error:  dips
+error:  eggplant
+error:  eggs, e.g., custards, frittatas, omelets, quiches, scrambled
+error:  eggs, e.g., hard-boiled, quiches
+error:  endive
+error:  fennel
+error:  figs
+error:  fruit, e.g., citrus
+error:  fruit, other dried, e.g., apricots
+error:  ghee
+error:  ginger
+error:  grains
+error:  grains, e.g., barley, bulgur, couscous, farro, millet, quinoa
+error:  grains, other, e.g., bulgur, corn, oats, quinoa, rice
+error:  granita
+error:  grapes
+error:  grapes, e.g., white
+error:  gratins
+error:  greens, salad, esp. asian, e.g., baby bok choy, mizuna, tatsoi
+error:  gyros, vegetarian, e.g., eggplant + pita bread + tzatziki sauce
+error:  halvah
+error:  honey
+error:  honey, e.g., chestnut, eucalyptus, lavender
+error:  ice cream
+error:  japanese cuisine
+error:  juices
+error:  jícama (peak: winter/spring)
+error:  kelp
+error:  lemon, e.g., juice
+error:  lemon, e.g., juice, zest
+error:  lemongrass
+error:  lentils
+error:  lime
+error:  lime, e.g., juice, zest
+error:  liqueurs, orange, e.g., cointreau, grand marnier
+error:  macadamia nuts
+error:  macrobiotic cuisine
+error:  mango
+error:  mangoes
+error:  maple syrup
+error:  marinades
+error:  mashed cauliflower, à la mashed potatoes
+error:  mediterranean cuisines
+error:  mint
+error:  miso, e.g., white
+error:  mushrooms, e.g., black trumpet
+error:  mushrooms, e.g., enoki, oyster, portobello, shiitake
+error:  mushrooms, e.g., shiitake
+error:  nectarines
+error:  noodles, e.g., asian, with sesame sauce and vegetables
+error:  nutmeg
+error:  nuts, e.g., almonds, hazelnuts, pecans, walnuts
+error:  oil, e.g., canola, grapeseed, hazelnut, nut, olive, sunflower seed, walnut
+error:  oil, olive
+error:  oil, truffle
+error:  oils, e.g., canola, corn, grapeseed, olive, sesame
+error:  oils, e.g., canola, olive, peanut, safflower, sesame, sunflower
+error:  olives
+error:  olives, e.g., black
+error:  onions, e.g., red, sweet
+error:  onions, esp. red
+error:  or cream
+error:  or mixed
+error:  orange, e.g., juice, zest
+error:  oranges, e.g., juice, zest
+error:  oregano
+error:  parsley
+error:  passion fruit
+error:  pasta
+error:  pastas
+error:  pastas, e.g., fettuccine, gnocchi
+error:  pears
+error:  pepper, black
+error:  pepper, e.g., black
+error:  pepper, e.g., black, white
+error:  pestos
+error:  pickles
+error:  pineapple
+error:  pizzas
+error:  porridges
+error:  potatoes
+error:  potatoes, e.g., baked, fried
+error:  purees
+error:  purees, e.g., parsnip, potato
+error:  pâtés, e.g., walnut-mushroom
+error:  raisins
+error:  ramps
+error:  rice, e.g., basmati
+error:  rice, e.g., brown
+error:  rum
+error:  saffron
+error:  salad dressings
+error:  salads
+error:  salads (esp. young leaves), e.g., asian, green, noodle
+error:  salads, e.g., fruit, green
+error:  salads, e.g., grain, green
+error:  salt, e.g., sea
+error:  sandwiches, e.g., grilled cheese
+error:  sauce
+error:  sauces
+error:  sauces, e.g., barbecue, sweet-and-sour, tomato
+error:  sea vegetables, e.g., arame, dulse, hiziki, wakame
+error:  sea vegetables, e.g., arame, wakame
+error:  seitan
+error:  sesame, e.g., seeds
+error:  sesame, e.g., seeds, oil
+error:  shallots
+error:  skins
+error:  slaws
+error:  snap peas
+error:  sorbets
+error:  soups, e.g., avgolemono, lentil
+error:  soups, e.g., chinese, winter melon
+error:  soups, e.g., squash
+error:  sour cream
+error:  spreads
+error:  squash, winter, e.g., acorn
+error:  star fruit
+error:  stews
+error:  stocks
+error:  sugar snap peas
+error:  sugar, e.g., brown
+error:  tamales
+error:  tempeh
+error:  tofu
+error:  tomatoes and tomato paste
+error:  turnips
+error:  veggies and/or whole-grain pita
+error:  walnuts
+error:  “butter”
+error:  “carpaccio”
+error:  “fries”
+error:  “mashed potatoes”
+error:  “noodles,” sliced long and served with dipping sauce
+error:  “pasta,” e.g., with tomato sauce
+error:  “risotto,” e.g., with vegetables (and optional cheese)
+error:  “sausage” and gravy
+error:  “seafood” salad
+error:  “texas caviar”
+error:  “the potato of asia”
+error: (central and northern) european cuisines
+error: (central and northern) italian cuisine
+error: (central) european cuisines
+error: (east) asian cuisines
+error: (east) indian cuisine
+error: (eastern) mediterranean cuisine
+error: (eastern) mediterranean cuisines
+error: (native and north) american cuisines
+error: (native) american cuisine
+error: (north and west) african cuisines
+error: (north) african cuisine
+error: (north) african cuisines
+error: (north) american cuisine
+error: (north) american cuisines
+error: (northern) african cuisine
+error: (northern) european cuisines
+error: (northern) french cuisine
+error: (northern) indian cuisine
+error: (northern) italian cuisine
+error: (southern) chinese cuisine
+error: (west) african cuisine
+error: (west) african cuisines
+error: *apples and apple juice
+error: *apples, apple cider, apple juice
+error: *basil
+error: *beans, dried, e.g., cannellini, white (esp. winter savory)
+error: *cheese, e.g., asiago, feta, goat, gruyère, mozzarella, parmesan, ricotta, ricotta salata, sheep’s milk, swiss
+error: *chiles, e.g., dried, fresh; and chili powder
+error: *chiles, e.g., jalapeño, serrano; chili pepper flakes and chili powder
+error: *chocolate, white
+error: *cinnamon
+error: *coconut milk
+error: *coffee and espresso
+error: *cream and crème fraîche
+error: *cucumbers
+error: *curry leaf and curry powder
+error: *dill
+error: *garlic
+error: *ginger
+error: *guacamole
+error: *hummus
+error: *kirsch
+error: *lemon, e.g., juice, zest
+error: *lime, e.g., juice
+error: *marinades
+error: *mexican cuisine
+error: *mint, esp. spearmint
+error: *mushrooms, e.g., button, chanterelle, cremini, porcini, portabello, shiitake, wild
+error: *mushrooms, esp. cremini, porcini, portobello, shiitake, trumpet, wild
+error: *nutmeg
+error: *nuts, e.g., almonds, hazelnuts, peanuts, pecans, pistachios, walnuts, and nut butters
+error: *oatmeal
+error: *orange, e.g., juice, zest
+error: *oregano
+error: *pears
+error: *pestos
+error: *pizza
+error: *quince paste
+error: *rhubarb
+error: *rice
+error: *rice, e.g., brown
+error: *risottos
+error: *salads, e.g., beet, carrot, green
+error: *sauces, e.g., fruit, sweet-and-sour
+error: *savory
+error: *soy sauce
+error: *strawberries
+error: *stuffed grape leaves, aka dolmades or dolmas (this region’s answer to sushi!)
+error: *thai cuisine
+error: *tomatoes
+error: *tomatoes and tomato sauce
+error: *tomatoes, green and sundried
+error: *tomatoes, tomato paste, and tomato sauce
+error: *vinegar, e.g., balsamic, champagne, cider, fruit, raspberry, red wine, rice, sherry, tarragon, white balsamic, white wine
+error: *yogurt
+error: , acorn
+error: , aged, e.g., blue, gruyère, parmesan, roquefort
+error: , aka membrillo
+error: , aka tagines, vegetarian, e.g., carrot, chickpea, root vegetable
+error: , almond
+error: , almond or other nondairy
+error: , an organic herb and salt blend
+error: , and curries, e.g., thai
+error: , and e.g., borlotti, dried, pinto, white
+error: , and sun-dried tomatoes
+error: , and their juices
+error: , anise-flavored, e.g., pernod
+error: , apple cider
+error: , apple cider and apple juice
+error: , apple cider or balsamic
+error: , apple cider, apple juice
+error: , apple cider, or apple juice
+error: , apple or pear
+error: , applesauce
+error: , as a topping (esp. amber or dark)
+error: , asian
+error: , asian rice, e.g., pad thai
+error: , asian, e.g., bok choy
+error: , asian, e.g., brown rice or soba
+error: , asian, e.g., buckwheat
+error: , asian, e.g., buckwheat, ramen, soba, udon
+error: , asian, e.g., buckwheat, soba, udon
+error: , asian, e.g., chilled, soba
+error: , asian, e.g., kelp, rice
+error: , asian, e.g., mung bean, udon
+error: , asian, e.g., pad thai
+error: , asian, e.g., ramen, rice, soba, udon
+error: , asian, e.g., ramen, soba
+error: , asian, e.g., rice
+error: , asian, e.g., rice noodles
+error: , asian, e.g., rice, rice vermicelli, udon
+error: , asian, e.g., rice, soba, udon
+error: , asian, e.g., shirataki
+error: , asian, e.g., soba
+error: , asian, e.g., soba, somen
+error: , asian, e.g., soba, udon
+error: , asian, e.g., somen
+error: , asian, e.g., wheat
+error: , asian, esp. rice
+error: , assorted
+error: , baked, e.g., with salsa
+error: , bartlett (peak: august)
+error: , basmati, esp. in southern india
+error: , bean
+error: , belgian
+error: , bibb
+error: , bisques and chowders, e.g., mushroom
+error: , bitter
+error: , bitter and salad
+error: , bitter or salad
+error: , bitter or salad, e.g., baby, mesclun
+error: , bitter, dark leafy, e.g., beet, dandelion, mustard, turnip
+error: , bitter, e.g., amaranth, beet
+error: , bitter, e.g., beet
+error: , bitter, e.g., beet, collard
+error: , bitter, e.g., beet, mustard
+error: , bitter, e.g., collard, mustard
+error: , bitter, e.g., collard, mustard, or turnip
+error: , bitter, e.g., dandelion, mustard
+error: , bitter, e.g., mustard
+error: , bitter, e.g., mustard, turnip
+error: , bitter, e.g., sautéed
+error: , bitter, e.g., turnips
+error: , bitter, salad
+error: , black
+error: , black or white
+error: , blood
+error: , blood (peak: november–february)
+error: , brazilian
+error: , breakfast
+error: , breakfast, e.g. granola, oatmeal
+error: , breakfast, e.g., granola
+error: , breakfast, e.g., granola, muesli
+error: , breakfast, e.g., hot
+error: , breakfast, e.g., muesli
+error: , breakfast, esp. granola, muesli
+error: , breakfast: avocado + beans + corn tortilla + egg + salsa
+error: , brown
+error: , brown rice
+error: , brown, palm
+error: , buckwheat
+error: , butter
+error: , buttercup
+error: , butternut
+error: , caramelized
+error: , celery
+error: , celery root (i.e., deep-fried)
+error: , champagne
+error: , cherry
+error: , chickpea
+error: , chili paste, and chili powder
+error: , chili pepper flakes, and/or chili powder
+error: , chili powder, chili pepper sauce
+error: , chilled, e.g., fruit, gazpacho
+error: , chipotle
+error: , coconut
+error: , coconut butter, coconut milk
+error: , cold or hot breakfast
+error: , cole
+error: , concord
+error: , condensed
+error: , cooking, e.g., peppercorns, white; turmeric
+error: , cooling, e.g., basil, cilantro, dill, fennel, licorice, marjoram, mint
+error: , corn
+error: , creamy
+error: , creamy (e.g., panna cotta)
+error: , creamy, e.g., puddings
+error: , creamy, e.g., ranch
+error: , daikon
+error: , daikon (peak: spring/summer)
+error: , dairy or non-dairy, e.g., rice or soy
+error: , dairy or nondairy (e.g., rice, soy)
+error: , dairy or nondairy, e.g., almond, coconut, hemp, rice, soy
+error: , dairy or nondairy, e.g., almond, rice, soy
+error: , dairy or nondairy, e.g., cashew
+error: , dairy or nondairy, e.g., coconut, soy
+error: , dairy or nondairy, e.g., soy
+error: , dandelion
+error: , dark
+error: , delicate, e.g., chervil, chives, parsley, tarragon
+error: , dessert
+error: , dessert (e.g., vegan whipped)
+error: , deviled
+error: , dijon
+error: , dipping
+error: , dried
+error: , dried (and unsweetened) or fresh
+error: , dried and fresh
+error: , dried tart
+error: , dried, e.g., apricots, cranberries
+error: , dried, e.g., apricots, cranberries, currants, raisins
+error: , dried, e.g., apricots, cranberries, plums, raisins
+error: , dried, e.g., apricots, plums, raisins
+error: , dried, e.g., black, kidney, pinto
+error: , dried, e.g., black, white
+error: , dried, e.g., cherries, cranberries
+error: , dried, e.g., cherries, cranberries, currants, dates, figs, peaches, plums, raisins
+error: , dried, e.g., cherries, cranberries, raisins
+error: , dried, e.g., cranberries
+error: , dried, e.g., cranberries, currants, raisins
+error: , dried, e.g., cranberries, raisins
+error: , dried, e.g., dates, raisins
+error: , dried, e.g., dried apricots, raisins
+error: , dried, e.g., raisins
+error: , dried; and chili pepper flakes
+error: , dry
+error: , dry red
+error: , dry red or white
+error: , dry to off-dry white, e.g., alsatian riesling
+error: , dry white
+error: , dry, e.g., sherry
+error: , e.g gazpacho, tomato, vegetable
+error: , e.g. almonds, pistachios, walnuts
+error: , e.g. baba ghanoush
+error: , e.g. baked
+error: , e.g. bean, vegetable
+error: , e.g. brown, wild
+error: , e.g. carrot, waldorf
+error: , e.g. cucumber, pasta
+error: , e.g. fruit, juice
+error: , e.g. hummus
+error: , e.g. pumpkin, sesame
+error: , e.g. raspberries, strawberries
+error: , e.g., *armagnac, brandy (e.g., apple, pear), cognac
+error: , e.g., *balsamic, esp. aged; red wine
+error: , e.g., acacia, clover
+error: , e.g., achiote, almond, olive, vegetable
+error: , e.g., acorn
+error: , e.g., acorn, buttercup, butternut, delicata
+error: , e.g., acorn, buttercup, butternut, delicata, spaghetti
+error: , e.g., acorn, buttercup, butternut, kabocha
+error: , e.g., acorn, butternut
+error: , e.g., acorn, butternut, delicata
+error: , e.g., acorn, butternut, kabocha
+error: , e.g., acorn, butternut, kabocha, summer
+error: , e.g., acorn, butternut, yellow
+error: , e.g., acorn, hubbard
+error: , e.g., acorn, spaghetti, winter
+error: , e.g., add to batter
+error: , e.g., adobo, mole
+error: , e.g., adzuki or black beans, chickpeas, lentils
+error: , e.g., adzuki, baked beans, green, purees
+error: , e.g., adzuki, black, broad, green, white
+error: , e.g., adzuki, black, cannellini, green, mung
+error: , e.g., adzuki, black, fava, green, kidney, lima, navy, pinto, white
+error: , e.g., adzuki, black, green, pinto
+error: , e.g., adzuki, black, soy
+error: , e.g., adzuki, cranberry, green, kidney, mung
+error: , e.g., adzuki, cranberry, green, kidney, mung, red, white
+error: , e.g., adzuki, fermented black, green
+error: , e.g., adzuki, lima, pinto, white
+error: , e.g., agave nectar, maple syrup
+error: , e.g., agua fresca
+error: , e.g., ales, beers, teas
+error: , e.g., alfalfa
+error: , e.g., alfalfa, buckwheat, mung bean, sunflower
+error: , e.g., alfalfa, mung bean
+error: , e.g., alfredo, cream, pasta
+error: , e.g., almond
+error: , e.g., almond or walnut
+error: , e.g., almond, cashew, coconut
+error: , e.g., almond, cashew, peanut, walnut
+error: , e.g., almond, coconut, hemp, rice
+error: , e.g., almond, dairy, hemp, rice, soy
+error: , e.g., almond, grapeseed, hazelnut, olive, peanut, sesame, walnut
+error: , e.g., almond, hemp
+error: , e.g., almond, macadamia
+error: , e.g., almond, olive
+error: , e.g., almond, other nondairy
+error: , e.g., almond, peanut
+error: , e.g., almond, peanut, on whole-grain bread, or sliced fruits or vegetables
+error: , e.g., almond, rice
+error: , e.g., almonds
+error: , e.g., almonds, cashews
+error: , e.g., almonds, cashews, hazelnuts, macadamia, peanuts, pistachios
+error: , e.g., almonds, cashews, hazelnuts, macadamias, peanuts, pecans, pistachios, walnuts
+error: , e.g., almonds, cashews, hazelnuts, macadamias, pecans, walnuts
+error: , e.g., almonds, cashews, hazelnuts, peanuts, pecans, pine nuts, pistachios, walnuts
+error: , e.g., almonds, cashews, hazelnuts, pecans, pine nuts, pistachios, walnuts
+error: , e.g., almonds, cashews, macadamia nuts, peanuts
+error: , e.g., almonds, cashews, macadamia, peanut, pecans
+error: , e.g., almonds, cashews, macadamias, pecans, pistachios, walnuts
+error: , e.g., almonds, cashews, pine nuts, walnuts
+error: , e.g., almonds, cashews, pistachios
+error: , e.g., almonds, hazelnuts
+error: , e.g., almonds, hazelnuts, macadamia
+error: , e.g., almonds, hazelnuts, macadamia, peanuts,
+error: , e.g., almonds, hazelnuts, macadamias
+error: , e.g., almonds, hazelnuts, peanuts, pecans, pine nuts, pistachios, walnuts
+error: , e.g., almonds, hazelnuts, peanuts, pecans, pine nuts, walnuts
+error: , e.g., almonds, hazelnuts, peanuts, pecans, pistachios, walnuts
+error: , e.g., almonds, hazelnuts, pecans, pine nuts, pistachios
+error: , e.g., almonds, hazelnuts, pecans, pine nuts, pistachios, walnuts
+error: , e.g., almonds, hazelnuts, pecans, pistachios, walnuts
+error: , e.g., almonds, hazelnuts, pecans, walnuts
+error: , e.g., almonds, hazelnuts, pine nuts, pistachios, walnuts
+error: , e.g., almonds, hazelnuts, pistachios
+error: , e.g., almonds, hazelnuts, walnuts
+error: , e.g., almonds, macadamia, pecans, walnuts
+error: , e.g., almonds, macadamias
+error: , e.g., almonds, macadamias, pecans, pistachios, walnuts
+error: , e.g., almonds, peanuts, pecans, walnuts
+error: , e.g., almonds, pecans
+error: , e.g., almonds, pecans, pine nuts, pistachios,
+error: , e.g., almonds, pecans, pine nuts, pistachios, walnuts
+error: , e.g., almonds, pecans, pine nuts, walnuts
+error: , e.g., almonds, pecans, pistachios, walnuts
+error: , e.g., almonds, pine nuts, pistachios, walnuts
+error: , e.g., almonds, pistachios
+error: , e.g., almonds, pistachios, walnuts
+error: , e.g., almonds, walnuts
+error: , e.g., amaranth, farro, kasha, millet, oats, quinoa, wheat berries
+error: , e.g., amaranth, mustard
+error: , e.g., amaretto, grand marnier
+error: , e.g., anaheim, ancho, chipotle, jalapeno
+error: , e.g., anaheim, ancho, chipotle, jalapeño, poblano, serrano
+error: , e.g., anaheim, ancho, chipotle, jalapeño, poblano, serrano; and chili powder
+error: , e.g., anaheim, chipotle, jalapeño, poblano, red, roasted
+error: , e.g., anaheim, fresno, jalapeño, poblano; chili pepper flakes, and chili powder
+error: , e.g., anaheim, jalapeño chili pepper sauce and chili powder
+error: , e.g., anaheim, jalapeño, red, serrano; and chili pepper sauce
+error: , e.g., anasazi, black, cannellini, kidney, lima, pinto, white
+error: , e.g., anasazi, fava, kidney
+error: , e.g., anasazi, pinto
+error: , e.g., anasazi, pinto, red
+error: , e.g., ancho
+error: , e.g., ancho or green, or serrano, and chili powder
+error: , e.g., ancho, and chili pepper paste
+error: , e.g., ancho, and chili powder
+error: , e.g., ancho, chipotle, green, guajillo, habanero, orange, red, scotch bonnet
+error: , e.g., ancho, chipotle, green, guajillo, jalapeño, poblano, serrano
+error: , e.g., ancho, chipotle, jalapeño, poblano, serrano, and chili powder
+error: , e.g., ancho, chipotle, jalapeño, serrano
+error: , e.g., ancho, chipotle, jalapeño; chili pepper flakes; chili pepper sauce
+error: , e.g., ancho, chipotle; chili paste and chili pepper flakes
+error: , e.g., ancho, green, poblano; chili pepper flakes and chili powder
+error: , e.g., ancho, jalapeño, and chili pepper sauce
+error: , e.g., anejo, cheddar
+error: , e.g., anise, caraway, poppy, sesame, sunflower
+error: , e.g., apple
+error: , e.g., apple brandy, applejack, armagnac, calvados, cognac, cointreau, kirsch, madeira, rum, sherry, vermouth
+error: , e.g., apple cider
+error: , e.g., apple cider, balsamic
+error: , e.g., apple cider, balsamic, black, brown rice, rice wine
+error: , e.g., apple cider, balsamic, brown rice
+error: , e.g., apple cider, balsamic, brown rice, chinese black, rice
+error: , e.g., apple cider, balsamic, brown rice, red wine, sherry, umeboshi
+error: , e.g., apple cider, balsamic, champagne, fruit, sherry, tarragon
+error: , e.g., apple cider, balsamic, champagne, rice wine, white
+error: , e.g., apple cider, balsamic, champagne, rice, wine
+error: , e.g., apple cider, balsamic, fig balsamic, raspberry, red wine, sherry, white balsamic, white wine
+error: , e.g., apple cider, balsamic, herb, red wine, sherry, tarragon
+error: , e.g., apple cider, balsamic, red wine
+error: , e.g., apple cider, balsamic, red wine, rice, sherry
+error: , e.g., apple cider, balsamic, red wine, sherry
+error: , e.g., apple cider, balsamic, red wine, sherry, white wine
+error: , e.g., apple cider, balsamic, red wine, white wine
+error: , e.g., apple cider, balsamic, red, sherry, white wine
+error: , e.g., apple cider, balsamic, rice wine
+error: , e.g., apple cider, balsamic, rice wine, white wine
+error: , e.g., apple cider, balsamic, rice, white balsamic, white wine
+error: , e.g., apple cider, balsamic, sherry
+error: , e.g., apple cider, brown rice
+error: , e.g., apple cider, brown rice, champagne, red wine, rice, sherry, white wine
+error: , e.g., apple cider, brown rice, red wine, rice wine
+error: , e.g., apple cider, brown rice, red wine, sherry
+error: , e.g., apple cider, champagne
+error: , e.g., apple cider, champagne, rice wine, sherry, wine
+error: , e.g., apple cider, champagne, rice wine, white wine
+error: , e.g., apple cider, red wine
+error: , e.g., apple cider, red wine, rice, white wine
+error: , e.g., apple cider, red wine, sherry
+error: , e.g., apple cider, red wine, white wine
+error: , e.g., apple cider, rice
+error: , e.g., apple cider, rice, umeboshi
+error: , e.g., apple cider, sherry, white wine
+error: , e.g., apple cider, white wine
+error: , e.g., apple juice, applesauce
+error: , e.g., apple or pear: crisps, crumbles, tarts
+error: , e.g., apple, balsamic, rice wine, sherry, tarragon, white wine
+error: , e.g., apple, fruit
+error: , e.g., apple, pear
+error: , e.g., apple/walnut, banana/walnut, blueberry, pumpkin, vegan
+error: , e.g., apples, bananas, mangoes, peaches, pears, pineapple
+error: , e.g., apples, mangoes, melons, oranges, papayas, peaches, pineapple
+error: , e.g., arame, hiziki, wakame
+error: , e.g., arborio
+error: , e.g., arborio, basmati, brown
+error: , e.g., arborio, black, brown
+error: , e.g., arborio, brown
+error: , e.g., arborio, brown, long-grain
+error: , e.g., arborio, brown, wild
+error: , e.g., arborio, carnaroli; and risottos
+error: , e.g., arborio, long-grain
+error: , e.g., arborio, wild
+error: , e.g., around firm tofu, vegetables, etc.
+error: , e.g., around grains, vegetables
+error: , e.g., around vegetables, firm tofu, etc.
+error: , e.g., artichoke
+error: , e.g., artichoke, bean, lentil, spinach
+error: , e.g., artichokes or onions
+error: , e.g., arugula, endive, green, mesclun, radicchio, tricolore salad (arugula + endive + radicchio)
+error: , e.g., arugula, leek, potato
+error: , e.g., arugula, mâche
+error: , e.g., as a topping
+error: , e.g., as corn bread
+error: , e.g., asiago, blue, brie, camembert, chèvre, feta, fontina, goat, gruyère, mild, muenster, parmesan, pecorino, ricotta, romano, taleggio, soft, triple cream
+error: , e.g., asiago, blue, cheddar, fontina, goat, gorgonzola, gruyère, monterey jack, mozzarella, parmesan, pecorino, ricotta, smoked, taleggio
+error: , e.g., asiago, blue, cheddar, fontina, goat, gouda, gruyère, jack, manchego, mozzarella, parmesan, pecorino, swiss
+error: , e.g., asiago, blue, feta, fontina, goat, gruyère, kasseri
+error: , e.g., asiago, blue, feta, goat, gorgonzola, parmesan
+error: , e.g., asiago, camembert, cheddar, cream, fontina, goat, parmesan, pecorino, ricotta, romano
+error: , e.g., asiago, cheddar, feta, goat, gruyère, monterey jack, mozzarella, parmesan, pecorino, provolone, ricotta, ricotta salata, swiss
+error: , e.g., asiago, feta, goat, monterey jack, mozzarella, parmesan, swiss
+error: , e.g., asiago, fontina, gorgonzola, parmesan, taleggio
+error: , e.g., asian
+error: , e.g., asian noodle, fruit, green, pasta, rice
+error: , e.g., asian or fruit
+error: , e.g., asian or prickly
+error: , e.g., asian, bean, chowder, corn, minestrone, tomato, vegetable
+error: , e.g., asian, bean, grain, noodle
+error: , e.g., asian, black trumpet, chanterelle, oyster, shiitake
+error: , e.g., asian, button, cremini, oyster, shiitake
+error: , e.g., asian, cabbage
+error: , e.g., asian, cabbage, vegetable
+error: , e.g., asian, chilled noodle
+error: , e.g., asian, cobb, mushroom, noodle, pasta, spinach
+error: , e.g., asian, coconut milk–based, vegetarian pho
+error: , e.g., asian, cole
+error: , e.g., asian, collard
+error: , e.g., asian, corn, green, potato
+error: , e.g., asian, cucumber, fruit, green, noodle
+error: , e.g., asian, dandelion
+error: , e.g., asian, dried
+error: , e.g., asian, fruit
+error: , e.g., asian, green
+error: , e.g., asian, green, noodle
+error: , e.g., asian, hot-and-sour, sweet potato
+error: , e.g., asian, mediterranean
+error: , e.g., asian, mustard, salad
+error: , e.g., asian, oyster
+error: , e.g., asian, oyster, portobello, wild
+error: , e.g., asian, potato, vegetable
+error: , e.g., asian, potstickers
+error: , e.g., asian, rice
+error: , e.g., asian, rice, soba, udon
+error: , e.g., asian, salad
+error: , e.g., asian, shiitake
+error: , e.g., asian, shiitake, wood ear
+error: , e.g., asian, soba
+error: , e.g., asian, soba, udon
+error: , e.g., asian, stir-fried
+error: , e.g., asian, thai
+error: , e.g., asparagus
+error: , e.g., asparagus, corn, noodle, potato, tomato, zucchini
+error: , e.g., asparagus, green, potato, vegetable
+error: , e.g., asparagus, vegetable
+error: , e.g., austrian, german, swiss
+error: , e.g., avgolemono
+error: , e.g., avocado, bread, chia seed, rice
+error: , e.g., avocado, canola, grapeseed, olive
+error: , e.g., avocado, canola, olive, sunflower
+error: , e.g., avocado, carrot, fruit, green
+error: , e.g., avocado, cold
+error: , e.g., avocado, cold, tortilla
+error: , e.g., avocado, cucumber
+error: , e.g., avocado, flaxseed, grapeseed, olive, sesame, sunflower, vegetable
+error: , e.g., avocado, nut, olive
+error: , e.g., avocadolt, “blt”
+error: , e.g., baba ghanoush, hummus
+error: , e.g., baby
+error: , e.g., baby, beet, bitter, collard, dandelion, mesclun, mixed, mustard
+error: , e.g., baby, bitter, salad
+error: , e.g., baby, jerusalem
+error: , e.g., baby, other, salad
+error: , e.g., baby, salad
+error: , e.g., baby, sautéed
+error: , e.g., bagels, biscuits, breads, cakes, cookies, pastries, rolls
+error: , e.g., bagels, breads, breadsticks, cakes, cookies, corn bread, crackers, pastries, piecrusts
+error: , e.g., baked
+error: , e.g., baked beans, black
+error: , e.g., baked eggplant
+error: , e.g., baked potatoes, red
+error: , e.g., baked tortilla
+error: , e.g., baked, deviled, hard-boiled, scrambled
+error: , e.g., baked, extra-firm
+error: , e.g., baked, fried, steamed
+error: , e.g., baked, frozen-and-blended
+error: , e.g., baked, mashed
+error: , e.g., baked, penne
+error: , e.g., baklava, cakes, cookies, muffins, quick breads
+error: , e.g., balm, thyme, verbena
+error: , e.g., balsamic
+error: , e.g., balsamic (black or white), raspberry, red wine, rice wine, sherry
+error: , e.g., balsamic or rice
+error: , e.g., balsamic or rice wine
+error: , e.g., balsamic or sherry
+error: , e.g., balsamic or white balsamic, red wine, rice, sherry, white wine
+error: , e.g., balsamic, brown rice, champagne, cider, red wine, sherry, white wine
+error: , e.g., balsamic, brown rice, chinese black, rice, umeboshi
+error: , e.g., balsamic, brown rice, cider, red wine, rice, sherry, white wine
+error: , e.g., balsamic, brown rice, cider, wine
+error: , e.g., balsamic, brown rice, rice, white wine
+error: , e.g., balsamic, champagne
+error: , e.g., balsamic, champagne or white wine
+error: , e.g., balsamic, champagne, cider, raspberry, sherry, white wine
+error: , e.g., balsamic, champagne, cider, red wine, rice wine, sherry, tarragon, white balsamic
+error: , e.g., balsamic, champagne, cider, red wine, rice wine, sherry, white wine
+error: , e.g., balsamic, champagne, cider, red wine, sherry, tarragon, white wine
+error: , e.g., balsamic, champagne, cider, red wine, sherry, white wine
+error: , e.g., balsamic, champagne, cider, rice, white wine
+error: , e.g., balsamic, champagne, fruit, red wine, sherry, white wine
+error: , e.g., balsamic, champagne, pedro ximénez sherry, sherry, wine
+error: , e.g., balsamic, champagne, red wine, rice wine, sherry, white balsamic, white wine
+error: , e.g., balsamic, champagne, red wine, rice, sherry, umeboshi
+error: , e.g., balsamic, champagne, red wine, sherry, tarragon, white wine
+error: , e.g., balsamic, champagne, red wine, sherry, white wine
+error: , e.g., balsamic, champagne, red wine, umeboshi
+error: , e.g., balsamic, champagne, rice
+error: , e.g., balsamic, champagne, sherry
+error: , e.g., balsamic, champagne, sherry, white wine
+error: , e.g., balsamic, cider
+error: , e.g., balsamic, cider, fruit, raspberry, rice, sherry, white balsamic
+error: , e.g., balsamic, cider, fruit, red wine, sherry
+error: , e.g., balsamic, cider, malt, sherry
+error: , e.g., balsamic, cider, raspberry, red wine, sherry
+error: , e.g., balsamic, cider, red wine
+error: , e.g., balsamic, cider, red wine, rice wine, white wine
+error: , e.g., balsamic, cider, red wine, rice, umeboshi, white wine
+error: , e.g., balsamic, cider, red wine, sherry
+error: , e.g., balsamic, cider, red wine, sherry, tarragon
+error: , e.g., balsamic, cider, rice wine
+error: , e.g., balsamic, cider, rice wine, sherry, white wine
+error: , e.g., balsamic, cider, rice, sherry, umeboshi, wine
+error: , e.g., balsamic, cider, rice, sherry, white wine
+error: , e.g., balsamic, cider, sherry
+error: , e.g., balsamic, cider, sherry, white wine
+error: , e.g., balsamic, fruit, red wine, rice wine, white wine
+error: , e.g., balsamic, fruit, sherry
+error: , e.g., balsamic, fruit, sherry, white balsamic, wine
+error: , e.g., balsamic, malt
+error: , e.g., balsamic, milder
+error: , e.g., balsamic, red wine
+error: , e.g., balsamic, red wine, rice wine
+error: , e.g., balsamic, red wine, rice wine, sherry
+error: , e.g., balsamic, red wine, rice wine, sherry, white wine
+error: , e.g., balsamic, red wine, rice, sherry, or wine
+error: , e.g., balsamic, red wine, sherry
+error: , e.g., balsamic, red wine, sherry, tarragon, white balsamic
+error: , e.g., balsamic, red wine, sherry, white balsamic
+error: , e.g., balsamic, red wine, sherry, white wine
+error: , e.g., balsamic, red wine, sherry, wine
+error: , e.g., balsamic, red wine, tarragon
+error: , e.g., balsamic, red wine, umeboshi
+error: , e.g., balsamic, regular or white
+error: , e.g., balsamic, rice
+error: , e.g., balsamic, rice wine
+error: , e.g., balsamic, rice wine,
+error: , e.g., balsamic, rice wine, sherry
+error: , e.g., balsamic, rice, sherry
+error: , e.g., balsamic, rice, sherry, wine
+error: , e.g., balsamic, rice, tarragon
+error: , e.g., balsamic, rice, white wine
+error: , e.g., balsamic, sherry
+error: , e.g., balsamic, sherry, red/white wine
+error: , e.g., balsamic, sherry, umeboshi
+error: , e.g., balsamic, sherry, white wine
+error: , e.g., balsamic, sherry, wine
+error: , e.g., balsamic, white balsamic
+error: , e.g., balsamic, white wine
+error: , e.g., banana, cacao, coconut
+error: , e.g., banana, rice
+error: , e.g., baos, “pulled pork,” “reuben”
+error: , e.g., barbecue
+error: , e.g., barbecue, butter, marjoram, mushroom, pasta, tomato
+error: , e.g., barbecue, béchamel, cheese, cream, pasta, tomato
+error: , e.g., barbecue, caramel
+error: , e.g., barbecue, cheese, cream, pasta, red wine, tomato
+error: , e.g., barbecue, cream, pasta, tomato
+error: , e.g., barbecue, dessert, mole
+error: , e.g., barbecue, hollandaise
+error: , e.g., barbecue, jerk, mole
+error: , e.g., barbecue, nut
+error: , e.g., barbecue, peanut
+error: , e.g., barbecue, thai barbecue
+error: , e.g., barley
+error: , e.g., barley, brown rice, buckwheat, kamut, kasha, pearled barley, quinoa, rice, wild rice
+error: , e.g., barley, bulgur, quinoa
+error: , e.g., barley, bulgur, quinoa, rice, wheat berries
+error: , e.g., barley, couscous
+error: , e.g., barley, creamy, miso, mushroom, potato
+error: , e.g., barley, cucumber
+error: , e.g., barley, grain, green
+error: , e.g., barley, jerusalem artichoke, lentil, potato, vichyssoise
+error: , e.g., barley, lentil, scotch broth, vegetable
+error: , e.g., barley, millet
+error: , e.g., barley, millet, quinoa
+error: , e.g., barley, white
+error: , e.g., barley, winter
+error: , e.g., basil, chervil, chives, cilantro, dill, marjoram, parsley, tarragon
+error: , e.g., basil, cilantro, rosemary, sage, thyme
+error: , e.g., basil, parsley
+error: , e.g., basmati
+error: , e.g., basmati and/or brown
+error: , e.g., basmati, black, brown
+error: , e.g., basmati, brown
+error: , e.g., basmati, brown, long-grain
+error: , e.g., basmati, brown, sticky, sushi, white short-grain, wild
+error: , e.g., basmati, brown, wild
+error: , e.g., basmati, jasmine
+error: , e.g., basmati, jasmine, sushi
+error: , e.g., basmati, jasmine, wild
+error: , e.g., basmati, long-grain
+error: , e.g., basmati, wild
+error: , e.g., bean
+error: , e.g., bean, black bean, garlic, mushroom, tortilla
+error: , e.g., bean, black-eyed pea,
+error: , e.g., bean, bread (e.g., panzanella), grain, green, spinach, tomato
+error: , e.g., bean, broccoli rabe
+error: , e.g., bean, caesar, grain
+error: , e.g., bean, caesar, green, mushroom
+error: , e.g., bean, carrot, onion
+error: , e.g., bean, chickpea
+error: , e.g., bean, chickpea, kale, lentil, split pea, tomato, vegetable, winter squash
+error: , e.g., bean, chickpea, niçoise, tomato
+error: , e.g., bean, chopped, grain, greek, niçoise, pasta
+error: , e.g., bean, chopped, green, vegetable
+error: , e.g., bean, clear (used as a thickener or as a garnish when popped)
+error: , e.g., bean, corn, egg, pasta, potato, vegetable
+error: , e.g., bean, corn, taco
+error: , e.g., bean, cucumber, lentil, pea, potato, vegetable
+error: , e.g., bean, egg, grain, pasta, potato
+error: , e.g., bean, egg, green, potato, watercress
+error: , e.g., bean, fennel, green
+error: , e.g., bean, fruit
+error: , e.g., bean, fruit, grain, green, thai, vegetable
+error: , e.g., bean, gazpacho, gumbo, red pepper, tomato, vegetable
+error: , e.g., bean, grain, green
+error: , e.g., bean, grain, green, potato
+error: , e.g., bean, grain, green, potato, radish, vegetable
+error: , e.g., bean, green
+error: , e.g., bean, green, hoppin’ john, tomato
+error: , e.g., bean, green, panzanella, pasta, potato
+error: , e.g., bean, green, pasta, potato, tomato, vegetable
+error: , e.g., bean, green, pasta, tomato
+error: , e.g., bean, green, tomato
+error: , e.g., bean, herb
+error: , e.g., bean, kale, minestrone, potato, vegetable, white bean
+error: , e.g., bean, lentil
+error: , e.g., bean, lentil, sweet potato
+error: , e.g., bean, minestrone, pasta e fagioli
+error: , e.g., bean, minestrone, tomato
+error: , e.g., bean, mung bean
+error: , e.g., bean, onion
+error: , e.g., bean, onion, tomato, vegetable
+error: , e.g., bean, pea
+error: , e.g., bean, potato
+error: , e.g., bean, potato, root vegetable
+error: , e.g., bean, rice
+error: , e.g., bean, split pea
+error: , e.g., bean, split pea, tomato-based
+error: , e.g., bean, sun-dried tomato
+error: , e.g., bean, thai
+error: , e.g., bean, tomato
+error: , e.g., bean, vegetable
+error: , e.g., bean, “caesar,” chickpea, fruit, grain, green, pasta, potato, spinach, tofu (e.g., “tuna”), vegetable
+error: , e.g., beans (e.g., black, kidney, white), black-eyed peas, chickpeas, lentils, split peas
+error: , e.g., bearnaise, hollandaise
+error: , e.g., beaujolais, marsala, port, rose, sherry, sparkling (e.g., champagne), sweet
+error: , e.g., beet
+error: , e.g., beet, bitter, salad
+error: , e.g., beet, bitter, turnip
+error: , e.g., beet, borscht
+error: , e.g., beet, borscht, broccoli, carrot, mushroom, pumpkin, sweet potato
+error: , e.g., beet, borscht, chickpea
+error: , e.g., beet, butternut squash, carrot, mushroom, pea, pumpkin
+error: , e.g., beet, cabbage, lentil, mushroom, split pea, vegetable
+error: , e.g., beet, carrot, legume, mushroom
+error: , e.g., beet, collard
+error: , e.g., beet, cucumber, potato
+error: , e.g., beet, leafy, mizuna
+error: , e.g., beet, salad
+error: , e.g., beet-lentil
+error: , e.g., beets + carrots + celery
+error: , e.g., belgian
+error: , e.g., belgian, curly
+error: , e.g., bell peppers, cabbage, grape leaves, tomatoes
+error: , e.g., bell peppers, cheese, eggs, onions, potatoes, scallions, spinach, sweet potatoes, tomatoes, vegetables
+error: , e.g., bell peppers, eggplant
+error: , e.g., bell peppers, eggplants, tomatoes
+error: , e.g., bell peppers, tomatoes, zucchini
+error: , e.g., beluga
+error: , e.g., bermuda, red
+error: , e.g., berry, brandy, cognac, cointreau, framboise, grand marnier, kirsch, rum (esp. dark), tequila
+error: , e.g., berry, pineapple
+error: , e.g., bibb
+error: , e.g., bibb, romaine
+error: , e.g., biscotti, biscuits, cookies
+error: , e.g., biscotti, breads (esp. rye), cakes, cookies, pies, shortbread
+error: , e.g., biscotti, breads, pastries
+error: , e.g., biscotti, cakes, cookies, pies
+error: , e.g., biscotti, cakes, cookies, scones, shortbread
+error: , e.g., biscuits, breads
+error: , e.g., biscuits, breads, cakes, cookies, muffins
+error: , e.g., biscuits, breads, cakes, cookies, muffins, pies
+error: , e.g., biscuits, breads, cakes, cookies, muffins, pies,
+error: , e.g., biscuits, breads, cakes, cookies, muffins, quick breads
+error: , e.g., biscuits, breads, cookies, pastries, pies
+error: , e.g., biscuits, cakes, cookies, pastries, pies
+error: , e.g., biscuits, cakes, cookies, quick breads, scones
+error: , e.g., biscuits, corn bread, focaccia
+error: , e.g., biscuits, corn breads, muffins, scones, shortcakes
+error: , e.g., bisque, carrot, mushroom, pea, potato, tomato
+error: , e.g., bitter
+error: , e.g., bitter (e.g., collard) or salad
+error: , e.g., bitter green, mixed green
+error: , e.g., bitter, braised
+error: , e.g., bitter, collard, dandelion
+error: , e.g., bitter, collard, dandelion, mesclun, salad
+error: , e.g., bitter, dandelion
+error: , e.g., bitter, dandelion, salad
+error: , e.g., bitter, dark
+error: , e.g., bitter, mesclun, salad
+error: , e.g., bitter, salad
+error: , e.g., bitter, watercress
+error: , e.g., black
+error: , e.g., black (peak: winter/ spring)
+error: , e.g., black bean
+error: , e.g., black bean, corn, mushroom, potato
+error: , e.g., black bean, hoisin
+error: , e.g., black bean, potato
+error: , e.g., black bean, sweet potato, tomato
+error: , e.g., black or kidney
+error: , e.g., black or white
+error: , e.g., black pepper
+error: , e.g., black trumpet
+error: , e.g., black trumpet, chanterelle, wild
+error: , e.g., black trumpet, oyster
+error: , e.g., black, and sesame paste
+error: , e.g., black, borlotti, cannellini, cranberry, dried, fava, green, kidney, mung, pinto, red, white
+error: , e.g., black, broad, cannellini, fava, green, lima, pinto, shell, white
+error: , e.g., black, broad, green
+error: , e.g., black, brown
+error: , e.g., black, brown, sushi
+error: , e.g., black, brown, sushi, wild
+error: , e.g., black, butter, cannellini, white
+error: , e.g., black, cannellini
+error: , e.g., black, cannellini, cranberry, white
+error: , e.g., black, cannellini, fava, green
+error: , e.g., black, cannellini, fava, green, white
+error: , e.g., black, cannellini, green, white
+error: , e.g., black, cannellini, navy, pinto, white
+error: , e.g., black, cannellini, pinto
+error: , e.g., black, fava
+error: , e.g., black, fava, green, kidney, lima, pinto
+error: , e.g., black, fava, pinto, white
+error: , e.g., black, fava, red
+error: , e.g., black, fava, white
+error: , e.g., black, fermented black
+error: , e.g., black, fermented black, green, white
+error: , e.g., black, french, green
+error: , e.g., black, fresh, green, white
+error: , e.g., black, greek, green, italian, kalamata
+error: , e.g., black, greek, kalamata
+error: , e.g., black, green
+error: , e.g., black, green, italian
+error: , e.g., black, green, kalamata
+error: , e.g., black, green, kidney, pinto, white
+error: , e.g., black, green, mung, red
+error: , e.g., black, green, navy, pinto
+error: , e.g., black, green, niçoise
+error: , e.g., black, green, pink
+error: , e.g., black, green, pinto
+error: , e.g., black, green, pinto, red
+error: , e.g., black, green, spanish
+error: , e.g., black, green, white
+error: , e.g., black, green; and olive paste
+error: , e.g., black, kalamata
+error: , e.g., black, kalamata, niçoise
+error: , e.g., black, kidney
+error: , e.g., black, kidney, long
+error: , e.g., black, kidney, pinto, red
+error: , e.g., black, kidney, white
+error: , e.g., black, morel, porcini
+error: , e.g., black, navy, red
+error: , e.g., black, niçoise
+error: , e.g., black, oil, salt
+error: , e.g., black, pink
+error: , e.g., black, pinto
+error: , e.g., black, pinto, white
+error: , e.g., black, red
+error: , e.g., black, shell, white
+error: , e.g., black, shiitake, wild
+error: , e.g., black, szechuan
+error: , e.g., black, tellicherry
+error: , e.g., black, white
+error: , e.g., blackberries
+error: , e.g., blackberries,
+error: , e.g., blackberries, blueberries
+error: , e.g., blackberries, blueberries, raspberries
+error: , e.g., blackberries, blueberries, raspberries, strawberries
+error: , e.g., blackberries, blueberries, strawberries
+error: , e.g., blackberries, raspberries
+error: , e.g., blackberries, raspberries, strawberries
+error: , e.g., blood
+error: , e.g., blood (peak: winter/ spring)
+error: , e.g., blood, navel
+error: , e.g., blood, sections
+error: , e.g., bloody marys
+error: , e.g., blue
+error: , e.g., blue (e.g., cabrales, gorgonzola, roquefort, stilton), brie, cream, feta, goat, gruyère, halloumi, parmesan, pecorino, ricotta
+error: , e.g., blue cheese
+error: , e.g., blue cheese, ranch
+error: , e.g., blue, brie, cheddar, cream, goat, gorgonzola, gouda, gruyère, parmesan, stilton, swiss
+error: , e.g., blue, brie, cream, cow’s milk, feta, fresh, goat, ricotta, soft, taleggio
+error: , e.g., blue, brie, cream, feta, goat, ricotta
+error: , e.g., blue, brie, goat, gorgonzola
+error: , e.g., blue, burrata, cabrales, chèvre, cream, feta, fresh white, goat, gorgonzola, manchego, monterey jack, mozzarella, parmesan, pecorino, ricotta, stilton
+error: , e.g., blue, burrata, cream, goat, halloumi, mozzarella, ricotta, ricotta salata
+error: , e.g., blue, cabrales, cheddar, cottage, feta, goat, gorgonzola, gruyère, mozzarella, parmesan, pecorino, ricotta, ricotta salata
+error: , e.g., blue, cambozola, cashew, cream, feta, goat, gorgonzola, gouda, havarti, monterey jack, parmesan, queso blanco, ricotta, ricotta salata, roquefort, salty
+error: , e.g., blue, camembert, cheddar, cream, feta, goat, gorgonzola, gruyère, roquefort, white
+error: , e.g., blue, camembert, cheddar, cream, feta, goat, gorgonzola, monterey jack, manchego, parmesan, pecorino, ricotta, roquefort, sheep’s milk, stilton
+error: , e.g., blue, cantal, cheddar, feta, fontina, goat, gorgonzola, gruyère, parmesan, pecorino, ricotta, roquefort, soft, swiss
+error: , e.g., blue, cheddar, chèvre, comté, emmentaler, feta, goat, gouda, gruyère, nondairy, parmesan, pecorino, swiss
+error: , e.g., blue, cheddar, cottage, cream, feta, goat, gruyère, monterey jack, pecorino, ricotta, ricotta salata, sheep’s milk, white
+error: , e.g., blue, cheddar, cottage, emmental, feta, fontina, goat, gorgonzola, gruyère, paneer, parmesan, pecorino, ricotta, ricotta salata, swiss
+error: , e.g., blue, cheddar, cottage, feta, goat, gruyère, mozzarella, parmesan, pecorino, ricotta, taleggio
+error: , e.g., blue, cheddar, dry jack, feta, goat, gruyère, parmesan, pecorino, provolone
+error: , e.g., blue, cheddar, emmental, feta, goat, gorgonzola, gouda, gruyère, havarti, manchego, mozzarella, pantaleo, parmesan, pecorino, roncal, stilton, swiss
+error: , e.g., blue, cheddar, feta, fontina, fresh, gorgonzola, gruyère, parmesan, roquefort, stilton, swiss
+error: , e.g., blue, cheddar, feta, fontina, gorgonzola, gruyère, mozzarella, parmesan, pecorino, ricotta, ricotta salata, romano, roncal
+error: , e.g., blue, cheddar, feta, fontina, gouda, gruyère, parmesan, saint-nectaire, swiss
+error: , e.g., blue, cheddar, feta, goat, gorgonzola, gouda, gruyère, parmesan, pecorino, provolone, ricotta, roquefort, swiss
+error: , e.g., blue, cheddar, feta, goat, gorgonzola, gruyère, halloumi, mozzarella, parmesan, ricotta, sheep’s milk
+error: , e.g., blue, cheddar, feta, goat, grana padano, manchego, monterey jack, mozzarella, parmesan, pecorino, ricotta, ricotta salata, roquefort, sheep’s milk, vegan
+error: , e.g., blue, cheddar, feta, parmesan
+error: , e.g., blue, cheddar, fresh, goat, ricotta
+error: , e.g., blue, cheddar, gorgonzola, gouda, gruyère, parmesan
+error: , e.g., blue, chèvre, feta, fromage blanc, goat, gorgonzola, manchego, parmesan, roquefort
+error: , e.g., blue, chèvre, feta, goat, gouda, parmesan, ricotta salata
+error: , e.g., blue, chèvre, feta, goat, ricotta, ricotta salata
+error: , e.g., blue, chèvre, fresh, goat, ricotta
+error: , e.g., blue, comté, emmental, goat, gruyère, mozzarella, parmesan, pecorino, swiss
+error: , e.g., blue, cottage
+error: , e.g., blue, cottage, monterey jack
+error: , e.g., blue, cream, dry jack, feta, goat, gouda, gruyère, manchego, parmesan, ricotta
+error: , e.g., blue, cream, emmental, feta, fontina, goat, gruyère, mozzarella, parmesan, pecorino, ricotta, romano, soft, swiss, vegan
+error: , e.g., blue, cream, feta, goat, gorgonzola, manchego, parmesan, ricotta
+error: , e.g., blue, cream, feta, goat, manouri, soft
+error: , e.g., blue, cream, feta, halloumi, parmesan
+error: , e.g., blue, cream, goat, gorgonzola, manchego, ricotta, soft, spanish, esp. with quince paste
+error: , e.g., blue, cream, goat, manchego, ricotta, romano, stilton
+error: , e.g., blue, cream, goat, pecorino, ricotta
+error: , e.g., blue, cream, goat, ricotta
+error: , e.g., blue, cream, ricotta
+error: , e.g., blue, feta, cheddar, goat, gorgonzola, gouda, mozzarella, parmesan, pecorino, romano
+error: , e.g., blue, feta, fontina, goat, parmesan, pecorino,
+error: , e.g., blue, feta, fontina, goat, parmesan, stilton, taleggio
+error: , e.g., blue, feta, goat
+error: , e.g., blue, feta, goat, gorgonzola, gouda, gruyère, manchego, parmesan, pecorino, piave, ricotta, ricotta salata, swiss
+error: , e.g., blue, feta, goat, gorgonzola, gruyère, manchego, ricotta, taleggio
+error: , e.g., blue, feta, goat, gouda, parmesan, ricotta, swiss
+error: , e.g., blue, feta, goat, gruyère, parmesan, ricotta salata
+error: , e.g., blue, feta, goat, jack, parmesan
+error: , e.g., blue, feta, goat, mozzarella, parmesan, pecorino, ricotta, ricotta salata, white
+error: , e.g., blue, feta, goat, ricotta salata
+error: , e.g., blue, feta, goat, roquefort
+error: , e.g., blue, feta, gorgonzola, monterey jack, mozzarella, parmesan, queso fresco, stilton
+error: , e.g., blue, feta, parmesan, pecorino
+error: , e.g., blue, fontina
+error: , e.g., blue, fontina, goat, mozzarella, parmesan, roquefort
+error: , e.g., blue, fromage blanc, goat, gorgonzola
+error: , e.g., blue, goat
+error: , e.g., blue, goat, gorgonzola, parmesan, ricotta, taleggio
+error: , e.g., blue, goat, parmesan
+error: , e.g., blue, goat, ricotta
+error: , e.g., blue, mozzarella
+error: , e.g., blue, ricotta
+error: , e.g., blueberries
+error: , e.g., blueberries, raspberries
+error: , e.g., blueberries, raspberries, strawberries
+error: , e.g., blueberries, raspberries, strawberrries
+error: , e.g., blueberries, strawberries
+error: , e.g., boiled
+error: , e.g., boiled, hard-boiled, yolks
+error: , e.g., boiled, poached, smoked
+error: , e.g., bomba
+error: , e.g., bonne femme
+error: , e.g., borlotti, cannellini, white
+error: , e.g., borlotti, fava, green, white
+error: , e.g., borlotti, lima, red
+error: , e.g., borlotti, white
+error: , e.g., borscht
+error: , e.g., borscht, cabbage
+error: , e.g., borscht, sweet-and-sour
+error: , e.g., boston
+error: , e.g., boston, butter
+error: , e.g., bourbon, brandy, cognac, cointreau, kirsch
+error: , e.g., bowtie, cannelloni, orzo, pappardelle
+error: , e.g., braised
+error: , e.g., braised, root
+error: , e.g., braised, salad
+error: , e.g., brandy (e.g., plum)
+error: , e.g., brandy, cognac, irish whiskey
+error: , e.g., brandy, cointreau, grand marnier, kirsch, orange
+error: , e.g., brazil
+error: , e.g., brazil, cashew, hazelnuts, macadamia, peanuts, pecans, pistachios, walnuts
+error: , e.g., bread
+error: , e.g., bread puddings, breads, cookies, muffins, pies, quick breads, scones
+error: , e.g., bread, chickpea, fruit, green
+error: , e.g., bread, chopped, cucumber, egg, fattoush, green, potato, vegetable
+error: , e.g., bread, rice
+error: , e.g., breads
+error: , e.g., breads and flatbreads
+error: , e.g., breads, biscuits, cakes, cookies, fruitcakes, gingerbread, muffins, pastries, pies
+error: , e.g., breads, cakes
+error: , e.g., breads, cakes, cobblers, cookies (e.g., oatmeal), macaroons, muffins, pie crusts
+error: , e.g., breads, cakes, coffee cakes, cookies, pastries, pies
+error: , e.g., breads, cakes, cookies, flatbreads
+error: , e.g., breads, cakes, cookies, focaccia, scones, shortbread
+error: , e.g., breads, cakes, cookies, gingerbread, gingersnaps
+error: , e.g., breads, cakes, cookies, gingerbread, muffins
+error: , e.g., breads, cakes, cookies, muffins
+error: , e.g., breads, cakes, cookies, muffins, pastries, pies
+error: , e.g., breads, cakes, cookies, muffins, pastries, tarts
+error: , e.g., breads, cakes, cookies, muffins, pies
+error: , e.g., breads, cakes, cookies, muffins, pies, quick breads (esp. hachiya)
+error: , e.g., breads, cakes, cookies, muffins, pies, quick breads, scones
+error: , e.g., breads, cakes, cookies, muffins, pies, quickbreads
+error: , e.g., breads, cakes, cookies, pastries, pies, scones
+error: , e.g., breads, cakes, crackers
+error: , e.g., breads, cakes, muffins
+error: , e.g., breads, cakes, muffins, pie crusts, scones
+error: , e.g., breads, cakes, muffins, pies
+error: , e.g., breads, cakes, muffins, pies, tarts
+error: , e.g., breads, cakes, muffins, quick breads
+error: , e.g., breads, cakes, scones
+error: , e.g., breads, cookies
+error: , e.g., breads, cookies, fruitcakes, muffins, scones
+error: , e.g., breads, cookies, gingerbread
+error: , e.g., breads, cookies, muffins
+error: , e.g., breads, cookies, muffins, piecrusts
+error: , e.g., breads, cookies, muffins, piecrusts, quick breads
+error: , e.g., breads, cookies, pastries
+error: , e.g., breads, crackers, muffins, pie crusts, pizza crusts, quick breads
+error: , e.g., breads, focaccia
+error: , e.g., breads, muffins
+error: , e.g., breads, muffins, pies, quick breads, scones, tarts
+error: , e.g., breads, muffins, scones
+error: , e.g., breads, pastries
+error: , e.g., breads, pizzas
+error: , e.g., breads, savory pastries, strudels, tarts, turnovers
+error: , e.g., breads, scones
+error: , e.g., breakfast
+error: , e.g., brie, cheddar, feta, fontina, gruyère, parmesan, ricotta
+error: , e.g., brie, cream, goat, ricotta
+error: , e.g., brie, goat, ricotta
+error: , e.g., broad, dried, white
+error: , e.g., broad, white
+error: , e.g., broccoli, butternut squash, creamy, tomato
+error: , e.g., broccoli, butternut squash, mushroom, parsnip, pumpkin, spinach, tomato
+error: , e.g., broccoli, cauliflower, cucumber, green beans
+error: , e.g., broccoli, creamy
+error: , e.g., broccoli, eggplant, zucchini
+error: , e.g., broccoli-cheese
+error: , e.g., broiled
+error: , e.g., broths, chowders, creamy, gumbos, vegetable
+error: , e.g., brown
+error: , e.g., brown or jasmine
+error: , e.g., brown or white
+error: , e.g., brown rice
+error: , e.g., brown rice, farro
+error: , e.g., brown rice, quinoa
+error: , e.g., brown rice, rice
+error: , e.g., brown rice, rice wine
+error: , e.g., brown rice, rice, or umeboshi
+error: , e.g., brown rice, rice, umeboshi
+error: , e.g., brown sugar snap peas
+error: , e.g., brown, coconut
+error: , e.g., brown, coconut, date, maple, muscovado, organic, palm, raw, turbinado
+error: , e.g., brown, confectioners’
+error: , e.g., brown, fresh
+error: , e.g., brown, goat’s milk
+error: , e.g., brown, jasmine
+error: , e.g., brown, jasmine, wild
+error: , e.g., brown, long-grain
+error: , e.g., brown, long-grain, sticky
+error: , e.g., brown, long-grain, wild
+error: , e.g., brown, maple
+error: , e.g., brown, palm
+error: , e.g., brown, palm, white
+error: , e.g., brown, porcini, portobello, shiitake
+error: , e.g., brown, powdered
+error: , e.g., brown, red
+error: , e.g., brown, red, wild
+error: , e.g., brown, short-grain
+error: , e.g., brown, sticky, wild
+error: , e.g., brown, sushi
+error: , e.g., brown, umeboshi
+error: , e.g., brown, wild
+error: , e.g., brown, yellow
+error: , e.g., brownies, cakes,
+error: , e.g., brownies, cakes, cookies
+error: , e.g., brownies, cakes, cookies, esp. as icing
+error: , e.g., brownies, cakes, cookies, muffins
+error: , e.g., buckwheat
+error: , e.g., buckwheat, bulgur
+error: , e.g., bulgur
+error: , e.g., bulgur, couscous
+error: , e.g., bulgur, couscous, quinoa, rice
+error: , e.g., bulgur, farro, spelt
+error: , e.g., bulgur, rice
+error: , e.g., burrata, cream, feta, goat, mozzarella, ricotta, ricotta salata, sheep’s milk
+error: , e.g., burrata, feta, parmesan
+error: , e.g., burrata, goat, mozzarella, parmesan
+error: , e.g., butter
+error: , e.g., butter pecan
+error: , e.g., butter, cream
+error: , e.g., butter, cream, dessert
+error: , e.g., butter, cream, milk
+error: , e.g., butter, french
+error: , e.g., butter, fruit, milk
+error: , e.g., butter, milk
+error: , e.g., butter, milk, water
+error: , e.g., butter, mixed
+error: , e.g., butter, oil, paste
+error: , e.g., butter, piccata, puttanesca, tartar, tomato
+error: , e.g., butter, romaine
+error: , e.g., butter, tomato
+error: , e.g., buttercup, butternut
+error: , e.g., buttercup, kabocha
+error: , e.g., buttermilk, butternut squash, cucumber, grain
+error: , e.g., butternut
+error: , e.g., butternut squash
+error: , e.g., butternut squash, lentil, potato
+error: , e.g., butternut squash, lentil, pumpkin, sweet potato, white bean
+error: , e.g., butternut squash, pumpkin
+error: , e.g., butternut squash, sweet potato
+error: , e.g., butternut, delicata
+error: , e.g., butternut, hubbard
+error: , e.g., butternut, kabocha
+error: , e.g., butternut, summer
+error: , e.g., butternut, summer, yellow
+error: , e.g., butternut, winter
+error: , e.g., button
+error: , e.g., button, chanterelle, cremini, morels, oyster, porcini, shiitake, wild
+error: , e.g., button, chanterelle, oyster, porcini
+error: , e.g., button, enoki, oyster, shiitake
+error: , e.g., button, enoki, portobello
+error: , e.g., button, oyster, morel, wild
+error: , e.g., button, oyster, porchini, white, wild
+error: , e.g., button, porcini, white
+error: , e.g., button, portobello, shiitake
+error: , e.g., button, shiitake
+error: , e.g., bánh mì
+error: , e.g., béchamel
+error: , e.g., béchamel, cream, onion
+error: , e.g., cabbage
+error: , e.g., cabbage (cold or warm), green
+error: , e.g., cabbage, minestrone, rice
+error: , e.g., cabbage, mushrooms, peppers, pumpkins, squash
+error: , e.g., cabbage, mushrooms, winter squash
+error: , e.g., cabbage, noodle, thai
+error: , e.g., cabbage, squash, tomatoes
+error: , e.g., caesar
+error: , e.g., caesar, chopped, greek, green
+error: , e.g., caesar, green
+error: , e.g., caesar, vinaigrette, yogurt
+error: , e.g., cakes
+error: , e.g., cakes (e.g., carrot), cookies, quick breads (e.g., banana)
+error: , e.g., cakes (esp. pineapple upside-down)
+error: , e.g., cakes, cheesecakes
+error: , e.g., cakes, cookies
+error: , e.g., cakes, cookies, crisps
+error: , e.g., cakes, cookies, crumbles, piecrusts
+error: , e.g., cakes, cookies, muffins
+error: , e.g., cakes, cookies, muffins, pies
+error: , e.g., cakes, cookies, muffins, scones, tarts
+error: , e.g., cakes, cookies, pies
+error: , e.g., cakes, cookies, puddings
+error: , e.g., cakes, corn bread, corn muffins
+error: , e.g., cakes, corn bread, muffins, quick breads
+error: , e.g., cakes, crisps, pies
+error: , e.g., cakes, cupcakes (e.g., carrot, zucchini)
+error: , e.g., cakes, custards
+error: , e.g., cakes, custards, ice creams, pies, puddings, sorbets
+error: , e.g., cakes, mousses
+error: , e.g., cakes, muffins
+error: , e.g., cakes, muffins, pies
+error: , e.g., cakes, muffins, quick breads
+error: , e.g., cakes, muffins, quick breads, scones, tarts
+error: , e.g., cakes, muffins, tarts
+error: , e.g., cakes, pie crusts
+error: , e.g., cakes, pies
+error: , e.g., cakes, pies, tarts
+error: , e.g., cakes, shortbread
+error: , e.g., calabaza
+error: , e.g., callaloo
+error: , e.g., candied, toasted
+error: , e.g., cannellini
+error: , e.g., cannellini, dried, fava, green, white
+error: , e.g., cannellini, fava bell peppers, e.g., green
+error: , e.g., cannellini, fava, green, white
+error: , e.g., cannellini, fava, white
+error: , e.g., cannellini, green
+error: , e.g., cannellini, green, white
+error: , e.g., cannellini, white
+error: , e.g., cannelloni, farfalle, fusilli, gnocchi, lasagna, orecchiette, penne, ravioli, tortellini
+error: , e.g., cannelloni, fettuccine, lasagna, penne,
+error: , e.g., cannelloni, gnocchi, gnudi, lasagna, manicotti, ravioli, shells
+error: , e.g., cannelloni, gnocchi, lasagna, manicotti, ravioli, ziti
+error: , e.g., cannelloni, gnocchi, orzo, ravioli, tortellini
+error: , e.g., cannelloni, linguini
+error: , e.g., cannelloni, macaroni
+error: , e.g., canola
+error: , e.g., canola, chili, grapeseed, olive, peanut, sesame, sunflower
+error: , e.g., canola, chili, olive, peanut, sesame
+error: , e.g., canola, chili, olive, peanut, vegetable
+error: , e.g., canola, coconut, olive, peanut, sunflower, walnut
+error: , e.g., canola, corn, grapeseed, olive, peanut, sesame
+error: , e.g., canola, corn, olive, peanut, sesame
+error: , e.g., canola, corn, olive, peanut, vegetable
+error: , e.g., canola, corn, safflower, sesame, sunflower, vegetable
+error: , e.g., canola, flaxseed, grapeseed, nut, olive, sesame, vegetable
+error: , e.g., canola, grapeseed
+error: , e.g., canola, grapeseed, hazelnut, nut, olive, peanut, pecan, pumpkin seed, safflower, sunflower seed, truffle, walnut
+error: , e.g., canola, grapeseed, nut, olive, peanut, walnut
+error: , e.g., canola, grapeseed, nut, olive, truffle, walnut
+error: , e.g., canola, grapeseed, olive, peanut, sesame, vegetable
+error: , e.g., canola, grapeseed, olive, peanut, sesame, vegetable, walnut
+error: , e.g., canola, grapeseed, olive, pumpkin seed, walnut
+error: , e.g., canola, grapeseed, olive, sesame
+error: , e.g., canola, grapeseed, olive, vegetable
+error: , e.g., canola, grapeseed, red chili, sesame
+error: , e.g., canola, hazelnut, lemon, nut, olive, walnut
+error: , e.g., canola, hazelnut, macadamia nut, mustard, nut, olive, peanut, safflower, vegetable, walnut
+error: , e.g., canola, hazelnut, mustard, nut, olive, peanut, pumpkin seed, sesame, walnut
+error: , e.g., canola, hazelnut, nut, olive, pecan, sesame, walnut
+error: , e.g., canola, hazelnut, nut, olive, vegetable, walnut
+error: , e.g., canola, hazelnut, olive, walnut
+error: , e.g., canola, mustard, nut, olive, peanut (e.g., toasted), sesame (e.g., roasted)
+error: , e.g., canola, nut, olive, peanut, sesame, walnut
+error: , e.g., canola, olive
+error: , e.g., canola, olive, peanut
+error: , e.g., canola, olive, peanut (esp. roasted), pumpkin seed, sesame, vegetable
+error: , e.g., canola, olive, peanut, sesame
+error: , e.g., canola, olive, safflower
+error: , e.g., canola, olive, sesame
+error: , e.g., canola, olive, sesame, vegetable
+error: , e.g., canola, olive, sesame, white truffle
+error: , e.g., canola, olive, vegetable
+error: , e.g., canola, peanut, sesame
+error: , e.g., canola, peanut, vegetable
+error: , e.g., canola, sesame
+error: , e.g., cantaloupe
+error: , e.g., cantaloupe (peak: august)
+error: , e.g., cantaloupe or honeydew
+error: , e.g., cantaloupe, honeydew
+error: , e.g., cappuccinos, lattes
+error: , e.g., caramelized
+error: , e.g., caramelized, green, pickled, yellow
+error: , e.g., caramelized, green, red
+error: , e.g., caramelized, red
+error: , e.g., caramelized, red, sweet, yellow
+error: , e.g., caramelized, yellow
+error: , e.g., caramelized,red, spanish, spring, white, yellow
+error: , e.g., caramels, fudge
+error: , e.g., caraway, celery, sesame
+error: , e.g., caraway, poppy, pumpkin, sesame
+error: , e.g., caraway, sesame, sunflower
+error: , e.g., carbonara
+error: , e.g., carrot
+error: , e.g., carrot, cauliflower
+error: , e.g., carrot, celery root, split pea, tomato
+error: , e.g., carrot, citrus, fennel, green
+error: , e.g., carrot, collard, salad
+error: , e.g., carrot, dark or mixed miso, vegetable (esp. winter)
+error: , e.g., carrot, egg, green
+error: , e.g., carrot, fruit, spice, zucchini
+error: , e.g., carrot, onion, vegetable
+error: , e.g., carrot, parsnip, potato, pumpkin
+error: , e.g., carrot, root vegetable
+error: , e.g., carrot, sweet potato
+error: , e.g., carrots, celery root, parsnips, rutabagas, sweet potatoes, turnips
+error: , e.g., carrots, potatoes, sweet potatoes
+error: , e.g., carrots, rutabagas
+error: , e.g., cashew
+error: , e.g., cashew, coconut, hemp seed
+error: , e.g., cashews
+error: , e.g., cashews, hazelnuts, peanuts, pecans
+error: , e.g., cashews, hazelnuts, pistachios, walnuts
+error: , e.g., cashews, hazelnuts, walnuts
+error: , e.g., cashews, macadamia
+error: , e.g., cashews, peanuts
+error: , e.g., castelmagno
+error: , e.g., cauliflower, curry, vegetable
+error: , e.g., cauliflower, green, pasta
+error: , e.g., cayenne, saffron
+error: , e.g., celery root
+error: , e.g., celery root, potato
+error: , e.g., celery, celery root, leek, tomato
+error: , e.g., celery, celery root, potato, vegetable
+error: , e.g., celery, noodle, onion, zucchini
+error: , e.g., cereals, french toast, pancakes, toast, waffles
+error: , e.g., ceylon
+error: , e.g., chai
+error: , e.g., chai, cocoa
+error: , e.g., champagne
+error: , e.g., champagne, cider, red wine, rice wine, tarragon, white balsamic, white wine
+error: , e.g., champagne, red wine, rice wine
+error: , e.g., champagne, red wine, sherry, white wine
+error: , e.g., champagne, red wine, white balsamic, white wine
+error: , e.g., champagne, rice
+error: , e.g., champagne, rice wine, sherry, white wine
+error: , e.g., champagne, rice, sherry
+error: , e.g., champagne, rice, sherry, wine
+error: , e.g., champagne, sherry
+error: , e.g., champagne, sherry, white wine
+error: , e.g., champagne, white wine
+error: , e.g., chanterelle
+error: , e.g., chanterelle,
+error: , e.g., chanterelle, chicken of the woods, hedgehog, hen of the woods, lobster, matsutake, porcini, shiitake, wild
+error: , e.g., chanterelle, cremini
+error: , e.g., chanterelle, cremini, morel, oyster, porcini, shiitake, wild
+error: , e.g., chanterelle, cremini, morel, porcini, shiitake, white
+error: , e.g., chanterelle, cremini, oyster, porcini
+error: , e.g., chanterelle, cremini, porcini, shiitake, white, wild
+error: , e.g., chanterelle, cremini, shiitake
+error: , e.g., chanterelle, hedgehog
+error: , e.g., chanterelle, king oyster, porcini, portobello, shiitake
+error: , e.g., chanterelle, maitake, morel, wild
+error: , e.g., chanterelle, morels, oyster, porcini, shiitake, wild
+error: , e.g., chanterelle, porcini, portobello, shiitake, trumpet, wild
+error: , e.g., chanterelle, portobello
+error: , e.g., chanterelle, shiitake, wild
+error: , e.g., chanterelle, wild
+error: , e.g., chard, lentil, minestrone, potato
+error: , e.g., cheddar
+error: , e.g., cheddar (esp. white), cotija, goat, monterey jack
+error: , e.g., cheddar or jack
+error: , e.g., cheddar, chèvre, cream, feta, goat, parmesan, ricotta
+error: , e.g., cheddar, comté, cream, emmental, feta, goat, gruyère, havarti, monterey jack, mozzarella, parmesan, ricotta, roquefort
+error: , e.g., cheddar, cotija
+error: , e.g., cheddar, cotija, feta, goat, manchego, monterey jack, parmesan, swiss
+error: , e.g., cheddar, cottage, feta, goat, gruyère, mozzarella, parmesan, pecorino, provolone, ricotta, ricotta salata, romano, swiss, vegan
+error: , e.g., cheddar, cottage, goat, parmesan, ricotta
+error: , e.g., cheddar, cream, feta, goat, parmesan, ricotta, swiss
+error: , e.g., cheddar, cream, goat, mild, parmesan
+error: , e.g., cheddar, dry jack, feta, goat, gorgonzola, gouda, manchego, mozzarella, parmesan, provolone, ricotta, swiss
+error: , e.g., cheddar, feta, fontina, goat, gruyère, mozzarella, parmesan, pecorino, ricotta, ricotta salata, romano, sheep’s milk, swiss
+error: , e.g., cheddar, feta, fontina, goat, mozzarella, parmesan, provolone, soft
+error: , e.g., cheddar, feta, goat, manchego, parmesan, pecorino
+error: , e.g., cheddar, feta, goat, parmesan
+error: , e.g., cheddar, feta, parmesan
+error: , e.g., cheddar, fontina, goat, monterey jack, mozzarella, parmesan, queso fresco
+error: , e.g., cheddar, goat, gorgonzola, gruyère, mozzarella, parmesan, sheep’s milk
+error: , e.g., cheddar, goat, monterey jack, queso fresco
+error: , e.g., cheddar, goat, ricotta, sharp, sheep’s milk, swiss
+error: , e.g., cheddar, gorgonzola, mozzarella, parmesan, pecorino, swiss
+error: , e.g., cheddar, gruyere, swiss
+error: , e.g., cheddar, gruyère, pecorino, ricotta
+error: , e.g., cheddar, jack, parmesan, pecorino, ricotta
+error: , e.g., cheddar, parmesan
+error: , e.g., cheddar, parmesan, pecorino, ricotta salata
+error: , e.g., cheddar, swiss
+error: , e.g., cheese
+error: , e.g., cheese, cream
+error: , e.g., cheese, cream, hollandaise
+error: , e.g., cheese, panini
+error: , e.g., cheese, potato
+error: , e.g., cheese, tomato, yogurt
+error: , e.g., cheesecake
+error: , e.g., cheesecake, custards, puddings
+error: , e.g., cheesecake, flan, ice cream, pudding
+error: , e.g., cheesecake, ice cream, sorbet
+error: , e.g., cheesecake, mousses
+error: , e.g., cheesecake, puddings
+error: , e.g., cheesecakes, crepes, granitas, ice creams, parfaits, puddings, semifreddos, tarts, tiramisu
+error: , e.g., cheesecakes, pies
+error: , e.g., cherry
+error: , e.g., cherry or grape, and tomato paste
+error: , e.g., cherry, and tomato paste
+error: , e.g., cherry, grape
+error: , e.g., cherry, plum
+error: , e.g., cherry, red, sun-dried
+error: , e.g., cherry, red, yellow
+error: , e.g., chervil, chives, sage, thyme
+error: , e.g., chestnut
+error: , e.g., chestnut, butternut squash
+error: , e.g., chestnut, vegetable
+error: , e.g., chestnut-lentil
+error: , e.g., chia seed
+error: , e.g., chia seed, chocolate, coconut, fruit, pumpkin, rice, tapioca
+error: , e.g., chicken of the woods, hedgehog, lobster, porcini
+error: , e.g., chickpea
+error: , e.g., chickpea, cucumber, fattoush, tomato
+error: , e.g., chickpea, gazpacho, tortilla
+error: , e.g., chickpeas, lentils
+error: , e.g., chickpeas, lentils, split peas
+error: , e.g., chilaquiles (baked tortilla chip casserole)
+error: , e.g., chili pepper flakes, chili pepper paste, and chili pepper sauce
+error: , e.g., chili, coconut, olive, peanut, safflower, sesame, vegetable
+error: , e.g., chili, corn, peanut
+error: , e.g., chili, grapeseed, olive, peanut, or sesame
+error: , e.g., chili, grapeseed, olive, peanut, sesame
+error: , e.g., chili, mustard, olive, peanut, sesame, sunflower seed
+error: , e.g., chili, peanut, sesame, vegetable
+error: , e.g., chili, sesame
+error: , e.g., chilled, somen
+error: , e.g., chimichurri
+error: , e.g., chimichurri, parsley, pasta
+error: , e.g., chinese
+error: , e.g., chinese or napa
+error: , e.g., chinese, dried, oyster, shiitake
+error: , e.g., chinese, napa
+error: , e.g., chinese, napa, red
+error: , e.g., chinese, red
+error: , e.g., chinese, root
+error: , e.g., chinese, shiitake
+error: , e.g., chipotle
+error: , e.g., chipotle, and chili powder
+error: , e.g., chipotle, dried ancho, green, jalapeño
+error: , e.g., chipotle, dried red, poblano, serrano; chili paste, chili pepper flakes, and chili pepper sauce
+error: , e.g., chipotle, dried, red; and chili pepper flakes
+error: , e.g., chipotle, green
+error: , e.g., chipotle, green, jalapeño
+error: , e.g., chipotle, green, jalapeño, poblano
+error: , e.g., chipotle, green, red
+error: , e.g., chipotle, green; and chili powder
+error: , e.g., chipotle, habenero, jalapeño; chili pepper flakes, chili pepper sauce, chili powder
+error: , e.g., chipotle, jalapeño
+error: , e.g., chipotle, jalapeño, and chili powder
+error: , e.g., chipotle, jalapeño, poblano
+error: , e.g., chipotle, jalapeño, poblano, serrano; chili pepper flakes, and chili powder
+error: , e.g., chipotle, jalapeño, red, serrano
+error: , e.g., chipotle, jalapeño, serrano; and chili powder
+error: , e.g., chipotle, jalapeño; and chili pepper flakes
+error: , e.g., chipotle, jalapeño; chili pepper flakes, chili pepper sauce, and chili powder
+error: , e.g., chipotle, jalapeño; chili pepper flakes, chili powder
+error: , e.g., chipotle, jalapeños
+error: , e.g., chipotle, or
+error: , e.g., chipotle, piquillo, and chili pepper flakes
+error: , e.g., chipotle, serrano
+error: , e.g., chipotle; chili pepper flakes, chili pepper sauce, and chili powder
+error: , e.g., chive, olive
+error: , e.g., chocolate
+error: , e.g., chocolate mousses
+error: , e.g., chocolate truffles
+error: , e.g., chocolate, coconut
+error: , e.g., chocolate, nut
+error: , e.g., chopped, cucumber, greek, green, pasta
+error: , e.g., chèvre, feta, goat, mozzarella, parmesan, ricotta
+error: , e.g., chèvre, feta, ricotta
+error: , e.g., chèvre, goat, pecorino, romano, soft white
+error: , e.g., cider
+error: , e.g., cider, fruit, juice
+error: , e.g., cider, juice
+error: , e.g., cider, red wine
+error: , e.g., cider, red wine, rice wine, white wine
+error: , e.g., cider, red wine, sherry, white wine
+error: , e.g., cider, rice wine, white wine
+error: , e.g., cider, sherry, white
+error: , e.g., cider, umeboshi, wine
+error: , e.g., cider, white wine
+error: , e.g., cinnamon-date, vegan (e.g., substitute almond milk, or ground flaxseed and water, for egg), whole-grain bread
+error: , e.g., cipollini
+error: , e.g., cipollini, green, red, white
+error: , e.g., cippolini
+error: , e.g., cippolini, red, spring
+error: , e.g., citrus
+error: , e.g., citrus vinaigrettes
+error: , e.g., citrus, grain, green, three-bean
+error: , e.g., clafoutis, cobblers, crisps, crumbles
+error: , e.g., clear
+error: , e.g., clear, cream
+error: , e.g., clear, miso
+error: , e.g., cloves, nutmeg, pepper
+error: , e.g., club (with crisp tempeh “bacon”), philly “cheesesteak,” “reuben”
+error: , e.g., cobblers
+error: , e.g., cobblers, crisps, crumbles
+error: , e.g., cobblers, crisps, crumbles, custards, fools
+error: , e.g., cobblers, crisps, crumbles, melba, pies
+error: , e.g., cobblers, crisps, crumbles, pies, tarts
+error: , e.g., cobblers, crisps, custards, galettes, ice creams, panna cottas, pastries, pies, soufflés, tarts
+error: , e.g., cobblers, crumbles, custards, ice creams, pies, puddings, sorbets, strawberry shortcake, tarts
+error: , e.g., cocktails
+error: , e.g., cocktails, juices
+error: , e.g., cocktails, juices, lemonades/limeades
+error: , e.g., cocktails, juices, punches
+error: , e.g., cocktails, lemonade
+error: , e.g., cocktails, sparkling waters
+error: , e.g., cocoa, eggnog, hot chocolate
+error: , e.g., coconut
+error: , e.g., coconut milk–based
+error: , e.g., coconut, flaxseed, safflower, sesame
+error: , e.g., coconut, grapeseed
+error: , e.g., coconut, grapeseed, olive
+error: , e.g., coconut, grapeseed, peanut
+error: , e.g., coconut, hot-and-sour, thai
+error: , e.g., coconut, miso
+error: , e.g., coconut, mustard, olive
+error: , e.g., coconut, olive, peanut, sesame
+error: , e.g., coconut, olive, sesame
+error: , e.g., coconut, olive, vegetable
+error: , e.g., coconut, rice
+error: , e.g., coffee, tea
+error: , e.g., coffee-based
+error: , e.g., cointreau, curaçao, framboise, grand marnier, kirsch
+error: , e.g., cold
+error: , e.g., cold and/or fruit
+error: , e.g., cold or hot
+error: , e.g., cold, cream-based, cucumber, vichyssoise
+error: , e.g., cold, cucumber, gazpacho, summer, vichyssoise, white gazpacho
+error: , e.g., cold, cucumber, vegetable
+error: , e.g., cold, green gazpacho
+error: , e.g., cold, miso, winter
+error: , e.g., cold, pea
+error: , e.g., cold, spinach, yogurt
+error: , e.g., cold/raw, pickled (e.g., kimchi), warm/steamed
+error: , e.g., cole
+error: , e.g., collard
+error: , e.g., collard green
+error: , e.g., collard, dandelion (peak: may–june), mizuna, mustard, salad, spring
+error: , e.g., collard, dandelion, mustard
+error: , e.g., collard, mustard
+error: , e.g., collard, mustard, salad
+error: , e.g., collard, mustard, salad, winter
+error: , e.g., collard, turnip
+error: , e.g., comte, manchego, parmesan
+error: , e.g., comté, goat, gruyère, parmesan
+error: , e.g., confections, cookies
+error: , e.g., cooked
+error: , e.g., cooked, dried
+error: , e.g., cookies
+error: , e.g., cookies, muffins
+error: , e.g., cookies, muffins, scones
+error: , e.g., cookies, pie crusts, quick breads
+error: , e.g., cookies, scones
+error: , e.g., coriander, cumin
+error: , e.g., corn
+error: , e.g., corn bread
+error: , e.g., corn bread, corn muffins
+error: , e.g., corn on the cob
+error: , e.g., corn, flaxseed, olive, peanut, sesame
+error: , e.g., corn, grain
+error: , e.g., corn, hazelnut, nut, olive, peanut, pumpkin seed, walnut
+error: , e.g., corn, lentil, miso, vegetable
+error: , e.g., corn, nut, olive, sesame, truffle, walnut
+error: , e.g., corn, olive, peanut, pumpkin seed, safflower, sunflower, vegetable
+error: , e.g., corn, olive, peanut, sesame
+error: , e.g., corn, olive, vegetable
+error: , e.g., corn, potato, vegetable
+error: , e.g., corn, vegetable
+error: , e.g., corn, whole-wheat
+error: , e.g., cotija
+error: , e.g., cotija, goat, queso bianco
+error: , e.g., cotija, queso fresco
+error: , e.g., cottage
+error: , e.g., cottage, cream, fontina, fresh, goat, mozzarella, parmesan
+error: , e.g., cottage, cream, goat, parmesan, and cheese dishes
+error: , e.g., cottage, cream, goat, ricotta, soft white
+error: , e.g., cottage, feta, fresh white, goat
+error: , e.g., cranberries, strawberries
+error: , e.g., cranberry
+error: , e.g., cranberry, fava, green, lima
+error: , e.g., cranberry-maple
+error: , e.g., cream
+error: , e.g., cream, farmer’s, goat, manchego, queso blanco
+error: , e.g., cream, feta, goat
+error: , e.g., cream, feta, goat, ricotta, soft white
+error: , e.g., cream, goat
+error: , e.g., cream, goat, pecorino, ricotta
+error: , e.g., cream, goat, ricotta
+error: , e.g., cream, gorgonzola, parmesan, robiolo
+error: , e.g., cream, lentil, parsnip, potato, winter vegetable
+error: , e.g., cream, lentil, potato, sorrel
+error: , e.g., cream, light-colored, white
+error: , e.g., cream, mole, tomato
+error: , e.g., cream, monterey jack, parmesan
+error: , e.g., cream, parmesan
+error: , e.g., cream, parmesan, ricotta
+error: , e.g., cream, ricotta
+error: , e.g., cream, ricotta, ricotta salata
+error: , e.g., cream, sorrel, white
+error: , e.g., cream, tomato
+error: , e.g., cream, white
+error: , e.g., cream-based
+error: , e.g., cream-based, mushroom, white bean
+error: , e.g., creamy
+error: , e.g., creamy (e.g., custards)
+error: , e.g., creamy dijon, powdered
+error: , e.g., creamy, custards, flans, mousses, pies
+error: , e.g., creamy, feta, goat
+error: , e.g., creamy, hot
+error: , e.g., creamy, minestrone, potato, turnip
+error: , e.g., creamy, mustard
+error: , e.g., creamy, paneer, white
+error: , e.g., creamy, pasta
+error: , e.g., creamy, potato
+error: , e.g., creamy, potato, vegetable
+error: , e.g., creamy, vinaigrette
+error: , e.g., cremini
+error: , e.g., cremini, oyster, portobello, shiitake
+error: , e.g., cremini, oyster, shiitake
+error: , e.g., cremini, portobello
+error: , e.g., cremini, shiitake
+error: , e.g., crepes, crisps, crumbles, custards
+error: , e.g., crisps
+error: , e.g., crisps, crumbles, custards
+error: , e.g., crisps, crumbles, ice creams, sorbets, tarts
+error: , e.g., crisps, custards
+error: , e.g., crisps, custards, pies
+error: , e.g., crisps, fruit cobblers, shortcakes
+error: , e.g., croutons
+error: , e.g., crumbles
+error: , e.g., crust
+error: , e.g., crusty whole-grain (e.g., rye, wheat)
+error: , e.g., crusty, fruit (e.g., fig)
+error: , e.g., crème anglaise
+error: , e.g., crème anglaise, custard
+error: , e.g., crème de cassis, crème de menthe, grand marnier, kirsch
+error: , e.g., cucumber
+error: , e.g., cucumber, fruit, green
+error: , e.g., cucumber, green
+error: , e.g., cucumber, tabbouleh, tomato
+error: , e.g., curried, mashed
+error: , e.g., curry
+error: , e.g., custards
+error: , e.g., custards, *ice cream
+error: , e.g., custards, hard-boiled, omelets, quiches
+error: , e.g., custards, mousses, puddings
+error: , e.g., custards, omelets, quiches
+error: , e.g., custards, pies, puddings
+error: , e.g., custards, quiches, scrambled
+error: , e.g., daikon
+error: , e.g., daikon radish
+error: , e.g., dairy, nondairy (e.g., almond, hemp, soy)
+error: , e.g., dandelion
+error: , e.g., dandelion, green, pasta
+error: , e.g., dandelion, other salad, winter
+error: , e.g., dandelion, salad
+error: , e.g., dandelion, salad, stronger
+error: , e.g., dark
+error: , e.g., dark or red
+error: , e.g., dark, light
+error: , e.g., dark, milk
+error: , e.g., dark, milk, white
+error: , e.g., dark, rye
+error: , e.g., dark, white
+error: , e.g., dashi
+error: , e.g., dashi, mushroom, vegetable
+error: , e.g., date/nut, oatmeal/ raisin, raw
+error: , e.g., deep-fried
+error: , e.g., dehydrated (not fried)
+error: , e.g., delicata
+error: , e.g., delicata, kabocha
+error: , e.g., delicata, summer
+error: , e.g., dessert
+error: , e.g., dessert, mole
+error: , e.g., deviled eggs, egg salads, omelets
+error: , e.g., deviled, frittatas, hard-boiled, omelets, scrambled
+error: , e.g., deviled, frittatas, hard-boiled, soft-boiled
+error: , e.g., deviled, hard-boiled
+error: , e.g., dijon
+error: , e.g., dijon or seeds
+error: , e.g., dijon, and mustard powder
+error: , e.g., dijon, and mustard seeds
+error: , e.g., dijon, dried, seeds
+error: , e.g., dijon, dry
+error: , e.g., dijon, dry, prepared; mustard seeds
+error: , e.g., dijon, dry, seeds
+error: , e.g., dijon, grainy
+error: , e.g., dijon, mustard powder, and mustard seeds
+error: , e.g., dijon, oil, seeds
+error: , e.g., dijon, pommery, and/or whole-grain
+error: , e.g., dijon, powder
+error: , e.g., dijon, powder, seeds
+error: , e.g., dijon, seeds
+error: , e.g., dijon, whole-grain
+error: , e.g., dijon, yellow
+error: , e.g., dill
+error: , e.g., dipping
+error: , e.g., dipping, kung pao
+error: , e.g., dipping, pasta, tomato
+error: , e.g., dipping, peanut
+error: , e.g., dipping, ponzu
+error: , e.g., dipping, sweet-and-sour, vegan xo
+error: , e.g., dipping, teriyaki
+error: , e.g., dirty rice
+error: , e.g., dried
+error: , e.g., dried or fresh
+error: , e.g., dried or fresh, e.g., apples, bananas, clementines, pears
+error: , e.g., dried or fresh; mixed, porcini, shiitake, white
+error: , e.g., dried red, and chili pepper flakes
+error: , e.g., dried red, fresh green, jalapeño; chili pepper sauce and chili powder
+error: , e.g., dried red, jalapeño; chili pepper flakes, chili pepper paste, and chili powder
+error: , e.g., dried, and chili paste, chili pepper flakes, and chili sauce
+error: , e.g., dried, and cranberry juice
+error: , e.g., dried, fresh
+error: , e.g., dried, fresh, green, lima, white
+error: , e.g., dried, fresh, jalapeño, red, green; chili pepper flakes and chili powder
+error: , e.g., dried, fresh, juice
+error: , e.g., dried, fresh, pureed
+error: , e.g., dried, fresh, roasted
+error: , e.g., dried, fresh, sour, sweet
+error: , e.g., dried, green
+error: , e.g., dried, green, kidney, mung
+error: , e.g., dried, green, lima
+error: , e.g., dried, green, lima, white
+error: , e.g., dried, jalapeño
+error: , e.g., dried, jalapeño, red; chili pepper flakes and chili powder
+error: , e.g., dried, juice
+error: , e.g., dried, kombu
+error: , e.g., dried, matsutake, shiitake
+error: , e.g., dried, mexican
+error: , e.g., dried, other
+error: , e.g., dried, oyster (e.g., smoked), shiitake
+error: , e.g., dried, pinto, white
+error: , e.g., dried, porcini, trumpet
+error: , e.g., dried, red; and chili paste
+error: , e.g., dried, scotch bonnet
+error: , e.g., dried, serrano
+error: , e.g., dried, sour
+error: , e.g., dried, white
+error: , e.g., dry
+error: , e.g., dry red
+error: , e.g., dry red or white
+error: , e.g., dry red or white, dry sherry, madeira
+error: , e.g., dry red or white, madeira, or sherry
+error: , e.g., dry red or white, marsala, port
+error: , e.g., dry red, white
+error: , e.g., dry sherry
+error: , e.g., dry white
+error: , e.g., dry white or madeira
+error: , e.g., dry white, rice
+error: , e.g., dry, sherry, white
+error: , e.g., dry, white
+error: , e.g., dry-roasted, fresh
+error: , e.g., dulse
+error: , e.g., dulse, hiziki
+error: , e.g., dulse, wakame
+error: , e.g., dumpling, noodle
+error: , e.g., egg
+error: , e.g., egg salad
+error: , e.g., egg salad, grilled cheese, tea
+error: , e.g., egg salad, wraps
+error: , e.g., egg, fennel, green
+error: , e.g., egg, fruit, grain, green, pasta, potato
+error: , e.g., egg, fruit, macaroni, potato, and vegetable
+error: , e.g., egg, fruit, pasta, potato, vegetable
+error: , e.g., egg, grain, green, lentil, niçoise, potato, spinach, tomato, vegetable
+error: , e.g., egg, green
+error: , e.g., egg, green, parsley, pasta, potato, rice, tabbouleh
+error: , e.g., egg, green, potato
+error: , e.g., egg, green, potato (cold or hot)
+error: , e.g., egg, pasta, potato, vegetable
+error: , e.g., egg, potato
+error: , e.g., egg, rice, udon
+error: , e.g., eggnog, hot chocolate
+error: , e.g., eggnogs
+error: , e.g., enchilada
+error: , e.g., enchiladas, fajitas, salsas
+error: , e.g., english
+error: , e.g., english, spring, sweet (peak: may)
+error: , e.g., enoki
+error: , e.g., enoki, lobster
+error: , e.g., enoki, oyster, portobello, shiitake, white noodles, asian, e.g., shirataki
+error: , e.g., enoki, portobello, shiitake, wild
+error: , e.g., enoki, shiitake
+error: , e.g., enoki, shiitake, wild
+error: , e.g., escarole, minestrone, potato, white bean
+error: , e.g., extra firm
+error: , e.g., extra-firm
+error: , e.g., extra-firm, smoked
+error: , e.g., extra-firm, soft
+error: , e.g., farfalle
+error: , e.g., farfalle, fettuccine, lasagna, linguini, orecchiette, penne, rigatoni
+error: , e.g., farfalle, fettuccine, pappardelle
+error: , e.g., farfalle, fettuccine, pappardelle, penne
+error: , e.g., farfalle, gnocchi, lasagna, macaroni, manicotti
+error: , e.g., farfalle, lasagna, linguini, penne, rigatoni
+error: , e.g., farfalle, linguini
+error: , e.g., farfalle, orzo
+error: , e.g., farro, millet, quinoa, rice, wheat berries
+error: , e.g., farro, quinoa
+error: , e.g., fattoush, fruit, legume
+error: , e.g., fava
+error: , e.g., fava, fermented black, white
+error: , e.g., fava, green
+error: , e.g., fava, green, haricots verts, white
+error: , e.g., fava, green, kidney
+error: , e.g., fava, green, pinto
+error: , e.g., fava, green, white
+error: , e.g., fava, green, white, yellow
+error: , e.g., fava, lima, white
+error: , e.g., fava, mung
+error: , e.g., fava, shell, white
+error: , e.g., fava, wax
+error: , e.g., fennel, fruit, grain, green, waldorf
+error: , e.g., fennel, grain, green, tomato
+error: , e.g., fennel, potato, tomato, vegetable
+error: , e.g., fennel, vegetable
+error: , e.g., fermented
+error: , e.g., fermented black
+error: , e.g., fermented black, white
+error: , e.g., feta
+error: , e.g., feta, fontina, fresh, mozzarella, parmesan, pecorino, ricotta, ricotta salata, romano, sheep’s milk, smoked mozzarella, white
+error: , e.g., feta, fontina, goat, gruyère, parmesan
+error: , e.g., feta, fresh white, goat, mozzarella, parmesan, pecorino, ricotta
+error: , e.g., feta, goat
+error: , e.g., feta, goat, gouda, taleggio
+error: , e.g., feta, goat, gruyère, parmesan, ricotta, swiss
+error: , e.g., feta, goat, halloumi, sheep’s milk
+error: , e.g., feta, goat, jack, mozzarella
+error: , e.g., feta, goat, mozzarella, parmesan, ricotta
+error: , e.g., feta, goat, mozzarella, parmesan, ricotta, sheep’s milk, soft
+error: , e.g., feta, goat, parmesan
+error: , e.g., feta, goat, pecorino
+error: , e.g., feta, goat, ricotta salata
+error: , e.g., feta, goat, sheep’s milk, white
+error: , e.g., feta, gorgonzola, parmesan
+error: , e.g., feta, kasseri, parmesan
+error: , e.g., feta, monterey jack, queso añejo
+error: , e.g., feta, mozzarella, parmesan, smoked mozzarella
+error: , e.g., feta, parmesan
+error: , e.g., feta, pecorino
+error: , e.g., feta, soft, white
+error: , e.g., feta, swiss
+error: , e.g., feta, taleggio
+error: , e.g., fettuccine
+error: , e.g., fettuccine, fusilli, penne
+error: , e.g., fettuccine, gnocchi
+error: , e.g., fettuccine, gnocchi, lasagna
+error: , e.g., fettuccine, gnocchi, linguini, pappardelle
+error: , e.g., fettuccine, lasagna, linguini
+error: , e.g., fettuccine, lasagna, penne
+error: , e.g., fettuccine, linguini
+error: , e.g., fettuccine, linguini, pappardelle, ravioli, tagliatelle
+error: , e.g., fettuccine, linguini, pasta e fagioli
+error: , e.g., fettuccine, linguini, penne, spaghetti
+error: , e.g., fettuccine, linguini, spaghetti
+error: , e.g., fettuccine, orecchiette
+error: , e.g., fettuccine, orzo, penne, spaghetti
+error: , e.g., fettuccine, penne
+error: , e.g., fettuccine, spaghetti
+error: , e.g., fig, raspberry, red wine, sherry, wine
+error: , e.g., filled, frozen, panna cottas, puddings (e.g., rice), sorbets, tarts
+error: , e.g., fine-grain
+error: , e.g., fines herbes
+error: , e.g., fingerling
+error: , e.g., fingerling, new
+error: , e.g., firm
+error: , e.g., firm, silken, smoked
+error: , e.g., firm, smoked
+error: , e.g., flakes, paste, powder
+error: , e.g., flat-leaf
+error: , e.g., flavored
+error: , e.g., flax seed, hemp, mustard, nut, olive, safflower, sesame, vegetable, walnut
+error: , e.g., flax, olive, roasted peanut, sesame
+error: , e.g., flax, pumpkin, sesame (e.g., black)
+error: , e.g., flax, pumpkin, sesame, sunflower
+error: , e.g., flax, sesame, sunflower
+error: , e.g., flaxseed, grapeseed, hazelnut, olive, peanut, sesame, sunflower, walnut
+error: , e.g., flaxseed, grapeseed, olive
+error: , e.g., flaxseed, olive
+error: , e.g., flaxseed, olive, peanut, walnut
+error: , e.g., fleur de sel, sea, smoked
+error: , e.g., florentine, frittatas, hard-boiled, omelets, poached, quiches, soft-boiled, soufflés
+error: , e.g., focaccia
+error: , e.g., fondues, soufflés
+error: , e.g., fontina, goat, gruyère, dry jack, parmesan, pecorino romano, ricotta, ricotta salata
+error: , e.g., fontina, parmesan
+error: , e.g., fontina, pecorino
+error: , e.g., for artichokes
+error: , e.g., for biscuits, breads
+error: , e.g., for bread
+error: , e.g., for cakes, cupcakes
+error: , e.g., for cakes, cupcakes, etc.
+error: , e.g., for carrot cake
+error: , e.g., for mushrooms or tofu
+error: , e.g., for ravioli
+error: , e.g., for seitan
+error: , e.g., french
+error: , e.g., french, german
+error: , e.g., french, italian
+error: , e.g., french, pumpernickel, whole rye, whole wheat
+error: , e.g., french, red
+error: , e.g., french, spanish
+error: , e.g., fresh
+error: , e.g., fresh red, and chili pepper paste
+error: , e.g., fresh, dried
+error: , e.g., fresh, frozen
+error: , e.g., fresh, green, red
+error: , e.g., fresh, powder
+error: , e.g., fresh, preserved
+error: , e.g., fresh, stone, tree
+error: , e.g., fresh, sun-dried
+error: , e.g., fried
+error: , e.g., fried eggs
+error: , e.g., fried, frittatas, hard-boiled, omelets, poached, quiches, scrambled, soft-boiled
+error: , e.g., fried, frittatas, hard-boiled, omelets, poached, scrambled
+error: , e.g., fried, frittatas, hard-boiled, omelets, quiches, scrambled, soufflés
+error: , e.g., fried, frittatas, omelets, poached, quiches
+error: , e.g., fried, frittatas, omelets, quiches
+error: , e.g., fried, hard-boiled, omelets, poached
+error: , e.g., fried, poached
+error: , e.g., fried, poached, roasted
+error: , e.g., fried, scrambled
+error: , e.g., frisée, green
+error: , e.g., frittata
+error: , e.g., frittatas
+error: , e.g., frittatas, hard-boiled
+error: , e.g., frittatas, hard-boiled, omelets
+error: , e.g., frittatas, hard-boiled, omelets, poached, quiches
+error: , e.g., frittatas, hard-boiled, omelets, quiches
+error: , e.g., frittatas, hard-boiled, omelets, quiches, tortillas
+error: , e.g., frittatas, hard-boiled, quiches
+error: , e.g., frittatas, hard-boiled, tortillas
+error: , e.g., frittatas, hard-cooked, omelets, poached, quiches
+error: , e.g., frittatas, huevos rancheros
+error: , e.g., frittatas, omelets
+error: , e.g., frittatas, omelets, quiches
+error: , e.g., frittatas, omelets, quiches, scrambled
+error: , e.g., frittatas, omelets, quiches, scrambled, tortillas
+error: , e.g., frittatas, poached
+error: , e.g., frittatas, quiches
+error: , e.g., frittatas, scrambled
+error: , e.g., frozen
+error: , e.g., frozen or semi-frozen
+error: , e.g., fruit
+error: , e.g., fruit and green
+error: , e.g., fruit and/or nut; whole grain
+error: , e.g., fruit cobblers and crisps, ices, sorbets
+error: , e.g., fruit cobblers or crisps
+error: , e.g., fruit cobblers, crisps, pies, tarts
+error: , e.g., fruit crisps
+error: , e.g., fruit crisps and crumbles
+error: , e.g., fruit or savory
+error: , e.g., fruit punch
+error: , e.g., fruit tarts
+error: , e.g., fruit, gazpacho
+error: , e.g., fruit, grain
+error: , e.g., fruit, grain, green
+error: , e.g., fruit, grain, green, vegetable
+error: , e.g., fruit, green
+error: , e.g., fruit, green, pasta
+error: , e.g., fruit, green, pasta, spinach
+error: , e.g., fruit, green, pasta, vegetable
+error: , e.g., fruit, green, potato
+error: , e.g., fruit, green, spinach
+error: , e.g., fruit, green, spinach, tricolore
+error: , e.g., fruit, iced
+error: , e.g., fruit, juice
+error: , e.g., fruit, juice, zest
+error: , e.g., fruit, moles, salsas
+error: , e.g., fruit, mushrooms, tofu, vegetables, etc.
+error: , e.g., fruit, noodle, rice, vegetable
+error: , e.g., fruit, pasta
+error: , e.g., fruit, pumpkin
+error: , e.g., fruit, rice
+error: , e.g., fruit, rice wine
+error: , e.g., fruit, sherry, tarragon
+error: , e.g., fruit, tomato
+error: , e.g., fruit, vegetable
+error: , e.g., fruit, white gazpacho
+error: , e.g., fruit, “gazpacho,” watermelon
+error: , e.g., fruit, “gazpacho”
+error: , e.g., fruit,“quieter”
+error: , e.g., fruity red (e.g., beaujolais), port (e.g., tawny), sweet white (e.g., muscat, sauternes)
+error: , e.g., fruity, iced teas, lassis
+error: , e.g., fruity, red
+error: , e.g., fry
+error: , e.g., fudge
+error: , e.g., fuji
+error: , e.g., fuyu
+error: , e.g., garlic
+error: , e.g., garlic, leek, potato
+error: , e.g., garlic, pea
+error: , e.g., garlic, pumpkin, tomato, tortilla
+error: , e.g., gazpacho
+error: , e.g., gazpacho, mushroom, noodle
+error: , e.g., gazpacho, vegetable
+error: , e.g., gazpacho, white bean
+error: , e.g., gigante
+error: , e.g., gin, rum
+error: , e.g., gin-based, e.g., pimm’s cup
+error: , e.g., globe, hearts, jerusalem
+error: , e.g., globe, jerusalem
+error: , e.g., glutinous, medium- or short-grain, wild
+error: , e.g., gnocchi
+error: , e.g., gnocchi, lasagna, orecchiette, spaghetti
+error: , e.g., gnocchi, lasagna, ravioli
+error: , e.g., gnocchi, manicotti, ravioli
+error: , e.g., gnocchi, pappardelle, tortellini
+error: , e.g., gnocchi, ravioli
+error: , e.g., goat
+error: , e.g., goat, gouda (smoked), parmesan, ricotta
+error: , e.g., goat, gruyère, halloumi
+error: , e.g., goat, gruyère, manchego, parmesan, ricotta
+error: , e.g., goat, gruyère, parmesan, ricotta
+error: , e.g., goat, manchego, mozzarella
+error: , e.g., goat, monterey jack, muenster, parmesan
+error: , e.g., goat, monterey jack, queso fresco
+error: , e.g., goat, mozzarella, parmesan, pecorino
+error: , e.g., goat, mozzarella, parmesan, pecorino, ricotta
+error: , e.g., goat, mozzarella, parmesan, ricotta
+error: , e.g., goat, munster, ricotta
+error: , e.g., goat, nut
+error: , e.g., goat, parmesan
+error: , e.g., goat, parmesan, pecorino
+error: , e.g., goat, parmesan, provolone, ricotta, romano
+error: , e.g., goat, parmesan, ricotta salata
+error: , e.g., goat, pecorino
+error: , e.g., goat, quesos
+error: , e.g., goat, ricotta
+error: , e.g., goat, smoked gouda
+error: , e.g., goat’s
+error: , e.g., goji, raspberries, strawberries
+error: , e.g., golden
+error: , e.g., gouda, gruyère, parmesan, swiss
+error: , e.g., grain
+error: , e.g., grain, green
+error: , e.g., grain, green (esp. young sorrel)
+error: , e.g., grain, green, potato
+error: , e.g., grain, green, tomato, vegetable
+error: , e.g., grain, green, vegetable
+error: , e.g., grain, legume, vegetable
+error: , e.g., grain, macaroni, potato
+error: , e.g., grain, mixed green, tricolore (radicchio + arugula + endive)
+error: , e.g., grain, noodle, pasta
+error: , e.g., grain, tomato, vegetable
+error: , e.g., granitas, sorbets, esp. fruit-flavored
+error: , e.g., grape leaves, vegetables
+error: , e.g., grape seed, pumpkin seed
+error: , e.g., grapefruit, lemon
+error: , e.g., grapefruit, lemon, *lime
+error: , e.g., grapefruit, lemon, lime
+error: , e.g., grapefruit, lemon, lime, orange
+error: , e.g., grapefruit, lemon, lime, orange, tangerine
+error: , e.g., grapefruit, lemon, lime, orange, tangerine; juice, zest
+error: , e.g., grapefruit, lemon, orange
+error: , e.g., grapefruit, orange
+error: , e.g., grapes
+error: , e.g., grapeseed
+error: , e.g., grapeseed, hazelnut, nut, olive, peanut, sesame
+error: , e.g., grapeseed, hazelnut, nut, olive, peanut, sesame, walnut
+error: , e.g., grapeseed, hazelnut, nut, olive, walnut
+error: , e.g., grapeseed, hazelnut, olive, pecan, sunflower, walnut
+error: , e.g., grapeseed, hazelnut, olive, walnut
+error: , e.g., grapeseed, mustard, olive, peanut, sesame
+error: , e.g., grapeseed, nut, olive, sunflower, vegetable, walnut
+error: , e.g., grapeseed, olive
+error: , e.g., grapeseed, olive, sesame
+error: , e.g., grapeseed, olive, sesame, sunflower
+error: , e.g., grapeseed, olive, sunflower seed
+error: , e.g., grapeseed, olive, truffle
+error: , e.g., grapeseed, olive, walnut
+error: , e.g., grapeseed, peanut, sesame
+error: , e.g., grapeseed, sesame
+error: , e.g., grapeseed, vegetable
+error: , e.g., grated
+error: , e.g., gravies, tomato sauces
+error: , e.g., greek
+error: , e.g., greek, spinach
+error: , e.g., greek, vegetable
+error: , e.g., green
+error: , e.g., green (peak: march), spring
+error: , e.g., green (peak: summer/ autumn)
+error: , e.g., green and/or roasted
+error: , e.g., green chili pepper flakes, chili pepper sauce, and chili powder
+error: , e.g., green curries
+error: , e.g., green goddess
+error: , e.g., green leaf, lamb’s, red leaf
+error: , e.g., green leaf, red leaf (peak: summer/autumn)
+error: , e.g., green or red
+error: , e.g., green or red, esp. grilled or roasted
+error: , e.g., green, esp. salsa verde
+error: , e.g., green, green bean, potato
+error: , e.g., green, habanero, jalapeño, red, serrano, thai
+error: , e.g., green, herb
+error: , e.g., green, herbal
+error: , e.g., green, indian red, thai
+error: , e.g., green, jalapeño
+error: , e.g., green, jalapeño, red
+error: , e.g., green, jalapeño, red, serrano; chili pepper flakes, chili pepper sauce, and chili powder
+error: , e.g., green, jalapeño, serrano; and chili pepper flakes
+error: , e.g., green, jalapeño; and chili pepper sauce
+error: , e.g., green, kidney
+error: , e.g., green, lentil
+error: , e.g., green, lima, white
+error: , e.g., green, long, mung
+error: , e.g., green, mexican, tomato
+error: , e.g., green, mint, moroccan
+error: , e.g., green, mock egg, vegetable
+error: , e.g., green, mushroom
+error: , e.g., green, mushroom, pasta, spinach
+error: , e.g., green, napa
+error: , e.g., green, napa, red
+error: , e.g., green, noodle
+error: , e.g., green, noodle, pasta
+error: , e.g., green, noodle, sea vegetable
+error: , e.g., green, pasta
+error: , e.g., green, pasta, potato
+error: , e.g., green, pasta, spinach
+error: , e.g., green, pasta, tomato, vegetable
+error: , e.g., green, pearl, red
+error: , e.g., green, pearl, red, spring, white, yellow
+error: , e.g., green, pinto
+error: , e.g., green, potato
+error: , e.g., green, potato, tomato
+error: , e.g., green, purple, white (peak: april)
+error: , e.g., green, red
+error: , e.g., green, red butter
+error: , e.g., green, red, esp. roasted
+error: , e.g., green, red, roasted
+error: , e.g., green, red, savoy
+error: , e.g., green, red, spanish, vidalia, yellow
+error: , e.g., green, red, spring, white
+error: , e.g., green, red, spring, white, yellow
+error: , e.g., green, red, spring, yellow
+error: , e.g., green, red, sweet
+error: , e.g., green, red, sweet, white
+error: , e.g., green, red, thai
+error: , e.g., green, red, vidalia
+error: , e.g., green, red, white
+error: , e.g., green, red, white, yellow
+error: , e.g., green, red, yellow
+error: , e.g., green, red, yellow, esp. roasted
+error: , e.g., green, red; and chili pepper flakes
+error: , e.g., green, red; chili pepper flakes, chili pepper sauce, and chili powder
+error: , e.g., green, ripe
+error: , e.g., green, roasted
+error: , e.g., green, savoy
+error: , e.g., green, savoy, stuffed
+error: , e.g., green, scapes, spring
+error: , e.g., green, serrano
+error: , e.g., green, spinach
+error: , e.g., green, spinach, wild rice
+error: , e.g., green, split
+error: , e.g., green, spring
+error: , e.g., green, spring, vidalia
+error: , e.g., green, spring, white, yellow
+error: , e.g., green, spring, yellow
+error: , e.g., green, sun-dried
+error: , e.g., green, thai
+error: , e.g., green, tomato
+error: , e.g., green, vegetable
+error: , e.g., green, watercress
+error: , e.g., green, white
+error: , e.g., green, white, yellow
+error: , e.g., green, yellow
+error: , e.g., green; chili pepper flakes and chili pepper sauce
+error: , e.g., grilled
+error: , e.g., grilled (e.g., with mayonnaise)
+error: , e.g., grilled and/or red
+error: , e.g., grilled cheese
+error: , e.g., grilled cheese, italian
+error: , e.g., grilled cheese, panini
+error: , e.g., grilled cheese, wraps
+error: , e.g., grilled cheese, “reuben”
+error: , e.g., grilled mozzarella
+error: , e.g., grilled, roasted
+error: , e.g., grilled, smoked
+error: , e.g., grilled, with a sauce, rice, and vegetables
+error: , e.g., ground raw
+error: , e.g., gruyère, mozzarella, parmesan
+error: , e.g., gruyère, swiss
+error: , e.g., grüner veltliner
+error: , e.g., guajillo
+error: , e.g., habanero
+error: , e.g., habanero, jalapeño
+error: , e.g., habanero, scotch bonnet; and chili pepper sauce
+error: , e.g., hard
+error: , e.g., hard-boiled
+error: , e.g., hard-boiled and grated
+error: , e.g., hard-boiled or omelets
+error: , e.g., hard-boiled, and egg dishes
+error: , e.g., hard-boiled, esp. deviled
+error: , e.g., hard-boiled, omelets
+error: , e.g., hard-boiled, omelets, quiches
+error: , e.g., hard-boiled, poached
+error: , e.g., hard-boiled, quiches
+error: , e.g., haricots verts
+error: , e.g., harira, lentil, mulligatawny, pureed, winter
+error: , e.g., havarti, muenster
+error: , e.g., hazelnut
+error: , e.g., hazelnut, nut, olive
+error: , e.g., hazelnut, nut, olive, peanut, walnut
+error: , e.g., hazelnut, nut, olive, pecan, sunflower, truffle, walnut
+error: , e.g., hazelnut, nut, olive, porcini
+error: , e.g., hazelnut, nut, olive, sunflower, vegetable
+error: , e.g., hazelnut, olive, peanut
+error: , e.g., hazelnut, olive, pine nut, walnut
+error: , e.g., hazelnut, olive, sunflower, walnut
+error: , e.g., hazelnut, olive, walnut
+error: , e.g., hazelnut, orange
+error: , e.g., hazelnut, peanut
+error: , e.g., hazelnut, peanut, walnut
+error: , e.g., hazelnut, walnut
+error: , e.g., hazelnuts
+error: , e.g., hazelnuts, macadamia
+error: , e.g., hazelnuts, macadamia, pecans, pine nuts
+error: , e.g., hazelnuts, macadamia, pecans, pine nuts, pistachios, walnuts
+error: , e.g., hazelnuts, macadamia, pecans, walnuts
+error: , e.g., hazelnuts, peanuts, pecans, pine nuts
+error: , e.g., hazelnuts, pistachios, walnuts
+error: , e.g., hazelnuts, walnuts
+error: , e.g., hazelnuts, walnuts, esp. toasted
+error: , e.g., hearty, minestrone, mushroom, winter
+error: , e.g., hemp
+error: , e.g., hemp, poppy, sesame, sunflower
+error: , e.g., hemp, pumpkin
+error: , e.g., hemp, pumpkin, sesame
+error: , e.g., hemp, sesame
+error: , e.g., hiziki, kombu
+error: , e.g., hiziki, wakame
+error: , e.g., hollandaise
+error: , e.g., hollandaise, mayonnaise, romesco
+error: , e.g., honeydew
+error: , e.g., horchata
+error: , e.g., hot (e.g., tabasco), tomato
+error: , e.g., hot and sour
+error: , e.g., hot breakfast
+error: , e.g., hot broths
+error: , e.g., hot chocolate
+error: , e.g., hot chocolate, hot cocoa
+error: , e.g., hot, jerk
+error: , e.g., hot, smoked
+error: , e.g., hot, smoked, sweet
+error: , e.g., hot, sweet
+error: , e.g., hot, whole grain: amaranth, millet, oats, quinoa, wheat berries; e.g., with berries, cinnamon, cocoa powder, coconut flakes, flax seeds, maple syrup, and/or milk—such as almond, rice or soy)
+error: , e.g., hot-and-sour, lentil, miso, noodle, vegetable
+error: , e.g., hot-and-sour, lentil, vegetable
+error: , e.g., hot-and-sour, mushroom, noodle, vegetable
+error: , e.g., hubbard, summer
+error: , e.g., huevos rancheros
+error: , e.g., huevos rancheros, omelets
+error: , e.g., hulled, pearled
+error: , e.g., hummus
+error: , e.g., hungarian
+error: , e.g., iceberg
+error: , e.g., iceberg, romaine
+error: , e.g., icicle
+error: , e.g., in rice paper
+error: , e.g., in scrambles
+error: , e.g., indian
+error: , e.g., indian, curry powder, curry spices
+error: , e.g., indian, jalapeño, serrano, thai; and chili pepper flakes / chili powder
+error: , e.g., indian, jamaican; and curries, e.g., caribbean
+error: , e.g., indian, southeast asian
+error: , e.g., indian, thai
+error: , e.g., indian, thai (esp. red, yellow)
+error: , e.g., indian, thai, vegetable; curry paste and curry powder
+error: , e.g., ipa
+error: , e.g., irish soda, pumpernickel, rye
+error: , e.g., irish, scottish, or as a thickener, to make creamier
+error: , e.g., israeli
+error: , e.g., israeli couscous, quinoa, rice
+error: , e.g., israeli, whole-wheat
+error: , e.g., italian
+error: , e.g., italian or thai
+error: , e.g., jack
+error: , e.g., jalapeño
+error: , e.g., jalapeño or serrano
+error: , e.g., jalapeño, and chili pepper flakes
+error: , e.g., jalapeño, and chili powder
+error: , e.g., jalapeño, red
+error: , e.g., jalapeño, serrano
+error: , e.g., jalapeño, serrano, thai; chili pepper paste and chili pepper sauce
+error: , e.g., jalapeño, serrano; and chili pepper flakes
+error: , e.g., jalapeño, thai
+error: , e.g., jalapeño, thai; and chili pepper flakes
+error: , e.g., jalapeño; and chili pepper flakes
+error: , e.g., jalapeño; and chili pepper sauce
+error: , e.g., jalapeño; chili pepper flakes and chili pepper sauce
+error: , e.g., jalapeño; chili pepper flakes or chili powder
+error: , e.g., jalapeño; chili pepper flakes, chili powder
+error: , e.g., jalapeño; chili pepper paste, chili pepper flakes and chili powder
+error: , e.g., jalapeños
+error: , e.g., japanese
+error: , e.g., japanese, soup
+error: , e.g., jasmine
+error: , e.g., jasmine, sticky
+error: , e.g., jerk dishes
+error: , e.g., jerk seasoning
+error: , e.g., jerusalem artichoke, potato, vegetable
+error: , e.g., juice
+error: , e.g., juice, liqueur, zest
+error: , e.g., juice, oil, preserved, zest
+error: , e.g., juice, paste
+error: , e.g., juice, preserved, zest
+error: , e.g., juice, zest
+error: , e.g., juices
+error: , e.g., juices, lassis, punch
+error: , e.g., juices, mimosas
+error: , e.g., juices, sangrias, smoothies
+error: , e.g., juices, smoothies
+error: , e.g., juleps, lassis, lemonades, mojitos, teas
+error: , e.g., julienned, napa
+error: , e.g., kabocha
+error: , e.g., kaffir
+error: , e.g., kalamata
+error: , e.g., kalamata, niçoise
+error: , e.g., kale, miso
+error: , e.g., kale, peanut, yam
+error: , e.g., kambocha
+error: , e.g., kanten, puddings
+error: , e.g., kasseri, parmesan
+error: , e.g., kelp, nori
+error: , e.g., kidney
+error: , e.g., kidney, lima
+error: , e.g., kidney, lima, white
+error: , e.g., kirsch
+error: , e.g., kombu, wakame
+error: , e.g., kosher
+error: , e.g., kosher, pink, sea, smoked
+error: , e.g., kosher, rock, sea
+error: , e.g., kosher, sea
+error: , e.g., kosher, sea, smoked
+error: , e.g., kosher, sea, smoked, truffle
+error: , e.g., kosher, smoked, truffle
+error: , e.g., kosher, truffle
+error: , e.g., kumquats, oranges
+error: , e.g., labneh
+error: , e.g., lamb’s, oak leaf, romaine, spring
+error: , e.g., land
+error: , e.g., lasagna
+error: , e.g., lasagna, linguini, orzo, penne, rigatoni
+error: , e.g., lasagna, linguini, orzo, rigatoni
+error: , e.g., lasagna, linguini, orzo, spaghetti
+error: , e.g., lasagna, manicotti
+error: , e.g., lasagna, manicotti, pappardelle, spaghetti
+error: , e.g., lasagna, orecchiette, penne, spaghetti
+error: , e.g., lasagna, ravioli
+error: , e.g., lasagna, ravioli, tortellini
+error: , e.g., lasagna, rigatoni
+error: , e.g., lasagna, whole-grain
+error: , e.g., lasagna, ziti
+error: , e.g., lattes
+error: , e.g., leek, potato, sorrel, vegetable
+error: , e.g., legume (e.g., bean, lentil, pea), mushroom, or vegetable
+error: , e.g., lemon balm, lemon verbena
+error: , e.g., lemon thyme
+error: , e.g., lemon vinaigrette
+error: , e.g., lemon vinaigrettes
+error: , e.g., lemon “vinaigrette”
+error: , e.g., lemon, lime
+error: , e.g., lemon, lime, (bitter) orange
+error: , e.g., lemon, lime, orange
+error: , e.g., lemon, lime, orange, i.e., juice, zest
+error: , e.g., lemon, orange
+error: , e.g., lemon, orange, etc.
+error: , e.g., lemon, sweet, thai
+error: , e.g., lemonade
+error: , e.g., lentil
+error: , e.g., lentil, minestrone, winter
+error: , e.g., lentil, rice
+error: , e.g., lentil, tomato
+error: , e.g., lentil, vegetable
+error: , e.g., lentil, winter
+error: , e.g., lentils
+error: , e.g., lettuce, pea
+error: , e.g., light
+error: , e.g., light, sweet
+error: , e.g., light, white
+error: , e.g., lighter
+error: , e.g., lima
+error: , e.g., limeade
+error: , e.g., limeade, margaritas, mojitos
+error: , e.g., linguini
+error: , e.g., linguini, macaroni, spaghetti
+error: , e.g., linguini, orecchiette, orzo
+error: , e.g., linguini, orzo, spaghetti
+error: , e.g., linguini, penne, rigatoni
+error: , e.g., linguini, penne, spaghetti
+error: , e.g., linguini, ravioli, spaghetti
+error: , e.g., linguini, spaghetti
+error: , e.g., liqueurs
+error: , e.g., lobster, morel
+error: , e.g., long
+error: , e.g., long-grain
+error: , e.g., long-grain, wild
+error: , e.g., low-fat
+error: , e.g., low-fat or sheep’s milk
+error: , e.g., low-sodium
+error: , e.g., mac-n-cheese
+error: , e.g., macadamia
+error: , e.g., macaroni
+error: , e.g., macaroni and cheese
+error: , e.g., macaroni, potato
+error: , e.g., macaroni, spaghetti
+error: , e.g., madeira
+error: , e.g., madeira, marsala, red, sweet (e.g., port)
+error: , e.g., madeira, red
+error: , e.g., maitake, oyster
+error: , e.g., maitake, oyster, shiitake
+error: , e.g., manchego
+error: , e.g., manchego, mexican, monterey jack, mozzarella
+error: , e.g., mandarin, e.g., juice, zest
+error: , e.g., mandarins, and orange juice
+error: , e.g., mandarins, tangerines
+error: , e.g., mango
+error: , e.g., maple
+error: , e.g., maple, palm
+error: , e.g., maple, pumpkin
+error: , e.g., marcona
+error: , e.g., margaritas
+error: , e.g., marinara, pasta, pizza, tomato
+error: , e.g., marinated
+error: , e.g., marsala
+error: , e.g., marsala, red, white
+error: , e.g., martinis
+error: , e.g., mashed
+error: , e.g., matsutake, wild
+error: , e.g., maui, sweet
+error: , e.g., mayonnaises, mignonettes
+error: , e.g., melon
+error: , e.g., mesclun
+error: , e.g., mesclun, mixed
+error: , e.g., mesclun, mustard
+error: , e.g., mesclun, salad
+error: , e.g., mesclun, winter
+error: , e.g., mexican
+error: , e.g., meyer
+error: , e.g., micro
+error: , e.g., mild
+error: , e.g., milder
+error: , e.g., milk
+error: , e.g., millet
+error: , e.g., millet, quinoa, spelt
+error: , e.g., millet, teff
+error: , e.g., minestrone
+error: , e.g., minestrone, pasta e fagioli, tomato
+error: , e.g., minestrone, pasta, vegetable
+error: , e.g., minestrone, spinach, tomato, yogurt
+error: , e.g., minestrone, squash
+error: , e.g., minestrone, tomato, vegetable
+error: , e.g., minestrone, vegetable
+error: , e.g., mint
+error: , e.g., mirin, brown sugar
+error: , e.g., miso
+error: , e.g., miso, mung bean
+error: , e.g., miso, mushroom
+error: , e.g., miso, vegetable
+error: , e.g., mixed
+error: , e.g., mixed into yogurt
+error: , e.g., mizuna
+error: , e.g., mock meatloaf
+error: , e.g., mock seafood
+error: , e.g., mock tuna
+error: , e.g., mock “meatloaf”
+error: , e.g., molasses, seeds
+error: , e.g., mole
+error: , e.g., mole, pumpkin seed
+error: , e.g., mole, romesco
+error: , e.g., mole, skordalia, tzatziki
+error: , e.g., mole, tahini
+error: , e.g., moles
+error: , e.g., monterey jack
+error: , e.g., monterey jack, ricotta
+error: , e.g., morel
+error: , e.g., morel, oyster, porcini, portobello, shiitake
+error: , e.g., morel, oyster, shiitake, wild
+error: , e.g., morel, porcini, portobello
+error: , e.g., morel, porcini, portobello, wild
+error: , e.g., morel, portobello
+error: , e.g., morel, wild
+error: , e.g., moroccan
+error: , e.g., moroccan tagines
+error: , e.g., mostardo
+error: , e.g., mousses, puddings
+error: , e.g., mousses, puddings, semifreddos
+error: , e.g., mozzarella
+error: , e.g., mozzarella, parmesan, pecorino
+error: , e.g., mozzarella, ricotta
+error: , e.g., muesli
+error: , e.g., muffins
+error: , e.g., muffins, pies
+error: , e.g., muffins, quick breads
+error: , e.g., mulled
+error: , e.g., mulled wine
+error: , e.g., mulled, red
+error: , e.g., mung bean
+error: , e.g., mung bean, sunflower
+error: , e.g., mung, pinto
+error: , e.g., mushroom
+error: , e.g., mushroom and/or vegetable
+error: , e.g., mushroom barley
+error: , e.g., mushroom or vegetable
+error: , e.g., mushroom, spinach, vegetable, yogurt
+error: , e.g., mushroom, tomato
+error: , e.g., mushroom, vegetable
+error: , e.g., mushroom, vegetarian
+error: , e.g., mushrooms and vegetables
+error: , e.g., mustard
+error: , e.g., mustard vinaigrette
+error: , e.g., mustard, olive, walnut
+error: , e.g., mustard, radish
+error: , e.g., mustard, turnip
+error: , e.g., naan
+error: , e.g., napa
+error: , e.g., napa, purple
+error: , e.g., napa, red, savoy
+error: , e.g., navy, pinto, white
+error: , e.g., neopolitan
+error: , e.g., new
+error: , e.g., new (peak: spring/summer)
+error: , e.g., new, red
+error: , e.g., niçoise
+error: , e.g., niçoise, vegetable
+error: , e.g., nondairy (almond, coconut, rice)
+error: , e.g., noodle
+error: , e.g., noodle, thai
+error: , e.g., noodle, vegetable
+error: , e.g., noodles (esp. in northern china)
+error: , e.g., nori rolls
+error: , e.g., nut
+error: , e.g., nut, olive
+error: , e.g., nut, olive (esp. extra-virgin)
+error: , e.g., nut, olive, peanut, pumpkin seed, sesame, sunflower, vegetable, walnut
+error: , e.g., nut, olive, peanut, walnut
+error: , e.g., nut, olive, sesame
+error: , e.g., nut, olive, sesame, walnut
+error: , e.g., nut, olive, truffle
+error: , e.g., nut, olive, walnut
+error: , e.g., nut, pumpernickel, raisin, walnut
+error: , e.g., nut, walnut
+error: , e.g., oat, wheat
+error: , e.g., oats
+error: , e.g., oats, quinoa
+error: , e.g., oil
+error: , e.g., oil (esp. toasted), seeds
+error: , e.g., oil, paste, sauce, seeds
+error: , e.g., oil, paste, seeds
+error: , e.g., oil, paste, seeds (black, white)
+error: , e.g., oil, powder, spices
+error: , e.g., oil, sauce (tahini), seeds
+error: , e.g., oil, sauce, seeds
+error: , e.g., oil, seeds
+error: , e.g., oil, seeds, esp. in asian cuisines
+error: , e.g., oil, sugar
+error: , e.g., olive
+error: , e.g., olive, peanut
+error: , e.g., olive, peanut, scallion, sesame
+error: , e.g., olive, peanut, sesame
+error: , e.g., olive, peanut, sesame, sunflower
+error: , e.g., olive, peanut, sesame, truffle (e.g., white), walnut
+error: , e.g., olive, peanut, sesame, vegetable
+error: , e.g., olive, peanut, sesame, walnut
+error: , e.g., olive, peanut, sunflower
+error: , e.g., olive, pecan, safflower, sunflower, walnut
+error: , e.g., olive, pine nut, pistachio
+error: , e.g., olive, pistachio, sesame, walnut
+error: , e.g., olive, porcini, sesame, vegetable
+error: , e.g., olive, safflower, sesame, sunflower
+error: , e.g., olive, safflower, sunflower
+error: , e.g., olive, sesame
+error: , e.g., olive, sesame, sunflower
+error: , e.g., olive, sesame, sunflower, vegetable
+error: , e.g., olive, sesame, walnut
+error: , e.g., olive, sunflower
+error: , e.g., olive, sunflower seed
+error: , e.g., olive, truffle
+error: , e.g., olive, vegetable
+error: , e.g., olive, vegetable, walnut
+error: , e.g., olive, walnut
+error: , e.g., olive, whole wheat pita
+error: , e.g., omelets
+error: , e.g., omelets, poached
+error: , e.g., omelets, quiches
+error: , e.g., omelets, quiches, scrambled
+error: , e.g., omelets, scrambled
+error: , e.g., omelets, scrambles
+error: , e.g., omelets, tortillas
+error: , e.g., on the cob
+error: , e.g., on the cob (in husks)
+error: , e.g., on whole-grain bread
+error: , e.g., on whole-grain bread, pita, or tortilla; with cheese, nut butter, or tofu and/ or fruits (e.g., apples, bananas) or vegetables (e.g., avocado, bell peppers, onions, tomatoes); or a classic veg “reuben”
+error: , e.g., on whole-grain pita, with cucumber, hummus, tomato
+error: , e.g., onion
+error: , e.g., onion, spinach
+error: , e.g., onion, vegetable
+error: , e.g., orange
+error: , e.g., orange blossom
+error: , e.g., orange, red
+error: , e.g., orecchiette, spaghetti
+error: , e.g., oregano, tarragon
+error: , e.g., organic brown
+error: , e.g., orzo
+error: , e.g., other root
+error: , e.g., oyster
+error: , e.g., oyster (vegetarian), peanut
+error: , e.g., oyster mushroom
+error: , e.g., oyster, portobello, shiitake
+error: , e.g., oyster, shiitake
+error: , e.g., oyster, shiitake, wild
+error: , e.g., oyster, wild
+error: , e.g., palm
+error: , e.g., pancake, waffle
+error: , e.g., pancakes, waffles
+error: , e.g., paneer
+error: , e.g., panini
+error: , e.g., panko
+error: , e.g., panko, whole-grain
+error: , e.g., panko, whole-wheat
+error: , e.g., pappardelle
+error: , e.g., pappardelle, ravioli
+error: , e.g., parmesan
+error: , e.g., parmesan, pecorino
+error: , e.g., parmesan, pecorino, ricotta, ricotta salata
+error: , e.g., parmesan, ricotta
+error: , e.g., parmesan, sheep’s milk
+error: , e.g., parmesan, swiss
+error: , e.g., parmesan, swiss, taleggio
+error: , e.g., parmesan, taleggio
+error: , e.g., parsnip, vegetable
+error: , e.g., pasta
+error: , e.g., pasta e fagioli
+error: , e.g., pasta, potato
+error: , e.g., pasta, puttanesca
+error: , e.g., pasta, puttanesca (vegetarian)
+error: , e.g., pasta, teriyaki
+error: , e.g., pasta, tomato
+error: , e.g., pasta, vegetable
+error: , e.g., paste
+error: , e.g., paste, powder, spices
+error: , e.g., paste, sauce, sun-dried
+error: , e.g., paste, seeds
+error: , e.g., paste, seeds, sauce
+error: , e.g., pastries
+error: , e.g., pattypan, yellow, zucchini
+error: , e.g., pea
+error: , e.g., pea, spinach, vegetable
+error: , e.g., peaches, plums
+error: , e.g., peanut
+error: , e.g., peanut butter
+error: , e.g., peanut, scallion, sesame
+error: , e.g., peanut, sesame
+error: , e.g., peanut, sesame, sunflower
+error: , e.g., peanut, sesame, vegetable
+error: , e.g., peanut, sweet potato
+error: , e.g., peanut, vegetable
+error: , e.g., peanuts and peanut butter, walnuts
+error: , e.g., peanuts, pecans
+error: , e.g., peanuts, pistachios
+error: , e.g., pear
+error: , e.g., pearl
+error: , e.g., pearl barley
+error: , e.g., pearl, red, yellow
+error: , e.g., pearled barley, quinoa, rice
+error: , e.g., pecan, sweet potato
+error: , e.g., pecan, walnut
+error: , e.g., pecans
+error: , e.g., pecans, walnuts
+error: , e.g., pecorino
+error: , e.g., penne
+error: , e.g., penne, spaghetti
+error: , e.g., pepper
+error: , e.g., pepper flakes, oil
+error: , e.g., peppers,
+error: , e.g., pequillo; and chili pepper flakes, chili pepper sauce
+error: , e.g., pho
+error: , e.g., phyllo dough
+error: , e.g., pickled
+error: , e.g., pickled, red
+error: , e.g., pico de gallo
+error: , e.g., pies
+error: , e.g., pies, scones
+error: , e.g., pies, tarts
+error: , e.g., pine nut, walnut
+error: , e.g., pineapple
+error: , e.g., pink
+error: , e.g., pinto
+error: , e.g., pinto, white
+error: , e.g., piquillo
+error: , e.g., piquillo, red, roasted
+error: , e.g., pistachios
+error: , e.g., pita
+error: , e.g., pita, whole grain
+error: , e.g., piña coladas
+error: , e.g., plum
+error: , e.g., plum, sparkling
+error: , e.g., poached
+error: , e.g., poblano
+error: , e.g., ponzu
+error: , e.g., ponzu, teriyaki
+error: , e.g., poppy
+error: , e.g., poppy, pumpkin, sesame
+error: , e.g., poppy, pumpkin, sesame, sunflower
+error: , e.g., poppy, sesame, sunflower
+error: , e.g., poppy, sunflower
+error: , e.g., porcini
+error: , e.g., porcini or portobello
+error: , e.g., porcini or shiitake
+error: , e.g., porcini, portobello
+error: , e.g., porcini, portobello, shiitake
+error: , e.g., porcini, portobello, white, wild
+error: , e.g., porcini, shiitake
+error: , e.g., porcini, shiitake, wild
+error: , e.g., porcini, wild
+error: , e.g., port
+error: , e.g., portobello
+error: , e.g., portobello “steaks,” with mashed potatoes and gravy
+error: , e.g., portobello, shiitake
+error: , e.g., portobello, smoked
+error: , e.g., potato
+error: , e.g., potato, root vegetable, turnip
+error: , e.g., potato, tomato, vegetable, zucchini
+error: , e.g., potato, vegetable
+error: , e.g., powder
+error: , e.g., powder, spices
+error: , e.g., powder, spices, and curries
+error: , e.g., powdered
+error: , e.g., primavera
+error: , e.g., provençal
+error: , e.g., puddings
+error: , e.g., pumpernickel
+error: , e.g., pumpernickel, rye
+error: , e.g., pumpkin
+error: , e.g., pumpkin, rice
+error: , e.g., pumpkin, sesame
+error: , e.g., pumpkin, sesame, sunflower
+error: , e.g., pumpkin, sunflower
+error: , e.g., pumpkin, sunflower, esp. toasted
+error: , e.g., pumpkin, winter vegetable
+error: , e.g., pungent: asiago, blue (gorgonzola, roquefort, stilton), feta, fontina, goat, gruyère, mozzarella, parmesan, pecorino, ricotta, taleggio
+error: , e.g., pureed
+error: , e.g., pureed tofu
+error: , e.g., purple, savoy
+error: , e.g., quesadillas, soups
+error: , e.g., queso fresco
+error: , e.g., quiche
+error: , e.g., quiches
+error: , e.g., quiches, scrambled
+error: , e.g., quinoa
+error: , e.g., quinoa, rice
+error: , e.g., quinoa, rice, spelt
+error: , e.g., quinoa, wild rice
+error: , e.g., radish
+error: , e.g., radish, salad
+error: , e.g., radish, sunflower
+error: , e.g., rainbow
+error: , e.g., raita
+error: , e.g., raita, tzatziki
+error: , e.g., raita, tzatziki, yogurt
+error: , e.g., raita, white
+error: , e.g., ramen, soba
+error: , e.g., ranchero
+error: , e.g., raspberries, strawberries
+error: , e.g., raspberry
+error: , e.g., ravioli
+error: , e.g., raw
+error: , e.g., raw truffles
+error: , e.g., raw zucchini
+error: , e.g., raw, silken, smoked
+error: , e.g., raw, sliced
+error: , e.g., raw, steamed
+error: , e.g., red
+error: , e.g., red flannel
+error: , e.g., red lentil
+error: , e.g., red or white, still or sparkling, e.g., champagne
+error: , e.g., red or yellow (peak: summer/autumn)
+error: , e.g., red or yellow, esp. roasted
+error: , e.g., red tomato-based
+error: , e.g., red wine
+error: , e.g., red wine, rice wine
+error: , e.g., red wine, rice wine, sherry, wine
+error: , e.g., red wine, sherry
+error: , e.g., red wine, sherry, white wine
+error: , e.g., red wine, tomato
+error: , e.g., red wine, white wine
+error: , e.g., red, esp. grilled
+error: , e.g., red, esp. roasted
+error: , e.g., red, roasted
+error: , e.g., red, roasted, stuffed
+error: , e.g., red, roasted, yellow
+error: , e.g., red, savoy
+error: , e.g., red, savoy (peak: autumn/winter)
+error: , e.g., red, sherry
+error: , e.g., red, spanish, spring
+error: , e.g., red, spanish, yellow
+error: , e.g., red, sparkling (e.g., champagne), sweet (e.g., moscato d’asti)
+error: , e.g., red, spring
+error: , e.g., red, sweet
+error: , e.g., red, sweet, white
+error: , e.g., red, sweet, yellow
+error: , e.g., red, white
+error: , e.g., red, white, spring, sweet, yellow
+error: , e.g., red, white, yellow
+error: , e.g., red, yellow
+error: , e.g., red; chili paste and chili pepper flakes
+error: , e.g., red; sparkling, e.g., champagne; sweet
+error: , e.g., reduced wine
+error: , e.g., refried
+error: , e.g., refritos
+error: , e.g., rhubarb, strawberry, sweet-and-sour
+error: , e.g., rice
+error: , e.g., rice noodle
+error: , e.g., rice wine
+error: , e.g., rice wine, sherry, white wine
+error: , e.g., rice wine, tarragon
+error: , e.g., rice wine, white wine
+error: , e.g., rice, sherry
+error: , e.g., rice, soba
+error: , e.g., rice, white
+error: , e.g., rice, white wine
+error: , e.g., rice, wine
+error: , e.g., rice-based
+error: , e.g., richer
+error: , e.g., ricotta
+error: , e.g., riesling
+error: , e.g., roasted
+error: , e.g., roasted green, red, or yellow
+error: , e.g., roasted or smoked
+error: , e.g., roasted red
+error: , e.g., roasted, green or red
+error: , e.g., roasted, sautéed
+error: , e.g., roasted, spring
+error: , e.g., roasted, stir-fried, summer
+error: , e.g., romaine
+error: , e.g., romesco
+error: , e.g., romesco, tahini
+error: , e.g., romesco, tomato, yogurt
+error: , e.g., root
+error: , e.g., root vegetable
+error: , e.g., root vegetable, vegetable
+error: , e.g., root, e.g., turnips
+error: , e.g., root, steamed
+error: , e.g., root, stir-fried
+error: , e.g., root, winter
+error: , e.g., roquefort
+error: , e.g., rum
+error: , e.g., russian, thousand island
+error: , e.g., rutabaga
+error: , e.g., rye
+error: , e.g., rye berries
+error: , e.g., sabich (eggplant + hard-boiled egg + hummus), seitan shawarma
+error: , e.g., salad
+error: , e.g., salsa verde
+error: , e.g., salsify, vegetable
+error: , e.g., sauce, seeds
+error: , e.g., sauces
+error: , e.g., sautéed
+error: , e.g., savory (e.g., onion, zucchini), sweet (e.g., fruit)
+error: , e.g., savory or sweet
+error: , e.g., savoy
+error: , e.g., scrambled
+error: , e.g., scrambles
+error: , e.g., sea
+error: , e.g., sea, smoked
+error: , e.g., seeds
+error: , e.g., serrano
+error: , e.g., serrano, thai
+error: , e.g., serrano; chili oil, chili paste, chili pepper flakes, chili sauce
+error: , e.g., served chilled
+error: , e.g., served with eggs
+error: , e.g., sesame
+error: , e.g., sesame, sunflower
+error: , e.g., sesame, vegetable
+error: , e.g., shallot
+error: , e.g., sheep’s milk
+error: , e.g., shell
+error: , e.g., sherry
+error: , e.g., sherry vinaigrette
+error: , e.g., shiitake
+error: , e.g., shiitake, white
+error: , e.g., shiitake, wild
+error: , e.g., shiitake, wood ear
+error: , e.g., short- to medium-grain
+error: , e.g., short-grain
+error: , e.g., short-grain brown, sushi, white
+error: , e.g., silken
+error: , e.g., silken, smoked, soft
+error: , e.g., sliced
+error: , e.g., smoked
+error: , e.g., smoked paprika or tofu
+error: , e.g., smoked, spanish
+error: , e.g., smoked, sweet
+error: , e.g., snow pea
+error: , e.g., soba
+error: , e.g., soba, udon
+error: , e.g., soft
+error: , e.g., somen
+error: , e.g., soups, tarts
+error: , e.g., sour
+error: , e.g., sour orange
+error: , e.g., sour, unripe
+error: , e.g., sourdough
+error: , e.g., south
+error: , e.g., southern
+error: , e.g., spaghetti
+error: , e.g., spaghetti, summer
+error: , e.g., spaghetti, summer, winter
+error: , e.g., spaghetti, summer, winter, yellow
+error: , e.g., spanish
+error: , e.g., spanish, sweet, yellow
+error: , e.g., sparkling
+error: , e.g., sparkling (e.g., champagne)
+error: , e.g., sparkling and/or sweet
+error: , e.g., sparkling water
+error: , e.g., sparkling water, sparkling wine
+error: , e.g., sparkling wine cocktails
+error: , e.g., sparkling, e.g., champagne, and/or sweet, e.g., moscato d’asti, port
+error: , e.g., sparkling, sweet
+error: , e.g., sparkling, sweet, and/or white (e.g., sauternes)
+error: , e.g., sparkling, sweet, e.g., moscato d’asti
+error: , e.g., spelt, whole wheat
+error: , e.g., spelt, whole-wheat
+error: , e.g., spice cakes
+error: , e.g., spiced
+error: , e.g., spiced walnuts
+error: , e.g., spicy
+error: , e.g., spicy/sour, thai
+error: , e.g., spinach
+error: , e.g., spinach, tricolore salad (i.e., endive + arugula + radicchio)
+error: , e.g., split
+error: , e.g., split pea
+error: , e.g., spring
+error: , e.g., spring, summer
+error: , e.g., spring, vidalia (peak: may)
+error: , e.g., spring, white
+error: , e.g., spring, white, yellow
+error: , e.g., spring, yellow
+error: , e.g., sprouted grain, whole wheat
+error: , e.g., sprouted lentil
+error: , e.g., squash
+error: , e.g., squash, winter vegetable
+error: , e.g., sriracha
+error: , e.g., steamed
+error: , e.g., stewed
+error: , e.g., sticky
+error: , e.g., strained (aka labneh)
+error: , e.g., strawberries
+error: , e.g., strips
+error: , e.g., stuffed
+error: , e.g., summer
+error: , e.g., summer (esp. zucchini), winter (esp. butternut)
+error: , e.g., summer sweet
+error: , e.g., summer, winter
+error: , e.g., summer, winter (e.g., butternut)
+error: , e.g., summer, winter (e.g., butternut, delicata)
+error: , e.g., summer, yellow
+error: , e.g., sun-dried
+error: , e.g., sunflower
+error: , e.g., sushi
+error: , e.g., sweet
+error: , e.g., sweet potato
+error: , e.g., sweet white
+error: , e.g., sweet, smoked
+error: , e.g., sweet, white
+error: , e.g., sweet, white, e.g., moscato d’asti
+error: , e.g., sweet, yellow
+error: , e.g., sweetened condensed (e.g., in coffee)
+error: , e.g., swiss
+error: , e.g., szechuan
+error: , e.g., taco
+error: , e.g., tagines
+error: , e.g., tahini
+error: , e.g., tapioca
+error: , e.g., tart
+error: , e.g., tarts
+error: , e.g., tarts (when fully ripe)
+error: , e.g., tarts, trifles
+error: , e.g., tea
+error: , e.g., tempeh bacon or
+error: , e.g., tempeh, tofu, vegetables
+error: , e.g., tequila-based
+error: , e.g., teriyaki
+error: , e.g., thai
+error: , e.g., thai, tomato
+error: , e.g., thousand island
+error: , e.g., three-bean
+error: , e.g., to crust
+error: , e.g., toasted
+error: , e.g., tofu, vegetables
+error: , e.g., tomato
+error: , e.g., tomato, vegetable
+error: , e.g., tomato, walnut
+error: , e.g., tomato, zucchini
+error: , e.g., tortilla
+error: , e.g., truffles
+error: , e.g., turkish coffee
+error: , e.g., turnip
+error: , e.g., tuscan
+error: , e.g., udon
+error: , e.g., umeboshi
+error: , e.g., vanilla
+error: , e.g., vegan
+error: , e.g., vegan made with tofu
+error: , e.g., vegan xo
+error: , e.g., vegan “cheese”
+error: , e.g., vegetable
+error: , e.g., vegetable tagines
+error: , e.g., vegetable, with whole-grain bread or crackers
+error: , e.g., vegetables
+error: , e.g., vegetarian
+error: , e.g., vegetarian blt
+error: , e.g., veggie burgers
+error: , e.g., verde
+error: , e.g., vietnamese
+error: , e.g., vinaigrette
+error: , e.g., vinaigrettes
+error: , e.g., vodka-based
+error: , e.g., wakame
+error: , e.g., waldorf
+error: , e.g., walnut
+error: , e.g., walnuts
+error: , e.g., warm
+error: , e.g., whipped
+error: , e.g., whipped feta
+error: , e.g., white
+error: , e.g., white asparagus
+error: , e.g., white bean
+error: , e.g., white gazpacho
+error: , e.g., white wine
+error: , e.g., white, yellow
+error: , e.g., whole grain
+error: , e.g., whole rye
+error: , e.g., whole wheat
+error: , e.g., whole-grain
+error: , e.g., whole-grain flatbreads, pita
+error: , e.g., whole-grain tortillas with beans, rice, salsa, vegetables
+error: , e.g., whole-grain “burger”
+error: , e.g., whole-grain, with creamy (e.g., cashew-based) sauce or tomato sauce, and vegetables
+error: , e.g., whole-grain, with tomato sauce and vegetables (and optional cheese)
+error: , e.g., whole-wheat
+error: , e.g., wild
+error: , e.g., wild rice
+error: , e.g., wine
+error: , e.g., winter
+error: , e.g., winter melon
+error: , e.g., winter, e.g., acorn
+error: , e.g., with a sauce and vegetables
+error: , e.g., with a sauce, a starch (e.g., grains, potatoes), and vegetables
+error: , e.g., with baked chips
+error: , e.g., with beans, rice, and vegetables on whole-grain tortillas
+error: , e.g., with brown rice, tofu, and/or vegetables
+error: , e.g., with cheese, herbs, and/or rice
+error: , e.g., with cinnamon
+error: , e.g., with currants + pine nuts + rice
+error: , e.g., with dip
+error: , e.g., with dried or fresh fruit, flaxseeds, nuts
+error: , e.g., with fruit (e.g., bananas, berries, peaches), granola
+error: , e.g., with fruits, nuts
+error: , e.g., with goat cheese or white beans
+error: , e.g., with mushrooms and/ or vegetables (and optional cheese)
+error: , e.g., with nut butter
+error: , e.g., with nutritional yeast
+error: , e.g., with rice
+error: , e.g., with root vegetables
+error: , e.g., with spinach, other vegetables, [tofu] ricotta, and tomato sauce
+error: , e.g., with vegetables (and optional cheese)
+error: , e.g., with whole-grain bread or vegetables
+error: , e.g., wraps
+error: , e.g., yellow
+error: , e.g., yellow, zucchini; and winter, e.g., acorn, butternut
+error: , e.g., yogurt-based
+error: , e.g., zest
+error: , e.g., ziti
+error: , e.g., zucchini
+error: , e.g., “blts”
+error: , e.g., “bolognese”
+error: , e.g., “caramel corn”
+error: , e.g., “cheese-y”
+error: , e.g., “cheese”
+error: , e.g., “chicken” (e.g., + carrots + celery + mayonnaise), taco
+error: , e.g., “chimichurri”
+error: , e.g., “creamy,” miso
+error: , e.g., “creamy”
+error: , e.g., “egg,” green
+error: , e.g., “egg,” potato, tofu
+error: , e.g., “fish”
+error: , e.g., “french dip,” panini, wraps
+error: , e.g., “lemonade”
+error: , e.g., “red velvet”
+error: , e.g., “reuben,” tblt, wraps
+error: , e.g., “reuben,” “sausage”
+error: , e.g., “reuben”
+error: , e.g., “sloppy joes”
+error: , edible
+error: , egg
+error: , egg or tofu
+error: , esp. almonds, cashews, peanuts, pecans, pine nuts (esp. toasted), pistachios, walnuts
+error: , esp. alsatian
+error: , esp. as flour
+error: , esp. asian
+error: , esp. asian or indian
+error: , esp. asian, e.g., buckwheat, rice, soba, udon
+error: , esp. asian, e.g., chinese egg, rice, soba, udon
+error: , esp. asian, e.g., ramen or udon
+error: , esp. asian, e.g., soba
+error: , esp. autumn
+error: , esp. baby
+error: , esp. baby (peak: march–april)
+error: , esp. baguettes
+error: , esp. baked
+error: , esp. balsamic, fruit, rice, wine
+error: , esp. balsamic, wine
+error: , esp. basmati, black, brown
+error: , esp. bean, gazpacho, lentil, tomato
+error: , esp. berries, citrus, and stone fruit
+error: , esp. bitter
+error: , esp. black
+error: , esp. black sesame seeds
+error: , esp. black, brown, japanese, red, short-grain, sticky, sushi, white
+error: , esp. black, pinto, red
+error: , esp. blood oranges, e.g., juice
+error: , esp. cantonese
+error: , esp. caramelized
+error: , esp. central and eastern
+error: , esp. cheese-, lemon-, or vinegar-based, e.g., vinaigrettes
+error: , esp. chocolate
+error: , esp. classic french, e.g., béarnaise, hollandaise; creamy, tartar
+error: , esp. concentrated, e.g., fruit syrup
+error: , esp. cooked/stewed
+error: , esp. cream- or milk-based, e.g., eggnogs
+error: , esp. creamy
+error: , esp. creamy, e.g., alfredo
+error: , esp. creamy, e.g., for fruit or green salads
+error: , esp. creamy, herb, ranch
+error: , esp. cremini, shiitake
+error: , esp. crisp
+error: , esp. crisp, green
+error: , esp. dark
+error: , esp. dijon mustard
+error: , esp. dill seeds + cucumbers
+error: , esp. dipping sauces
+error: , esp. dried
+error: , esp. dried apples
+error: , esp. dried pears
+error: , esp. dried red
+error: , esp. dried, tube-shaped, and served with tomato sauce
+error: , esp. dry red
+error: , esp. dry, red or port
+error: , esp. eastern, northern
+error: , esp. evaporated cane juice
+error: , esp. extra-virgin
+error: , esp. feta, goat, parmesan, ricotta salata
+error: , esp. flat-leaf, and parsley root
+error: , esp. french lentils
+error: , esp. fresh
+error: , esp. fresh, e.g., cantaloupe, pineapple
+error: , esp. fresh, richer egg-based or ribbon-shaped (e.g., fettuccine, linguini, ravioli), often combined with other starches, such as beans
+error: , esp. fresh, tropical, e.g., guavas, lychees, mangoes, papayas, passion fruit, pineapple
+error: , esp. fruit, e.g., apple, raspberry
+error: , esp. garlic
+error: , esp. green
+error: , esp. green, grilled, root
+error: , esp. grilled, kebabs, roasted
+error: , esp. guindilla, piquillo (esp. roasted)
+error: , esp. hard-boiled
+error: , esp. hazelnuts
+error: , esp. hoppy (e.g., bitter ales)
+error: , esp. in asian dishes
+error: , esp. in desserts
+error: , esp. in desserts and southern india
+error: , esp. in northern india
+error: , esp. in southern india
+error: , esp. italian, e.g., cakes, cookies, piecrusts
+error: , esp. japanese, e.g., yōkan
+error: , esp. kosher, sea, savory scallions
+error: , esp. light
+error: , esp. melted
+error: , esp. milder scallions
+error: , esp. mint-garnished
+error: , esp. muskmelon
+error: , esp. new
+error: , esp. northern
+error: , esp. pasta, pizza, tomato
+error: , esp. provençal
+error: , esp. raw
+error: , esp. red
+error: , esp. red or yellow
+error: , esp. roasted
+error: , esp. root
+error: , esp. root or winter
+error: , esp. root, e.g., turnips
+error: , esp. root, sweet
+error: , esp. scrambled
+error: , esp. sea
+error: , esp. served warm
+error: , esp. silken
+error: , esp. smoked paprika
+error: , esp. soft, e.g., burrata
+error: , esp. southern
+error: , esp. southern and southwestern
+error: , esp. sparkling
+error: , esp. spring
+error: , esp. steamed
+error: , esp. summer
+error: , esp. sun-dried
+error: , esp. sweet
+error: , esp. thai
+error: , esp. tropical
+error: , esp. tropical, e.g., mango, pineapple
+error: , esp. tuscan
+error: , esp. unripe
+error: , esp. venetian
+error: , esp. vinaigrettes
+error: , esp. west african
+error: , esp. white
+error: , esp. whole grain, e.g., fettuccine, orecchiette, penne, spaghettini
+error: , esp. whole-wheat
+error: , esp. wild
+error: , esp. winter, e.g., acorn, butternut
+error: , esp. with black truffles
+error: , esp. with white truffles
+error: , esp., roasted, sweet
+error: , espresso
+error: , evaporated
+error: , fermented
+error: , fermented black
+error: , flat-leaf
+error: , fortified, e.g., madeira or marsala
+error: , french
+error: , fresh
+error: , fresh and cooked
+error: , fresh or dried
+error: , fresh, e.g., apples, bananas, blueberries, strawberries
+error: , fresh, e.g., bananas
+error: , fresh, e.g., basil, chives, cilantro, dill, parsley
+error: , fresh, e.g., berries, pineapple
+error: , fresh, e.g., fava, green, lima (esp. summer savory)
+error: , fresh, e.g., juice
+error: , fried
+error: , fried green
+error: , frozen, e.g., granitas, sorbets
+error: , fruit
+error: , fruit (e.g., orange)
+error: , fruit and/or nut, e.g., date-nut
+error: , fruit and/or whole grain
+error: , fruit, e.g., apple
+error: , fruit, e.g., apple, pear
+error: , fruit, e.g., raspberry
+error: , garlic
+error: , gelled
+error: , grain
+error: , greek
+error: , green
+error: , green leafy
+error: , green, e.g., french
+error: , green, e.g., haricots verts
+error: , green, e.g., scallions
+error: , green, esp. early
+error: , grilled
+error: , hard-boiled
+error: , heavier, e.g., buckwheat
+error: , heavy
+error: , heirloom
+error: , herbal
+error: , homemade (for yellow/orange color)
+error: , hot
+error: , hot breakfast
+error: , hot breakfast, e.g., oatmeal
+error: , hot breakfast, e.g., with fruit and nuts
+error: , hot or iced, e.g., coffee, tea
+error: , i.e., fried
+error: , i.e., ground corn dough
+error: , i.e., indian crêpes
+error: , i.e., indian stewed lentils
+error: , i.e., ingredients that are raw or only lightly cooked
+error: , i.e., kasha + farfalle
+error: , i.e., made with ripe jackfruit
+error: , i.e., moroccan stews
+error: , i.e., not fried
+error: , i.e., rice wine
+error: , i.e., skewers
+error: , i.e., spinach pie
+error: , i.e., stuffed with tofu, vegetables, etc.
+error: , i.e., tofu
+error: , ices, sorbets
+error: , in which the chayote is known as mirliton
+error: , israeli
+error: , jalapeño
+error: , japanese
+error: , jerusalem
+error: , jerusalem (peak: autumn/spring)
+error: , juice, zest
+error: , kaffir
+error: , key
+error: , kosher
+error: , kosher or sea
+error: , lettuce
+error: , light
+error: , light-colored
+error: , lima
+error: , liquid
+error: , long
+error: , long-grain white
+error: , louder
+error: , low-sodium
+error: , mandarin
+error: , mandarin (peak: january)
+error: , mesclun
+error: , mexican
+error: , meyer
+error: , meyer, e.g., juice, zest
+error: , mild, e.g., bibb, butter, romaine
+error: , milder
+error: , milder and softer salad, e.g., bibb
+error: , milder and/or sweeter
+error: , milder salad
+error: , mineral
+error: , miso
+error: , muffins
+error: , mulled
+error: , multigrain, e.g., breads, muffins
+error: , mung bean
+error: , mushroom
+error: , mushroom or vegetable
+error: , mushroom, e.g., shiitake
+error: , mustard
+error: , navel (peak: march)
+error: , new
+error: , niçoise
+error: , nondairy
+error: , nondairy, e.g., almond, rice, soy
+error: , nondairy, e.g., nut
+error: , noodle
+error: , nori rolls
+error: , nut
+error: , oat bran, oatmeal
+error: , oil-based
+error: , olive
+error: , olive, sesame
+error: , onion
+error: , or middle eastern parsley salad with bulgur
+error: , or spinach + cheese pie
+error: , organic wheat-free
+error: , other
+error: , other dried, e.g., figs
+error: , other larger, e.g., barley, millet, rice
+error: , other milder, e.g., buckwheat, bulgur, millet, quinoa, rice, wild rice
+error: , other milder, e.g., cracked wheat, millet, rice
+error: , other quieter
+error: , other quieter, e.g., olive
+error: , other quieter, e.g., vegetable
+error: , other root
+error: , other salad
+error: , other salad, e.g., mesclun
+error: , other tropical
+error: , other tropical, e.g., kiwi, mango, papaya, pineapple, star fruit
+error: , other whole, e.g., barley, buckwheat, farro, millet, oats, rye, wheat berries, wild rice
+error: , other winter
+error: , other winter, e.g., butternut
+error: , other, e.g, barley, rice
+error: , other, e.g., adzuki, lentil
+error: , other, e.g., alfalfa
+error: , other, e.g., almonds, pistachios, walnuts
+error: , other, e.g., anasazi, fava, green
+error: , other, e.g., ancho
+error: , other, e.g., ancho chiles
+error: , other, e.g., ancho, chipotle
+error: , other, e.g., as a blending herb
+error: , other, e.g., balsamic, red wine, white wine
+error: , other, e.g., barley, quinoa, rice
+error: , other, e.g., barley, rice
+error: , other, e.g., basil, mint, parsley, tarragon
+error: , other, e.g., basmati, brown, long-grain brown, red
+error: , other, e.g., black
+error: , other, e.g., black, kidney
+error: , other, e.g., blackberries, blueberries, raspberries
+error: , other, e.g., blackberries, blueberries, strawberries
+error: , other, e.g., blue, parmesan
+error: , other, e.g., bok choy, mizuna
+error: , other, e.g., broccoli
+error: , other, e.g., brown rice
+error: , other, e.g., button, cremini, maitake, oyster, porcini, portobello, wild
+error: , other, e.g., button, enoki, lobster, shiitake
+error: , other, e.g., button, shiitake
+error: , other, e.g., cannellini, shell, white
+error: , other, e.g., canola, coconut, neutral
+error: , other, e.g., canola, olive, sunflower
+error: , other, e.g., cantaloupe
+error: , other, e.g., carrots, celery root, rutabagas, turnips
+error: , other, e.g., carrots, turnips, etc.
+error: , other, e.g., cashews, hazelnuts
+error: , other, e.g., chard or kale
+error: , other, e.g., cherries, currants, plums, raisins
+error: , other, e.g., cherries, nectarines, plums
+error: , other, e.g., chipotle
+error: , other, e.g., clover
+error: , other, e.g., collard, dandelion, mustard
+error: , other, e.g., cream, goat, gruyère, mozzarella, parmesan, pecorino, romano
+error: , other, e.g., cream, neufchâtel, ricotta
+error: , other, e.g., cremini, porcini, shiitake, white
+error: , other, e.g., dandelion, milder (e.g., spinach)
+error: , other, e.g., dark
+error: , other, e.g., flax, hemp, poppy
+error: , other, e.g., flax, pumpkin
+error: , other, e.g., grapefruit, lemon, lime
+error: , other, e.g., green
+error: , other, e.g., green, savoy
+error: , other, e.g., guajillo
+error: , other, e.g., hazelnut, walnut
+error: , other, e.g., hiziki, wakame
+error: , other, e.g., honeydew
+error: , other, e.g., limes, regular oranges
+error: , other, e.g., maitake
+error: , other, e.g., milder, mustard
+error: , other, e.g., mung, red
+error: , other, e.g., nut, olive
+error: , other, e.g., oats
+error: , other, e.g., oyster
+error: , other, e.g., oyster, shiitake
+error: , other, e.g., parmesan
+error: , other, e.g., parmesan, ricotta
+error: , other, e.g., porcini
+error: , other, e.g., portobello
+error: , other, e.g., portobello, shiitake
+error: , other, e.g., portobello, shiitake, white
+error: , other, e.g., quieter-flavored
+error: , other, e.g., radish
+error: , other, e.g., stronger, e.g., red wine, sherry
+error: , other, e.g., walnuts
+error: , other, e.g., wild
+error: , other, less chewy, e.g., barley, brown rice, quinoa
+error: , other; and chili sauce, e.g., thai sweet
+error: , palm
+error: , parsnip
+error: , paste, or powder, and curries
+error: , paste, powder
+error: , pecorino
+error: , pickled
+error: , plantain
+error: , porcini
+error: , portobello
+error: , potato
+error: , preserved
+error: , pumpkin seed
+error: , raw
+error: , raw, e.g., carrots, celery, cucumber slices, e.g., with dips
+error: , raw, e.g., cashews, macadamia
+error: , red
+error: , red (peak: july), vidalia (peak: june)
+error: , red and yellow, esp. roasted
+error: , red or white; fruity, sparkling, and/or sweet, e.g., champagne, prosecco, sauternes
+error: , red or white—dry or sweet, e.g., port
+error: , red or yellow, esp. roasted
+error: , red, e.g., dry or sweet, e.g., port
+error: , red, e.g., roasted
+error: , red, esp. roasted
+error: , red, esp. tannic
+error: , refried
+error: , rice
+error: , rice wine
+error: , rice, e.g., sake
+error: , roasted
+error: , roasted red
+error: , root
+error: , root, e.g., beets, celery root, turnips
+error: , root, e.g., parsnips, turnips
+error: , root, e.g., turnips
+error: , root, esp. roasted
+error: , root, esp. with white truffles
+error: , salad
+error: , salad, e.g., arugula
+error: , salad, e.g., baby chard
+error: , salad, e.g., frisée
+error: , salad, e.g., mesclun
+error: , salad, esp. lighter
+error: , savory
+error: , savory, e.g., corn, griddle
+error: , scallion
+error: , scrambled
+error: , sea
+error: , semi-frozen and drizzled with maple syrup
+error: , sherry
+error: , silken
+error: , smoked
+error: , soba
+error: , soba, esp. served hot
+error: , soda
+error: , soft
+error: , soft-cooked
+error: , sour, e.g., chèvre and other goat cheeses, cream
+error: , soy
+error: , spaghetti
+error: , spanish
+error: , sparkling, e.g., champagne
+error: , sparkling, e.g., champagne; sweet, e.g., ice wine
+error: , spiced
+error: , spicy
+error: , stewed
+error: , sticky
+error: , stinging
+error: , stuffed
+error: , stuffed, e.g., with couscous, mushrooms, pine nuts, raisins, rice, ricotta
+error: , stuffed, e.g., with rice
+error: , summer
+error: , summer, e.g., corn, tomatoes, zucchini
+error: , sunflower
+error: , sweet potato
+error: , sweet white
+error: , sweet, e.g., banyuls, port, pedro ximénez sherry
+error: , sweet, e.g., beets, carrots, corn
+error: , sweet, e.g., corn, peas
+error: , sweet, e.g., madeira, muscat
+error: , sweet, e.g., madeira, port, sherry
+error: , sweet, e.g., red, yellow
+error: , taleggio
+error: , tart, e.g., granny smith, winesap
+error: , tempeh
+error: , thai
+error: , thai vegetable
+error: , the ethiopian spice blend
+error: , tofu
+error: , tomato
+error: , tortilla
+error: , tree, e.g., apples, pears
+error: , tropical
+error: , tropical, e.g., papaya, pineapple
+error: , tropical, e.g., pineapple
+error: , udon
+error: , vacherin mont d’or
+error: , vegan
+error: , vegan (e.g., nut-based)
+error: , vegan chorizo (e.g., seitan + olive oil + smoked paprika)
+error: , vegan “egg”
+error: , vegan, e.g., nut-based
+error: , vegetable
+error: , vegetable, e.g., asparagus
+error: , vegetable, e.g., cauliflower
+error: , vegetarian
+error: , vegetarian (e.g., with beans)
+error: , vegetarian (use fine grain)
+error: , vegetarian, e.g., hand rolls, nori rolls
+error: , vegetarian, e.g., lentil, nut
+error: , vegetarian, e.g., nori rolls
+error: , walnuts
+error: , warming
+error: , warming, e.g., black pepper, cayenne, cinnamon, chili powder, cloves, cumin, mustard powder
+error: , when leaves are young
+error: , when popped or sprouted
+error: , which is an acronym for sugar cane natural
+error: , white
+error: , white wine
+error: , whole
+error: , whole grain
+error: , whole grain, e.g., with nut butter
+error: , whole grain, e.g., with nut butter or other spread
+error: , whole wheat
+error: , whole wheat with nut butter and banana
+error: , whole, e.g., amaranth, barley, bulgur, oats, quinoa, spelt berries, wheat berries
+error: , whole, e.g., amaranth, spelt
+error: , whole, e.g., barley, brown rice, bulgur, wheat berries
+error: , whole, e.g., barley, brown rice, quinoa
+error: , whole, e.g., barley, bulgur
+error: , whole, e.g., barley, bulgur, farro
+error: , whole, e.g., barley, bulgur, kasha, rice
+error: , whole, e.g., barley, couscous, farro, quinoa
+error: , whole, e.g., barley, couscous, millet, oats
+error: , whole, e.g., barley, couscous, millet, quinoa, rice
+error: , whole, e.g., brown rice, hulled barley, pearl barley, quinoa, rye berries
+error: , whole, e.g., buckwheat
+error: , whole, e.g., bulgur
+error: , whole, e.g., bulgur, couscous, millet, quinoa, spelt, wheat berries
+error: , whole, e.g., bulgur, farro, millet, quinoa
+error: , whole, e.g., bulgur, millet
+error: , whole, e.g., bulgur, oats, spelt
+error: , whole, e.g., bulgur, rice
+error: , whole, e.g., couscous
+error: , whole, e.g., farro, millet, wheat berrries
+error: , whole, e.g., farro, quinoa
+error: , whole, e.g., farro, spelt
+error: , whole, e.g., kasha, millet, oats, quinoa, long-grain rice, wheat berries
+error: , whole, e.g., millet
+error: , whole, e.g., quinoa
+error: , whole, e.g., quinoa, spelt
+error: , whole, e.g., quinoa, wheat berries
+error: , whole, e.g., spelt
+error: , whole-grain
+error: , whole-grain, e.g., farfalle
+error: , whole-grain, e.g., sliced or toasted, with or without nut butter
+error: , whole-grain, e.g., whole-wheat
+error: , whole-grain, e.g., with fruit
+error: , whole-wheat
+error: , wild
+error: , wild, e.g., morel
+error: , wine
+error: , wine, e.g., red, white
+error: , winter
+error: , winter, e.g., escarole, radicchio
+error: , winter, e.g., mustard
+error: , yam
+error: , yuca
+error: , “quieter”
+error: . winter, e.g., butternut, delicata, kabocha
+error: / cream/milk
+error: /bisques, e.g., potato, pumpkin, sweet potato
+error: /brunch, e.g., french toast
+error: /croutons, e.g., whole-grain
+error: /granitas
+error: /jams
+error: /juice
+error: /licorice flavor, such as pernod, ricard, sambuca
+error: /spices
+error: /spices and curries
+error: /spices, and curries
+error: /toast, seven-grain
+error: : fettuccine, orzo, penne, ravioli, spaghetti
+error: : frittatas, omelets, scrambled
+error: ; and apple juice
+error: [eastern] mediterranean cuisines
+error: —e.g., acorn, buttercup, butternut, delicata, hubbard, kabocha (peak: october–december)
+error: “bacon,” i.e., made from smoked portobello mushrooms
+error: “bacon,” tempeh
+error: “bacon”
+error: “bowls,” e.g., grains/veggies/dressings
+error: “bowls,” japanese
+error: “bowls”
+error: “brandade”
+error: “carpaccio”
+error: “cassoulets,” vegetarian
+error: “cheese,” nut, e.g., pinenut, pumpkin seed–macadamia “parmesan”
+error: “cheesecakes”
+error: “chicken nuggets”
+error: “chicken” (+ chicken-flavored vegetarian stock)
+error: “cottage cheese”
+error: “couscous”
+error: “crabcakes,” meatless
+error: “crabcakes,” vegetarian
+error: “crabcakes”
+error: “cream cheese”
+error: “dolmas”
+error: “falafel”
+error: “fish filets” (i.e., with tofu)
+error: “fries,” e.g., baked
+error: “frittatas”
+error: “gremolata”
+error: “guacamole”
+error: “gyros,” esp. when served with pita and tzatziki sauce
+error: “hummus,” i.e., white bean
+error: “hummus”
+error: “ice creams”
+error: “ice cream”
+error: “jerky”
+error: “lasagna,” made with zucchini strips instead of noodles
+error: “mashed potatoes”
+error: “mayonnaise,” vegan
+error: “mayonnaise”
+error: “meat loaf,” made with grains, nuts, and/or vegetables
+error: “meatballs,” e.g., with pasta
+error: “meatballs”
+error: “meatballs” (e.g., brown rice + onion + parsley + walnuts)
+error: “meatballs” and “meat sauce”
+error: “meatballs” or “meatloaf,” vegetarian
+error: “meatloaf,” i.e., loaf made with mushrooms and nuts
+error: “meatloaf,” vegetarian
+error: “mock duck”
+error: “nests”
+error: “paella,” vegetarian
+error: “paellas”
+error: “panir” in indian dishes, e.g., curries, tikka masalas
+error: “panna cotta,” vegan
+error: “pasta”
+error: “pestos”
+error: “pestos” (+ garlic + olive oil + parmesan cheese + pine nuts)
+error: “pestos” (arugula + garlic + parmesan + pine nuts)
+error: “pestos” (e.g., fiddleheads + almonds + olive oil + parmesan)
+error: “pesto”
+error: “piccata”
+error: “polentas”
+error: “polenta”
+error: “popcorn”
+error: “pâtés”
+error: “quiches”
+error: “ricotta,” pine nut
+error: “ricotta,” tofu
+error: “ricotta”
+error: “risottos,” i.e., made with farro, aka farrottos
+error: “risottos”
+error: “sausage,” e.g., chorizo, italian
+error: “sausage,” vegan
+error: “sausage,” vegan, e.g., field roast italian
+error: “sausage”
+error: “schnitzel”
+error: “scrambles”
+error: “sloppy joes”
+error: “sour cream”
+error: “steaks,” mushroom
+error: “steaks”
+error: “sushi,” e.g., maki rolls stuffed with quinoa
+error: “tabboulehs”
+error: “tabbouleh”
+error: “tartares,” e.g., beet (resembling steak tartare)
+error: “veggie burgers”
+error: “whipped cream”
