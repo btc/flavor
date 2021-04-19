@@ -134,10 +134,18 @@ pub fn run() -> Result<()> {
 
     info!("assocs parsed by {:?}", start.elapsed());
 
-    let (ok, err) = assocs_results
+    let ids_assocs: Vec<(i64, &ParseResult)> = assocs_results.iter()
+        .map(filter_oks)
+        .zip(ids.iter().cloned())
+        .map(|(a,b)|(b,a))
+        .map(zipcopy)
+        .flatten()
+        .collect();
+
+    let (ok, err) = &assocs_results
         .into_iter()
         .flatten()
-        .partition::<Vec<_>,_>(Result::is_ok);
+        .partition::<Vec<_>, _>(Result::is_ok);
     assert_eq!(21285, ok.len());
     assert_eq!(8646, err.len());
     assert_eq!(num_assocs, ok.len() + err.len());
@@ -181,6 +189,15 @@ pub fn run() -> Result<()> {
 
     info!("done by {:?}", start.elapsed());
     Ok(())
+}
+
+fn filter_oks<T>(vec: &Vec<Result<T>>) -> Vec<&T> {
+    vec.iter().filter_map(|x| x.as_ref().ok()).collect()
+}
+
+// zips vec with copies of c
+fn zipcopy<C: Copy, T>((c, vec): (C, Vec<&T>)) -> Vec<(C, &T)> {
+    vec.into_iter().map(|t| (c, t)).collect()
 }
 
 fn unused_files(used_indices: &[usize], paths: &[PathBuf]) -> Vec<String> {
