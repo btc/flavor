@@ -141,7 +141,7 @@ pub fn run() -> Result<()> {
     let ids_assocs: Vec<(i64, &ParseResult)> = assocs_results.iter()
         .map(filter_oks)
         .zip(ids.iter().cloned())
-        .map(|(a,b)|(b,a))
+        .map(swap)
         .map(zipcopy)
         .flatten()
         .collect();
@@ -210,6 +210,10 @@ pub fn run() -> Result<()> {
 
     elapsed("done");
     Ok(())
+}
+
+fn swap<T, U>((a,b): (T,U)) -> (U,T) {
+    (b,a)
 }
 
 fn filter_oks<T>(vec: &Vec<Result<T>>) -> Vec<&T> {
