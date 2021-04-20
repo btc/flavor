@@ -26,6 +26,7 @@ use walkdir::{DirEntry, WalkDir};
 
 use crate::combinators::{complete_title, parse_assoc_html, ParseResult};
 use crate::line_parsing::IngredientHtml;
+use std::iter::repeat;
 
 mod combinators;
 mod food_data;
@@ -138,12 +139,13 @@ pub fn run() -> Result<()> {
 
     elapsed("assocs parsed");
 
-    let ids_assocs: Vec<(i64, &ParseResult)> = assocs_results.iter()
+    let ids_assocs: Vec<(i64, &str)> = assocs_results.iter()
         .map(filter_oks)
         .zip(ids.iter().cloned())
         .map(swap)
         .map(zipcopy)
         .flatten()
+        .flat_map(|(id, r)| repeat(id).zip(r.names_as_refs().into_iter()))
         .collect();
     elapsed("assocs zipped");
 
