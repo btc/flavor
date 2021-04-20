@@ -6,9 +6,11 @@
 // TODO convert collect calls to collect vec where appropriate?
 
 use std::{fs, io};
+use std::cmp::{max, min};
 use std::collections::HashSet;
-use std::convert::TryInto;
+use std::convert::{TryFrom, TryInto};
 use std::iter::FromIterator;
+use std::iter::repeat;
 use std::num::TryFromIntError;
 use std::path::Path;
 use std::path::PathBuf;
@@ -26,7 +28,6 @@ use walkdir::{DirEntry, WalkDir};
 
 use crate::combinators::{complete_title, parse_assoc_html, ParseResult};
 use crate::line_parsing::IngredientHtml;
-use std::iter::repeat;
 
 mod combinators;
 mod food_data;
@@ -139,17 +140,25 @@ pub fn run() -> Result<()> {
 
     elapsed("assocs parsed");
 
-    let ids_assocs: Vec<(i64, &str)> = assocs_results.iter()
+    let ids_assocs: Vec<(i64, String)> = assocs_results.iter()
         .map(filter_oks)
         .zip(ids.iter().cloned())
         .map(swap)
         .map(zipcopy)
         .flatten()
-        .flat_map(|(id, r)| repeat(id).zip(r.names_as_refs().into_iter()))
+        .flat_map(|(id, r)| repeat(id).zip(r.names().into_iter()))
         .collect();
     elapsed("assocs zipped");
 
-    let (ok, err) = &assocs_results
+    // assocs (NB: unique) mapped to the ingredients they're referenced by
+    let assocs: HashMap<&str, HashSet<i64>> = ids_assocs.iter()
+        .fold(Default::default(), |mut m, (id, assoc)| {
+            m.entry(assoc).or_default().insert(*id);
+            m
+        });
+    assert_eq!(1227, assocs.len());
+
+    let (ok, err) = assocs_results
         .into_iter()
         .flatten()
         .partition::<Vec<_>, _>(Result::is_ok);
@@ -194,28 +203,100 @@ pub fn run() -> Result<()> {
     two ingredients are connected if an assoc term matches a title term
      */
 
-    let title_terms: HashMap<&str, i64> = HashMap::new();
+    /*
+     TODO za'atar appears twice in book. right now, we treat titles as unique. the implication is that when we perform matching,
+     one of the za'atar entries will fail to be matched to any assocs. all of the assocs will be matched to one of the za'atar entries.
+     this means the outbound references from the za'atar ingredients will be incomplete:
+     how?
+     recall----> assocs: HashMap<&str, HashSet<i64>>
+     well, one of the zatars has ID ZA. the other has ID ZB.
 
-    // TODO get the names for matching from the titles
-    // let _canonical_names = names_for_matching(&titles_verbatim);
+     when we match oregano to za'atar,
+     we match za'atar from the title map to the key of assocs
+     which links one zatar to all the other ingredients.
+     so the other zatar doesn't matych to anything?
+     does this have the effect of merging?
+     i think so.
 
-    let container = pb::TransferContainer::default();
+    ideally, we should have two vanity titles:
+        za'atar, the herb
+        za'atar, the spice blend
 
-    // TODO write data to container. what data do you ask?
-    // titles in order by ID
-    // well, we need assocs. my head isn't totally clear and things aren't
-    // coming to mind. it makes sense to sit and reset and figure things out.
-    // it will probably make more sense
+     this should be handled by parsing the tit
+     */
+    assert_eq!(titles_norm.iter().unique().count() + 1, titles_norm.len());
+    assert_eq!(titles_norm.len(), ids.len());
+    assert_eq!(titles_raw.iter().unique().count(), titles_raw.len());
 
-    // TODO define proto: map<int64, string> titles = N;
-    // TODO define proto: repeated float matrix = N;
+    let title_terms: HashMap<i64, String> = ids.iter().zip(titles_norm.iter())
+        .fold(Default::default(), |mut m, (&id, s)| {
+            m.insert(id, s.clone());
+            m
+        });
+
+    let cxns: HashSet<(i64, i64)> = connect(&title_terms, &assocs);
+    assert_eq!(13361, cxns.len());
+    elapsed("cxns created");
+
+    assert_eq!(0,
+               cxns.iter().filter(|(a, b)| a == b).count()
+    );
+
+    let flattened_len = title_terms.len() * title_terms.len();
+    let mut matrix: Vec<f32> = make_matrix(title_terms.len(), &cxns);
+
+
+    let mut container = pb::TransferContainer::default();
+    container.matrix = matrix;
+    container.count = i64::try_from(title_terms.len())?;
+    container.titles = title_terms;
+
+    /*
+    TODO
+    serialize to string
+    b64 encode
+    json {"b64": encoded}
+    dump to string
+    write to file
+    ./build/generated/ingredients.protodata.json
+     */
 
     elapsed("done");
     Ok(())
 }
 
-fn swap<T, U>((a,b): (T,U)) -> (U,T) {
-    (b,a)
+fn make_matrix(count: usize, cxns: &HashSet<(i64, i64)>) -> Vec<f32> {
+    let mut out: Vec<f32> = vec![0.0; count * count];
+    let mut insert = |a: usize, b: usize| {
+        let r: usize = a - 1;
+        let c: usize = b - 1;
+        out[count * r + c] = 1.0;
+    };
+    for (a, b) in cxns.iter() {
+        let a = (*a).try_into().unwrap();
+        let b = (*b).try_into().unwrap();
+        insert(a, b);
+        insert(b, a);
+    }
+    out
+}
+
+fn connect(titles: &HashMap<i64, String>, assocs: &HashMap<&str, HashSet<i64>>) -> HashSet<(i64, i64)> {
+    let mut out: HashSet<(i64, i64)> = Default::default();
+    for (id, title) in titles.iter() {
+        if assocs.contains_key(title.as_str()) {
+            for id2 in assocs.get(title.as_str()).or(Default::default()).unwrap().iter() {
+                let fst = min(id, id2);
+                let snd = max(id, id2);
+                &out.insert((*fst, *snd));
+            }
+        }
+    }
+    return out;
+}
+
+fn swap<T, U>((a, b): (T, U)) -> (U, T) {
+    (b, a)
 }
 
 fn filter_oks<T>(vec: &Vec<Result<T>>) -> Vec<&T> {
