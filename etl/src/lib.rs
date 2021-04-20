@@ -15,6 +15,9 @@ use std::num::TryFromIntError;
 use std::path::Path;
 use std::path::PathBuf;
 
+use serde_json::json;
+use base64::encode;
+use prost::Message;
 use anyhow::{anyhow, Context, Result};
 use itertools::{Itertools, izip};
 use lazy_static::lazy_static;
@@ -243,13 +246,22 @@ pub fn run() -> Result<()> {
     );
 
     let flattened_len = title_terms.len() * title_terms.len();
-    let mut matrix: Vec<f32> = make_matrix(title_terms.len(), &cxns);
+    let matrix: Vec<f32> = make_matrix(title_terms.len(), &cxns);
 
+    elapsed("matrix filled");
 
     let mut container = pb::TransferContainer::default();
     container.matrix = matrix;
     container.count = i64::try_from(title_terms.len())?;
     container.titles = title_terms;
+
+    let mut buf: Vec<u8> = Vec::new();
+    container.encode(&mut buf);
+    let s = base64::encode(buf);
+    let js = json!({
+        "b64": s,
+    });
+    fs::write("../ingredients.protodata.json", js.to_string())?;
 
     /*
     TODO
