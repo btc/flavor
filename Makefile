@@ -5,10 +5,10 @@ json = ./build/generated/ingredients.protodata.json
 sha_txt = ./codegen/output.shasum.txt
 flame = ./build/perf.svg
 
-compile_protos: install_py_deps
+compile_protos:
 	sh compile_protos.sh
 
-generate: install_py_deps compile_protos gen_json update_json_shasum gen_swift
+generate: compile_protos update_json_shasum gen_swift
 
 gen_swift:
 	cd codegen && ./swiftgen

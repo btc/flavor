@@ -20,7 +20,7 @@ fileprivate struct _GeneratedWithProtocGenSwiftVersion: SwiftProtobuf.ProtobufAP
   typealias Version = _2
 }
 
-public enum ListEntryState: SwiftProtobuf.Enum {
+public enum Flavordb_ListEntryState: SwiftProtobuf.Enum {
   public typealias RawValue = Int
   case available // = 0
   case outOfStock // = 1
@@ -50,9 +50,9 @@ public enum ListEntryState: SwiftProtobuf.Enum {
 
 #if swift(>=4.2)
 
-extension ListEntryState: CaseIterable {
+extension Flavordb_ListEntryState: CaseIterable {
   // The compiler won't synthesize support with the UNRECOGNIZED case.
-  public static var allCases: [ListEntryState] = [
+  public static var allCases: [Flavordb_ListEntryState] = [
     .available,
     .outOfStock,
   ]
@@ -60,21 +60,27 @@ extension ListEntryState: CaseIterable {
 
 #endif  // swift(>=4.2)
 
-public struct TransferContainer {
+public struct Flavordb_TransferContainer {
   // SwiftProtobuf.Message conformance is added in an extension below. See the
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  public var ingredients: [Ingredient] = []
+  public var ingredients: [Flavordb_Ingredient] = []
 
-  public var cliques: [Clique] = []
+  public var cliques: [Flavordb_Clique] = []
+
+  public var count: Int64 = 0
+
+  public var titles: Dictionary<Int64,String> = [:]
+
+  public var matrix: [Float] = []
 
   public var unknownFields = SwiftProtobuf.UnknownStorage()
 
   public init() {}
 }
 
-public struct Clique {
+public struct Flavordb_Clique {
   // SwiftProtobuf.Message conformance is added in an extension below. See the
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
@@ -86,7 +92,7 @@ public struct Clique {
   public init() {}
 }
 
-public struct Ingredient {
+public struct Flavordb_Ingredient {
   // SwiftProtobuf.Message conformance is added in an extension below. See the
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
@@ -101,7 +107,7 @@ public struct Ingredient {
 
   public var assocsIds: [Int64] = []
 
-  public var assocs: [Assoc] = []
+  public var assocs: [Flavordb_Assoc] = []
 
   public var rawHtml: String = String()
 
@@ -112,12 +118,12 @@ public struct Ingredient {
   public init() {}
 }
 
-public struct Assoc {
+public struct Flavordb_Assoc {
   // SwiftProtobuf.Message conformance is added in an extension below. See the
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  public var value: Assoc.OneOf_Value? = nil
+  public var value: Flavordb_Assoc.OneOf_Value? = nil
 
   public var id: Int64 {
     get {
@@ -144,10 +150,19 @@ public struct Assoc {
     case text(String)
 
   #if !swift(>=4.1)
-    public static func ==(lhs: Assoc.OneOf_Value, rhs: Assoc.OneOf_Value) -> Bool {
+    public static func ==(lhs: Flavordb_Assoc.OneOf_Value, rhs: Flavordb_Assoc.OneOf_Value) -> Bool {
+      // The use of inline closures is to circumvent an issue where the compiler
+      // allocates stack space for every case branch when no optimizations are
+      // enabled. https://github.com/apple/swift-protobuf/issues/1034
       switch (lhs, rhs) {
-      case (.id(let l), .id(let r)): return l == r
-      case (.text(let l), .text(let r)): return l == r
+      case (.id, .id): return {
+        guard case .id(let l) = lhs, case .id(let r) = rhs else { preconditionFailure() }
+        return l == r
+      }()
+      case (.text, .text): return {
+        guard case .text(let l) = lhs, case .text(let r) = rhs else { preconditionFailure() }
+        return l == r
+      }()
       default: return false
       }
     }
@@ -159,25 +174,36 @@ public struct Assoc {
 
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
 
-extension ListEntryState: SwiftProtobuf._ProtoNameProviding {
+fileprivate let _protobuf_package = "flavordb"
+
+extension Flavordb_ListEntryState: SwiftProtobuf._ProtoNameProviding {
   public static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
     0: .same(proto: "AVAILABLE"),
     1: .same(proto: "OUT_OF_STOCK"),
   ]
 }
 
-extension TransferContainer: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
-  public static let protoMessageName: String = "TransferContainer"
+extension Flavordb_TransferContainer: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  public static let protoMessageName: String = _protobuf_package + ".TransferContainer"
   public static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
     1: .same(proto: "ingredients"),
     2: .same(proto: "cliques"),
+    5: .same(proto: "count"),
+    3: .same(proto: "titles"),
+    4: .same(proto: "matrix"),
   ]
 
   public mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
     while let fieldNumber = try decoder.nextFieldNumber() {
+      // The use of inline closures is to circumvent an issue where the compiler
+      // allocates stack space for every case branch when no optimizations are
+      // enabled. https://github.com/apple/swift-protobuf/issues/1034
       switch fieldNumber {
-      case 1: try decoder.decodeRepeatedMessageField(value: &self.ingredients)
-      case 2: try decoder.decodeRepeatedMessageField(value: &self.cliques)
+      case 1: try { try decoder.decodeRepeatedMessageField(value: &self.ingredients) }()
+      case 2: try { try decoder.decodeRepeatedMessageField(value: &self.cliques) }()
+      case 3: try { try decoder.decodeMapField(fieldType: SwiftProtobuf._ProtobufMap<SwiftProtobuf.ProtobufInt64,SwiftProtobuf.ProtobufString>.self, value: &self.titles) }()
+      case 4: try { try decoder.decodeRepeatedFloatField(value: &self.matrix) }()
+      case 5: try { try decoder.decodeSingularInt64Field(value: &self.count) }()
       default: break
       }
     }
@@ -190,27 +216,42 @@ extension TransferContainer: SwiftProtobuf.Message, SwiftProtobuf._MessageImplem
     if !self.cliques.isEmpty {
       try visitor.visitRepeatedMessageField(value: self.cliques, fieldNumber: 2)
     }
+    if !self.titles.isEmpty {
+      try visitor.visitMapField(fieldType: SwiftProtobuf._ProtobufMap<SwiftProtobuf.ProtobufInt64,SwiftProtobuf.ProtobufString>.self, value: self.titles, fieldNumber: 3)
+    }
+    if !self.matrix.isEmpty {
+      try visitor.visitPackedFloatField(value: self.matrix, fieldNumber: 4)
+    }
+    if self.count != 0 {
+      try visitor.visitSingularInt64Field(value: self.count, fieldNumber: 5)
+    }
     try unknownFields.traverse(visitor: &visitor)
   }
 
-  public static func ==(lhs: TransferContainer, rhs: TransferContainer) -> Bool {
+  public static func ==(lhs: Flavordb_TransferContainer, rhs: Flavordb_TransferContainer) -> Bool {
     if lhs.ingredients != rhs.ingredients {return false}
     if lhs.cliques != rhs.cliques {return false}
+    if lhs.count != rhs.count {return false}
+    if lhs.titles != rhs.titles {return false}
+    if lhs.matrix != rhs.matrix {return false}
     if lhs.unknownFields != rhs.unknownFields {return false}
     return true
   }
 }
 
-extension Clique: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
-  public static let protoMessageName: String = "Clique"
+extension Flavordb_Clique: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  public static let protoMessageName: String = _protobuf_package + ".Clique"
   public static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
     1: .same(proto: "ids"),
   ]
 
   public mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
     while let fieldNumber = try decoder.nextFieldNumber() {
+      // The use of inline closures is to circumvent an issue where the compiler
+      // allocates stack space for every case branch when no optimizations are
+      // enabled. https://github.com/apple/swift-protobuf/issues/1034
       switch fieldNumber {
-      case 1: try decoder.decodeRepeatedInt64Field(value: &self.ids)
+      case 1: try { try decoder.decodeRepeatedInt64Field(value: &self.ids) }()
       default: break
       }
     }
@@ -223,15 +264,15 @@ extension Clique: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBas
     try unknownFields.traverse(visitor: &visitor)
   }
 
-  public static func ==(lhs: Clique, rhs: Clique) -> Bool {
+  public static func ==(lhs: Flavordb_Clique, rhs: Flavordb_Clique) -> Bool {
     if lhs.ids != rhs.ids {return false}
     if lhs.unknownFields != rhs.unknownFields {return false}
     return true
   }
 }
 
-extension Ingredient: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
-  public static let protoMessageName: String = "Ingredient"
+extension Flavordb_Ingredient: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  public static let protoMessageName: String = _protobuf_package + ".Ingredient"
   public static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
     1: .same(proto: "id"),
     2: .standard(proto: "is_spice"),
@@ -245,15 +286,18 @@ extension Ingredient: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementatio
 
   public mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
     while let fieldNumber = try decoder.nextFieldNumber() {
+      // The use of inline closures is to circumvent an issue where the compiler
+      // allocates stack space for every case branch when no optimizations are
+      // enabled. https://github.com/apple/swift-protobuf/issues/1034
       switch fieldNumber {
-      case 1: try decoder.decodeSingularInt64Field(value: &self.id)
-      case 2: try decoder.decodeSingularBoolField(value: &self.isSpice)
-      case 3: try decoder.decodeSingularStringField(value: &self.titleOriginal)
-      case 4: try decoder.decodeSingularStringField(value: &self.titleNormalized)
-      case 5: try decoder.decodeRepeatedInt64Field(value: &self.assocsIds)
-      case 8: try decoder.decodeSingularStringField(value: &self.rawHtml)
-      case 9: try decoder.decodeRepeatedMessageField(value: &self.assocs)
-      case 10: try decoder.decodeSingularStringField(value: &self.spiceTimingString)
+      case 1: try { try decoder.decodeSingularInt64Field(value: &self.id) }()
+      case 2: try { try decoder.decodeSingularBoolField(value: &self.isSpice) }()
+      case 3: try { try decoder.decodeSingularStringField(value: &self.titleOriginal) }()
+      case 4: try { try decoder.decodeSingularStringField(value: &self.titleNormalized) }()
+      case 5: try { try decoder.decodeRepeatedInt64Field(value: &self.assocsIds) }()
+      case 8: try { try decoder.decodeSingularStringField(value: &self.rawHtml) }()
+      case 9: try { try decoder.decodeRepeatedMessageField(value: &self.assocs) }()
+      case 10: try { try decoder.decodeSingularStringField(value: &self.spiceTimingString) }()
       default: break
       }
     }
@@ -287,7 +331,7 @@ extension Ingredient: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementatio
     try unknownFields.traverse(visitor: &visitor)
   }
 
-  public static func ==(lhs: Ingredient, rhs: Ingredient) -> Bool {
+  public static func ==(lhs: Flavordb_Ingredient, rhs: Flavordb_Ingredient) -> Bool {
     if lhs.id != rhs.id {return false}
     if lhs.isSpice != rhs.isSpice {return false}
     if lhs.titleOriginal != rhs.titleOriginal {return false}
@@ -301,8 +345,8 @@ extension Ingredient: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementatio
   }
 }
 
-extension Assoc: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
-  public static let protoMessageName: String = "Assoc"
+extension Flavordb_Assoc: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  public static let protoMessageName: String = _protobuf_package + ".Assoc"
   public static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
     1: .same(proto: "id"),
     2: .same(proto: "text"),
@@ -311,29 +355,41 @@ extension Assoc: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase
 
   public mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
     while let fieldNumber = try decoder.nextFieldNumber() {
+      // The use of inline closures is to circumvent an issue where the compiler
+      // allocates stack space for every case branch when no optimizations are
+      // enabled. https://github.com/apple/swift-protobuf/issues/1034
       switch fieldNumber {
-      case 1:
+      case 1: try {
         if self.value != nil {try decoder.handleConflictingOneOf()}
         var v: Int64?
         try decoder.decodeSingularInt64Field(value: &v)
         if let v = v {self.value = .id(v)}
-      case 2:
+      }()
+      case 2: try {
         if self.value != nil {try decoder.handleConflictingOneOf()}
         var v: String?
         try decoder.decodeSingularStringField(value: &v)
         if let v = v {self.value = .text(v)}
-      case 3: try decoder.decodeSingularInt32Field(value: &self.levelOfEmphasis)
+      }()
+      case 3: try { try decoder.decodeSingularInt32Field(value: &self.levelOfEmphasis) }()
       default: break
       }
     }
   }
 
   public func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
+    // The use of inline closures is to circumvent an issue where the compiler
+    // allocates stack space for every case branch when no optimizations are
+    // enabled. https://github.com/apple/swift-protobuf/issues/1034
     switch self.value {
-    case .id(let v)?:
+    case .id?: try {
+      guard case .id(let v)? = self.value else { preconditionFailure() }
       try visitor.visitSingularInt64Field(value: v, fieldNumber: 1)
-    case .text(let v)?:
+    }()
+    case .text?: try {
+      guard case .text(let v)? = self.value else { preconditionFailure() }
       try visitor.visitSingularStringField(value: v, fieldNumber: 2)
+    }()
     case nil: break
     }
     if self.levelOfEmphasis != 0 {
@@ -342,7 +398,7 @@ extension Assoc: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase
     try unknownFields.traverse(visitor: &visitor)
   }
 
-  public static func ==(lhs: Assoc, rhs: Assoc) -> Bool {
+  public static func ==(lhs: Flavordb_Assoc, rhs: Flavordb_Assoc) -> Bool {
     if lhs.value != rhs.value {return false}
     if lhs.levelOfEmphasis != rhs.levelOfEmphasis {return false}
     if lhs.unknownFields != rhs.unknownFields {return false}
