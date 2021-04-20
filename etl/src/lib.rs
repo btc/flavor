@@ -261,7 +261,7 @@ pub fn run() -> Result<()> {
     let js = json!({
         "b64": s,
     });
-    fs::write("../ingredients.protodata.json", js.to_string())?;
+    fs::write("../build/generated/ingredients.protodata.json", js.to_string())?;
 
     /*
     TODO
