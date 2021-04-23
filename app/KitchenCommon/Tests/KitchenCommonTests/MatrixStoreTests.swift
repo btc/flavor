@@ -35,9 +35,9 @@ class MatrixStoreTests: XCTestCase {
         let result = store.cliques(forSelection: query,
                                    withAnLeastNMatches: 1)
         XCTAssertEqual(42, result.ranks.count)
-        XCTAssertEqual(60, Int(result.ranks.first!.percentage()))
-        XCTAssertEqual(101, Int(result.ranks.first!.count))
-        XCTAssertEqual(61, result.ranks.first!.matched)
+        XCTAssertEqual(60, Int(result.first!.percentage()))
+        XCTAssertEqual(101, Int(result.first!.count))
+        XCTAssertEqual(61, result.first!.matched)
 
         let titles = result.ranks[1].ingredients.map {
             store.ingredientTitle(forID: $0)

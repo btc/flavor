@@ -109,6 +109,10 @@ public class MatrixStore: NSObject {
 
         let ranks: [Tier]
 
+        var first: Tier? {
+            ranks.first
+        }
+
         init(max: Int, vec: [Float], threshold: Int) {
 
             let entries: [(GID, Int)] = vec
