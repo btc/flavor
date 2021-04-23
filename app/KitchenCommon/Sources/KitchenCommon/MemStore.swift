@@ -12,30 +12,23 @@ class MemStore: NSObject {
 
     // maps from ingredient to the indices of cliques to which it belongs
     // (i.e. indices in Protos.cliques)
+
+    // NB: presently left empty
     private var cliqueMemberships = Dictionary<GID, Set<Int>>()
 
     override init() {
         super.init()
-        // NB: this is a bug! DONT COMMIT TO GIT
         self.initDataStructures()
-
-        DispatchQueue.global(qos: .userInteractive).async {
-        }
     }
 
     private func initDataStructures() {
         Store.protos.ingredients.forEach { p in idToIng[p.id] = p }
         Store.protos.ingredients.forEach { p in titleNormToIng[p.titleNormalized] = p }
-
-        Store.protos.ingredients.forEach { g in cliqueMemberships[g.id] = Set() }
-        for (index, clique) in Protos.cliques.enumerated() {
-            for id in clique.ids {
-                cliqueMemberships[id]?.insert(index)
-            }
-        }
     }
 
     func getIntersection(forIngredients gids: [GID]) -> [Ingredient] {
+        fatalError("TODO: replace initialization of cliqueMemberships")
+        
         // a list of all clique indices for which these gids are members
         let memberships = gids.compactMap { cliqueMemberships[$0] }
 
@@ -73,6 +66,7 @@ class MemStore: NSObject {
     }
 
     func getCliquesDescriptions(forIngredients gids: [GID], omitInputs: Bool = false) -> [[String]] {
+        fatalError("TODO: replace initialization of cliqueMemberships")
 
         // a list of all clique indices for which these gids are members
         let memberships = gids.compactMap { cliqueMemberships[$0] }
