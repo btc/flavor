@@ -70,9 +70,9 @@ pub fn run() -> Result<()> {
     assert_eq!(num_titles, htmls.len());
 
     let count: i64 = htmls.len().try_into()?;
-    let ids: Vec<i64> = (1..count + 1).into_iter().collect();
+    let ids: Vec<i64> = (0..count).into_iter().collect();
     assert_eq!(htmls.len(), ids.len());
-    assert_eq!(1, ids[0]);
+    assert_eq!(0, ids[0]);
 
     let unused = unused_files(&parse_indices, &paths);
     if unused.len() > 0 {
@@ -185,27 +185,6 @@ pub fn run() -> Result<()> {
         .collect();
     debug_write_lines_sorted(DEBUG_ASSOCS_PARSED_ERR_PATH, &errs)?;
 
-
-    /*
-    now that assocs are parsed in a proportion which is pretty substantial...
-    must match them to titles to create the graph.
-
-    create a list of stringsets which identify a particular ingredient
-    for all assocs, if any of the parsed names match a term in another stringset
-    then the two ingredients are connected. 1) the ingredient owning the assoc and
-    2) the ingredient represented by the string set.
-
-    maybe instead of list of sets, it's a hashtable (term -> ID)
-    then
-
-    maybe a hashtable of terms for matching
-    term -> set of IDs
-    then scan assocs and add
-
-
-    two ingredients are connected if an assoc term matches a title term
-     */
-
     /*
      TODO za'atar appears twice in book. right now, we treat titles as unique. the implication is that when we perform matching,
      one of the za'atar entries will fail to be matched to any assocs. all of the assocs will be matched to one of the za'atar entries.
@@ -245,7 +224,6 @@ pub fn run() -> Result<()> {
                cxns.iter().filter(|(a, b)| a == b).count()
     );
 
-    let flattened_len = title_terms.len() * title_terms.len();
     let matrix: Vec<f32> = make_matrix(title_terms.len(), &cxns);
 
     elapsed("matrix filled");
@@ -263,16 +241,6 @@ pub fn run() -> Result<()> {
     });
     fs::write("../build/generated/ingredients.protodata.json", js.to_string())?;
 
-    /*
-    TODO
-    serialize to string
-    b64 encode
-    json {"b64": encoded}
-    dump to string
-    write to file
-    ./build/generated/ingredients.protodata.json
-     */
-
     elapsed("done");
     Ok(())
 }
@@ -280,8 +248,8 @@ pub fn run() -> Result<()> {
 fn make_matrix(count: usize, cxns: &HashSet<(i64, i64)>) -> Vec<f32> {
     let mut out: Vec<f32> = vec![0.0; count * count];
     let mut insert = |a: usize, b: usize| {
-        let r: usize = a - 1;
-        let c: usize = b - 1;
+        let r: usize = a;
+        let c: usize = b;
         out[count * r + c] = 1.0;
     };
     for (a, b) in cxns.iter() {
