@@ -228,10 +228,21 @@ pub fn run() -> Result<()> {
 
     elapsed("matrix filled");
 
+    // TODO write ingredients with id, title, and title norm
+    let mut ingredients: Vec<pb::Ingredient> = Vec::new();
+    for (id, title, norm) in izip!(ids, titles_raw, titles_norm) {
+        let mut g = pb::Ingredient::default();
+        g.id = id;
+        g.title_original = title.to_string();
+        g.title_normalized = norm.to_string();
+        ingredients.push(g);
+    }
+
     let mut container = pb::TransferContainer::default();
     container.matrix = matrix;
     container.count = i64::try_from(title_terms.len())?;
     container.titles = title_terms;
+    container.ingredients = ingredients;
 
     let mut buf: Vec<u8> = Vec::new();
     container.encode(&mut buf);
