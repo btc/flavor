@@ -8,13 +8,13 @@ flame = ./build/perf.svg
 compile_protos:
 	sh compile_protos.sh
 
-generate: compile_protos update_json_shasum gen_swift
+generate: compile_protos gen_json update_json_shasum gen_swift
 
 gen_swift:
 	cd codegen && ./swiftgen
 
 gen_json: build/generated
-	time poetry run python -m dataprep.scrape $(book) $(json)
+	cd etl && cargo run $(book) $(json)
 	make print_json_size
 
 update_json_shasum:
