@@ -30,6 +30,8 @@ public class Store: NSObject, ObservableObject {
 
     private let mem: MemStore
 
+    private let matrix: MatrixStore
+
     static public let protos: TransferContainer = Protos
 
     @Published
@@ -74,8 +76,8 @@ public class Store: NSObject, ObservableObject {
         self.sql = db
         self.searcher = searcher ?? db
 
-        // TODO can do background initialization of memstore?
         self.mem = MemStore()
+        self.matrix = MatrixStore()
 
         super.init()
         try! self.searcher.index(ingredients: MemStore.protos.ingredients)
@@ -92,7 +94,20 @@ public class Store: NSObject, ObservableObject {
 
     // returns the intersecting ingredients for the given set sorted lexico
     public func getIntersection(_ gids: [GID]) -> [Ingredient] {
-        return mem.getIntersection(forIngredients: gids)
+        var s = matrix.newSelection()
+        gids.forEach { s.insert($0) }
+        let results = matrix.cliques(forSelection: s, withAnLeastNMatches: s.count)
+        guard let fst = results.first else {
+            return []
+        }
+        let gs: [Ingredient] = fst.ingredients.map {
+            var g = Ingredient()
+            g.id = $0
+            g.titleNormalized = matrix.ingredientTitle(forID: $0)
+            return g
+        }
+        .sorted { a, b in a.titleNormalized < b.titleNormalized }
+        return gs
     }
 
     public func findIngredient(withID gid: GID) -> Ingredient? {
