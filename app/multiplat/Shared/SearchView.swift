@@ -42,7 +42,7 @@ struct SearchView: View {
     @State private var previousSelections: [[Ingredient]] = []
 
     // the list of search results for the given selection
-    @State private var results: [Ingredient] = []
+    @State private var results: MatrixStore.Result = MatrixStore.Result()
 
     // list of completions for the query
     @State private var completions: [Ingredient] = []
@@ -98,6 +98,7 @@ struct SearchView: View {
                     }
                 }
             } else {
+                // TODO need to pass in something to this view
                 TagCloudView(tokens: $searchSelection)
                     .padding(.horizontal, 10)
 
@@ -113,67 +114,38 @@ struct SearchView: View {
         .onChange(of: searchSelection) { value in
             DispatchQueue.global(qos: .userInteractive).async {
                 if value.isEmpty {
-                    results = Store.protos.ingredients
+                    results = MatrixStore.Result()
                     return
                 }
-                results = store.getIntersection(value.map { $0.id })
+                results = store.matrix.pairings(value.map { $0.id })
             }
-        }
-    }
-
-    var suggestions: some View {
-        HStack {
-            if searchSelection.isEmpty {
-                Text("\(Store.protos.ingredients.count) ingredients to explore")
-            } else {
-                switch results.count {
-                case 0:
-                    VStack {
-                        Text("\(searchSelection.count) ingredients selected")
-                            .bold()
-                        Text("this combination is maximized")
-
-                        Text("you can also try removing an ingredient")
-                    }
-
-                // TODO action: add to collection
-                // TODO action: suggest a removal
-                // TODO action: contribute a new pairing
-                case 1:
-                    Text("just 1 more suggestion")
-                default:
-                    Text("\(results.count) suggested pairings")
-                }
-
-            }
-
         }
     }
 
     var resultsList: some View {
-        ZStack(alignment: .bottomTrailing) {
 
+        // TODO show something helpful when there are no suggestions.
+
+        ZStack(alignment: .bottomTrailing) {
             VStack(alignment: .leading) {
                 List {
-                    suggestions
-
-                    ForEach(searchSelection.isEmpty ? Store.protos.ingredients : results, id: \.id) { g in
-
-                        // NB: HStack and Spacer make the full row tappable
-                        HStack {
-                            Text(g.titleNormalized)
-                            Spacer()
+                    if searchSelection.isEmpty {
+                        Section(header: "all \(Store.protos.ingredients.count) ingredients") {
+                            ForEach(Store.protos.ingredients, id: \.id) { g in
+                                ingredientRow(g)
+                            }
                         }
-
-                        .contentShape(Rectangle())
-                        .onTapGesture {
-                            addToSelection(g)
-                        }
-                        .onLongPressGesture {
-                            subjectOfDetails = g
+                    } else {
+                        ForEach(results.ranks) { rank in
+                            Section(header: headerText(for: rank)) {
+                                ForEach(store.matrix.ingredients(rank.ids), id: \.id) { g in
+                                    ingredientRow(g)
+                                }
+                            }
                         }
                     }
                 }
+                .listStyle(GroupedListStyle())
             }
         }
         .sheet(isPresented: sheetIsPresented,
@@ -181,6 +153,28 @@ struct SearchView: View {
                 subjectOfDetails = nil
                }) {
             subjectOfDetails.map { DetailsSheet(ingredient: $0) }
+        }
+    }
+
+    func headerText(for rank: MatrixStore.Result.Rank) -> String {
+        if rank.isPerfect() {
+            return "\(rank.ids.count) perfect pairings"
+        }
+        return "\(rank.matched) of \(rank.queryCount)"
+    }
+
+    func ingredientRow(_ g: Ingredient) -> some View {
+        // NB: HStack and Spacer make the full row tappable
+        HStack {
+            Text(g.titleNormalized)
+            Spacer()
+        }
+        .contentShape(Rectangle())
+        .onTapGesture {
+            addToSelection(g)
+        }
+        .onLongPressGesture {
+            subjectOfDetails = g
         }
     }
 
