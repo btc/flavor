@@ -4,17 +4,29 @@ package flavordb;
 
 message TransferContainer {
     repeated Ingredient ingredients = 1;
+
     repeated Clique cliques = 2;
+
+    // TODO: can expose a map from ingredient ID to the indices of cliques to
+    // which the ingredient belongs
+    // map<int64, CliqueMemberships> clique_memberships = 6;
 
     int64 count = 5;
 
     map<int64, string> titles = 3;
     repeated float matrix = 4;
+
 }
 
 message Clique {
     repeated int64 ids = 1;
 }
+
+/*
+message CliqueMemberships {
+    repeated int64 ids = 1;
+}
+*/
 
 message Ingredient {
     int64 id = 1;
