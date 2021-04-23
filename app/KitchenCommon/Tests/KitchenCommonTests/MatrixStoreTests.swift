@@ -36,7 +36,7 @@ class MatrixStoreTests: XCTestCase {
                                    withAnLeastNMatches: 1)
         XCTAssertEqual(42, result.ranks.count)
         XCTAssertEqual(60, Int(result.first!.percentage()))
-        XCTAssertEqual(101, Int(result.first!.count))
+        XCTAssertEqual(101, Int(result.first!.queryCount))
         XCTAssertEqual(61, result.first!.matched)
 
         let titles = result.ranks[1].ingredients.map {
