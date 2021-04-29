@@ -157,7 +157,7 @@ struct SearchView: View {
     }
 
     func headerText(for rank: MatrixStore.Result.Rank) -> String {
-        if rank.isPerfect() {
+        if rank.isPerfect {
             return "\(rank.ids.count) perfect pairings"
         }
         return "\(rank.matched) of \(rank.queryCount)"
