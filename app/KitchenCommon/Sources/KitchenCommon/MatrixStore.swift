@@ -119,18 +119,21 @@ public class MatrixStore: NSObject {
 
         public struct Rank: Identifiable {
 
-            public var id = UUID()
-            
+            public var id: Int { score }
             public let matched: Int
             public let queryCount: Int
             public let ids: [GID]
 
+            var score: Int {
+                queryCount - matched
+            }
+
             // in [0, 100]
-            public func percentage() -> Float {
+            public var percentage: Float {
                 Float(matched) / Float(queryCount) * 100
             }
 
-            public func isPerfect() -> Bool {
+            public var isPerfect: Bool {
                 matched == queryCount
             }
         }
@@ -164,7 +167,7 @@ public class MatrixStore: NSObject {
         }
 
         func hasPerfectPairings() -> Bool {
-            ranks.first?.isPerfect() ?? false
+            ranks.first?.isPerfect ?? false
         }
 
         func perfectPairings() -> [GID] {
