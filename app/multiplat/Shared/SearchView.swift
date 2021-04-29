@@ -158,9 +158,10 @@ struct SearchView: View {
 
     func headerText(for rank: MatrixStore.Result.Rank) -> String {
         if rank.isPerfect {
-            return "\(rank.ids.count) perfect pairings"
+            let noun = rank.ids.count == 1 ? "pairing" : "pairings"
+            return "\(rank.ids.count) perfect \(noun)"
         }
-        return "\(rank.matched) of \(rank.queryCount)"
+        return "pairs \(rank.matched) of \(rank.queryCount)"
     }
 
     func ingredientRow(_ g: Ingredient) -> some View {
