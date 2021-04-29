@@ -161,7 +161,7 @@ struct SearchView: View {
             let noun = rank.ids.count == 1 ? "pairing" : "pairings"
             return "\(rank.ids.count) perfect \(noun)"
         }
-        return "pairs \(rank.matched) of \(rank.queryCount)"
+        return "pairs with \(rank.matched) of \(rank.queryCount)"
     }
 
     func ingredientRow(_ g: Ingredient) -> some View {
