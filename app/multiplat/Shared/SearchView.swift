@@ -63,6 +63,9 @@ struct SearchView: View {
         Binding(get: { subjectOfDetails != nil }) { _ in }
     }
 
+    @State private var showingSheet = false
+
+
     var body: some View {
         VStack(alignment: .leading) {
 
@@ -72,7 +75,8 @@ struct SearchView: View {
             #else
             SearchBar("Search...", text: $query, isEditing: $isEditing)
                 .showsCancelButton(isEditing)
-                .matchedGeometryEffect(id: searchNamespace, in: searchNamespace ?? defaultNamespace)
+                .matchedGeometryEffect(id: searchNamespace,
+                                       in: searchNamespace ?? defaultNamespace)
             #endif
 
             if isEditing {
@@ -101,6 +105,16 @@ struct SearchView: View {
                 // TODO need to pass in something to this view
                 TagCloudView(tokens: $searchSelection)
                     .padding(.horizontal, 10)
+
+                if !searchSelection.isEmpty {
+                    Button(systemImage: .arrowRightCircleFill) {
+                        showingSheet.toggle()
+                    }
+                    .padding()
+                    .sheet(isPresented: $showingSheet) {
+                        IngredientListDetailView(ingredients: searchSelection)
+                    }
+                }
 
                 resultsList
             }
