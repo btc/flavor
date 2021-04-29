@@ -47,9 +47,6 @@ struct SearchView: View {
     // list of completions for the query
     @State private var completions: [Ingredient] = []
 
-    // the ingredient to show the details of
-    @State var subjectOfDetails: Ingredient? = nil
-
     // determines whether to show false: results <or> true: completions
     @State var isEditing = false
 
@@ -57,11 +54,6 @@ struct SearchView: View {
     var searchNamespace: Namespace.ID?
 
     @Namespace private var defaultNamespace
-
-    // determines whether to display the sheet
-    var sheetIsPresented: Binding<Bool> {
-        Binding(get: { subjectOfDetails != nil }) { _ in }
-    }
 
     @State private var showingSheet = false
 
@@ -162,12 +154,6 @@ struct SearchView: View {
                 .listStyle(GroupedListStyle())
             }
         }
-        .sheet(isPresented: sheetIsPresented,
-               onDismiss: {
-                subjectOfDetails = nil
-               }) {
-            subjectOfDetails.map { DetailsSheet(ingredient: $0) }
-        }
     }
 
     func headerText(for rank: MatrixStore.Result.Rank) -> String {
@@ -186,9 +172,6 @@ struct SearchView: View {
         .contentShape(Rectangle())
         .onTapGesture {
             addToSelection(g)
-        }
-        .onLongPressGesture {
-            subjectOfDetails = g
         }
     }
 
