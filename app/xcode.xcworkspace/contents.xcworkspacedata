@@ -8,7 +8,7 @@
       location = "group:/Users/btc/Projects/src/flavordb/app/mac2/macOS Browser Prototype.xcodeproj">
    </FileRef>
    <FileRef
-      location = "group:macapp/flavorDB.xcodeproj">
+      location = "group:/Users/btc/Projects/src/flavordb/app/macapp/macOS First Prototype.xcodeproj">
    </FileRef>
    <FileRef
       location = "group:KitchenCommon">

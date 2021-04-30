@@ -329,7 +329,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 6B86325E2461ABFC000566F9 /* Build configuration list for PBXProject "flavorDB" */;
+			buildConfigurationList = 6B86325E2461ABFC000566F9 /* Build configuration list for PBXProject "macOS First Prototype" */;
 			compatibilityVersion = "Xcode 9.3";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -769,7 +769,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		6B86325E2461ABFC000566F9 /* Build configuration list for PBXProject "flavorDB" */ = {
+		6B86325E2461ABFC000566F9 /* Build configuration list for PBXProject "macOS First Prototype" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				6B86328A2461ABFD000566F9 /* Debug */,
