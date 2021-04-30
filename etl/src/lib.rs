@@ -1,7 +1,7 @@
 // #![allow(dead_code)]
 // #![allow(warnings, unused)]
 
-// TODO how many titles are in the A-Z index?
+// TODO how many titles are in the A-Z index? 824
 // what is the status of the assocs errors?
 // TODO convert collect calls to collect vec where appropriate?
 
@@ -15,18 +15,18 @@ use std::num::TryFromIntError;
 use std::path::Path;
 use std::path::PathBuf;
 
-use serde_json::json;
-use base64::encode;
-use prost::Message;
 use anyhow::{anyhow, Context, Result};
+use base64::encode;
 use itertools::{Itertools, izip};
 use lazy_static::lazy_static;
 use literal::{set, SetLiteral};
 use log::{error, info, warn};
 use nom::lib::std::collections::HashMap;
+use prost::Message;
 use rayon::prelude::*;
 use regex::Regex;
 use scraper::{ElementRef, Html, Selector};
+use serde_json::json;
 use walkdir::{DirEntry, WalkDir};
 
 use crate::combinators::{complete_title, parse_assoc_html, ParseResult};
