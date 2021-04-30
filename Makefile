@@ -1,44 +1,11 @@
+all:
+	echo 1
+
+# NB: Makefile is intended to be organized in accordance with this guide, but
+# it may not be there yet in many ways:
+# https://www.oreilly.com/library/view/managing-projects-with/0596006101/ch06.html
+
+include Makefile.apple
+include Makefile.etl
+include Makefile.python
 include Makefile.service
-
-book = ./book/OEBPS
-json = ./build/generated/ingredients.protodata.json
-sha_txt = ./app/codegen/output.shasum.txt
-flame = ./build/perf.svg
-
-compile_protos:
-	sh compile_protos.sh
-
-generate: compile_protos gen_json update_json_shasum gen_swift
-
-gen_swift:
-	cd app/codegen && ./swiftgen
-
-gen_json: build/generated
-	cd etl && cargo run $(book) $(json)
-	make print_json_size
-
-update_json_shasum:
-	du -h $(json) > $(sha_txt)
-	shasum $(json) >> $(sha_txt)
-
-print_json_size:
-	@du -h $(json)
-
-build/generated:
-	mkdir -p $@
-
-install_py_deps:
-	poetry install
-
-export_macos:
-	cd app && xcodebuild -scheme flavordb archive
-
-clean:
-	rm -rf build
-
-graph:
-	./vendor/FlameGraph/flamegraph.pl ./build/perf.log > $(flame)
-	open -a Safari $(flame)
-
-uniques:
-	@git log --date=short --pretty=format:"%ad" | uniq | sort | wc -l

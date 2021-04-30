@@ -1,0 +1,3 @@
+install_py_deps:
+	poetry install
+
