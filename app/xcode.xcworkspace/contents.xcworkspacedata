@@ -11,9 +11,6 @@
       location = "group:mobile/mobile.xcodeproj">
    </FileRef>
    <FileRef
-      location = "group:catalyst/catalyst.xcodeproj">
-   </FileRef>
-   <FileRef
       location = "group:macapp/flavorDB.xcodeproj">
    </FileRef>
    <FileRef
