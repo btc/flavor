@@ -2,7 +2,7 @@ include Makefile.service
 
 book = ./book/OEBPS
 json = ./build/generated/ingredients.protodata.json
-sha_txt = ./codegen/output.shasum.txt
+sha_txt = ./app/codegen/output.shasum.txt
 flame = ./build/perf.svg
 
 compile_protos:
@@ -11,7 +11,7 @@ compile_protos:
 generate: compile_protos gen_json update_json_shasum gen_swift
 
 gen_swift:
-	cd codegen && ./swiftgen
+	cd app/codegen && ./swiftgen
 
 gen_json: build/generated
 	cd etl && cargo run $(book) $(json)
