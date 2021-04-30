@@ -57,9 +57,9 @@
 		6B7C384725EF62CE00AF497F /* multiplatApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = multiplatApp.swift; sourceTree = "<group>"; };
 		6B7C384825EF62CE00AF497F /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		6B7C384925EF62CF00AF497F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		6B7C384E25EF62CF00AF497F /* multiplat.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = multiplat.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6B7C384E25EF62CF00AF497F /* MVP1.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MVP1.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		6B7C385125EF62CF00AF497F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		6B7C385625EF62CF00AF497F /* multiplat.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = multiplat.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6B7C385625EF62CF00AF497F /* MVP1.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MVP1.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		6B7C385825EF62CF00AF497F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		6B7C385925EF62CF00AF497F /* macOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = macOS.entitlements; sourceTree = "<group>"; };
 		6B7C385E25EF62CF00AF497F /* Tests iOS.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Tests iOS.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -140,8 +140,8 @@
 		6B7C384F25EF62CF00AF497F /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				6B7C384E25EF62CF00AF497F /* multiplat.app */,
-				6B7C385625EF62CF00AF497F /* multiplat.app */,
+				6B7C384E25EF62CF00AF497F /* MVP1.app */,
+				6B7C385625EF62CF00AF497F /* MVP1.app */,
 				6B7C385E25EF62CF00AF497F /* Tests iOS.xctest */,
 				6B7C386925EF62CF00AF497F /* Tests macOS.xctest */,
 			);
@@ -193,9 +193,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		6B7C384D25EF62CF00AF497F /* multiplat (iOS) */ = {
+		6B7C384D25EF62CF00AF497F /* MVP1 (iOS) */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 6B7C387825EF62CF00AF497F /* Build configuration list for PBXNativeTarget "multiplat (iOS)" */;
+			buildConfigurationList = 6B7C387825EF62CF00AF497F /* Build configuration list for PBXNativeTarget "MVP1 (iOS)" */;
 			buildPhases = (
 				6B7C384A25EF62CF00AF497F /* Sources */,
 				6B7C384B25EF62CF00AF497F /* Frameworks */,
@@ -205,18 +205,18 @@
 			);
 			dependencies = (
 			);
-			name = "multiplat (iOS)";
+			name = "MVP1 (iOS)";
 			packageProductDependencies = (
 				6B7C388925EF62E900AF497F /* KitchenCommon */,
 				6B9B28DF25F4A07600B1E611 /* SwiftUIX */,
 			);
 			productName = "multiplat (iOS)";
-			productReference = 6B7C384E25EF62CF00AF497F /* multiplat.app */;
+			productReference = 6B7C384E25EF62CF00AF497F /* MVP1.app */;
 			productType = "com.apple.product-type.application";
 		};
-		6B7C385525EF62CF00AF497F /* multiplat (macOS) */ = {
+		6B7C385525EF62CF00AF497F /* MVP1 (macOS) */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 6B7C387B25EF62CF00AF497F /* Build configuration list for PBXNativeTarget "multiplat (macOS)" */;
+			buildConfigurationList = 6B7C387B25EF62CF00AF497F /* Build configuration list for PBXNativeTarget "MVP1 (macOS)" */;
 			buildPhases = (
 				6B7C385225EF62CF00AF497F /* Sources */,
 				6B7C385325EF62CF00AF497F /* Frameworks */,
@@ -226,13 +226,13 @@
 			);
 			dependencies = (
 			);
-			name = "multiplat (macOS)";
+			name = "MVP1 (macOS)";
 			packageProductDependencies = (
 				6B7C388F25EF634900AF497F /* KitchenCommon */,
 				6B1ABFA825F74DE500D66230 /* SwiftUIX */,
 			);
 			productName = "multiplat (macOS)";
-			productReference = 6B7C385625EF62CF00AF497F /* multiplat.app */;
+			productReference = 6B7C385625EF62CF00AF497F /* MVP1.app */;
 			productType = "com.apple.product-type.application";
 		};
 		6B7C385D25EF62CF00AF497F /* Tests iOS */ = {
@@ -296,7 +296,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 6B7C384525EF62CE00AF497F /* Build configuration list for PBXProject "multiplat" */;
+			buildConfigurationList = 6B7C384525EF62CE00AF497F /* Build configuration list for PBXProject "MVP1" */;
 			compatibilityVersion = "Xcode 9.3";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -312,8 +312,8 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				6B7C384D25EF62CF00AF497F /* multiplat (iOS) */,
-				6B7C385525EF62CF00AF497F /* multiplat (macOS) */,
+				6B7C384D25EF62CF00AF497F /* MVP1 (iOS) */,
+				6B7C385525EF62CF00AF497F /* MVP1 (macOS) */,
 				6B7C385D25EF62CF00AF497F /* Tests iOS */,
 				6B7C386825EF62CF00AF497F /* Tests macOS */,
 			);
@@ -404,12 +404,12 @@
 /* Begin PBXTargetDependency section */
 		6B7C386025EF62CF00AF497F /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 6B7C384D25EF62CF00AF497F /* multiplat (iOS) */;
+			target = 6B7C384D25EF62CF00AF497F /* MVP1 (iOS) */;
 			targetProxy = 6B7C385F25EF62CF00AF497F /* PBXContainerItemProxy */;
 		};
 		6B7C386B25EF62CF00AF497F /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 6B7C385525EF62CF00AF497F /* multiplat (macOS) */;
+			target = 6B7C385525EF62CF00AF497F /* MVP1 (macOS) */;
 			targetProxy = 6B7C386A25EF62CF00AF497F /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -543,7 +543,7 @@
 					"@executable_path/Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = spanda.fdb.alpha;
-				PRODUCT_NAME = multiplat;
+				PRODUCT_NAME = MVP1;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.0;
@@ -568,7 +568,7 @@
 					"@executable_path/Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = spanda.fdb.alpha;
-				PRODUCT_NAME = multiplat;
+				PRODUCT_NAME = MVP1;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.0;
@@ -595,7 +595,7 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 11.0;
 				PRODUCT_BUNDLE_IDENTIFIER = flavordb.multiplat;
-				PRODUCT_NAME = multiplat;
+				PRODUCT_NAME = MVP1;
 				SDKROOT = macosx;
 				SWIFT_VERSION = 5.0;
 			};
@@ -620,7 +620,7 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 11.0;
 				PRODUCT_BUNDLE_IDENTIFIER = flavordb.multiplat;
-				PRODUCT_NAME = multiplat;
+				PRODUCT_NAME = MVP1;
 				SDKROOT = macosx;
 				SWIFT_VERSION = 5.0;
 			};
@@ -714,7 +714,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		6B7C384525EF62CE00AF497F /* Build configuration list for PBXProject "multiplat" */ = {
+		6B7C384525EF62CE00AF497F /* Build configuration list for PBXProject "MVP1" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				6B7C387625EF62CF00AF497F /* Debug */,
@@ -723,7 +723,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		6B7C387825EF62CF00AF497F /* Build configuration list for PBXNativeTarget "multiplat (iOS)" */ = {
+		6B7C387825EF62CF00AF497F /* Build configuration list for PBXNativeTarget "MVP1 (iOS)" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				6B7C387925EF62CF00AF497F /* Debug */,
@@ -732,7 +732,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		6B7C387B25EF62CF00AF497F /* Build configuration list for PBXNativeTarget "multiplat (macOS)" */ = {
+		6B7C387B25EF62CF00AF497F /* Build configuration list for PBXNativeTarget "MVP1 (macOS)" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				6B7C387C25EF62CF00AF497F /* Debug */,

@@ -2,7 +2,7 @@
 <Workspace
    version = "1.0">
    <FileRef
-      location = "group:multiplat/multiplat.xcodeproj">
+      location = "group:/Users/btc/Projects/src/flavordb/app/multiplat/MVP1.xcodeproj">
    </FileRef>
    <FileRef
       location = "group:/Users/btc/Projects/src/flavordb/app/mac2/macOS Browser Prototype.xcodeproj">
