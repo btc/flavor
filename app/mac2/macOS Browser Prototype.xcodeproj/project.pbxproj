@@ -223,7 +223,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 6BF30DD525EC031F00BB65F5 /* Build configuration list for PBXProject "mac2" */;
+			buildConfigurationList = 6BF30DD525EC031F00BB65F5 /* Build configuration list for PBXProject "macOS Browser Prototype" */;
 			compatibilityVersion = "Xcode 9.3";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -564,7 +564,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		6BF30DD525EC031F00BB65F5 /* Build configuration list for PBXProject "mac2" */ = {
+		6BF30DD525EC031F00BB65F5 /* Build configuration list for PBXProject "macOS Browser Prototype" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				6BF30E0125EC032100BB65F5 /* Debug */,

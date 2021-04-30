@@ -5,7 +5,7 @@
       location = "group:multiplat/multiplat.xcodeproj">
    </FileRef>
    <FileRef
-      location = "group:mac2/mac2.xcodeproj">
+      location = "group:/Users/btc/Projects/src/flavordb/app/mac2/macOS Browser Prototype.xcodeproj">
    </FileRef>
    <FileRef
       location = "group:macapp/flavorDB.xcodeproj">
