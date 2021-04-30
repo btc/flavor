@@ -10,6 +10,8 @@ Figma: https://www.figma.com/file/kMzZ2PSjAURY9ikHp5KFmf/Flavor-DB-(Brain-%2B-Sa
 
 JIRA: https://flavordb.atlassian.net/issues/?filter=10001
 
+TestFlight for Friends & Family: https://testflight.apple.com/join/gyNuC43k
+
 ---
 # RUST
 ## getting started
