@@ -259,9 +259,15 @@ fn general_eg_specifics(i: &str) -> IResult<&str, ParseResult> {
 
     let mut result = ParseResult::default();
 
-    let qualifieds = specifics
+    specifics
         .iter()
-        .map(|&specific| format!("{}, {}", general, specific))
+        .map(|&specific| {
+            vec![
+                format!("{}, {}", general, specific),
+                format!("{} {}", specific, general),
+                ]
+        })
+        .flatten()
         .for_each(|s| result.insert(s));
 
     Ok((i, result))
