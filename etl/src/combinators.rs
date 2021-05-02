@@ -123,6 +123,7 @@ pub(crate) fn complete_title(i: &str) -> IResult<&str, ParseResult> {
 
     let (remainder, output) = alt((
         all_consuming(fallback), // why need to be first?
+        all_consuming(general_eg_specifics),
         all_consuming(map(
             separated_pair(
                 leftside,
@@ -247,6 +248,23 @@ fn aka(i: &str) -> IResult<&str, ParseResult> {
         preceded(tag("aka "), conjunction),
         preceded(tag("aka "), ingredient),
     ))(i)
+}
+
+fn general_eg_specifics(i: &str) -> IResult<&str, ParseResult> {
+    let (i, (general, _, specifics)) = tuple((
+        word,
+        tag(", e.g., "),
+        separated_list1(tag(", "), word),
+    ))(i)?;
+
+    let mut result = ParseResult::default();
+
+    let qualifieds = specifics
+        .iter()
+        .map(|&specific| format!("{}, {}", general, specific))
+        .for_each(|s| result.insert(s));
+
+    Ok((i, result))
 }
 
 fn conjunction(i: &str) -> IResult<&str, ParseResult> {
@@ -540,6 +558,17 @@ mod tests {
             ("see eggplant, bokchoy", set! {"eggplant", "bokchoy"}),
         ];
         return run_test_cases_on_combinator(see_also, cases.as_slice());
+    }
+
+    #[test]
+    fn test_general_eg_specifics() -> anyhow::Result<()> {
+        let cases: Vec<TestCase> = vec![
+            (
+                "beans, e.g., black, fava",
+                set! {"beans, black", "beans, fava"},
+            ),
+        ];
+        return run_test_cases_on_combinator(general_eg_specifics, cases.as_slice());
     }
 
     #[test]
