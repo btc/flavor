@@ -159,14 +159,14 @@ pub fn run() -> Result<()> {
             m.entry(assoc).or_default().insert(*id);
             m
         });
-    assert_eq!(1227, assocs.len());
+    assert_eq!(2451, assocs.len());
 
     let (ok, err) = assocs_results
         .into_iter()
         .flatten()
         .partition::<Vec<_>, _>(Result::is_ok);
-    assert_eq!(21285, ok.len());
-    assert_eq!(8646, err.len());
+    assert_eq!(25871, ok.len());
+    assert_eq!(4060, err.len());
     assert_eq!(num_assocs, ok.len() + err.len());
 
     let oks: Vec<String> = ok
@@ -217,7 +217,7 @@ pub fn run() -> Result<()> {
         });
 
     let cxns: HashSet<(i64, i64)> = connect(&title_terms, &assocs);
-    assert_eq!(13361, cxns.len());
+    assert_eq!(16642, cxns.len());
     elapsed("cxns created");
 
     assert_eq!(0,
