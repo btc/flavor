@@ -159,7 +159,7 @@ pub fn run() -> Result<()> {
             m.entry(assoc).or_default().insert(*id);
             m
         });
-    assert_eq!(2451, assocs.len());
+    assert_eq!(3607, assocs.len());
 
     let (ok, err) = assocs_results
         .into_iter()
@@ -217,7 +217,7 @@ pub fn run() -> Result<()> {
         });
 
     let cxns: HashSet<(i64, i64)> = connect(&title_terms, &assocs);
-    assert_eq!(16642, cxns.len());
+    assert_eq!(17040, cxns.len());
     elapsed("cxns created");
 
     assert_eq!(0,
