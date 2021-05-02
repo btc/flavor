@@ -2,27 +2,28 @@
 // nom impl details: https://github.com/Geal/nom/tree/master/doc
 // nom combinators: https://github.com/Geal/nom/blob/master/doc/choosing_a_combinator.md
 
-use crate::food_data::new_trie;
-use lazy_static::lazy_static;
-use nom::branch::alt;
-use nom::bytes::complete::tag;
-use nom::bytes::complete::take_while;
-use nom::character::complete::multispace1;
-use nom::combinator::{map, recognize, all_consuming};
-use nom::error::{ErrorKind, ParseError};
-use nom::multi::{separated_list1};
-use nom::sequence::{delimited, preceded, separated_pair, terminated, tuple};
-use nom::Finish;
-use anyhow::anyhow;
-
-use nom::IResult;
-
 use std::collections::HashSet;
 use std::convert::From;
 use std::fmt;
 use std::fmt::Debug;
 use std::iter::FromIterator;
 use std::ops::Add;
+
+use anyhow::anyhow;
+use itertools::Itertools;
+use lazy_static::lazy_static;
+use nom::branch::alt;
+use nom::bytes::complete::tag;
+use nom::bytes::complete::take_while;
+use nom::character::complete::multispace1;
+use nom::combinator::{all_consuming, map, recognize};
+use nom::error::{ErrorKind, ParseError};
+use nom::Finish;
+use nom::IResult;
+use nom::multi::separated_list1;
+use nom::sequence::{delimited, preceded, separated_pair, terminated, tuple};
+
+use crate::food_data::new_trie;
 
 #[derive(Default, Debug)]
 pub(crate) struct ParseResult {
@@ -58,7 +59,7 @@ impl From<(ParseResult, ParseResult)> for ParseResult {
 }
 
 impl FromIterator<ParseResult> for ParseResult {
-    fn from_iter<I: IntoIterator<Item = ParseResult>>(iter: I) -> Self {
+    fn from_iter<I: IntoIterator<Item=ParseResult>>(iter: I) -> Self {
         let mut p = ParseResult::default();
         for other in iter {
             for elem in other.names {
@@ -103,7 +104,6 @@ impl ParseResult {
 }
 
 pub(crate) fn parse_assoc_html(i: &str) -> anyhow::Result<ParseResult> {
-
     let (_, result) = complete_title(i).finish()
         .map_err(|e| {
             let prefix = i.strip_suffix(e.input).unwrap_or("NULL");
@@ -119,8 +119,7 @@ pub(crate) fn parse_assoc_html(i: &str) -> anyhow::Result<ParseResult> {
     Ok(result)
 }
 
-pub(crate) fn complete_title(i: &str) -> IResult<&str, ParseResult> {
-
+fn complete_title(i: &str) -> IResult<&str, ParseResult> {
     let (remainder, output) = alt((
         all_consuming(fallback), // why need to be first?
         all_consuming(general_eg_specifics),
@@ -383,16 +382,15 @@ fn starts_with_keyword(s: &str) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use super::*;
-    use crate::get_some_titles;
+    use std::collections::HashSet;
+    use std::hash::Hash;
+
     use anyhow::anyhow;
     use literal::{set, SetLiteral};
-    
-    
-    
-    use std::collections::HashSet;
-    
-    use std::hash::Hash;
+
+    use crate::get_some_titles;
+
+    use super::*;
 
     enum Expect<T> {
         Error,
@@ -400,8 +398,8 @@ mod tests {
     }
 
     impl<Item> SetLiteral<Item> for Expect<Item>
-    where
-        Item: Eq + Hash,
+        where
+            Item: Eq + Hash,
     {
         fn new() -> Self {
             Expect::Ok(HashSet::new())
@@ -717,8 +715,8 @@ mod tests {
     #[test]
     fn test_fallback() -> anyhow::Result<()> {
         let cases: Vec<TestCase> = vec![
-        //            ("adobo sauce and/or seasoning (see also chiles, chipotle)", set! {"eggs, green", "green eggs"}),
-                ];
+            //            ("adobo sauce and/or seasoning (see also chiles, chipotle)", set! {"eggs, green", "green eggs"}),
+        ];
         run_test_cases_on_combinator(fallback, cases.as_slice())?;
         Ok(())
     }
@@ -781,10 +779,10 @@ mod tests {
                     }
                     Ok((remainder, result)) => {
                         assert_eq!(
-                                "", remainder,
-                                "remainder is expected to be empty. NB, input was '{}' and result is: '{}'",
-                                test_case.0, result,
-                            );
+                            "", remainder,
+                            "remainder is expected to be empty. NB, input was '{}' and result is: '{}'",
+                            test_case.0, result,
+                        );
                         assert_eq!(set, &result.names_as_refs());
                     }
                 },

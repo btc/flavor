@@ -29,7 +29,7 @@ use scraper::{ElementRef, Html, Selector};
 use serde_json::json;
 use walkdir::{DirEntry, WalkDir};
 
-use crate::combinators::{complete_title, parse_assoc_html, ParseResult};
+use crate::combinators::{parse_assoc_html, ParseResult};
 use crate::line_parsing::IngredientHtml;
 
 mod combinators;
