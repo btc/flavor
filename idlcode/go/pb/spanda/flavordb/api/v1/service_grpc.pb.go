@@ -11,7 +11,8 @@ import (
 
 // This is a compile-time assertion to ensure that this generated file
 // is compatible with the grpc package it is being compiled against.
-const _ = grpc.SupportPackageIsVersion6
+// Requires gRPC-Go v1.32.0 or later.
+const _ = grpc.SupportPackageIsVersion7
 
 // ListSyncServiceClient is the client API for ListSyncService service.
 //
@@ -49,13 +50,20 @@ type ListSyncServiceServer interface {
 type UnimplementedListSyncServiceServer struct {
 }
 
-func (*UnimplementedListSyncServiceServer) SyncList(context.Context, *SyncListRequest) (*SyncListResponse, error) {
+func (UnimplementedListSyncServiceServer) SyncList(context.Context, *SyncListRequest) (*SyncListResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SyncList not implemented")
 }
-func (*UnimplementedListSyncServiceServer) mustEmbedUnimplementedListSyncServiceServer() {}
+func (UnimplementedListSyncServiceServer) mustEmbedUnimplementedListSyncServiceServer() {}
 
-func RegisterListSyncServiceServer(s *grpc.Server, srv ListSyncServiceServer) {
-	s.RegisterService(&_ListSyncService_serviceDesc, srv)
+// UnsafeListSyncServiceServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to ListSyncServiceServer will
+// result in compilation errors.
+type UnsafeListSyncServiceServer interface {
+	mustEmbedUnimplementedListSyncServiceServer()
+}
+
+func RegisterListSyncServiceServer(s grpc.ServiceRegistrar, srv ListSyncServiceServer) {
+	s.RegisterService(&ListSyncService_ServiceDesc, srv)
 }
 
 func _ListSyncService_SyncList_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -76,7 +84,10 @@ func _ListSyncService_SyncList_Handler(srv interface{}, ctx context.Context, dec
 	return interceptor(ctx, in, info, handler)
 }
 
-var _ListSyncService_serviceDesc = grpc.ServiceDesc{
+// ListSyncService_ServiceDesc is the grpc.ServiceDesc for ListSyncService service.
+// It's only intended for direct use with grpc.RegisterService,
+// and not to be introspected or modified (even as a copy)
+var ListSyncService_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "pb.spanda.flavordb.api.v1.ListSyncService",
 	HandlerType: (*ListSyncServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
