@@ -15,9 +15,10 @@ TestFlight for Friends & Family: https://testflight.apple.com/join/gyNuC43k
 ---
 # iOS
 ## getting started
-1. brew install protobuf
-2. brew install swift-protobuf
-3. make generate
+1. `brew install protobuf`
+2. `brew install swift-protobuf`
+3. install [protoc-gen-go](https://grpc.io/docs/languages/go/quickstart/)
+4. `make generate`
 
 ---
 # RUST
