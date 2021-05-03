@@ -40,21 +40,6 @@ struct HomeView: View {
         }
     }
 
-    var geoAttempt: some View {
-        GeometryReader { g in
-            ScrollView {
-                title("Search")
-                searchBar
-                title("A-Z")
-                ingredientList
-                    .frame(width: g.size.width - 5,
-                           height: g.size.height - 50,
-                           alignment: .center)
-                Spacer()
-            }
-        }
-    }
-
     var ingredientList: some View {
         List {
             ForEach(store.ingredients, id: \.id) { g in
