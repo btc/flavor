@@ -16,9 +16,11 @@ TestFlight for Friends & Family: https://testflight.apple.com/join/gyNuC43k
 # iOS
 ## getting started
 1. `brew install protobuf`
-2. `brew install swift-protobuf`
-3. install [protoc-gen-go](https://grpc.io/docs/languages/go/quickstart/)
-4. `make generate`
+1. `brew install swift-protobuf`
+1. install [protoc-gen-go](https://grpc.io/docs/languages/go/quickstart/)
+1. `make generate` to populate the app with ingredient data
+1. open `./app/xcode.xcworkspace'. (This should cause Xcode to launch.)
+1. Build Xcode project `MVP1 (iOS)' on an iPhone (e.g. iPhone 12 Mini 14.4)
 
 ---
 # RUST
