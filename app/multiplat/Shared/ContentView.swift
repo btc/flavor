@@ -66,7 +66,11 @@ struct ContentView: View {
 }
 
 struct ContentView_Previews: PreviewProvider {
+
+    static var store = try! Store()
+
     static var previews: some View {
         ContentView()
+            .environmentObject(store)
     }
 }
