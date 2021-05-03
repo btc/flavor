@@ -13,6 +13,12 @@ JIRA: https://flavordb.atlassian.net/issues/?filter=10001
 TestFlight for Friends & Family: https://testflight.apple.com/join/gyNuC43k
 
 ---
+# iOS
+## getting started
+1. install protoc
+1. make generate
+
+---
 # RUST
 ## getting started
 1. Install Rust https://www.rust-lang.org/tools/install
