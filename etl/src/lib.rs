@@ -15,11 +15,9 @@ use std::num::TryFromIntError;
 use std::path::Path;
 use std::path::PathBuf;
 
-use anyhow::{anyhow, Context, Result};
-use base64::encode;
+use anyhow::{Context, Result};
 use itertools::{Itertools, izip};
 use lazy_static::lazy_static;
-use literal::{set, SetLiteral};
 use log::{error, info, warn};
 use nom::lib::std::collections::HashMap;
 use prost::Message;
@@ -30,7 +28,6 @@ use serde_json::json;
 use walkdir::{DirEntry, WalkDir};
 
 use crate::combinators::{parse_assoc_html, ParseResult};
-use crate::line_parsing::IngredientHtml;
 
 mod combinators;
 mod food_data;
@@ -39,8 +36,6 @@ mod pb;
 mod line_parsing;
 
 const BOOK_PATH: &str = "../book";
-const DEBUG_ASSOCS_PATH: &str = "../debug/etl/assocs";
-const DEBUG_ASSOCS_SAMPLE_PATH: &str = "../debug/etl/assocs.first.parsed.txt";
 const DEBUG_ASSOCS_SAMPLE_RAW_PATH: &str = "../debug/etl/assocs.first.raw.txt";
 const DEBUG_ASSOCS_PARSED_ERR_PATH: &str = "../debug/etl/assocs.parsed.err.txt";
 const DEBUG_ASSOCS_PARSED_OK_PATH: &str = "../debug/etl/assocs.parsed.ok.txt";
@@ -245,7 +240,7 @@ pub fn run() -> Result<()> {
     container.ingredients = ingredients;
 
     let mut buf: Vec<u8> = Vec::new();
-    container.encode(&mut buf);
+    container.encode(&mut buf)?;
     let s = base64::encode(buf);
     let js = json!({
         "b64": s,
@@ -351,7 +346,7 @@ fn names_for_matching(titles_og: &[String]) -> Vec<HashSet<String>> {
     # so the assoc title extractor should return a list of tokens for indexing
 
      */
-    return titles_og.iter().map(|s| set! {s.to_owned()}).collect();
+    unimplemented!()
 }
 
 fn preamble() {
@@ -427,12 +422,12 @@ fn normalize_titles(titles: &Vec<String>) -> Result<Vec<String>> {
 
 fn normalize_title(title: &str) -> String {
     lazy_static! {
-        static ref drop_parens: Regex = Regex::new(r"([^\(]+) \(").unwrap();
-        static ref drop_in_general: Regex = Regex::new(r"(.+)—IN GENERAL").unwrap();
+        static ref DROP_PARENS: Regex = Regex::new(r"([^\(]+) \(").unwrap();
+        static ref DROP_IN_GENERAL: Regex = Regex::new(r"(.+)—IN GENERAL").unwrap();
     }
     let f = |input: &str| -> String {
-        let input = drop_parens.capture_first_group_or_default(input);
-        let input = drop_in_general.capture_first_group_or_default(&input);
+        let input = DROP_PARENS.capture_first_group_or_default(input);
+        let input = DROP_IN_GENERAL.capture_first_group_or_default(&input);
         let input = input.to_lowercase();
         let input = input.trim();
         return input.to_string();
