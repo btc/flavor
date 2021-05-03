@@ -27,10 +27,20 @@ import KitchenCommon
 
 struct ContentView: View {
     // TODO double tap search to focus the field
-    @State private var selected = 0
+    @State private var selected = 1
 
     var body: some View {
         TabView(selection: $selected) {
+            HomeView()
+                .tabItem {
+                    if selected == 1 {
+                        Image(systemName: "magnifyingglass.circle.fill")
+                    } else {
+                        Image(systemName: "magnifyingglass.circle")
+                    }
+                    Text("Home")
+                }
+                .tag(1)
             SearchView()
                 .tabItem {
                     if selected == 0 {
@@ -38,7 +48,7 @@ struct ContentView: View {
                     } else {
                         Image(systemName: "magnifyingglass.circle")
                     }
-                    Text("Explore")
+                    Text("Combinations")
                 }
                 .tag(0)
             SavedView()
