@@ -15,7 +15,7 @@ TestFlight for Friends & Family: https://testflight.apple.com/join/gyNuC43k
 ---
 # iOS
 ## getting started
-1. install protoc
+1. brew install protobuf
 1. make generate
 
 ---
