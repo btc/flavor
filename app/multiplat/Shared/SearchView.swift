@@ -5,26 +5,7 @@ import SwiftUIX
 // TODO flash the clock when modifying selection
 // TODO SearchHistoryView
 // TODO selecting an item in the history view moves the existing selection to history
-
 // TODO extract common data into configs
-
-struct SearchConfig {
-    var query: String
-    var isEditing: Bool
-    var selection: [Ingredient]
-    var previousSelections: [[Ingredient]]
-    var results: [Ingredient] = []
-    var completions: [Ingredient] = []
-}
-
-struct DetailsConfig {
-    var subjectOfDetails: Ingredient?
-    var sheetIsPresented: Bool {
-        get {
-            subjectOfDetails != nil
-        }
-    }
-}
 
 // SearchView contains a fully-featured ingredient search functionality.
 struct SearchView: View {
