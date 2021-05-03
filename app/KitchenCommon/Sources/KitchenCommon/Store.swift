@@ -34,6 +34,10 @@ public class Store: NSObject, ObservableObject {
 
     static public let protos: TransferContainer = Protos
 
+    public var ingredients: [Ingredient] {
+        Self.protos.ingredients
+    }
+
     @Published
     private var listUpdates: ListViewModel? {
         didSet {
