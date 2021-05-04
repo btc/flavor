@@ -11,6 +11,11 @@ JIRA: https://flavordb.atlassian.net/issues/?filter=10001
 TestFlight for Friends & Family: https://testflight.apple.com/join/gyNuC43k
 
 ---
+# PYTHON
+## getting started
+This project uses [poetry.](https://python-poetry.org/docs/basic-usage/)
+
+---
 # iOS
 ## getting started
 1. `brew install protobuf`
