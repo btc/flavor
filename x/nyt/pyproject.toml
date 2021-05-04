@@ -8,6 +8,7 @@ authors = ["btc <734339+btc@users.noreply.github.com>"]
 python = "^3.9"
 Scrapy = "^2.5.0"
 requests = "^2.25.1"
+beautifulsoup4 = "^4.9.3"
 
 [tool.poetry.dev-dependencies]
 pytest = "^5.2"
