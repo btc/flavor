@@ -27,6 +27,10 @@ TestFlight for Friends & Family: https://testflight.apple.com/join/gyNuC43k
 1. Clone this repo. (Anywhere you'd like.)
 1. run `cargo test`
 
+## CLion
+1. Download CLion
+2. Install the [Rust plugin](https://plugins.jetbrains.com/plugin/8182-rust/).
+
 ## next steps
 Right now, there is one usage of Rust. It's the ETL pipeline that transforms the e-book into a rich dataset. This code lives under the `etl` subdirectory.
 
