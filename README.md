@@ -13,7 +13,8 @@ TestFlight for Friends & Family: https://testflight.apple.com/join/gyNuC43k
 ---
 # PYTHON
 ## getting started
-This project uses [poetry.](https://python-poetry.org/docs/basic-usage/)
+* This project uses [poetry.](https://python-poetry.org/docs/basic-usage/) [Install](https://python-poetry.org/docs/#osx-linux-bashonwindows-install-instructions)
+* For managing Python versions on your local machine, we recommended [pyenv.](https://github.com/pyenv/pyenv#installation) Install: `brew install pyenv`
 
 ---
 # iOS
