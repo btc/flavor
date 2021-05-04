@@ -38,6 +38,7 @@ if __name__ == "__main__":
         soup = BeautifulSoup(txt, "html.parser")
         ld_tags = soup.findAll("script", {"type": "application/ld+json"})
 
+        # We expect only one tag
         for tag in ld_tags:
             s = tag.string
             d = json.loads(s)
