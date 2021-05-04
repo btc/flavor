@@ -59,4 +59,4 @@ if __name__ == "__main__":
             }
             with open(path, "w") as f:
                 json.dump(value, f)
-            print("processed url #{}", i)
+            print(f"processed URL #{i}")
