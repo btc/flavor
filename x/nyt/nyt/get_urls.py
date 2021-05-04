@@ -1,4 +1,6 @@
 import scrapy
+from bs4 import BeautifulSoup
+
 from scrapy.crawler import CrawlerProcess
 from scrapy.spiders import SitemapSpider
 
@@ -8,6 +10,8 @@ NYT_URLS = set()
 
 class NYTCookingSpider(SitemapSpider):
 
+    custom_settings = {"CLOSESPIDER_PAGECOUNT": 100}
+
     name = "nyt"
 
     sitemap_urls = [
@@ -16,6 +20,8 @@ class NYTCookingSpider(SitemapSpider):
 
     def parse(self, response):
         NYT_URLS.add(response.url)
+        txt = response.text
+        soup = BeautifulSoup(txt, "html.parser")
 
 
 if __name__ == "__main__":

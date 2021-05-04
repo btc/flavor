@@ -1,0 +1,100 @@
+{
+   "@context" : "http://schema.org",
+   "@type" : "Recipe",
+   "aggregateRating" : {
+      "@type" : "AggregateRating",
+      "ratingCount" : 263,
+      "ratingValue" : 4
+   },
+   "author" : {
+      "@type" : "Person",
+      "name" : "Melissa Clark"
+   },
+   "description" : "Adding a package of prepared potato gnocchi to a pot of braised greens turns a side dish into a vibrant one-pot meal fit for weeknights. The chard stems, leeks and peas are nubby and colorful next to the pillowy gnocchi, while a combination of butter and white wine makes the sauce rich and tangy. For extra creaminess, serve this with dollops of fresh ricotta stirred in at the last minute. Or skip the ricotta for a lighter meal.",
+   "hasPart" : {
+      "@type" : "WebPageElement",
+      "cssSelector" : ".recipe",
+      "isAccessibleForFree" : "False"
+   },
+   "image" : "https://static01.nyt.com/images/2021/04/30/dining/30AppeRex/merlin_186774966_1c676688-bb40-4ec7-b4b7-a10eae74fa04-articleLarge.jpg",
+   "isAccessibleForFree" : "False",
+   "keywords" : "chard, gnocchi, leek, peas, spring",
+   "name" : "One-Pot Braised Chard With Gnocchi, Peas and Leeks",
+   "publisher" : {
+      "@context" : "http://schema.org",
+      "@type" : "Organization",
+      "alternateName" : [
+         "nytimes cooking",
+         "New York Times Cooking"
+      ],
+      "image" : [
+         {
+            "@context" : "http://schema.org",
+            "@type" : "ImageObject",
+            "height" : 31,
+            "url" : "https://static01.nyt.com/applications/cooking/6c2b7db/assets/SiteLogoRed.svg",
+            "width" : 168
+         },
+         {
+            "@context" : "http://schema.org",
+            "@type" : "ImageObject",
+            "height" : 24,
+            "url" : "https://static01.nyt.com/applications/cooking/6c2b7db/assets/SiteLogoBlack.svg",
+            "width" : 131
+         }
+      ],
+      "name" : "NYT Cooking",
+      "sameAs" : [
+         "https://www.facebook.com/groups/nytcooks/",
+         "https://www.facebook.com/nytcooking/",
+         "https://www.instagram.com/nytcooking/",
+         "https://twitter.com/nytfood",
+         "https://www.youtube.com/channel/UC1rIOwTqDuWkFj87HZYRFOg"
+      ],
+      "url" : "https://cooking.nytimes.com"
+   },
+   "recipeCategory" : "weeknight, pastas, main course",
+   "recipeCuisine" : "",
+   "recipeIngredient" : [
+      "4 tablespoons unsalted butter",
+      "3 leeks, white and light green parts, sliced thinly into half-moons",
+      "1 pound chard, preferably rainbow or red (about 2 bunches), stems thinly sliced and leaves coarsely chopped",
+      "3 garlic cloves, minced or finely grated",
+      "2 teaspoons chopped thyme leaves",
+      "Kosher salt and black pepper",
+      "3/4 cup dry white wine",
+      "3 cups vegetable or chicken stock",
+      "1 pound potato gnocchi (fresh, frozen or shelf-stable all work)",
+      "2 cups peas, fresh or frozen",
+      "2 tablespoons chopped fresh tarragon leaves",
+      "1 cup torn parsley leaves and tender stems, for serving",
+      "Grated Parmesan, for serving",
+      "Lemon wedges, for serving",
+      "Fresh ricotta, for serving (optional)",
+      "Red-pepper flakes, for serving (optional)"
+   ],
+   "recipeInstructions" : [
+      {
+         "@context" : "http://schema.org",
+         "@type" : "HowToStep",
+         "text" : "In a 5- or 6-quart Dutch oven, melt butter over medium-high heat. Add leeks and chard stems, and cook until tender and lightly brown, 7 to 10 minutes."
+      },
+      {
+         "@context" : "http://schema.org",
+         "@type" : "HowToStep",
+         "text" : "Stir in garlic, thyme and a large pinch of salt and black pepper, and sauté until fragrant, about 1 minute longer. Add wine, scraping up the brown bits at bottom of pot, and let the wine reduce by half, 2 to 4 minutes. Pour in stock and 3/4 teaspoon salt, and bring to a simmer."
+      },
+      {
+         "@context" : "http://schema.org",
+         "@type" : "HowToStep",
+         "text" : "Stir in gnocchi and chard leaves. Cook, partly covered, for 15 minutes, until the chard is soft. Add peas and tarragon, and continue to cook, partly covered, until gnocchi are cooked through, another 5 to 10 minutes. Taste and add more salt, if needed."
+      },
+      {
+         "@context" : "http://schema.org",
+         "@type" : "HowToStep",
+         "text" : "To serve, top with parsley, a generous shower of Parmesan and a big squeeze of lemon. If you like, you can also add a dollop of ricotta and some red-pepper flakes."
+      }
+   ],
+   "recipeYield" : "4 to 6 servings",
+   "totalTime" : "PT45M"
+}
