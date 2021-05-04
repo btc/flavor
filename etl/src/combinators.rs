@@ -18,10 +18,10 @@ use nom::bytes::complete::take_while;
 use nom::character::complete::multispace1;
 use nom::combinator::{all_consuming, map, recognize};
 use nom::error::{ErrorKind, ParseError};
-use nom::Finish;
-use nom::IResult;
 use nom::multi::separated_list1;
 use nom::sequence::{delimited, preceded, separated_pair, terminated, tuple};
+use nom::Finish;
+use nom::IResult;
 
 use crate::food_data::new_trie;
 
@@ -59,7 +59,7 @@ impl From<(ParseResult, ParseResult)> for ParseResult {
 }
 
 impl FromIterator<ParseResult> for ParseResult {
-    fn from_iter<I: IntoIterator<Item=ParseResult>>(iter: I) -> Self {
+    fn from_iter<I: IntoIterator<Item = ParseResult>>(iter: I) -> Self {
         let mut p = ParseResult::default();
         for other in iter {
             for elem in other.names {
@@ -104,17 +104,14 @@ impl ParseResult {
 }
 
 pub(crate) fn parse_assoc_html(i: &str) -> anyhow::Result<ParseResult> {
-    let (_, result) = complete_title(i).finish()
-        .map_err(|e| {
-            let prefix = i.strip_suffix(e.input).unwrap_or("NULL");
-            if prefix.is_empty() {
-                return anyhow!("~> {}", e.input);
-            } else {
-                return anyhow!("{1}~~X~~>{0}",
-                    e.input, prefix,
-                );
-            }
-        })?;
+    let (_, result) = complete_title(i).finish().map_err(|e| {
+        let prefix = i.strip_suffix(e.input).unwrap_or("NULL");
+        if prefix.is_empty() {
+            return anyhow!("~> {}", e.input);
+        } else {
+            return anyhow!("{1}~~X~~>{0}", e.input, prefix,);
+        }
+    })?;
 
     Ok(result)
 }
@@ -250,11 +247,8 @@ fn aka(i: &str) -> IResult<&str, ParseResult> {
 }
 
 fn general_eg_specifics(i: &str) -> IResult<&str, ParseResult> {
-    let (i, (general, _, specifics)) = tuple((
-        word,
-        tag(", e.g., "),
-        separated_list1(tag(", "), word),
-    ))(i)?;
+    let (i, (general, _, specifics)) =
+        tuple((word, tag(", e.g., "), separated_list1(tag(", "), word)))(i)?;
 
     let mut result = ParseResult::default();
 
@@ -264,7 +258,7 @@ fn general_eg_specifics(i: &str) -> IResult<&str, ParseResult> {
             vec![
                 format!("{}, {}", general, specific),
                 format!("{} {}", specific, general),
-                ]
+            ]
         })
         .flatten()
         .for_each(|s| result.insert(s));
@@ -398,8 +392,8 @@ mod tests {
     }
 
     impl<Item> SetLiteral<Item> for Expect<Item>
-        where
-            Item: Eq + Hash,
+    where
+        Item: Eq + Hash,
     {
         fn new() -> Self {
             Expect::Ok(HashSet::new())
@@ -566,12 +560,10 @@ mod tests {
 
     #[test]
     fn test_general_eg_specifics() -> anyhow::Result<()> {
-        let cases: Vec<TestCase> = vec![
-            (
-                "beans, e.g., black, fava",
-                set! {"beans, black", "beans, fava"},
-            ),
-        ];
+        let cases: Vec<TestCase> = vec![(
+            "beans, e.g., black, fava",
+            set! {"beans, fava", "fava beans", "beans, black", "black beans"},
+        )];
         return run_test_cases_on_combinator(general_eg_specifics, cases.as_slice());
     }
 
@@ -751,7 +743,6 @@ mod tests {
 
         Ok(())
     }
-
 
     fn run_test_cases_on_combinator(f: Combinator, cases: &[TestCase]) -> anyhow::Result<()> {
         f("").expect_err("expected empty input to result in an error");
