@@ -31,8 +31,8 @@ struct HomeView: View {
                             .padding(.regular)
                     }
                 }
-                .navigationBarTitle("Search", displayMode: .automatic)
             }
+            .navigationBarTitle("Search", displayMode: .automatic)
         }
     }
 
