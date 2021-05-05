@@ -64,7 +64,7 @@ struct HomeView: View {
     }
 
     var searchBar: some View {
-        SearchBar("Search...", text: $query, isEditing: $isEditing)
+        SearchBar("Veggies, Fruits, Spices, and More", text: $query, isEditing: $isEditing)
             .showsCancelButton(isEditing)
     }
 
