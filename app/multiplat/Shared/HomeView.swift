@@ -21,10 +21,6 @@ struct HomeView: View {
     @State var isEditing = false
 
     var body: some View {
-        navAttempt
-    }
-
-    var navAttempt: some View {
         NavigationView {
             ScrollView {
                 LazyVStack(spacing: 0, pinnedViews: [.sectionHeaders]) {
