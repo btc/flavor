@@ -76,7 +76,7 @@ struct HomeView: View {
     func title(_ text: String) -> some View {
         HStack(alignment: .top) {
             Text(text)
-                .font(.largeTitle)
+                .font(.title)
                 .bold()
             Spacer()
         }
