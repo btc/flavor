@@ -66,6 +66,7 @@ struct HomeView: View {
     var searchBar: some View {
         SearchBar("Veggies, Fruits, Spices, and More", text: $query, isEditing: $isEditing)
             .showsCancelButton(isEditing)
+            .background(.white)
     }
 
     func title(_ text: String) -> some View {
