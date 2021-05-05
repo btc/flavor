@@ -7,7 +7,7 @@
 
 import SwiftUI
 import KitchenCommon
-import SwiftUIX
+import struct SwiftUIX.SearchBar
 
 struct HomeView: View {
 
@@ -25,11 +25,23 @@ struct HomeView: View {
     // determines whether to show false: results <or> true: completions
     @State var isEditing = false
 
+    @ObservedObject var searchBar: SearchBar = {
+        let b = SearchBar()
+        b.searchController.searchBar
+            .placeholder = "Veggies, Fruits, Spices, and More"
+        return b
+    }()
+
     var body: some View {
+
+        // NB TODO: List jumps when search bar is selected
+
+        // TODO: bug: search bar not visible initially
+
         NavigationView {
             ScrollView {
                 LazyVStack(spacing: 0, pinnedViews: [.sectionHeaders]) {
-                    Section(header: searchBar) {
+                    Section() {
                         title("All Ingredients")
                             .padding(.top, 40)
                         ingredientForEach
@@ -37,6 +49,7 @@ struct HomeView: View {
                     }
                 }
             }
+            .add(searchBar)
             .navigationBarTitle("Search", displayMode: .automatic)
         }
     }
@@ -64,8 +77,8 @@ struct HomeView: View {
         }
     }
 
-    var searchBar: some View {
-        SearchBar("Veggies, Fruits, Spices, and More", text: $query, isEditing: $isEditing)
+    var searchBar2: some View {
+        SwiftUIX.SearchBar("Veggies, Fruits, Spices, and More", text: $query, isEditing: $isEditing)
             .showsCancelButton(isEditing)
             .background(.systemBackground)
 
