@@ -34,9 +34,9 @@ struct ContentView: View {
             HomeView()
                 .tabItem {
                     if selected == 1 {
-                        Image(systemName: "magnifyingglass.circle.fill")
+                        Image(systemName: "house.fill")
                     } else {
-                        Image(systemName: "magnifyingglass.circle")
+                        Image(systemName: "house")
                     }
                     Text("Home")
                 }
