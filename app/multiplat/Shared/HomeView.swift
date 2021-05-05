@@ -29,6 +29,7 @@ struct HomeView: View {
         let b = SearchBar()
         b.searchController.searchBar
             .placeholder = "Veggies, Fruits, Spices, and More"
+        b.hidesSearchBarWhenScrolling = false
         return b
     }()
 

@@ -11,7 +11,10 @@ import SwiftUI
 class SearchBar: NSObject, ObservableObject {
     
     @Published var text: String = ""
+
     let searchController: UISearchController = UISearchController(searchResultsController: nil)
+
+    var hidesSearchBarWhenScrolling: Bool = true
     
     override init() {
         super.init()
@@ -40,6 +43,7 @@ struct SearchBarModifier: ViewModifier {
             .overlay(
                 ViewControllerResolver { viewController in
                     viewController.navigationItem.searchController = self.searchBar.searchController
+                    viewController.navigationItem.hidesSearchBarWhenScrolling = searchBar.hidesSearchBarWhenScrolling
                 }
                     .frame(width: 0, height: 0)
             )
