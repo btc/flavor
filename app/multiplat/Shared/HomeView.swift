@@ -25,7 +25,7 @@ struct HomeView: View {
             ScrollView {
                 LazyVStack(spacing: 0, pinnedViews: [.sectionHeaders]) {
                     Section(header: searchBar) {
-                        title("A-Z")
+                        title("All Ingredients")
                             .padding(.top, 40)
                         ingredientForEach
                             .padding(.regular)
