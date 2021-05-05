@@ -62,7 +62,15 @@ struct HomeView: View {
     var searchBar: some View {
         SearchBar("Veggies, Fruits, Spices, and More", text: $query, isEditing: $isEditing)
             .showsCancelButton(isEditing)
-            .background(.white)
+            .background(.systemBackground)
+
+        // TODO: make the background translucent to match the bar
+
+        // TODO: change the color to match the bar
+
+        // TODO: display a separator with Color `.separator`
+        // which is invisible normally, but visible when pinned
+        // to the bar
     }
 
     func title(_ text: String) -> some View {
