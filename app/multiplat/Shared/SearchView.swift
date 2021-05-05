@@ -1,6 +1,6 @@
 import SwiftUI
 import KitchenCommon
-import SwiftUIX
+import struct SwiftUIX.SearchBar
 
 // TODO flash the clock when modifying selection
 // TODO SearchHistoryView
@@ -46,7 +46,7 @@ struct SearchView: View {
             // cancel button isnt present on macOS
             SearchBar("Search...", text: $query, isEditing: $isEditing)
             #else
-            SearchBar("Search...", text: $query, isEditing: $isEditing)
+            SwiftUIX.SearchBar("Search...", text: $query, isEditing: $isEditing)
                 .showsCancelButton(isEditing)
                 .matchedGeometryEffect(id: searchNamespace,
                                        in: searchNamespace ?? defaultNamespace)
