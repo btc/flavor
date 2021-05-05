@@ -11,6 +11,11 @@ import SwiftUIX
 
 struct HomeView: View {
 
+    // TODO: follow this guide to embed the search bar
+    // inside the nav heading
+    // http://blog.eppz.eu/swiftui-search-bar-in-the-navigation-bar/
+    // https://github.com/Geri-Borbas/iOS.Blog.SwiftUI_Search_Bar_in_Navigation_Bar
+
     // the main data store
     @EnvironmentObject var store: Store
 
