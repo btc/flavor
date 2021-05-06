@@ -68,11 +68,28 @@ class HomeViewController: UITableViewController {
 
         title = "Search"
 
+        setupTableView()
         setupSearchController()
     }
 
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
+    }
+
+    private func setupTableView() {
+
+        // removes empty row separators
+        // see: https://www.hackingwithswift.com/example-code/uikit/how-to-stop-empty-row-separators-appearing-in-uitableview
+        tableView.tableFooterView = UIView()
+
+        // TODO show "My" section
+        // TODO My Pantry
+        // TODO My Collections
+        // TODO show categories label header "Featured"
+        // TODO show categories section of table view
+
+        // TODO show ingredients label header "All Ingredients"
+        // TODO show ingredients listing section of table view
     }
 
     private func setupSearchController() {
