@@ -10,15 +10,19 @@ import KitchenCommon
 
 struct HomeSearchResultsView: View {
 
+    public class Query: ObservableObject {
+        @Published var text: String = ""
+    }
+
     @EnvironmentObject var store: Store
 
-    @Binding var query: String
+    @ObservedObject var query: Query
 
     var ingredientSelected: ((Ingredient) -> Void)?
 
     var body: some View {
         List(
-            store.search(query),
+            store.search(query.text),
             id: \.self
         ) { g in
             HStack {
@@ -40,8 +44,9 @@ struct HomeSearchResultsView: View {
 }
 
 struct HomeSearchResultsView_Previews: PreviewProvider {
+    static var query = HomeSearchResultsView.Query()
     static var previews: some View {
-        HomeSearchResultsView(query: .constant("bee"))
+        HomeSearchResultsView(query: query)
             .environmentObject(try! Store())
     }
 }
