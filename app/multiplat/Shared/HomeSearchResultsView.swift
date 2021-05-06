@@ -15,14 +15,14 @@ struct HomeSearchResultsView: View {
     }
 
     @EnvironmentObject var store: Store
-
     @ObservedObject var query: Query
+    @State private var completions: [Ingredient] = []
 
     var ingredientSelected: ((Ingredient) -> Void)?
 
     var body: some View {
         List(
-            store.search(query.text),
+            completions,
             id: \.self
         ) { g in
             HStack {
@@ -32,6 +32,11 @@ struct HomeSearchResultsView: View {
             .contentShape(Rectangle()) // so entire bar is tappable
             .onTapGesture {
                 ingredientSelected?(g)
+            }
+        }
+        .onChange(of: query.text) { text in
+            DispatchQueue.global(qos: .userInteractive).async {
+                completions = store.search(text)
             }
         }
     }
