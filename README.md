@@ -27,6 +27,14 @@ TestFlight for Friends & Family: https://testflight.apple.com/join/gyNuC43k
 1. Build Xcode project `MVP1 (iOS)' on an iPhone (e.g. iPhone 12 Mini 14.4)
 
 ---
+# Git LFS
+## getting started
+1. Install Git Large File Storage: `brew install git-lfs`
+1. Enable Git LFS: `git lfs install`
+
+For more info, see: https://git-lfs.github.com
+
+---
 # RUST
 ## getting started
 1. Install Rust https://www.rust-lang.org/tools/install
