@@ -32,6 +32,8 @@
 		6BE0ADC42642506B0000FAF8 /* ViewControllerResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE0ADC12642506B0000FAF8 /* ViewControllerResolver.swift */; };
 		6BE0ADC52642506B0000FAF8 /* SearchBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE0ADC22642506B0000FAF8 /* SearchBar.swift */; };
 		6BE0ADC62642506B0000FAF8 /* SearchBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE0ADC22642506B0000FAF8 /* SearchBar.swift */; };
+		6BE0ADD026435F650000FAF8 /* HomeSearchResultsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE0ADCF26435F650000FAF8 /* HomeSearchResultsView.swift */; };
+		6BE0ADD126435F650000FAF8 /* HomeSearchResultsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE0ADCF26435F650000FAF8 /* HomeSearchResultsView.swift */; };
 		6BE0ADE5264424EF0000FAF8 /* HomeView+UIKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE0ADE4264424EF0000FAF8 /* HomeView+UIKit.swift */; };
 		6BE0ADE6264424EF0000FAF8 /* HomeView+UIKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE0ADE4264424EF0000FAF8 /* HomeView+UIKit.swift */; };
 		6BE397322625056C0078EEBD /* TagCloudView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE397312625056C0078EEBD /* TagCloudView.swift */; };
@@ -77,6 +79,7 @@
 		6B7DF19D263DF43000836C8A /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		6BE0ADC12642506B0000FAF8 /* ViewControllerResolver.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ViewControllerResolver.swift; sourceTree = "<group>"; };
 		6BE0ADC22642506B0000FAF8 /* SearchBar.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SearchBar.swift; sourceTree = "<group>"; };
+		6BE0ADCF26435F650000FAF8 /* HomeSearchResultsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeSearchResultsView.swift; sourceTree = "<group>"; };
 		6BE0ADE4264424EF0000FAF8 /* HomeView+UIKit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "HomeView+UIKit.swift"; sourceTree = "<group>"; };
 		6BE397312625056C0078EEBD /* TagCloudView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagCloudView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -134,6 +137,7 @@
 			isa = PBXGroup;
 			children = (
 				6B7C384725EF62CE00AF497F /* multiplatApp.swift */,
+				6BE0ADCF26435F650000FAF8 /* HomeSearchResultsView.swift */,
 				6B7C384825EF62CE00AF497F /* ContentView.swift */,
 				6B7DF19D263DF43000836C8A /* HomeView.swift */,
 				6BE0ADE4264424EF0000FAF8 /* HomeView+UIKit.swift */,
@@ -371,6 +375,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				6B7DF19E263DF43000836C8A /* HomeView.swift in Sources */,
+				6BE0ADD026435F650000FAF8 /* HomeSearchResultsView.swift in Sources */,
 				6B66704E26031735006DEA15 /* SavedView.swift in Sources */,
 				6BE397322625056C0078EEBD /* TagCloudView.swift in Sources */,
 				6B0E97D225F4836A00198DDC /* SearchView.swift in Sources */,
@@ -397,6 +402,7 @@
 				6B7DF19F263DF43000836C8A /* HomeView.swift in Sources */,
 				6BE0ADE6264424EF0000FAF8 /* HomeView+UIKit.swift in Sources */,
 				6B0E97C125F480E500198DDC /* SearchQueryTokensView.swift in Sources */,
+				6BE0ADD126435F650000FAF8 /* HomeSearchResultsView.swift in Sources */,
 				6B7C387125EF62CF00AF497F /* multiplatApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
