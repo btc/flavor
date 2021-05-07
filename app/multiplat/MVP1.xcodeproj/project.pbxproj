@@ -38,6 +38,8 @@
 		6BE397332625056C0078EEBD /* TagCloudView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE397312625056C0078EEBD /* TagCloudView.swift */; };
 		6BFE19B22645784C00D2A98C /* Color+Style.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BFE19B12645784C00D2A98C /* Color+Style.swift */; };
 		6BFE19B32645784C00D2A98C /* Color+Style.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BFE19B12645784C00D2A98C /* Color+Style.swift */; };
+		6BFE19C12645A25500D2A98C /* IngredientView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BFE19C02645A25500D2A98C /* IngredientView.swift */; };
+		6BFE19C22645A25500D2A98C /* IngredientView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BFE19C02645A25500D2A98C /* IngredientView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -82,6 +84,7 @@
 		6BE0ADE4264424EF0000FAF8 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		6BE397312625056C0078EEBD /* TagCloudView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagCloudView.swift; sourceTree = "<group>"; };
 		6BFE19B12645784C00D2A98C /* Color+Style.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Style.swift"; sourceTree = "<group>"; };
+		6BFE19C02645A25500D2A98C /* IngredientView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IngredientView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -137,6 +140,7 @@
 			isa = PBXGroup;
 			children = (
 				6B7C384725EF62CE00AF497F /* multiplatApp.swift */,
+				6BFE19C02645A25500D2A98C /* IngredientView.swift */,
 				6BFE19B12645784C00D2A98C /* Color+Style.swift */,
 				6BE0ADCF26435F650000FAF8 /* HomeSearchResultsView.swift */,
 				6B7C384825EF62CE00AF497F /* ContentView.swift */,
@@ -382,6 +386,7 @@
 				6BE0ADE5264424EF0000FAF8 /* HomeView.swift in Sources */,
 				6B7C387225EF62CF00AF497F /* ContentView.swift in Sources */,
 				6B43AE062639E50300F8C07E /* IngredientListDetailView.swift in Sources */,
+				6BFE19C12645A25500D2A98C /* IngredientView.swift in Sources */,
 				6BE0ADC52642506B0000FAF8 /* SearchBar.swift in Sources */,
 				6B0E97C025F480E500198DDC /* SearchQueryTokensView.swift in Sources */,
 				6B7C387025EF62CF00AF497F /* multiplatApp.swift in Sources */,
@@ -396,6 +401,7 @@
 				6BE0ADC42642506B0000FAF8 /* ViewControllerResolver.swift in Sources */,
 				6B0E97D325F4836A00198DDC /* SearchView.swift in Sources */,
 				6B7C387325EF62CF00AF497F /* ContentView.swift in Sources */,
+				6BFE19C22645A25500D2A98C /* IngredientView.swift in Sources */,
 				6BE397332625056C0078EEBD /* TagCloudView.swift in Sources */,
 				6BFE19B32645784C00D2A98C /* Color+Style.swift in Sources */,
 				6B43AE072639E50300F8C07E /* IngredientListDetailView.swift in Sources */,
