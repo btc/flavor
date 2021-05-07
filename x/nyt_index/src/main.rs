@@ -14,16 +14,18 @@ fn main() {
 
 fn run() -> anyhow::Result<()> {
     let paths = fs::read_dir("../../nyt/data");
+
+
     Ok(())
 }
 
-struct AmeliaStructure {
+struct PhrasesToURLs {
     tuples: Vec<(String, String)>,
 }
 
-impl AmeliaStructure {
+impl PhrasesToURLs {
     fn new() -> Self {
-        AmeliaStructure { tuples: Vec::new() }
+        PhrasesToURLs { tuples: Vec::new() }
     }
 
     fn insert(&mut self, k: String, v: String) {
@@ -39,19 +41,27 @@ impl AmeliaStructure {
         }
         return result;
     }
+
+    fn insert_many(&mut self, recipes: Vec<Vec<String>>) {
+        for (i, lines) in recipes.iter().enumerate() {
+            for phrase in lines {
+                self.insert(phrase.to_lowercase(), i.to_string());
+            }
+        }
+    }
 }
 
 #[cfg(test)]
 mod tests {
     use std::fs;
-    use crate::AmeliaStructure;
+    use crate::PhrasesToURLs;
     use std::collections::{HashSet, HashMap};
 
     fn strs_to_strings(v: Vec<&str>) -> Vec<String> {
         v.into_iter().map(String::from).collect()
     }
 
-    fn get_recipes() -> Vec<Vec<String>> {
+    fn get_nyt_data() -> Vec<Vec<String>> {
         let recipe_1: Vec<&str> = vec!["1/4 cup lightly packed cilantro leaves and stems (white roots, too, if available)",
                                        "2 cloves garlic, roughly chopped",
                                        "1 shallot, sliced",
@@ -106,55 +116,56 @@ mod tests {
     fn new_struct_from_string(x: &str) -> IngredientAliases {
         let mut h = HashSet::new();
         h.insert(String::from(x));
-        IngredientAliases{
+        IngredientAliases {
             id: String::from(x),
-            aliases: h
+            aliases: h,
         }
     }
 
     struct IngredientAliases {
         id: String,
-        aliases: HashSet<String>
+        aliases: HashSet<String>,
+    }
+
+    fn match_ingredients_to_recipes(phrases: &PhrasesToURLs, ingredient_aliases: Vec<IngredientAliases>)
+                                    -> HashMap<String, HashSet<String>> {
+        let mut ingredient_to_recipe = HashMap::new();
+        for s in ingredient_aliases {
+            for alias in s.aliases {
+                let matches = phrases.search(&alias);
+                ingredient_to_recipe.insert(String::from(&s.id), matches);
+            }
+        }
+        return ingredient_to_recipe;
     }
 
     #[test]
     fn test_map() {
-        let mut map: AmeliaStructure = AmeliaStructure::new();
-        let recipes = get_recipes();
-        for (i, lines) in recipes.iter().enumerate() {
-            for ingredient in lines {
-                map.insert(ingredient.to_lowercase(), i.to_string());
-            }
-        }
-        let ingredient_aliases = get_ingredient_names();
+        let mut phrases_to_recipes: PhrasesToURLs = PhrasesToURLs::new();
+        phrases_to_recipes.insert_many(get_nyt_data());
 
-        let mut ingredient_to_recipe = HashMap::new();
+        let ingredient_aliases = get_ingredient_names();
         assert_eq!(ingredient_aliases.len(), 824);
 
-        for s in ingredient_aliases {
-            for alias in s.aliases {
-                let matches = map.search(&alias);
-                ingredient_to_recipe.insert(String::from(&s.id), matches);
-            }
-        }
-
+        let ingredient_to_recipe =
+            match_ingredients_to_recipes(&phrases_to_recipes, ingredient_aliases);
         //Zat-ar
         assert_eq!(ingredient_to_recipe.len(), 823);
 
         let mut test_set = HashSet::new();
         test_set.insert("3".to_string());
-        assert_eq!(map.search("Lime wedges, for garnish"), test_set);
-        assert_eq!(map.search("red bell pepper"), test_set);
+        assert_eq!(phrases_to_recipes.search("Lime wedges, for garnish"), test_set);
+        assert_eq!(phrases_to_recipes.search("red bell pepper"), test_set);
         // beans, green ugh
-        assert_eq!(map.search("green beans"), test_set);
-        assert_eq!(map.search("snow peas"), test_set);
+        assert_eq!(phrases_to_recipes.search("green beans"), test_set);
+        assert_eq!(phrases_to_recipes.search("snow peas"), test_set);
 
         assert_eq!(ingredient_to_recipe.get("bok choy"), Some(&test_set));
 
         test_set.insert("1".to_string());
-        assert_eq!(map.search("fish sauce"), test_set);
-        assert_eq!(map.search("Lime"), test_set);
-        assert_eq!(map.search("lime"), test_set);
+        assert_eq!(phrases_to_recipes.search("fish sauce"), test_set);
+        assert_eq!(phrases_to_recipes.search("Lime"), test_set);
+        assert_eq!(phrases_to_recipes.search("lime"), test_set);
         //no fish sauce in veg flavors
         //TODO add aliases so lime appears too
         // assert_eq!(ingredient_to_recipe.get("limes"), Some({});
