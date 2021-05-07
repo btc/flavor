@@ -31,7 +31,7 @@ struct ContentView: View {
 
     var body: some View {
         TabView(selection: $selected) {
-            HomeView_UIKit()
+            HomeView()
                 .tabItem {
                     if selected == 1 {
                         Image(systemName: "house.fill")
