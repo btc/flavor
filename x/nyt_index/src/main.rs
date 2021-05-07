@@ -94,13 +94,27 @@ mod tests {
         ]
     }
 
-    fn get_ingredient_names() -> Vec<String> {
+    fn get_ingredient_names() -> Vec<IngredientAliases> {
         let filename = "../../debug/etl/titles-norm.txt";
         fs::read_to_string(filename)
             .expect("Something went wrong reading the file")
             .lines()
-            .map(String::from)
+            .map(|s| new_struct_from_string(s))
             .collect()
+    }
+
+    fn new_struct_from_string(x: &str) -> IngredientAliases {
+        let mut h = HashSet::new();
+        h.insert(String::from(x));
+        IngredientAliases{
+            id: String::from(x),
+            aliases: h
+        }
+    }
+
+    struct IngredientAliases {
+        id: String,
+        aliases: HashSet<String>
     }
 
     #[test]
@@ -112,14 +126,16 @@ mod tests {
                 map.insert(ingredient.to_lowercase(), i.to_string());
             }
         }
-        let ingredient_names = get_ingredient_names();
+        let ingredient_aliases = get_ingredient_names();
 
         let mut ingredient_to_recipe = HashMap::new();
-        assert_eq!(ingredient_names.len(), 824);
+        assert_eq!(ingredient_aliases.len(), 824);
 
-        for name in ingredient_names {
-            let matches = map.search(&name);
-            ingredient_to_recipe.insert(name, matches);
+        for s in ingredient_aliases {
+            for alias in s.aliases {
+                let matches = map.search(&alias);
+                ingredient_to_recipe.insert(String::from(&s.id), matches);
+            }
         }
 
         //Zat-ar
