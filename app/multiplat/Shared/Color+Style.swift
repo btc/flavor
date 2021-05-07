@@ -5,6 +5,7 @@
 //  Created by Brian Tiger Chow on 5/7/21.
 //
 import UIKit
+import SwiftUI
 
 let featureEnabledOffWhiteStyle = false
 
@@ -22,6 +23,13 @@ extension UIColor {
 
     static let braunDarkOrange = UIColor(red: 0.86, green: 0.28, blue: 0.04, alpha: 1.00)
     static let braunDarkBlue = UIColor(red: 0.01, green: 0.32, blue: 0.63, alpha: 1.00)
+}
+
+extension Font {
+    // static let braunBackground = UIColor(red: 0.92, green: 0.96, blue: 0.93, alpha: 1.00)
+    static func appCustomDetail(size: CGFloat) -> Self {
+        Self.custom("Bookish-Off-White-Regular", size: size)
+    }
 }
 
 func configureGlobalStyles() {
