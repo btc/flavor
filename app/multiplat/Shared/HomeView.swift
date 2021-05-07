@@ -109,6 +109,7 @@ class HomeViewController: UITableViewController {
         // TODO how to ...
         // UIHostingController Binding
 
+
         // TODO connect the search query
         let swiftUI = HomeSearchResultsView(query: query)
         let resultsController = UIHostingController(rootView: swiftUI)
@@ -131,6 +132,8 @@ class HomeViewController: UITableViewController {
         if featureEnabledScopes {
             setupScopesFor(searchController: searchController)
         }
+
+        style(searchController: searchController)
     }
 
     private func setupNavigationFor(searchController c: UISearchController) {
@@ -174,7 +177,7 @@ extension HomeViewController {
         let alphas = "abcdefghijklmnopqrstuvwxyz"
         let i = alphas.index(alphas.startIndex, offsetBy: section)
         let ch = alphas[i]
-        return ch.uppercased()
+        return ch.uppercased() // TODO "is for Awareness"
     }
 
     override func tableView(_ tableView: UITableView, willDisplayHeaderView view: UIView, forSection section: Int) {
