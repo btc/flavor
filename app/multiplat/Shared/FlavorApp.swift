@@ -10,12 +10,12 @@ import KitchenCommon
 
 @main
 struct FlavorApp: App {
-    @StateObject static var store = try! Store()
+    @StateObject private var store = try! Store()
     
     var body: some Scene {
         WindowGroup {
             ContentView()
-                .environmentObject(Self.store)
+                .environmentObject(store)
         }
     }
 }
