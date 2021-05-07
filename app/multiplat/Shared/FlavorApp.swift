@@ -9,13 +9,13 @@ import SwiftUI
 import KitchenCommon
 
 @main
-struct multiplatApp: App {
-    @StateObject private var store = try! Store()
+struct FlavorApp: App {
+    @StateObject static var store = try! Store()
     
     var body: some Scene {
         WindowGroup {
             ContentView()
-                .environmentObject(store)
+                .environmentObject(Self.store)
         }
     }
 }
