@@ -6,8 +6,13 @@
 //
 
 import SwiftUI
+import KitchenCommon
 
 struct IngredientView: View {
+
+    let ingredient: Ingredient
+
+
     var body: some View {
         VStack {
             Form {
@@ -17,6 +22,7 @@ struct IngredientView: View {
 
                 }
                 Section(header: Text("pairings")) {
+                    // TODO get pairings from the store
                     Text("basil")
                     Text("dill")
                     Text("mint")
@@ -25,7 +31,7 @@ struct IngredientView: View {
             }
             .listStyle(GroupedListStyle())
         }
-        .navigationTitle("Cocoa Powder")
+        .navigationTitle(ingredient.titleNormalized.uppercased())
     }
 }
 
@@ -43,9 +49,10 @@ fileprivate struct FactView: View {
     }
 }
 struct IngredientView_Previews: PreviewProvider {
+    static let g = ing("Foo")
     static var previews: some View {
         NavigationView {
-            IngredientView()
+            IngredientView(ingredient: Self.g)
         }
     }
 }
