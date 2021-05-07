@@ -251,4 +251,8 @@ extension HomeViewController {
         let vc = UIHostingController(rootView: swiftUI)
         navigationController?.pushViewController(vc, animated: true)
     }
+
+    override func sectionIndexTitles(for tableView: UITableView) -> [String]? {
+        alphas.map { $0.uppercased() }
+    }
 }
