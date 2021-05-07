@@ -11,7 +11,8 @@ let featureEnabledOffWhiteStyle = false
 // TODO TabView color not figured out yet
 
 extension UIColor {
-    static let braunBackground = UIColor(red: 0.92, green: 0.96, blue: 0.93, alpha: 1.00)
+    // static let braunBackground = UIColor(red: 0.92, green: 0.96, blue: 0.93, alpha: 1.00)
+    static let braunBackground = UIColor.white
 
     static let braunPaleOrange = UIColor(red: 0.94, green: 0.88, blue: 0.72, alpha: 1.00)
     static let braunPaleBlue = UIColor(red: 0.60, green: 0.71, blue: 0.77, alpha: 1.00)
@@ -49,8 +50,8 @@ func style(tableViewHeader view: UIView) {
     guard let header = view as? UITableViewHeaderFooterView else {
         return
     }
-    header.tintColor = .braunPaleOrange
-    header.textLabel?.textColor = .braunIntenseOrange
+    header.tintColor = .braunPaleBlue
+    header.textLabel?.textColor = .white
 }
 
 func style(tableViewController vc: UITableViewController) {
@@ -64,6 +65,15 @@ func style(searchController c: UISearchController) {
     guard featureEnabledOffWhiteStyle else {
         return
     }
+
+
+    // search text
+    if let t = c.searchBar.value(forKey: "searchField") as? UITextField {
+        t.textColor = .braunIntenseBlue
+    }
+
+    // cancel text
+    c.searchBar.tintColor = .braunIntenseBlue
 }
 
 
