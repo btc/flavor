@@ -1,5 +1,6 @@
 [workspace]
 members = [
     "etl",
+    "pkg/bible",
     "x/nyt_index",
 ]
