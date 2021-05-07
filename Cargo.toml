@@ -1,6 +1,5 @@
 [workspace]
 members = [
     "etl",
-    "x/nytrs",
     "x/nyt_index",
 ]
