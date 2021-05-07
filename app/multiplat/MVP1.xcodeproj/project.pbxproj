@@ -40,6 +40,8 @@
 		6BFE19B32645784C00D2A98C /* Color+Style.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BFE19B12645784C00D2A98C /* Color+Style.swift */; };
 		6BFE19C12645A25500D2A98C /* IngredientView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BFE19C02645A25500D2A98C /* IngredientView.swift */; };
 		6BFE19C22645A25500D2A98C /* IngredientView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BFE19C02645A25500D2A98C /* IngredientView.swift */; };
+		6BFE19DB2645BAEF00D2A98C /* bookish-regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 6BFE19DA2645BAEF00D2A98C /* bookish-regular.ttf */; };
+		6BFE19DC2645BAEF00D2A98C /* bookish-regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 6BFE19DA2645BAEF00D2A98C /* bookish-regular.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -85,6 +87,7 @@
 		6BE397312625056C0078EEBD /* TagCloudView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagCloudView.swift; sourceTree = "<group>"; };
 		6BFE19B12645784C00D2A98C /* Color+Style.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Style.swift"; sourceTree = "<group>"; };
 		6BFE19C02645A25500D2A98C /* IngredientView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IngredientView.swift; sourceTree = "<group>"; };
+		6BFE19DA2645BAEF00D2A98C /* bookish-regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "bookish-regular.ttf"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -152,6 +155,7 @@
 				6BE397312625056C0078EEBD /* TagCloudView.swift */,
 				6BE0ADC22642506B0000FAF8 /* SearchBar.swift */,
 				6BE0ADC12642506B0000FAF8 /* ViewControllerResolver.swift */,
+				6BFE19D22645BA6600D2A98C /* fonts */,
 				6B7C384925EF62CF00AF497F /* Assets.xcassets */,
 			);
 			path = Shared;
@@ -208,6 +212,14 @@
 			children = (
 			);
 			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		6BFE19D22645BA6600D2A98C /* fonts */ = {
+			isa = PBXGroup;
+			children = (
+				6BFE19DA2645BAEF00D2A98C /* bookish-regular.ttf */,
+			);
+			path = fonts;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -346,6 +358,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				6B7C387425EF62CF00AF497F /* Assets.xcassets in Resources */,
+				6BFE19DB2645BAEF00D2A98C /* bookish-regular.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -354,6 +367,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				6B7C387525EF62CF00AF497F /* Assets.xcassets in Resources */,
+				6BFE19DC2645BAEF00D2A98C /* bookish-regular.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
