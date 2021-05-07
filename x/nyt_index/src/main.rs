@@ -19,17 +19,17 @@ fn run() -> anyhow::Result<()> {
     Ok(())
 }
 
-struct PhrasesToURLs {
+struct FlattenedListsStore {
     tuples: Vec<(String, String)>,
 }
 
-impl PhrasesToURLs {
+impl FlattenedListsStore {
     fn new() -> Self {
-        PhrasesToURLs { tuples: Vec::new() }
+        FlattenedListsStore { tuples: Vec::new() }
     }
 
     fn insert(&mut self, k: String, v: String) {
-        self.tuples.push((k.to_string(), v))
+        self.tuples.push((k.to_string().to_lowercase(), v))
     }
 
     fn search(&self, query: &str) -> HashSet<String> {
@@ -54,7 +54,7 @@ impl PhrasesToURLs {
 #[cfg(test)]
 mod tests {
     use std::fs;
-    use crate::PhrasesToURLs;
+    use crate::FlattenedListsStore;
     use std::collections::{HashSet, HashMap};
 
     fn strs_to_strings(v: Vec<&str>) -> Vec<String> {
@@ -127,7 +127,7 @@ mod tests {
         aliases: HashSet<String>,
     }
 
-    fn match_ingredients_to_recipes(phrases: &PhrasesToURLs, ingredient_aliases: Vec<IngredientAliases>)
+    fn match_ingredients_to_recipes(phrases: &FlattenedListsStore, ingredient_aliases: Vec<IngredientAliases>)
                                     -> HashMap<String, HashSet<String>> {
         let mut ingredient_to_recipe = HashMap::new();
         for s in ingredient_aliases {
@@ -141,7 +141,7 @@ mod tests {
 
     #[test]
     fn test_map() {
-        let mut phrases_to_recipes: PhrasesToURLs = PhrasesToURLs::new();
+        let mut phrases_to_recipes: FlattenedListsStore = FlattenedListsStore::new();
         phrases_to_recipes.insert_many(get_nyt_data());
 
         let ingredient_aliases = get_ingredient_names();
