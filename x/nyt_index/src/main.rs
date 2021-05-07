@@ -19,13 +19,13 @@ fn run() -> anyhow::Result<()> {
     Ok(())
 }
 
-struct FlattenedListsStore {
+struct FlattenedLists {
     tuples: Vec<(String, String)>,
 }
 
-impl FlattenedListsStore {
+impl FlattenedLists {
     fn new() -> Self {
-        FlattenedListsStore { tuples: Vec::new() }
+        FlattenedLists { tuples: Vec::new() }
     }
 
     fn insert(&mut self, k: String, v: String) {
@@ -54,7 +54,7 @@ impl FlattenedListsStore {
 #[cfg(test)]
 mod tests {
     use std::fs;
-    use crate::FlattenedListsStore;
+    use crate::FlattenedLists;
     use std::collections::{HashSet, HashMap};
 
     fn strs_to_strings(v: Vec<&str>) -> Vec<String> {
@@ -127,7 +127,7 @@ mod tests {
         aliases: HashSet<String>,
     }
 
-    fn match_ingredients_to_recipes(phrases: &FlattenedListsStore, ingredient_aliases: Vec<IngredientAliases>)
+    fn match_ingredients_to_recipes(phrases: &FlattenedLists, ingredient_aliases: Vec<IngredientAliases>)
                                     -> HashMap<String, HashSet<String>> {
         let mut ingredient_to_recipe = HashMap::new();
         for s in ingredient_aliases {
@@ -141,7 +141,7 @@ mod tests {
 
     #[test]
     fn test_map() {
-        let mut phrases_to_recipes: FlattenedListsStore = FlattenedListsStore::new();
+        let mut phrases_to_recipes: FlattenedLists = FlattenedLists::new();
         phrases_to_recipes.insert_many(get_nyt_data());
 
         let ingredient_aliases = get_ingredient_names();
