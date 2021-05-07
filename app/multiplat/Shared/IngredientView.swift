@@ -31,7 +31,9 @@ struct IngredientView: View {
             }
             .listStyle(GroupedListStyle())
         }
-        .navigationTitle(ingredient.titleNormalized.uppercased())
+        .navigationTitle(
+            ingredient.titleNormalized.uppercased()
+        )
     }
 }
 
