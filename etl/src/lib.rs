@@ -88,6 +88,9 @@ pub fn run() -> Result<()> {
     let titles_verbatim = get_titles_verbatim(&titles_elems)?;
     let titles_norm = normalize_titles(&titles_verbatim)?;
     assert_eq!(num_titles, titles_verbatim.len());
+    assert_eq!(titles_norm.iter().unique().count() + 1, titles_norm.len());
+    assert_eq!(titles_norm.len(), ids.len());
+    assert_eq!(titles_raw.iter().unique().count(), titles_raw.len());
 
     // indices without assocs ought to be considered as aliases,
     // perhaps using the same parsing techniques as used on assocs
@@ -201,9 +204,6 @@ pub fn run() -> Result<()> {
 
      this should be handled by parsing the tit
      */
-    assert_eq!(titles_norm.iter().unique().count() + 1, titles_norm.len());
-    assert_eq!(titles_norm.len(), ids.len());
-    assert_eq!(titles_raw.iter().unique().count(), titles_raw.len());
 
     let title_terms: HashMap<i64, String> = ids.iter().zip(titles_norm.iter())
         .fold(Default::default(), |mut m, (&id, s)| {
