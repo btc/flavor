@@ -33,7 +33,7 @@ mod combinators;
 mod food_data;
 pub mod graph;
 mod pb;
-mod line_parsing;
+pub mod line_parsing;
 
 const BOOK_PATH: &str = "../book";
 const DEBUG_ASSOCS_SAMPLE_RAW_PATH: &str = "../debug/etl/assocs.first.raw.txt";
