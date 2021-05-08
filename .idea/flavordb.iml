@@ -8,6 +8,7 @@
       <sourceFolder url="file://$MODULE_DIR$/x/nytrs/src" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/x/nyt_index/src" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/pkg/bible/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/pkg/flavor-common/src" isTestSource="false" />
       <excludeFolder url="file://$MODULE_DIR$/.venv" />
       <excludeFolder url="file://$MODULE_DIR$/rustdataprep/target" />
       <excludeFolder url="file://$MODULE_DIR$/target" />
