@@ -13,8 +13,9 @@ mod tests {
     #[test]
     fn test_repo_root_contains_workspaced_cargo_file() {
         let p = repo_root();
-        let toml = p.join("Cargo.toml");
-        let s = fs::read_to_string(toml).unwrap();
+        let cargo_file = p.join("Cargo.toml");
+        let expected_first_line = "[workspace]";
+        let s = fs::read_to_string(cargo_file).unwrap();
         let got = s.lines()
             .into_iter()
             .take(1)
@@ -22,7 +23,6 @@ mod tests {
             .first()
             .unwrap()
             .to_owned();
-        let expected = "[workspace]";
-        assert_eq!(expected, got);
+        assert_eq!(expected_first_line, got);
     }
 }
