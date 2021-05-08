@@ -2,14 +2,14 @@ use std::collections::HashSet;
 use itertools::Itertools;
 
 #[derive(Clone, Default)]
-pub(crate) struct IngredientHtml<'a> {
+pub struct IngredientHtml<'a> {
     pub title: &'a str,
     pub headnotes: Vec<&'a str>,
     pub assocs: Vec<&'a str>,
     pub affinities: Vec<&'a str>,
 }
 
-pub(crate) fn parse_lines(files: &[String]) -> (Vec<usize>, Vec<IngredientHtml>) {
+pub fn parse_lines(files: &[String]) -> (Vec<usize>, Vec<IngredientHtml>) {
 
     let mut indices = HashSet::<usize>::new();
     let mut out = Vec::new();
