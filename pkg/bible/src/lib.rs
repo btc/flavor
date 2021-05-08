@@ -1,3 +1,5 @@
+pub fn noop() {}
+
 #[cfg(test)]
 mod tests {
     #[test]

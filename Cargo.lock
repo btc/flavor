@@ -659,6 +659,7 @@ name = "nyt_index"
 version = "0.1.0"
 dependencies = [
  "anyhow",
+ "bible",
 ]
 
 [[package]]
