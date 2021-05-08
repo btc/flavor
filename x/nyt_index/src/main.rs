@@ -3,6 +3,7 @@ use std::process::exit;
 use std::collections::HashSet;
 
 fn main() {
+    bible::noop();
     match run() {
         Err(e) => {
             eprintln!("Error: {:#?}", e);

@@ -8,3 +8,4 @@ edition = "2018"
 
 [dependencies]
 anyhow = "*"
+bible = { path = "../../pkg/bible" }
