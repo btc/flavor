@@ -493,7 +493,7 @@ pub fn get_titles_verbatim(elems: &[ElementRef]) -> Result<Vec<String>> {
     Ok(out)
 }
 
-fn file_paths_sorted(book_path: &str) -> Result<Vec<PathBuf>> {
+pub fn file_paths_sorted<P: AsRef<Path>>(book_path: P) -> Result<Vec<PathBuf>> {
     let book_path = package_rel_path(book_path);
     let exclude = files_to_skip()?;
     let to_string = |e: &PathBuf| {
@@ -543,7 +543,7 @@ fn files_to_skip() -> Result<HashSet<String>> {
     Ok(HashSet::from_iter(lines.into_iter()))
 }
 
-fn package_rel_path(path: &str) -> PathBuf {
+fn package_rel_path<P: AsRef<Path>>(path: P) -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))
         .join(path)
 }
