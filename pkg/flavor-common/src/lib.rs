@@ -5,7 +5,7 @@ pub fn repo_root() -> PathBuf {
     Path::new(crate_root).join("../..").to_owned()
 }
 
-pub fn from_repo_root(s: &str) -> PathBuf {
+pub fn from_repo_root<P: AsRef<Path>>(s: P) -> PathBuf {
     repo_root().join(s).to_owned()
 }
 
