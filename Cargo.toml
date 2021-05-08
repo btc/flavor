@@ -2,5 +2,6 @@
 members = [
     "etl",
     "pkg/bible",
+    "pkg/flavor-common",
     "x/nyt_index",
 ]
