@@ -28,6 +28,7 @@ use serde_json::json;
 use walkdir::{DirEntry, WalkDir};
 
 use crate::combinators::{parse_assoc_html, ParseResult};
+use flavor_common::from_repo_root;
 
 mod combinators;
 mod food_data;
@@ -35,14 +36,14 @@ pub mod graph;
 mod pb;
 pub mod line_parsing;
 
-const BOOK_PATH: &str = "../book";
-const DEBUG_ASSOCS_SAMPLE_RAW_PATH: &str = "../debug/etl/assocs.first.raw.txt";
-const DEBUG_ASSOCS_PARSED_ERR_PATH: &str = "../debug/etl/assocs.parsed.err.txt";
-const DEBUG_ASSOCS_PARSED_OK_PATH: &str = "../debug/etl/assocs.parsed.ok.txt";
-const DEBUG_TITLES_NORM_PATH: &str = "../debug/etl/titles-norm.txt";
-const DEBUG_TITLES_PATH: &str = "../debug/etl/titles-verbatim.txt";
-const DEBUG_TITLES_WO_ASSOCS_PATH: &str = "../debug/etl/titles-woassocs.txt";
-const DEBUG_UNUSED_FILES: &str = "../debug/etl/unused-files.txt";
+const BOOK_PATH: &str = "book";
+const DEBUG_ASSOCS_SAMPLE_RAW_PATH: &str = "debug/etl/assocs.first.raw.txt";
+const DEBUG_ASSOCS_PARSED_ERR_PATH: &str = "debug/etl/assocs.parsed.err.txt";
+const DEBUG_ASSOCS_PARSED_OK_PATH: &str = "debug/etl/assocs.parsed.ok.txt";
+const DEBUG_TITLES_NORM_PATH: &str = "debug/etl/titles-norm.txt";
+const DEBUG_TITLES_PATH: &str = "debug/etl/titles-verbatim.txt";
+const DEBUG_TITLES_WO_ASSOCS_PATH: &str = "debug/etl/titles-woassocs.txt";
+const DEBUG_UNUSED_FILES: &str = "debug/etl/unused-files.txt";
 
 pub fn run() -> Result<()> {
     let start = std::time::Instant::now();
@@ -52,7 +53,8 @@ pub fn run() -> Result<()> {
     pretty_env_logger::init();
     preamble();
 
-    let paths = file_paths_sorted(BOOK_PATH)?;
+    let book_path = from_repo_root(BOOK_PATH);
+    let paths = file_paths_sorted(book_path)?;
     let strings = files_to_strings(&paths)?;
 
     let num_titles = 824;
@@ -244,7 +246,7 @@ pub fn run() -> Result<()> {
     let js = json!({
         "b64": s,
     });
-    fs::write("../build/generated/ingredients.protodata.json", js.to_string())?;
+    fs::write(from_repo_root("build/generated/ingredients.protodata.json"), js.to_string())?;
 
     elapsed("done");
     Ok(())
@@ -304,7 +306,8 @@ fn unused_files(used_indices: &[usize], paths: &[PathBuf]) -> Vec<String> {
 }
 
 
-fn debug_write_lines_sorted(path: &str, xs: &[String]) -> anyhow::Result<()> {
+fn debug_write_lines_sorted<P: AsRef<Path>>(path: P, xs: &[String]) -> anyhow::Result<()> {
+    let path = from_repo_root(path);
     let sorted: Vec<String> = xs.to_vec().into_iter().sorted().collect();
     let out = sorted.join("\n");
     fs::write(path, out)?;
@@ -312,7 +315,7 @@ fn debug_write_lines_sorted(path: &str, xs: &[String]) -> anyhow::Result<()> {
 }
 
 pub fn get_some_titles() -> Result<Vec<String>> {
-    let paths = &file_paths_sorted(BOOK_PATH)?[11..12];
+    let paths = &file_paths_sorted(from_repo_root(BOOK_PATH))?[11..12];
     assert_eq!(1, paths.len());
     let strings = files_to_strings(paths)?;
     let parses = parse_html(&strings);
@@ -322,7 +325,7 @@ pub fn get_some_titles() -> Result<Vec<String>> {
     Ok(titles_verbatim)
 }
 
-fn names_for_matching(titles_og: &[String]) -> Vec<HashSet<String>> {
+fn names_for_matching(_titles_og: &[String]) -> Vec<HashSet<String>> {
     // TODO: import nom. create an initial parser that can handle some simple case
     //
     // https://github.com/Geal/nom
@@ -494,7 +497,6 @@ pub fn get_titles_verbatim(elems: &[ElementRef]) -> Result<Vec<String>> {
 }
 
 pub fn file_paths_sorted<P: AsRef<Path>>(book_path: P) -> Result<Vec<PathBuf>> {
-    let book_path = package_rel_path(book_path);
     let exclude = files_to_skip()?;
     let to_string = |e: &PathBuf| {
         // NB: this assumes path is UTF-8 which is true for the etl use-case
@@ -538,14 +540,9 @@ pub fn cliques() -> Vec<pb::Clique> {
 }
 
 fn files_to_skip() -> Result<HashSet<String>> {
-    let f = fs::read_to_string(DEBUG_UNUSED_FILES)?;
+    let f = fs::read_to_string(from_repo_root(DEBUG_UNUSED_FILES))?;
     let lines = f.lines().into_iter().map(|s| s.to_string());
     Ok(HashSet::from_iter(lines.into_iter()))
-}
-
-fn package_rel_path<P: AsRef<Path>>(path: P) -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join(path)
 }
 
 trait CaptureExt {
@@ -599,15 +596,16 @@ mod tests {
     }
 
     #[test]
-    fn test_readfiles() {
-        let htmls = file_paths_sorted(BOOK_PATH).unwrap();
+    fn test_readfiles() -> anyhow::Result<()> {
+        let htmls = file_paths_sorted(from_repo_root(BOOK_PATH)).unwrap();
         let files = htmls.into_iter().map(|p| fs::read_to_string(&p));
         assert_num_files(files.len());
+        Ok(())
     }
 
     #[test]
     fn test_filepaths() {
-        let htmls = file_paths_sorted(BOOK_PATH);
+        let htmls = file_paths_sorted(from_repo_root(BOOK_PATH));
         match htmls {
             Ok(htmls) => assert_num_files(htmls.len()),
             Err(e) => println!("{}", e),
@@ -650,7 +648,7 @@ mod tests {
 
     #[test]
     fn test_a_to_z_extraction_all_titles() -> Result<(), anyhow::Error> {
-        let from = package_rel_path("../book/OEBPS/A-Z.xhtml");
+        let from = from_repo_root("book/OEBPS/A-Z.xhtml");
         let f = fs::read_to_string(from)?;
         let doc = Html::parse_document(&f);
         let sel = select_html_az_title();
@@ -667,7 +665,7 @@ mod tests {
 
     #[test]
     fn test_a_to_z_extraction_simple() -> Result<(), anyhow::Error> {
-        let from = package_rel_path("../book/OEBPS/A-Z.xhtml");
+        let from = from_repo_root("book/OEBPS/A-Z.xhtml");
         let f = fs::read_to_string(from)?;
         let doc = Html::parse_document(&f);
         let sel = select_html_az_title();

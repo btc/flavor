@@ -328,6 +328,7 @@ dependencies = [
  "base64",
  "bytes",
  "criterion",
+ "flavor-common",
  "itertools 0.10.0",
  "lazy_static",
  "literal",
