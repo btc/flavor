@@ -223,7 +223,6 @@ pub fn run() -> Result<()> {
 
     elapsed("matrix filled");
 
-    // TODO write ingredients with id, title, and title norm
     let mut ingredients: Vec<pb::Ingredient> = Vec::new();
     for (id, title, norm) in izip!(ids, titles_verbatim, titles_norm) {
         let mut g = pb::Ingredient::default();
