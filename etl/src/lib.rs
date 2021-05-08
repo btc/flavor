@@ -389,7 +389,7 @@ fn strip_tags(s: &str) -> String {
     return out;
 }
 
-fn files_to_strings(paths: &[PathBuf]) -> std::result::Result<Vec<String>, io::Error> {
+pub fn files_to_strings(paths: &[PathBuf]) -> std::result::Result<Vec<String>, io::Error> {
     return paths.into_iter().map(fs::read_to_string).collect();
 }
 
@@ -411,7 +411,7 @@ fn is_spice() { // TODO
      */
 }
 
-fn normalize_titles(titles: &Vec<String>) -> Result<Vec<String>> {
+pub fn normalize_titles(titles: &Vec<String>) -> Result<Vec<String>> {
     let mut out = Vec::new();
     for t in titles {
         out.push(normalize_title(t));
@@ -471,7 +471,7 @@ fn get_assoc_htmls(titles: &[String], elems: &[ElementRef]) -> Vec<Result<Vec<St
     v
 }
 
-fn get_titles_verbatim(elems: &[ElementRef]) -> Result<Vec<String>> {
+pub fn get_titles_verbatim(elems: &[ElementRef]) -> Result<Vec<String>> {
     let sel = Selector::parse(".recipe-title span.b1").unwrap(); // TODO
     let mut out: Vec<String> = Vec::new();
     for (i, elem) in elems.iter().enumerate() {
