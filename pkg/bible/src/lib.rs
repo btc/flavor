@@ -1,9 +1,74 @@
+use std::collections::HashSet;
+use std::path::PathBuf;
+use scraper::{Html, ElementRef};
+use etl::{file_paths_sorted, files_to_strings, line_parsing, normalize_titles, get_titles_verbatim};
+use std::convert::TryInto;
+use thiserror::Error;
+use anyhow::Context;
+use std::hash::Hash;
+
+#[derive(Error, Debug)]
+pub enum BibleError {
+    #[error("error regarding the location of the book on disk")]
+    BookPathError,
+    #[error("IO Error")]
+    IOError(#[from] std::io::Error),
+    #[error(transparent)]
+    MiscError(#[from] anyhow::Error)
+}
+
+pub fn ingredient_names() -> Result<Vec<(i64, HashSet<String>)>, BibleError> {
+    let p = book_path();
+    let paths = file_paths_sorted(p)?;
+    let strings = files_to_strings(&paths)
+        .map_err(BibleError::IOError)?;
+
+    let (_, htmls) = line_parsing::parse_lines(&strings);
+
+    let count: i64 = htmls.len().try_into()
+        .context("failed to cast usize into i64")?;
+    let ids: Vec<i64> = (0..count).into_iter().collect();
+
+    let titles_raw: Vec<&str> = htmls
+        .iter().map(|x| x.title).collect();
+    let titles_htmls: Vec<Html> = titles_raw
+        .iter().map(|t| Html::parse_document(t)).collect();
+    let titles_elems: Vec<ElementRef> = titles_htmls
+        .iter().map(|doc| doc.root_element()).collect();
+    let titles_verbatim = get_titles_verbatim(&titles_elems)?;
+    let titles_norm = normalize_titles(&titles_verbatim)?;
+
+    let sets: Vec<HashSet<String>> = titles_norm
+        .into_iter()
+        .map(to_set)
+        .collect();
+
+    let ret = ids.into_iter().zip(sets).collect();
+    return Ok(ret)
+}
+
+fn to_set<T: Eq + Hash>(s: T) -> HashSet<T> {
+    let mut set = HashSet::new();
+    set.insert(s);
+    return set;
+}
+
+// TODO: remove
 pub fn noop() {}
+
+fn book_path() -> PathBuf {
+    flavor_common::from_repo_root("book")
+}
 
 #[cfg(test)]
 mod tests {
+    use crate::*;
+
     #[test]
-    fn it_works() {
-        assert_eq!(2 + 2, 4);
+    fn test_ingredient_names() -> anyhow::Result<()> {
+        let names = ingredient_names()?;
+        let count = names.len();
+        assert_eq!(824, count);
+        Ok(())
     }
 }
