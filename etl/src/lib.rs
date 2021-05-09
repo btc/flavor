@@ -400,20 +400,6 @@ fn parse_html(strings: &[String]) -> Vec<Html> {
     return strings.iter().map(|s| Html::parse_document(&s)).collect();
 }
 
-fn is_spice() { // TODO
-    /*
-    TODO SPICES
-    ===========
-    let static spices = "spices_raw.json"
-
-    # TODO dont depend on title_normalized as it is just for vanity
-    current impl: g.title_norm in self.spices
-    # TODO right now, "parsley, generally italian" should be reduced down
-    to parsley, so dropping what comes after the comma.
-    # TODO also try reversing what's before and after the comma
-     */
-}
-
 pub fn normalize_titles(titles: &Vec<String>) -> Result<Vec<String>> {
     let mut out = Vec::new();
     for t in titles {
