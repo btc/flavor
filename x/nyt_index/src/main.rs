@@ -134,23 +134,37 @@ mod tests {
         for s in ingredient_aliases {
             for alias in s.aliases {
                 let matches = phrases.search(&alias);
+
+                // TODO(btc): ingredient_to_recipe.insert(s.id.to_string(), matches);
+                // TODO(btc): or .insert(s.id, matches) with type HashMap<bible::ID, etc>
+
                 ingredient_to_recipe.insert(String::from(&s.id), matches);
             }
         }
         return ingredient_to_recipe;
     }
 
+    // TODO(btc): it'll be convenient to change the return signature to handle errors
+    //
+    //              fn test_map() -> anyhow::Result<()> {
     #[test]
     fn test_map() {
         let mut phrases_to_recipes: FlattenedLists = FlattenedLists::new();
         phrases_to_recipes.insert_many(get_nyt_data());
 
+        // TODO(btc): use the imported function like so:
+        //
+        //              let ingredient_aliases = bible::ingredient_names()?;
+        //
+        // note the ? at the end of the statement. this is an error checking expression.
+        //
         let ingredient_aliases = get_ingredient_names();
         assert_eq!(ingredient_aliases.len(), 824);
 
         let ingredient_to_recipe =
             match_ingredients_to_recipes(&phrases_to_recipes, ingredient_aliases);
         //Zat-ar
+        // TODO(btc): length will become 824 because the key will be an ID
         assert_eq!(ingredient_to_recipe.len(), 823);
 
         let mut test_set = HashSet::new();
@@ -161,6 +175,8 @@ mod tests {
         assert_eq!(phrases_to_recipes.search("green beans"), test_set);
         assert_eq!(phrases_to_recipes.search("snow peas"), test_set);
 
+        // TODO(btc): this assertion will fail because bok choy is no longer a key.
+        // keys will be numeric IDs
         assert_eq!(ingredient_to_recipe.get("bok choy"), Some(&test_set));
 
         test_set.insert("1".to_string());
@@ -171,5 +187,10 @@ mod tests {
         //TODO add aliases so lime appears too
         // assert_eq!(ingredient_to_recipe.get("limes"), Some({});
         assert_eq!(ingredient_to_recipe.get("Lime"), None);
+
+        // TODO(btc): if you change the function signature, you'll need to add this statement. it means
+        // "return an Ok result containing the unit type `()`
+        //
+        // Ok(())
     }
 }
