@@ -59,6 +59,7 @@ class HomeViewController: UITableViewController {
     fileprivate let viewModel: ViewModel
     static let placeholder = "Veggies, Fruits, Spices, and More"
     let featureEnabledScopes = false
+    let featureEnabledHeader = false
     var searchController: UISearchController!
     let store: Store!
 
@@ -108,6 +109,14 @@ class HomeViewController: UITableViewController {
         // removes empty row separators
         // see: https://www.hackingwithswift.com/example-code/uikit/how-to-stop-empty-row-separators-appearing-in-uitableview
         tableView.tableFooterView = UIView()
+
+        if featureEnabledHeader {
+            let swiftHeader = HomeTableHeaderView().height(400)
+            let header = UIHostingController(rootView: swiftHeader)
+            header.view.frame = .init(x: 0, y: 0, width: 0, height: 400)
+            addChild(header)
+            tableView.tableHeaderView = header.view
+        }
 
         // TODO show "My" section
         // TODO My Pantry
