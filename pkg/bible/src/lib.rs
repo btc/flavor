@@ -1,5 +1,6 @@
 use std::collections::HashSet;
 use std::convert::TryInto;
+use std::fmt::Debug;
 use std::hash::Hash;
 use std::path::PathBuf;
 
@@ -19,26 +20,7 @@ pub enum BibleError {
     MiscError(#[from] anyhow::Error),
 }
 
-#[derive(Copy, Clone, Debug, Eq, Hash, PartialOrd, PartialEq)]
-pub struct ID {
-    raw: i64,
-}
-
-impl ID {
-    pub fn to_string(&self) -> String { self.raw.to_string() }
-}
-
-impl From<i64> for ID {
-    fn from(id: i64) -> Self {
-        Self { raw: id }
-    }
-}
-
-impl Into<i64> for ID {
-    fn into(self) -> i64 {
-        self.raw
-    }
-}
+pub type ID = i64;
 
 pub struct IngredientNames {
     pub id: ID,
@@ -48,7 +30,7 @@ pub struct IngredientNames {
 impl From<(i64, HashSet<String>)> for IngredientNames {
     fn from((id, set): (i64, HashSet<String>)) -> Self {
         Self {
-            id: ID::from(id),
+            id: id,
             aliases: set,
         }
     }
