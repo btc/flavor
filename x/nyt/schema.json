@@ -1,0 +1,372 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "$ref": "#/definitions/Welcome",
+  "definitions": {
+    "Welcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "qt-uri-protocols": [
+            "https"
+          ]
+        },
+        "data": {
+          "$ref": "#/definitions/Data"
+        }
+      },
+      "required": [
+        "data",
+        "url"
+      ],
+      "title": "Welcome"
+    },
+    "Data": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "@context": {
+          "type": "string",
+          "format": "uri",
+          "qt-uri-protocols": [
+            "http"
+          ]
+        },
+        "@type": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "author": {
+          "$ref": "#/definitions/Author"
+        },
+        "image": {
+          "type": "string",
+          "format": "uri",
+          "qt-uri-protocols": [
+            "https"
+          ],
+          "qt-uri-extensions": [
+            ".png"
+          ]
+        },
+        "totalTime": {
+          "type": "string"
+        },
+        "recipeYield": {
+          "type": "string"
+        },
+        "recipeCuisine": {
+          "type": "string"
+        },
+        "recipeCategory": {
+          "type": "string"
+        },
+        "keywords": {
+          "type": "string"
+        },
+        "aggregateRating": {
+          "$ref": "#/definitions/AggregateRating"
+        },
+        "nutrition": {
+          "$ref": "#/definitions/Nutrition"
+        },
+        "recipeIngredient": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "recipeInstructions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/RecipeInstruction"
+          }
+        },
+        "isAccessibleForFree": {
+          "type": "string"
+        },
+        "hasPart": {
+          "$ref": "#/definitions/HasPart"
+        },
+        "publisher": {
+          "$ref": "#/definitions/Publisher"
+        }
+      },
+      "required": [
+        "@context",
+        "@type",
+        "aggregateRating",
+        "author",
+        "description",
+        "hasPart",
+        "image",
+        "isAccessibleForFree",
+        "keywords",
+        "name",
+        "nutrition",
+        "publisher",
+        "recipeCategory",
+        "recipeCuisine",
+        "recipeIngredient",
+        "recipeInstructions",
+        "recipeYield",
+        "totalTime"
+      ],
+      "title": "Data"
+    },
+    "AggregateRating": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "ratingValue": {
+          "type": "integer"
+        },
+        "ratingCount": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "@type",
+        "ratingCount",
+        "ratingValue"
+      ],
+      "title": "AggregateRating"
+    },
+    "Author": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "@type",
+        "name"
+      ],
+      "title": "Author"
+    },
+    "HasPart": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "isAccessibleForFree": {
+          "type": "string"
+        },
+        "cssSelector": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "@type",
+        "cssSelector",
+        "isAccessibleForFree"
+      ],
+      "title": "HasPart"
+    },
+    "Nutrition": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "@context": {
+          "type": "string",
+          "format": "uri",
+          "qt-uri-protocols": [
+            "http"
+          ]
+        },
+        "@type": {
+          "type": "string"
+        },
+        "calories": {
+          "type": "integer"
+        },
+        "unsaturatedFatContent": {
+          "type": "string"
+        },
+        "carbohydrateContent": {
+          "type": "string"
+        },
+        "cholesterolContent": {
+          "type": "null"
+        },
+        "fatContent": {
+          "type": "string"
+        },
+        "fiberContent": {
+          "type": "string"
+        },
+        "proteinContent": {
+          "type": "string"
+        },
+        "saturatedFatContent": {
+          "type": "string"
+        },
+        "sodiumContent": {
+          "type": "string"
+        },
+        "sugarContent": {
+          "type": "string"
+        },
+        "transFatContent": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "@context",
+        "@type",
+        "calories",
+        "carbohydrateContent",
+        "cholesterolContent",
+        "fatContent",
+        "fiberContent",
+        "proteinContent",
+        "saturatedFatContent",
+        "sodiumContent",
+        "sugarContent",
+        "transFatContent",
+        "unsaturatedFatContent"
+      ],
+      "title": "Nutrition"
+    },
+    "Publisher": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "@context": {
+          "type": "string",
+          "format": "uri",
+          "qt-uri-protocols": [
+            "http"
+          ]
+        },
+        "@type": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "qt-uri-protocols": [
+            "https"
+          ]
+        },
+        "alternateName": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "image": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Image"
+          }
+        },
+        "sameAs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri",
+            "qt-uri-protocols": [
+              "https"
+            ]
+          }
+        }
+      },
+      "required": [
+        "@context",
+        "@type",
+        "alternateName",
+        "image",
+        "name",
+        "sameAs",
+        "url"
+      ],
+      "title": "Publisher"
+    },
+    "Image": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "qt-uri-protocols": [
+            "https"
+          ],
+          "qt-uri-extensions": [
+            ".svg"
+          ]
+        },
+        "height": {
+          "type": "integer"
+        },
+        "width": {
+          "type": "integer"
+        },
+        "@context": {
+          "type": "string",
+          "format": "uri",
+          "qt-uri-protocols": [
+            "http"
+          ]
+        },
+        "@type": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "@context",
+        "@type",
+        "height",
+        "url",
+        "width"
+      ],
+      "title": "Image"
+    },
+    "RecipeInstruction": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "@context": {
+          "type": "string",
+          "format": "uri",
+          "qt-uri-protocols": [
+            "http"
+          ]
+        },
+        "@type": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "@context",
+        "@type",
+        "text"
+      ],
+      "title": "RecipeInstruction"
+    }
+  }
+}
