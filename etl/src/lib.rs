@@ -16,6 +16,7 @@ use std::path::Path;
 use std::path::PathBuf;
 
 use anyhow::{Context, Result};
+use anyhow::anyhow;
 use itertools::{Itertools, izip};
 use lazy_static::lazy_static;
 use log::{error, info, warn};
@@ -28,7 +29,7 @@ use serde_json::json;
 use walkdir::{DirEntry, WalkDir};
 
 use crate::combinators::{parse_assoc_html, ParseResult};
-use flavor_common::from_repo_root;
+use flavor_common::{from_repo_root, repo_root, relative_to_repo_root};
 
 mod combinators;
 mod food_data;
@@ -78,6 +79,7 @@ pub fn run() -> Result<()> {
             "NB: {} unused files. writing their names to disk",
             unused.len()
         );
+        let unused = relativize_paths(unused)?;
         debug_write_lines_sorted(DEBUG_UNUSED_FILES, &unused)?;
     }
 
@@ -527,8 +529,28 @@ pub fn cliques() -> Vec<pb::Clique> {
 
 fn files_to_skip() -> Result<HashSet<String>> {
     let f = fs::read_to_string(from_repo_root(DEBUG_UNUSED_FILES))?;
-    let lines = f.lines().into_iter().map(|s| s.to_string());
-    Ok(HashSet::from_iter(lines.into_iter()))
+    let xs = f.lines()
+        .map(from_repo_root)
+        .map(pathbuf_to_string)
+        .collect::<Result<HashSet<_>>>()?;
+    Ok(xs)
+}
+
+fn relativize_paths<T: AsRef<Path>>(xs: Vec<T>) -> Result<Vec<String>> {
+    let out = xs
+        .into_iter()
+        .map(relative_to_repo_root)
+        .collect::<Option<Vec<_>>>()
+        .ok_or(anyhow!("failed to relativize paths"))?
+        .into_iter()
+        .map(pathbuf_to_string)
+        .collect::<Result<Vec<String>>>()?;
+    Ok(out)
+}
+
+fn pathbuf_to_string(p: PathBuf) -> Result<String, anyhow::Error> {
+    p.into_os_string().into_string()
+        .map_err(|_| anyhow!("failed to convert PathBuf to String"))
 }
 
 trait CaptureExt {
