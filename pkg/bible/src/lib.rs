@@ -19,38 +19,36 @@ pub enum BibleError {
     MiscError(#[from] anyhow::Error),
 }
 
-// GID is the ingredient ID
-
 #[derive(Copy, Clone, Debug, Eq, Hash, PartialOrd, PartialEq)]
-pub struct GID {
+pub struct ID {
     raw: i64,
 }
 
-impl GID {
+impl ID {
     pub fn to_string(&self) -> String { self.raw.to_string() }
 }
 
-impl From<i64> for GID {
+impl From<i64> for ID {
     fn from(id: i64) -> Self {
         Self { raw: id }
     }
 }
 
-impl Into<i64> for GID {
+impl Into<i64> for ID {
     fn into(self) -> i64 {
         self.raw
     }
 }
 
 pub struct IngredientNames {
-    pub id: GID,
+    pub id: ID,
     pub aliases: HashSet<String>,
 }
 
 impl From<(i64, HashSet<String>)> for IngredientNames {
     fn from((id, set): (i64, HashSet<String>)) -> Self {
         Self {
-            id: GID::from(id),
+            id: ID::from(id),
             aliases: set,
         }
     }
@@ -118,8 +116,8 @@ mod tests {
     #[test]
     fn test_gids_have_useful_properties() -> anyhow::Result<()> {
         // i.e. can be used as hash keys and be compared
-        let gid = GID::from(1);
-        let other = GID::from(2);
+        let gid = ID::from(1);
+        let other = ID::from(2);
         let mut h = HashSet::new();
         h.insert(gid);
         assert_eq!(gid, gid);
