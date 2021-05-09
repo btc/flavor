@@ -1,4 +1,4 @@
-use std::collections::HashSet;
+use std::collections::{HashSet, HashMap};
 use std::convert::TryInto;
 use std::hash::Hash;
 use std::path::PathBuf;
@@ -8,6 +8,31 @@ use scraper::{ElementRef, Html};
 use thiserror::Error;
 
 use etl::{file_paths_sorted, files_to_strings, get_titles_verbatim, line_parsing, normalize_titles};
+
+pub struct Dataset {
+    ids: Vec<ID>,
+    aliases: HashMap<ID, HashSet<String>>,
+}
+
+impl Dataset {
+    pub fn load() -> Self {
+        Self {
+            ids: Default::default(),
+            aliases: Default::default(),
+        }
+    }
+
+    pub fn number_of_ingredients(&self) -> usize {
+        self.ids.len()
+    }
+
+    pub fn names(&self) -> Result<Vec<IngredientNames>, BibleError> {
+        if self.aliases.is_empty() {
+            self.aliases = ingredient_names();
+        }
+        self.aliases.iter().q
+    }
+}
 
 #[derive(Error, Debug)]
 pub enum BibleError {
