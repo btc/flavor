@@ -111,7 +111,7 @@ class HomeViewController: UITableViewController {
         tableView.tableFooterView = UIView()
 
         if featureEnabledHeader {
-            let swiftHeader = HomeTableHeaderView().height(400)
+            let swiftHeader = HomeTableHeaderView()
             let header = UIHostingController(rootView: swiftHeader)
             header.view.frame = .init(x: 0, y: 0, width: 0, height: 400)
             addChild(header)

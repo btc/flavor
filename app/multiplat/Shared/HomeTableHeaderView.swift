@@ -8,10 +8,23 @@
 import SwiftUI
 
 struct HomeTableHeaderView: View {
+    var items: [GridItem] = Array(repeating: .init(.flexible()), count: 2)
+
+    let spacing: CGFloat = 20.0
+
     var body: some View {
-        VStack {
-            Text("Hello, World!")
-        }.background(.green)
+        GeometryReader { proxy in
+            VStack {
+                LazyVGrid(columns: items, spacing: spacing) {
+                    ForEach(0..<4) { index in
+                        RoundedRectangle(cornerRadius: 10)
+                            .foregroundColor(.blue)
+                            .frame(width: proxy.size.width / 2 - spacing / 2,
+                                   height: 100)
+                    }
+                }
+            }
+        }
     }
 }
 
