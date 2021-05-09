@@ -1,6 +1,7 @@
 use std::fs;
 use std::process::exit;
 use std::collections::HashSet;
+use flavor_common::from_repo_root;
 
 fn main() {
     bible::noop();
@@ -14,8 +15,8 @@ fn main() {
 }
 
 fn run() -> anyhow::Result<()> {
-    let paths = fs::read_dir("../../nyt/data");
-
+    let dir = from_repo_root("x/nyt/data");
+    let _paths = fs::read_dir(dir);
 
     Ok(())
 }
@@ -57,6 +58,7 @@ mod tests {
     use std::fs;
     use crate::FlattenedLists;
     use std::collections::{HashSet, HashMap};
+    use bible::IngredientNames;
 
     fn strs_to_strings(v: Vec<&str>) -> Vec<String> {
         v.into_iter().map(String::from).collect()
@@ -105,6 +107,7 @@ mod tests {
         ]
     }
 
+    // TODO: delete
     fn get_ingredient_names() -> Vec<IngredientAliases> {
         let filename = "../../debug/etl/titles-norm.txt";
         fs::read_to_string(filename)
@@ -114,6 +117,7 @@ mod tests {
             .collect()
     }
 
+    // TODO: delete
     fn new_struct_from_string(x: &str) -> IngredientAliases {
         let mut h = HashSet::new();
         h.insert(String::from(x));
@@ -123,49 +127,35 @@ mod tests {
         }
     }
 
+    // TODO: delete
     struct IngredientAliases {
         id: String,
         aliases: HashSet<String>,
     }
 
-    fn match_ingredients_to_recipes(phrases: &FlattenedLists, ingredient_aliases: Vec<IngredientAliases>)
-                                    -> HashMap<String, HashSet<String>> {
+    fn match_ingredients_to_recipes(phrases: &FlattenedLists, ingredient_aliases: Vec<IngredientNames>)
+                                    -> HashMap<bible::ID, HashSet<String>> {
         let mut ingredient_to_recipe = HashMap::new();
         for s in ingredient_aliases {
             for alias in s.aliases {
                 let matches = phrases.search(&alias);
-
-                // TODO(btc): ingredient_to_recipe.insert(s.id.to_string(), matches);
-                // TODO(btc): or .insert(s.id, matches) with type HashMap<bible::ID, etc>
-
-                ingredient_to_recipe.insert(String::from(&s.id), matches);
+                ingredient_to_recipe.insert(s.id, matches);
             }
         }
         return ingredient_to_recipe;
     }
 
-    // TODO(btc): it'll be convenient to change the return signature to handle errors
-    //
-    //              fn test_map() -> anyhow::Result<()> {
     #[test]
-    fn test_map() {
+    fn test_map() -> anyhow::Result<()> {
         let mut phrases_to_recipes: FlattenedLists = FlattenedLists::new();
         phrases_to_recipes.insert_many(get_nyt_data());
 
-        // TODO(btc): use the imported function like so:
-        //
-        //              let ingredient_aliases = bible::ingredient_names()?;
-        //
-        // note the ? at the end of the statement. this is an error checking expression.
-        //
-        let ingredient_aliases = get_ingredient_names();
+        let ingredient_aliases = bible::ingredient_names()?;
         assert_eq!(ingredient_aliases.len(), 824);
 
         let ingredient_to_recipe =
             match_ingredients_to_recipes(&phrases_to_recipes, ingredient_aliases);
-        //Zat-ar
-        // TODO(btc): length will become 824 because the key will be an ID
-        assert_eq!(ingredient_to_recipe.len(), 823);
+        assert_eq!(ingredient_to_recipe.len(), 824);
 
         let mut test_set = HashSet::new();
         test_set.insert("3".to_string());
@@ -175,10 +165,6 @@ mod tests {
         assert_eq!(phrases_to_recipes.search("green beans"), test_set);
         assert_eq!(phrases_to_recipes.search("snow peas"), test_set);
 
-        // TODO(btc): this assertion will fail because bok choy is no longer a key.
-        // keys will be numeric IDs
-        assert_eq!(ingredient_to_recipe.get("bok choy"), Some(&test_set));
-
         test_set.insert("1".to_string());
         assert_eq!(phrases_to_recipes.search("fish sauce"), test_set);
         assert_eq!(phrases_to_recipes.search("Lime"), test_set);
@@ -186,11 +172,7 @@ mod tests {
         //no fish sauce in veg flavors
         //TODO add aliases so lime appears too
         // assert_eq!(ingredient_to_recipe.get("limes"), Some({});
-        assert_eq!(ingredient_to_recipe.get("Lime"), None);
 
-        // TODO(btc): if you change the function signature, you'll need to add this statement. it means
-        // "return an Ok result containing the unit type `()`
-        //
-        // Ok(())
+        Ok(())
     }
 }
