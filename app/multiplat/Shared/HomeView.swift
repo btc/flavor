@@ -56,29 +56,18 @@ struct HomeView_UIKit_Previews: PreviewProvider {
 
 class HomeViewController: UITableViewController {
 
-    // TODO extract/encapsulate alpha logic
-
-    let alphas = "abcdefghijklmnopqrstuvwxyz"
+    fileprivate let viewModel: ViewModel
     static let placeholder = "Veggies, Fruits, Spices, and More"
     let featureEnabledScopes = false
     var searchController: UISearchController!
     let store: Store!
-    let ingredients: [String: [Ingredient]]
-
-    private static func loadIngredientData(_ store: Store) -> [String: [Ingredient]] {
-        Dictionary(grouping: store.ingredients) {
-            $0.titleNormalized.first!.lowercased()
-        }
-        .mapValues { gs in
-            gs.sorted { (a, b) in a.titleOriginal < b.titleOriginal }
-        }
-    }
 
     @ObservedObject var query = HomeSearchResultsView.Query()
 
     init(store: Store) {
         self.store = store
-        self.ingredients = Self.loadIngredientData(store)
+        self.viewModel = ViewModel(store: store)
+
         super.init(nibName: nil, bundle: nil)
     }
 
@@ -180,18 +169,7 @@ class HomeViewController: UITableViewController {
             .scopeButtonTitles = ["Ingredients", "Recipes"]
     }
 
-    fileprivate func alpha(forSection n: Int) -> String {
-        let i = alphas.index(alphas.startIndex, offsetBy: n)
-        return alphas[i].lowercased()
-    }
 
-    fileprivate func ingredients(forSection n: Int) -> [Ingredient]? {
-        ingredients[alpha(forSection: n)]
-    }
-
-    fileprivate func ingredient(forIndexPath path: IndexPath) -> Ingredient? {
-        return ingredients(forSection: path.section)?[path.row]
-    }
 }
 
 extension HomeViewController: UISearchResultsUpdating {
@@ -213,8 +191,7 @@ extension HomeViewController: UISearchBarDelegate {
 
 extension HomeViewController {
     override func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
-        // TODO "is for Awareness"
-        return alpha(forSection: section).uppercased()
+        viewModel.titleForHeader(inSection: section)
     }
 
     override func tableView(_ tableView: UITableView, willDisplayHeaderView view: UIView, forSection section: Int) {
@@ -222,17 +199,17 @@ extension HomeViewController {
     }
 
     override func numberOfSections(in tableView: UITableView) -> Int {
-        alphas.count
+        viewModel.numberOfSections
     }
 
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        ingredients(forSection: section)?.count ?? 0
+        viewModel.numberOfRows(inSection: section)
     }
 
     override func tableView(_ tableView: UITableView,
                             cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let c = UITableViewCell()
-        guard let g = ingredients(forSection: indexPath.section)?[indexPath.row] else {
+        guard let g = viewModel.ingredient(forIndexPath: indexPath) else {
             c.textLabel?.text = "ERRRR!"
             return c
         }
@@ -243,7 +220,7 @@ extension HomeViewController {
 
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
-        guard let g = ingredient(forIndexPath: indexPath) else {
+        guard let g = viewModel.ingredient(forIndexPath: indexPath) else {
             // TODO emit error
             return
         }
@@ -253,6 +230,62 @@ extension HomeViewController {
     }
 
     override func sectionIndexTitles(for tableView: UITableView) -> [String]? {
+        viewModel.sectionIndexTitles
+    }
+}
+
+fileprivate struct ViewModel {
+    let alphas: String
+    let ingredients: [String: [Ingredient]]
+
+    init(store: Store) {
+
+        let gs = Self.loadIngredientData(store)
+
+        self.alphas = "abcdefghijklmnopqrstuvwxyz"
+            .map { $0.lowercased() }
+            .filter { gs[$0] != nil }
+            .joined()
+
+        self.ingredients = gs
+    }
+
+    private static func loadIngredientData(_ store: Store) -> [String: [Ingredient]] {
+        Dictionary(grouping: store.ingredients) {
+            $0.titleNormalized.first!.lowercased()
+        }
+        .mapValues { gs in
+            gs.sorted { (a, b) in a.titleOriginal < b.titleOriginal }
+        }
+    }
+
+    var numberOfSections: Int {
+        alphas.count
+    }
+
+    var sectionIndexTitles: [String] {
         alphas.map { $0.uppercased() }
+    }
+
+    func alpha(forSection n: Int) -> String {
+        let i = alphas.index(alphas.startIndex, offsetBy: n)
+        return alphas[i].lowercased()
+    }
+
+    func ingredients(forSection n: Int) -> [Ingredient]? {
+        ingredients[alpha(forSection: n)]
+    }
+
+    func ingredient(forIndexPath path: IndexPath) -> Ingredient? {
+        return ingredients(forSection: path.section)?[path.row]
+    }
+
+    func numberOfRows(inSection s: Int) -> Int {
+        ingredients(forSection: s)?.count ?? 0
+    }
+
+    func titleForHeader(inSection s: Int) -> String {
+        // TODO "is for Awareness"
+        alpha(forSection: s).uppercased()
     }
 }
