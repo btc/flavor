@@ -1,11 +1,13 @@
 use std::collections::HashSet;
-use std::path::PathBuf;
-use scraper::{Html, ElementRef};
-use etl::{file_paths_sorted, files_to_strings, line_parsing, normalize_titles, get_titles_verbatim};
 use std::convert::TryInto;
-use thiserror::Error;
-use anyhow::Context;
 use std::hash::Hash;
+use std::path::PathBuf;
+
+use anyhow::Context;
+use scraper::{ElementRef, Html};
+use thiserror::Error;
+
+use etl::{file_paths_sorted, files_to_strings, get_titles_verbatim, line_parsing, normalize_titles};
 
 #[derive(Error, Debug)]
 pub enum BibleError {
@@ -14,10 +16,47 @@ pub enum BibleError {
     #[error("IO Error")]
     IOError(#[from] std::io::Error),
     #[error(transparent)]
-    MiscError(#[from] anyhow::Error)
+    MiscError(#[from] anyhow::Error),
 }
 
-pub fn ingredient_names() -> Result<Vec<(i64, HashSet<String>)>, BibleError> {
+// GID is the ingredient ID
+
+#[derive(Copy, Clone, Debug, Eq, Hash, PartialOrd, PartialEq)]
+pub struct GID {
+    raw: i64,
+}
+
+impl GID {
+    pub fn to_string(&self) -> String { self.raw.to_string() }
+}
+
+impl From<i64> for GID {
+    fn from(id: i64) -> Self {
+        Self { raw: id }
+    }
+}
+
+impl Into<i64> for GID {
+    fn into(self) -> i64 {
+        self.raw
+    }
+}
+
+pub struct IngredientNames {
+    pub id: GID,
+    pub aliases: HashSet<String>,
+}
+
+impl From<(i64, HashSet<String>)> for IngredientNames {
+    fn from((id, set): (i64, HashSet<String>)) -> Self {
+        Self {
+            id: GID::from(id),
+            aliases: set,
+        }
+    }
+}
+
+pub fn ingredient_names() -> Result<Vec<IngredientNames>, BibleError> {
     let p = book_path();
     let paths = file_paths_sorted(p)?;
     let strings = files_to_strings(&paths)
@@ -43,8 +82,12 @@ pub fn ingredient_names() -> Result<Vec<(i64, HashSet<String>)>, BibleError> {
         .map(to_set)
         .collect();
 
-    let ret = ids.into_iter().zip(sets).collect();
-    return Ok(ret)
+    let ret = ids.into_iter()
+        .zip(sets)
+        .map(IngredientNames::from)
+        .collect();
+
+    return Ok(ret);
 }
 
 fn to_set<T: Eq + Hash>(s: T) -> HashSet<T> {
@@ -69,6 +112,18 @@ mod tests {
         let names = ingredient_names()?;
         let count = names.len();
         assert_eq!(824, count);
+        Ok(())
+    }
+
+    #[test]
+    fn test_gids_have_useful_properties() -> anyhow::Result<()> {
+        // i.e. can be used as hash keys and be compared
+        let gid = GID::from(1);
+        let other = GID::from(2);
+        let mut h = HashSet::new();
+        h.insert(gid);
+        assert_eq!(gid, gid);
+        assert!(gid != other);
         Ok(())
     }
 }
