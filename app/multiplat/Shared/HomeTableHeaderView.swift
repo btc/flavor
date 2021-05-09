@@ -7,6 +7,8 @@
 
 import SwiftUI
 
+// TODO: check out https://www.appcoda.com/learnswiftui/swiftui-gridlayout.html
+
 struct HomeTableHeaderView: View {
     var items: [GridItem] = Array(repeating: .init(.flexible()), count: 2)
 
