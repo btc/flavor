@@ -12,7 +12,7 @@ struct RecipeIndex {
     //
     // for info about the algorithm, see:
     // https://nlp.stanford.edu/IR-book/html/htmledition/efficient-scoring-and-ranking-1.html
-    // 
+    //
     func search(ingredients query: [GID], limit k: Int = 100000) -> [RID] {
 
         let docScores: [Flavordb_RecipeIndex.Postings.DocumentScore] = query
@@ -38,19 +38,20 @@ struct RecipeIndex {
 
         var pq = PriorityQueue<DocScore>(ascending: true)
 
-        for (rid, score) in candidates {
+        for (candidate, candidate_score) in candidates {
 
             let queueIsFull = pq.count >= k
 
             guard queueIsFull, let min = pq.peek() else {
-                pq.push(DocScore(id: rid, score: score))
+                pq.push(DocScore(id: candidate, score: candidate_score))
                 continue
             }
-            if score < min.score {
-                continue // skip this
+
+            // NB: there is a subtle optimization here: if scores equal, we prefer to elide the mutations.
+            if candidate_score > min.score {
+                _ = pq.pop()
+                pq.push(DocScore(id: candidate, score: candidate_score))
             }
-            _ = pq.pop()
-            pq.push(DocScore(id: rid, score: score))
         }
 
         return pq.reversed().map { $0.id }
