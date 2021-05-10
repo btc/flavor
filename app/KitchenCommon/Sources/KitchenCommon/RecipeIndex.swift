@@ -8,7 +8,11 @@ struct RecipeIndex {
         Protos.recipes
     }
 
-    // search returns the top K recipes for the given ingredients
+    // search returns the top K recipes for the given ingredie
+    //
+    // for info about the algorithm, see:
+    // https://nlp.stanford.edu/IR-book/html/htmledition/efficient-scoring-and-ranking-1.html
+    // 
     func search(ingredients query: [GID], limit k: Int = 100000) -> [RID] {
 
         let docScores: [Flavordb_RecipeIndex.Postings.DocumentScore] = query
