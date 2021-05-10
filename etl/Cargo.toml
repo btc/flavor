@@ -36,6 +36,7 @@ criterion = "0.3"
 prost-build = { version = "0.7" }
 quickcheck = "1"
 quickcheck_macros = "1"
+flavor-common = { path = "../pkg/flavor-common" }
 
 [[bench]]
 name = "find_cliques"

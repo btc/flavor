@@ -9,3 +9,4 @@ edition = "2018"
 [dependencies]
 pathdiff = "0.2.0"
 anyhow = "1.0.40"
+rocksdb = "0.16.0"
