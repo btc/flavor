@@ -236,6 +236,7 @@ pub fn run() -> Result<()> {
         ingredients.push(g);
     }
 
+    let mut _recipes = pb::RecipeIndex::default();
     let mut container = pb::TransferContainer::default();
     container.matrix = matrix;
     container.count = i64::try_from(title_terms.len())?;

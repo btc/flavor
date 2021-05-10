@@ -75,7 +75,56 @@ public struct Flavordb_TransferContainer {
 
   public var matrix: [Float] = []
 
+  public var recipes: Flavordb_RecipeIndex {
+    get {return _recipes ?? Flavordb_RecipeIndex()}
+    set {_recipes = newValue}
+  }
+  /// Returns true if `recipes` has been explicitly set.
+  public var hasRecipes: Bool {return self._recipes != nil}
+  /// Clears the value of `recipes`. Subsequent reads from it will return its default value.
+  public mutating func clearRecipes() {self._recipes = nil}
+
   public var unknownFields = SwiftProtobuf.UnknownStorage()
+
+  public init() {}
+
+  fileprivate var _recipes: Flavordb_RecipeIndex? = nil
+}
+
+public struct Flavordb_RecipeIndex {
+  // SwiftProtobuf.Message conformance is added in an extension below. See the
+  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
+  // methods supported on all messages.
+
+  public var ingredients: Dictionary<Int64,Flavordb_RecipeIndex.Postings> = [:]
+
+  public var unknownFields = SwiftProtobuf.UnknownStorage()
+
+  public struct Postings {
+    // SwiftProtobuf.Message conformance is added in an extension below. See the
+    // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
+    // methods supported on all messages.
+
+    public var scores: [Flavordb_RecipeIndex.Postings.DocumentScore] = []
+
+    public var unknownFields = SwiftProtobuf.UnknownStorage()
+
+    public struct DocumentScore {
+      // SwiftProtobuf.Message conformance is added in an extension below. See the
+      // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
+      // methods supported on all messages.
+
+      public var document: Int64 = 0
+
+      public var score: Float = 0
+
+      public var unknownFields = SwiftProtobuf.UnknownStorage()
+
+      public init() {}
+    }
+
+    public init() {}
+  }
 
   public init() {}
 }
@@ -191,6 +240,7 @@ extension Flavordb_TransferContainer: SwiftProtobuf.Message, SwiftProtobuf._Mess
     5: .same(proto: "count"),
     3: .same(proto: "titles"),
     4: .same(proto: "matrix"),
+    6: .same(proto: "recipes"),
   ]
 
   public mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
@@ -204,6 +254,7 @@ extension Flavordb_TransferContainer: SwiftProtobuf.Message, SwiftProtobuf._Mess
       case 3: try { try decoder.decodeMapField(fieldType: SwiftProtobuf._ProtobufMap<SwiftProtobuf.ProtobufInt64,SwiftProtobuf.ProtobufString>.self, value: &self.titles) }()
       case 4: try { try decoder.decodeRepeatedFloatField(value: &self.matrix) }()
       case 5: try { try decoder.decodeSingularInt64Field(value: &self.count) }()
+      case 6: try { try decoder.decodeSingularMessageField(value: &self._recipes) }()
       default: break
       }
     }
@@ -225,6 +276,9 @@ extension Flavordb_TransferContainer: SwiftProtobuf.Message, SwiftProtobuf._Mess
     if self.count != 0 {
       try visitor.visitSingularInt64Field(value: self.count, fieldNumber: 5)
     }
+    if let v = self._recipes {
+      try visitor.visitSingularMessageField(value: v, fieldNumber: 6)
+    }
     try unknownFields.traverse(visitor: &visitor)
   }
 
@@ -234,6 +288,109 @@ extension Flavordb_TransferContainer: SwiftProtobuf.Message, SwiftProtobuf._Mess
     if lhs.count != rhs.count {return false}
     if lhs.titles != rhs.titles {return false}
     if lhs.matrix != rhs.matrix {return false}
+    if lhs._recipes != rhs._recipes {return false}
+    if lhs.unknownFields != rhs.unknownFields {return false}
+    return true
+  }
+}
+
+extension Flavordb_RecipeIndex: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  public static let protoMessageName: String = _protobuf_package + ".RecipeIndex"
+  public static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
+    1: .same(proto: "ingredients"),
+  ]
+
+  public mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
+    while let fieldNumber = try decoder.nextFieldNumber() {
+      // The use of inline closures is to circumvent an issue where the compiler
+      // allocates stack space for every case branch when no optimizations are
+      // enabled. https://github.com/apple/swift-protobuf/issues/1034
+      switch fieldNumber {
+      case 1: try { try decoder.decodeMapField(fieldType: SwiftProtobuf._ProtobufMessageMap<SwiftProtobuf.ProtobufInt64,Flavordb_RecipeIndex.Postings>.self, value: &self.ingredients) }()
+      default: break
+      }
+    }
+  }
+
+  public func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
+    if !self.ingredients.isEmpty {
+      try visitor.visitMapField(fieldType: SwiftProtobuf._ProtobufMessageMap<SwiftProtobuf.ProtobufInt64,Flavordb_RecipeIndex.Postings>.self, value: self.ingredients, fieldNumber: 1)
+    }
+    try unknownFields.traverse(visitor: &visitor)
+  }
+
+  public static func ==(lhs: Flavordb_RecipeIndex, rhs: Flavordb_RecipeIndex) -> Bool {
+    if lhs.ingredients != rhs.ingredients {return false}
+    if lhs.unknownFields != rhs.unknownFields {return false}
+    return true
+  }
+}
+
+extension Flavordb_RecipeIndex.Postings: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  public static let protoMessageName: String = Flavordb_RecipeIndex.protoMessageName + ".Postings"
+  public static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
+    1: .same(proto: "scores"),
+  ]
+
+  public mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
+    while let fieldNumber = try decoder.nextFieldNumber() {
+      // The use of inline closures is to circumvent an issue where the compiler
+      // allocates stack space for every case branch when no optimizations are
+      // enabled. https://github.com/apple/swift-protobuf/issues/1034
+      switch fieldNumber {
+      case 1: try { try decoder.decodeRepeatedMessageField(value: &self.scores) }()
+      default: break
+      }
+    }
+  }
+
+  public func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
+    if !self.scores.isEmpty {
+      try visitor.visitRepeatedMessageField(value: self.scores, fieldNumber: 1)
+    }
+    try unknownFields.traverse(visitor: &visitor)
+  }
+
+  public static func ==(lhs: Flavordb_RecipeIndex.Postings, rhs: Flavordb_RecipeIndex.Postings) -> Bool {
+    if lhs.scores != rhs.scores {return false}
+    if lhs.unknownFields != rhs.unknownFields {return false}
+    return true
+  }
+}
+
+extension Flavordb_RecipeIndex.Postings.DocumentScore: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  public static let protoMessageName: String = Flavordb_RecipeIndex.Postings.protoMessageName + ".DocumentScore"
+  public static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
+    1: .same(proto: "document"),
+    2: .same(proto: "score"),
+  ]
+
+  public mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
+    while let fieldNumber = try decoder.nextFieldNumber() {
+      // The use of inline closures is to circumvent an issue where the compiler
+      // allocates stack space for every case branch when no optimizations are
+      // enabled. https://github.com/apple/swift-protobuf/issues/1034
+      switch fieldNumber {
+      case 1: try { try decoder.decodeSingularInt64Field(value: &self.document) }()
+      case 2: try { try decoder.decodeSingularFloatField(value: &self.score) }()
+      default: break
+      }
+    }
+  }
+
+  public func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
+    if self.document != 0 {
+      try visitor.visitSingularInt64Field(value: self.document, fieldNumber: 1)
+    }
+    if self.score != 0 {
+      try visitor.visitSingularFloatField(value: self.score, fieldNumber: 2)
+    }
+    try unknownFields.traverse(visitor: &visitor)
+  }
+
+  public static func ==(lhs: Flavordb_RecipeIndex.Postings.DocumentScore, rhs: Flavordb_RecipeIndex.Postings.DocumentScore) -> Bool {
+    if lhs.document != rhs.document {return false}
+    if lhs.score != rhs.score {return false}
     if lhs.unknownFields != rhs.unknownFields {return false}
     return true
   }
