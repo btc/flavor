@@ -111,6 +111,7 @@ class HomeViewController: UITableViewController {
         tableView.tableFooterView = UIView()
 
         if featureEnabledHeader {
+            // https://www.reddit.com/r/iOSProgramming/comments/ddzzpz/pin_one_section_header_only_to_top_uitableview/
             let swiftHeader = HomeTableHeaderView()
             let header = UIHostingController(rootView: swiftHeader)
             header.view.frame = .init(x: 0, y: 0, width: 0, height: 400)

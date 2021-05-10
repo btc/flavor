@@ -1,3 +1,4 @@
+
 use std::collections::HashSet;
 use std::convert::TryInto;
 use std::fmt::Debug;
@@ -66,6 +67,9 @@ pub fn ingredient_names() -> Result<Vec<IngredientNames>, BibleError> {
         .zip(sets)
         .map(IngredientNames::from)
         .collect();
+
+    // TODO add assocs to the set
+    // how to write assocs to disk? serde? rocksdb?
 
     return Ok(ret);
 }
