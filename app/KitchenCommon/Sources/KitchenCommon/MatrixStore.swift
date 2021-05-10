@@ -8,8 +8,6 @@
 import Foundation
 import Accelerate
 
-
-
 public class MatrixStore: NSObject {
 
     static public let protos: TransferContainer = Protos
