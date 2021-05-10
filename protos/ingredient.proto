@@ -16,6 +16,18 @@ message TransferContainer {
     map<int64, string> titles = 3;
     repeated float matrix = 4;
 
+    RecipeIndex recipes = 6;
+}
+
+message RecipeIndex {
+  message Postings {
+    message DocumentScore {
+      int64 document = 1;
+      float score = 2; 
+    }
+    repeated DocumentScore scores = 1; 
+  }
+  map<int64, Postings> ingredients = 1;
 }
 
 message Clique {

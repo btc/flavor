@@ -1,5 +1,7 @@
 extern crate prost_build;
 
 fn main() {
-    prost_build::compile_protos(&["../protos/ingredient.proto"], &["../protos/"]).unwrap();
+    let f = flavor_common::from_repo_root("protos/ingredient.proto");
+    let protos = flavor_common::from_repo_root("protos/");
+    prost_build::compile_protos(&[f], &[protos]).unwrap();
 }
