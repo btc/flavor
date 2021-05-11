@@ -200,6 +200,41 @@ extension HomeViewController: UISearchBarDelegate {
 }
 
 extension HomeViewController {
+
+    // TODO is [weak self] correct?
+    
+    func actionAddToPantry(_ indexPath: IndexPath) -> UIContextualAction {
+        let a = UIContextualAction(style: .normal, title: "Add To Pantry") { [weak self] (_, _, h) in
+            let alert = UIAlertController(title: "Hmm...", message: "Is it obvious this action adds the ingredient to the pantry?", preferredStyle: .alert)
+            let alertAction = UIAlertAction(title: "Yes", style: .default) { _ in
+                // TODO
+            }
+            alert.addAction(alertAction)
+            self?.present(alert, animated: true)
+            h(true)
+        }
+        a.image = UIImage(systemName: "pin.fill", compatibleWith: .current)
+        a.backgroundColor = .systemYellow
+        return a
+    }
+
+    func actionExploreCombinations(_ indexPath: IndexPath) -> UIContextualAction {
+        let a = UIContextualAction(style: .normal, title: "Explore Combinations") { [weak self] (_, _, h) in
+            let alert = UIAlertController(title: "Hmm...", message: "Is it obvious this leads to combination search?", preferredStyle: .alert)
+            let alertAction = UIAlertAction(title: "Yes", style: .default) { _ in
+                // TODO
+            }
+            alert.addAction(alertAction)
+            self?.present(alert, animated: true)
+            h(true)
+        }
+        a.image = UIImage(systemName: "map", compatibleWith: .current)
+        a.backgroundColor = .systemPurple
+        return a
+    }
+}
+
+extension HomeViewController {
     override func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
         viewModel.titleForHeader(inSection: section)
     }
@@ -241,6 +276,21 @@ extension HomeViewController {
 
     override func sectionIndexTitles(for tableView: UITableView) -> [String]? {
         viewModel.sectionIndexTitles
+    }
+
+    // UISwipeActionsConfiguration
+    // https://developer.apple.com/documentation/uikit/uiswipeactionsconfiguration
+
+    override func tableView(_ tableView: UITableView, leadingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
+        let config = UISwipeActionsConfiguration(actions: [actionAddToPantry(indexPath)])
+        config.performsFirstActionWithFullSwipe = true
+        return config
+    }
+
+    override func tableView(_ tableView: UITableView, trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
+        let config = UISwipeActionsConfiguration(actions: [actionExploreCombinations(indexPath)])
+        config.performsFirstActionWithFullSwipe = true
+        return config
     }
 }
 
