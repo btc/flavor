@@ -51,7 +51,7 @@ struct ContentView: View {
                     Text("Combinations")
                 }
                 .tag(0)
-            SavedView()
+            Text("TODO: add saved items")
                 .tabItem {
                     if selected == 2 {
                         Image(systemName: "bookmark.fill")
