@@ -28,10 +28,6 @@
 		6B9B28E025F4A07600B1E611 /* SwiftUIX in Frameworks */ = {isa = PBXBuildFile; productRef = 6B9B28DF25F4A07600B1E611 /* SwiftUIX */; };
 		6BBB91E826488AE100D8856E /* HomeTableHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BBB91E726488AE100D8856E /* HomeTableHeaderView.swift */; };
 		6BBB91E926488AE100D8856E /* HomeTableHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BBB91E726488AE100D8856E /* HomeTableHeaderView.swift */; };
-		6BE0ADC32642506B0000FAF8 /* ViewControllerResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE0ADC12642506B0000FAF8 /* ViewControllerResolver.swift */; };
-		6BE0ADC42642506B0000FAF8 /* ViewControllerResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE0ADC12642506B0000FAF8 /* ViewControllerResolver.swift */; };
-		6BE0ADC52642506B0000FAF8 /* SearchBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE0ADC22642506B0000FAF8 /* SearchBar.swift */; };
-		6BE0ADC62642506B0000FAF8 /* SearchBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE0ADC22642506B0000FAF8 /* SearchBar.swift */; };
 		6BE0ADD026435F650000FAF8 /* HomeSearchResultsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE0ADCF26435F650000FAF8 /* HomeSearchResultsView.swift */; };
 		6BE0ADD126435F650000FAF8 /* HomeSearchResultsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE0ADCF26435F650000FAF8 /* HomeSearchResultsView.swift */; };
 		6BE0ADE5264424EF0000FAF8 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE0ADE4264424EF0000FAF8 /* HomeView.swift */; };
@@ -83,8 +79,6 @@
 		6B7C386D25EF62CF00AF497F /* Tests_macOS.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tests_macOS.swift; sourceTree = "<group>"; };
 		6B7C386F25EF62CF00AF497F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		6BBB91E726488AE100D8856E /* HomeTableHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeTableHeaderView.swift; sourceTree = "<group>"; };
-		6BE0ADC12642506B0000FAF8 /* ViewControllerResolver.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ViewControllerResolver.swift; sourceTree = "<group>"; };
-		6BE0ADC22642506B0000FAF8 /* SearchBar.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SearchBar.swift; sourceTree = "<group>"; };
 		6BE0ADCF26435F650000FAF8 /* HomeSearchResultsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeSearchResultsView.swift; sourceTree = "<group>"; };
 		6BE0ADE4264424EF0000FAF8 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		6BE397312625056C0078EEBD /* TagCloudView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagCloudView.swift; sourceTree = "<group>"; };
@@ -129,6 +123,28 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		6B513DBE264B1008008D3DA8 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				6BE0ADE4264424EF0000FAF8 /* HomeView.swift */,
+				6BFE19C02645A25500D2A98C /* IngredientView.swift */,
+				6BBB91E726488AE100D8856E /* HomeTableHeaderView.swift */,
+				6BE0ADCF26435F650000FAF8 /* HomeSearchResultsView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		6B513DBF264B101F008D3DA8 /* Search */ = {
+			isa = PBXGroup;
+			children = (
+				6B0E97D125F4836A00198DDC /* SearchView.swift */,
+				6B0E97BF25F480E500198DDC /* SearchQueryTokensView.swift */,
+				6BE397312625056C0078EEBD /* TagCloudView.swift */,
+				6B43AE052639E50300F8C07E /* IngredientListDetailView.swift */,
+			);
+			path = Search;
+			sourceTree = "<group>";
+		};
 		6B7C384125EF62CE00AF497F = {
 			isa = PBXGroup;
 			children = (
@@ -145,20 +161,12 @@
 		6B7C384625EF62CE00AF497F /* Shared */ = {
 			isa = PBXGroup;
 			children = (
-				6BBB91E726488AE100D8856E /* HomeTableHeaderView.swift */,
 				6B7C384725EF62CE00AF497F /* FlavorApp.swift */,
-				6BFE19C02645A25500D2A98C /* IngredientView.swift */,
-				6BFE19B12645784C00D2A98C /* Color+Style.swift */,
-				6BE0ADCF26435F650000FAF8 /* HomeSearchResultsView.swift */,
 				6B7C384825EF62CE00AF497F /* ContentView.swift */,
-				6BE0ADE4264424EF0000FAF8 /* HomeView.swift */,
-				6B0E97D125F4836A00198DDC /* SearchView.swift */,
-				6B43AE052639E50300F8C07E /* IngredientListDetailView.swift */,
+				6BFE19B12645784C00D2A98C /* Color+Style.swift */,
+				6B513DBE264B1008008D3DA8 /* Home */,
+				6B513DBF264B101F008D3DA8 /* Search */,
 				6B66704D26031735006DEA15 /* SavedView.swift */,
-				6B0E97BF25F480E500198DDC /* SearchQueryTokensView.swift */,
-				6BE397312625056C0078EEBD /* TagCloudView.swift */,
-				6BE0ADC22642506B0000FAF8 /* SearchBar.swift */,
-				6BE0ADC12642506B0000FAF8 /* ViewControllerResolver.swift */,
 				6BFE19D22645BA6600D2A98C /* fonts */,
 				6B7C384925EF62CF00AF497F /* Assets.xcassets */,
 			);
@@ -400,12 +408,10 @@
 				6B66704E26031735006DEA15 /* SavedView.swift in Sources */,
 				6BE397322625056C0078EEBD /* TagCloudView.swift in Sources */,
 				6B0E97D225F4836A00198DDC /* SearchView.swift in Sources */,
-				6BE0ADC32642506B0000FAF8 /* ViewControllerResolver.swift in Sources */,
 				6BE0ADE5264424EF0000FAF8 /* HomeView.swift in Sources */,
 				6B7C387225EF62CF00AF497F /* ContentView.swift in Sources */,
 				6B43AE062639E50300F8C07E /* IngredientListDetailView.swift in Sources */,
 				6BFE19C12645A25500D2A98C /* IngredientView.swift in Sources */,
-				6BE0ADC52642506B0000FAF8 /* SearchBar.swift in Sources */,
 				6B0E97C025F480E500198DDC /* SearchQueryTokensView.swift in Sources */,
 				6B7C387025EF62CF00AF497F /* FlavorApp.swift in Sources */,
 				6BFE19B22645784C00D2A98C /* Color+Style.swift in Sources */,
@@ -417,7 +423,6 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				6BE0ADC42642506B0000FAF8 /* ViewControllerResolver.swift in Sources */,
 				6B0E97D325F4836A00198DDC /* SearchView.swift in Sources */,
 				6B7C387325EF62CF00AF497F /* ContentView.swift in Sources */,
 				6BFE19C22645A25500D2A98C /* IngredientView.swift in Sources */,
@@ -425,7 +430,6 @@
 				6BBB91E926488AE100D8856E /* HomeTableHeaderView.swift in Sources */,
 				6BFE19B32645784C00D2A98C /* Color+Style.swift in Sources */,
 				6B43AE072639E50300F8C07E /* IngredientListDetailView.swift in Sources */,
-				6BE0ADC62642506B0000FAF8 /* SearchBar.swift in Sources */,
 				6BE0ADE6264424EF0000FAF8 /* HomeView.swift in Sources */,
 				6B0E97C125F480E500198DDC /* SearchQueryTokensView.swift in Sources */,
 				6BE0ADD126435F650000FAF8 /* HomeSearchResultsView.swift in Sources */,
