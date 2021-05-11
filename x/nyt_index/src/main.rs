@@ -107,32 +107,6 @@ mod tests {
         ]
     }
 
-    // TODO: delete
-    fn get_ingredient_names() -> Vec<IngredientAliases> {
-        let filename = "../../debug/etl/titles-norm.txt";
-        fs::read_to_string(filename)
-            .expect("Something went wrong reading the file")
-            .lines()
-            .map(|s| new_struct_from_string(s))
-            .collect()
-    }
-
-    // TODO: delete
-    fn new_struct_from_string(x: &str) -> IngredientAliases {
-        let mut h = HashSet::new();
-        h.insert(String::from(x));
-        IngredientAliases {
-            id: String::from(x),
-            aliases: h,
-        }
-    }
-
-    // TODO: delete
-    struct IngredientAliases {
-        id: String,
-        aliases: HashSet<String>,
-    }
-
     fn match_ingredients_to_recipes(phrases: &FlattenedLists, ingredient_aliases: Vec<IngredientNames>)
                                     -> HashMap<bible::ID, HashSet<String>> {
         let mut ingredient_to_recipe = HashMap::new();

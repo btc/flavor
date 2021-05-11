@@ -30,6 +30,7 @@ TestFlight for Friends & Family: https://testflight.apple.com/join/gyNuC43k
 ## getting started
 1. Install Git Large File Storage: `brew install git-lfs`
 1. Enable Git LFS: `git lfs install`
+1. You may need to run `git lfs pull` to get the files.
 
 For more info, see: https://git-lfs.github.com
 
