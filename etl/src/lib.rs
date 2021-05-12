@@ -28,9 +28,10 @@ use scraper::{ElementRef, Html, Selector};
 use serde_json::json;
 use walkdir::{DirEntry, WalkDir};
 
-use crate::combinators::{parse_assoc_html, ParseResult};
-use flavor_common::{from_repo_root, repo_root, relative_to_repo_root, files_to_strings};
+use flavor_common::{files_to_strings, from_repo_root, relative_to_repo_root, repo_root};
 use recipe_index_builder::RecipeIndexBuilder;
+
+use crate::combinators::{parse_assoc_html, ParseResult};
 
 mod combinators;
 mod food_data;

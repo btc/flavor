@@ -1,5 +1,6 @@
-use crate::pb::{RecipeIndex, recipe_index};
 use std::collections::HashMap;
+
+use crate::pb::{recipe_index, RecipeIndex};
 
 /*
 
@@ -17,14 +18,11 @@ pub(crate) struct RecipeIndexBuilder {
 }
 
 impl RecipeIndexBuilder {
-
     pub fn build(&self, proto: &mut RecipeIndex) {
-
         let mut ingredients = HashMap::default();
 
         // iterate over all ingredients
         for ingredient in self.all_ingredients() {
-
             /*
             for each ingredient, iterate over it's associated recipes, computing a score for each
              */
@@ -32,7 +30,7 @@ impl RecipeIndexBuilder {
             let mut doc_scores = Vec::default();
 
             for recipe in self.recipes_containing_ingredient(ingredient) {
-                let doc_score = recipe_index::postings::DocumentScore{
+                let doc_score = recipe_index::postings::DocumentScore {
                     document: recipe,
                     score: self.tfidf(ingredient, recipe),
                 };
