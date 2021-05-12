@@ -85,18 +85,19 @@ pub fn run() -> Result<()> {
         debug_write_lines_sorted(DEBUG_UNUSED_FILES, &unused)?;
     }
 
-    let titles_raw: Vec<&str> = htmls
-        .iter().map(|x| x.title).collect();
-    let titles_htmls: Vec<Html> = titles_raw
-        .iter().map(|t| Html::parse_document(t)).collect();
-    let titles_elems: Vec<ElementRef> = titles_htmls
-        .iter().map(|doc| doc.root_element()).collect();
+    let titles_raw: Vec<&str> = htmls.iter()
+        .map(|x| x.title).collect();
+    assert_eq!(titles_raw.iter().unique().count(), titles_raw.len());
+
+    let titles_htmls: Vec<Html> = titles_raw.into_iter()
+        .map(Html::parse_document).collect();
+    let titles_elems: Vec<ElementRef> = titles_htmls.iter()
+        .map(|doc| doc.root_element()).collect();
     let titles_verbatim = get_titles_verbatim(&titles_elems)?;
     let titles_norm = normalize_titles(&titles_verbatim)?;
     assert_eq!(num_titles, titles_verbatim.len());
     assert_eq!(titles_norm.iter().unique().count() + 1, titles_norm.len());
     assert_eq!(titles_norm.len(), ids.len());
-    assert_eq!(titles_raw.iter().unique().count(), titles_raw.len());
 
     // indices without assocs ought to be considered as aliases,
     // perhaps using the same parsing techniques as used on assocs
@@ -315,7 +316,6 @@ fn unused_files(used_indices: &[usize], paths: &[PathBuf]) -> Vec<String> {
         .map(|(_, e)| e.to_string_lossy().into_owned())
         .collect::<Vec<String>>()
 }
-
 
 fn debug_write_lines_sorted<P: AsRef<Path>>(path: P, xs: &[String]) -> anyhow::Result<()> {
     let path = from_repo_root(path);
