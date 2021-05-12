@@ -30,12 +30,14 @@ use walkdir::{DirEntry, WalkDir};
 
 use crate::combinators::{parse_assoc_html, ParseResult};
 use flavor_common::{from_repo_root, repo_root, relative_to_repo_root};
+use recipe_index_builder::RecipeIndexBuilder;
 
 mod combinators;
 mod food_data;
 pub mod graph;
 mod pb;
 pub mod line_parsing;
+mod recipe_index_builder;
 
 const BOOK_PATH: &str = "book";
 const DEBUG_ASSOCS_SAMPLE_RAW_PATH: &str = "debug/etl/assocs.first.raw.txt";
@@ -236,12 +238,18 @@ pub fn run() -> Result<()> {
         ingredients.push(g);
     }
 
-    let mut _recipes = pb::RecipeIndex::default();
+    // TODO https://github.com/danburkert/prost/pull/232/files
+
+    let mut recipes = pb::RecipeIndex::default();
+    let builder = RecipeIndexBuilder::default();
+    builder.build(&mut recipes);
+
     let mut container = pb::TransferContainer::default();
     container.matrix = matrix;
     container.count = i64::try_from(title_terms.len())?;
     container.titles = title_terms;
     container.ingredients = ingredients;
+    container.recipes = Some(recipes);
 
     let mut buf: Vec<u8> = Vec::new();
     container.encode(&mut buf)?;
