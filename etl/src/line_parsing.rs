@@ -1,4 +1,5 @@
 use std::collections::HashSet;
+
 use itertools::Itertools;
 
 #[derive(Clone, Default)]
@@ -10,18 +11,15 @@ pub struct IngredientHtml<'a> {
 }
 
 pub fn parse_lines(files: &[String]) -> (Vec<usize>, Vec<IngredientHtml>) {
-
     let mut indices = HashSet::<usize>::new();
     let mut out = Vec::new();
     let mut curr = IngredientHtml::default();
 
     for (i, f) in files.iter().enumerate() {
-
         let mut in_headnote = false;
         let mut in_affinities = false;
 
         for line in f.lines() {
-
             if is_title(line) {
                 // TODO refactor to extract common method. there are complications
                 // around lifetime and borrowing, so don't get too worked up if
@@ -66,11 +64,11 @@ pub fn parse_lines(files: &[String]) -> (Vec<usize>, Vec<IngredientHtml>) {
 }
 
 fn is_headnote_delim_start(s: &str) -> bool {
-    s.starts_with( r#"<div class="headnote">"#)
+    s.starts_with(r#"<div class="headnote">"#)
 }
 
 fn is_assoc_or_affinity(s: &str) -> bool {
-    s.starts_with( r#"<p class="ingredient">"#)
+    s.starts_with(r#"<p class="ingredient">"#)
 }
 
 fn is_recipe_delim_start(s: &str) -> bool {
@@ -88,15 +86,16 @@ fn is_title(s: &str) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use super::*;
     use anyhow::anyhow;
+
+    use super::*;
 
     #[test]
     fn test_is_title() -> anyhow::Result<()> {
         assert!(!is_recipe_delim_start(""));
         assert!(is_recipe_delim_start(
             r#"<div class="recipe">"#
-            ));
+        ));
         Ok(())
     }
 
@@ -146,6 +145,4 @@ mod tests {
         assert!(notes.get(1).unwrap().contains("Volume:"));
         Ok(())
     }
-
-
 }

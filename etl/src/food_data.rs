@@ -10,18 +10,16 @@ pub fn new_trie() -> Trie<u8> {
 
 #[cfg(test)]
 mod food_data {
-    use super::*;
+    use std::fs;
+
     use anyhow::anyhow;
     use nom::bytes::complete::{tag, take_until};
-    
     use nom::combinator::map;
-    
+    use nom::IResult;
     use nom::multi::separated_list1;
     use nom::sequence::delimited;
-    use nom::IResult;
-    
-    
-    use std::fs;
+
+    use super::*;
 
     #[test]
     #[ignore]

@@ -18,10 +18,10 @@ use nom::bytes::complete::take_while;
 use nom::character::complete::multispace1;
 use nom::combinator::{all_consuming, map, recognize};
 use nom::error::{ErrorKind, ParseError};
-use nom::multi::separated_list1;
-use nom::sequence::{delimited, preceded, separated_pair, terminated, tuple};
 use nom::Finish;
 use nom::IResult;
+use nom::multi::separated_list1;
+use nom::sequence::{delimited, preceded, separated_pair, terminated, tuple};
 
 use crate::food_data::new_trie;
 
@@ -59,7 +59,7 @@ impl From<(ParseResult, ParseResult)> for ParseResult {
 }
 
 impl FromIterator<ParseResult> for ParseResult {
-    fn from_iter<I: IntoIterator<Item = ParseResult>>(iter: I) -> Self {
+    fn from_iter<I: IntoIterator<Item=ParseResult>>(iter: I) -> Self {
         let mut p = ParseResult::default();
         for other in iter {
             for elem in other.names {
@@ -392,8 +392,8 @@ mod tests {
     }
 
     impl<Item> SetLiteral<Item> for Expect<Item>
-    where
-        Item: Eq + Hash,
+        where
+            Item: Eq + Hash,
     {
         fn new() -> Self {
             Expect::Ok(HashSet::new())

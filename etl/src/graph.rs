@@ -1,12 +1,13 @@
-use literal::{set, SetLiteral};
-use std::collections::VecDeque;
 use std::collections::{HashMap, HashSet};
+use std::collections::VecDeque;
 use std::hash::Hash;
+
+use literal::{set, SetLiteral};
 
 #[derive(Default)]
 pub struct Graph<T>
-where
-    T: Default,
+    where
+        T: Default,
 {
     nodes: HashSet<T>,
     adj: HashMap<T, HashSet<T>>,
@@ -113,12 +114,10 @@ pub fn new_test_graph() -> (Graph<i64>, Vec<HashSet<i64>>) {
 
 #[cfg(test)]
 pub mod tests {
-    use super::*;
-    
     use std::collections::HashSet;
-    
-    
     use std::iter::FromIterator;
+
+    use super::*;
 
     fn test_find_cliques() -> anyhow::Result<()> {
         let (g, expected) = new_test_graph();
