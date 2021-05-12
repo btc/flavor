@@ -47,46 +47,55 @@ impl RecipeIndexBuilder {
     }
 
     // TF*IDF computed according to https://en.wikipedia.org/wiki/Tf–idf#Definition
+    //
+    // consider using crate https://docs.rs/rust-tfidf/1.1.0/tfidf/
     fn tfidf(&self, g: i64, r: i64) -> f32 {
-        // TODO: later add log factor which accounts for relative frequency of ingredient in overall dataset
 
         // "term frequency adjusted for document length"
         let term_freq = 1f32 / self.num_ingredients_in_recipe(r) as f32;
 
         if self.use_idf {
-            let num_recipes = self.recipe_count() as f32;
-            let num_recipes_containing = self.recipe_frequency(g) as f32;
+
+            // num_recipes is equivalent to N (the total number of documents in the corpus)
+            let num_recipes = self.num_recipes() as f32;
+
+            // this is the number of documents in which the term appears
+            //
+            // TODO consider normalizing by adding 1:
+            // "If the term is not in the corpus, this will lead to a division-by-zero.
+            // It is therefore common to adjust the denominator"
+            let num_recipes_containing = self.num_recipes_containing(g) as f32;
+
             return (1.0 + term_freq.log10()) * (num_recipes / num_recipes_containing).log10();
         }
         return term_freq;
     }
 
+    fn num_recipes_containing(&self, ingredient: i64) -> usize {
+        self.recipes_containing_ingredient(ingredient).len()
+    }
+
+    fn ingredient_count(&self) -> usize {
+        self.all_ingredients().len()
+    }
+
     // TODO implement as O(1) lookup
     fn num_ingredients_in_recipe(&self, r: i64) -> usize {
-        1 // TODO
+        unimplemented!()
     }
 
     // TODO implement as O(1) lookup
     fn recipes_containing_ingredient(&self, ingredient: i64) -> Vec<i64> {
-        Vec::default()
-    }
-
-    fn recipe_frequency(&self, ingredient: i64) -> usize {
-        self.recipes_containing_ingredient(ingredient).len()
+        unimplemented!()
     }
 
     // TODO implement as O(1) lookup
-    fn recipe_count(&self) -> usize {
+    fn num_recipes(&self) -> usize {
         unimplemented!()
     }
 
     // TODO implement as O(1) lookup
     fn all_ingredients(&self) -> Vec<i64> {
-        Vec::default()
-    }
-
-    // TODO implement as O(1) lookup
-    fn ingredient_count(&self) -> usize {
-        824
+        unimplemented!()
     }
 }
