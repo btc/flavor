@@ -27,7 +27,7 @@ public class MatrixStore: NSObject {
     public func ingredient(withGID gid: GID) -> Ingredient {
         var g = Ingredient()
         g.id = gid
-        g.titleNormalized = ingredientTitle(forID: gid)
+        g.titleNormalized = normalizedTitle(of: gid)
         return g
     }
 
@@ -74,7 +74,7 @@ public class MatrixStore: NSObject {
         return Result(max: s.count, vec: y, threshold: threshold, selection: s)
     }
 
-    func ingredientTitle(forID gid: GID) -> String {
+    public func normalizedTitle(of gid: GID) -> String {
         Protos.titles[gid]!
     }
 

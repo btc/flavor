@@ -20,8 +20,6 @@ public protocol IngredientActionDelegate {
     func updateEntry(list id: Int64, ingredient g: Int64, state: SQL.Entries.State) throws
 }
 
-public typealias GID = Int64
-
 public class Store: NSObject, ObservableObject {
 
     private let searcher: Indexer
