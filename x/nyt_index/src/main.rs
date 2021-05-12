@@ -1,4 +1,4 @@
-use std::fs;
+use std::{fs, io};
 use std::process::exit;
 use std::collections::HashSet;
 use flavor_common::from_repo_root;
@@ -16,18 +16,25 @@ fn main() {
 
 fn run() -> anyhow::Result<()> {
     let dir = from_repo_root("x/nyt/data");
-    let _paths = fs::read_dir(dir);
+    let paths = fs::read_dir(dir)?
+        .map(|res| res.map(|e| e.path()))
+        .collect::<Result<Vec<_>, io::Error>>()?;
+
+    let nyt_tuples = TupleSearcher::new();
+    for path in paths {
+
+    }
 
     Ok(())
 }
 
-struct FlattenedLists {
+struct TupleSearcher {
     tuples: Vec<(String, String)>,
 }
 
-impl FlattenedLists {
+impl TupleSearcher {
     fn new() -> Self {
-        FlattenedLists { tuples: Vec::new() }
+        TupleSearcher { tuples: Vec::new() }
     }
 
     fn insert(&mut self, k: String, v: String) {
@@ -56,7 +63,7 @@ impl FlattenedLists {
 #[cfg(test)]
 mod tests {
     use std::fs;
-    use crate::FlattenedLists;
+    use crate::TupleSearcher;
     use std::collections::{HashSet, HashMap};
     use bible::IngredientNames;
 
@@ -107,7 +114,7 @@ mod tests {
         ]
     }
 
-    fn match_ingredients_to_recipes(phrases: &FlattenedLists, ingredient_aliases: Vec<IngredientNames>)
+    fn match_ingredients_to_recipes(phrases: &TupleSearcher, ingredient_aliases: Vec<IngredientNames>)
                                     -> HashMap<bible::ID, HashSet<String>> {
         let mut ingredient_to_recipe = HashMap::new();
         for s in ingredient_aliases {
@@ -121,7 +128,7 @@ mod tests {
 
     #[test]
     fn test_map() -> anyhow::Result<()> {
-        let mut phrases_to_recipes: FlattenedLists = FlattenedLists::new();
+        let mut phrases_to_recipes: TupleSearcher = TupleSearcher::new();
         phrases_to_recipes.insert_many(get_nyt_data());
 
         let ingredient_aliases = bible::ingredient_names()?;

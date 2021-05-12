@@ -779,6 +779,7 @@ dependencies = [
  "anyhow",
  "bible",
  "flavor-common",
+ "serde_json",
 ]
 
 [[package]]
