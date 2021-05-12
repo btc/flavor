@@ -10,3 +10,4 @@ edition = "2018"
 anyhow = "*"
 bible = { path = "../../pkg/bible" }
 flavor-common = { path = "../../pkg/flavor-common" }
+serde_json = "^1.0.59"
