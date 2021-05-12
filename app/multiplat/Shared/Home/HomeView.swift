@@ -26,7 +26,7 @@ struct HomeView: View {
     }
 }
 
-fileprivate struct Container: UIViewControllerRepresentable {
+struct Container: UIViewControllerRepresentable {
 
     @EnvironmentObject private var store: Store
 
@@ -54,7 +54,7 @@ struct HomeView_UIKit_Previews: PreviewProvider {
 }
 
 
-class HomeViewController: UITableViewController {
+fileprivate class HomeViewController: UITableViewController {
 
     fileprivate let viewModel: ViewModel
     static let placeholder = "Veggies, Fruits, Spices, and More"
@@ -309,7 +309,7 @@ fileprivate struct ViewModel {
 
         self.ingredients = gs
     }
-
+    
     private static func loadIngredientData(_ store: Store) -> [String: [Ingredient]] {
         Dictionary(grouping: store.ingredients) {
             $0.titleNormalized.first!.lowercased()
