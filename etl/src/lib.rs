@@ -29,7 +29,7 @@ use serde_json::json;
 use walkdir::{DirEntry, WalkDir};
 
 use crate::combinators::{parse_assoc_html, ParseResult};
-use flavor_common::{from_repo_root, repo_root, relative_to_repo_root};
+use flavor_common::{from_repo_root, repo_root, relative_to_repo_root, files_to_strings};
 use recipe_index_builder::RecipeIndexBuilder;
 
 mod combinators;
@@ -401,10 +401,6 @@ fn strip_tags(s: &str) -> String {
         }
     }
     return out;
-}
-
-pub fn files_to_strings(paths: &[PathBuf]) -> std::result::Result<Vec<String>, io::Error> {
-    return paths.into_iter().map(fs::read_to_string).collect();
 }
 
 fn parse_html(strings: &[String]) -> Vec<Html> {

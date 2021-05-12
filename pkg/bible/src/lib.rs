@@ -9,7 +9,8 @@ use anyhow::Context;
 use scraper::{ElementRef, Html};
 use thiserror::Error;
 
-use etl::{file_paths_sorted, files_to_strings, get_titles_verbatim, line_parsing, normalize_titles};
+use etl::{file_paths_sorted, get_titles_verbatim, line_parsing, normalize_titles};
+use flavor_common::{files_to_strings};
 
 #[derive(Error, Debug)]
 pub enum BibleError {
