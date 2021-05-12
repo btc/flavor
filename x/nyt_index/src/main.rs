@@ -2,6 +2,9 @@ use std::{fs, io};
 use std::process::exit;
 use std::collections::HashSet;
 use flavor_common::from_repo_root;
+use std::io::BufReader;
+use std::fs::File;
+use serde_json::{Value, Error};
 
 fn main() {
     bible::noop();
@@ -15,17 +18,21 @@ fn main() {
 }
 
 fn run() -> anyhow::Result<()> {
+    Ok(())
+}
+
+fn get_nyt_values() -> io::Result<Value> {
     let dir = from_repo_root("x/nyt/data");
     let paths = fs::read_dir(dir)?
         .map(|res| res.map(|e| e.path()))
         .collect::<Result<Vec<_>, io::Error>>()?;
 
     let nyt_tuples = TupleSearcher::new();
-    for path in paths {
-
-    }
-
-    Ok(())
+    // for path in paths {
+    let path = &paths[0];
+    let buf_reader = BufReader::new(File::open(path)?);
+    let recipe: Value = serde_json::from_reader(buf_reader).unwrap();
+    return Ok(recipe)
 }
 
 struct TupleSearcher {
@@ -62,8 +69,7 @@ impl TupleSearcher {
 
 #[cfg(test)]
 mod tests {
-    use std::fs;
-    use crate::TupleSearcher;
+    use crate::{TupleSearcher, get_nyt_values};
     use std::collections::{HashSet, HashMap};
     use bible::IngredientNames;
 
@@ -124,6 +130,13 @@ mod tests {
             }
         }
         return ingredient_to_recipe;
+    }
+
+    #[test]
+    fn test_nyt_value() -> anyhow::Result<()> {
+        let recipe = get_nyt_values();
+        println!("{:?}", recipe);
+        Ok(())
     }
 
     #[test]
