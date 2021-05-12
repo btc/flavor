@@ -10,8 +10,9 @@ import KitchenCommon
 
 struct IngredientView: View {
 
-    let ingredient: Ingredient
+    @EnvironmentObject var store: Store
 
+    let ingredient: Ingredient
 
     var body: some View {
         VStack {
@@ -21,12 +22,13 @@ struct IngredientView: View {
                     FactView(key: "Spice Timing", value: "Late")
 
                 }
-                Section(header: Text("pairings")) {
-                    // TODO get pairings from the store
-                    Text("basil")
-                    Text("dill")
-                    Text("mint")
-                    Text("rosemary")
+                
+                let pairings = store.matrix.pairings(ingredient.id)
+
+                Section(header: Text("\(pairings.count) pairings")) {
+                    ForEach(pairings, id: \.self) { gid in
+                        Text(store.matrix.normalizedTitle(of: gid))
+                    }
                 }
             }
             .listStyle(GroupedListStyle())

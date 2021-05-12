@@ -45,6 +45,11 @@ public class MatrixStore: NSObject {
         return results
     }
 
+    public func pairings(_ gid: GID) -> [GID] {
+        pairings([gid]).first?.ids.sorted(by: titleComparator) ?? []
+    }
+
+
     func cliques(forSelection s: Selection, withAnLeastNMatches threshold: Int) -> Result {
 
         let m: Int32 = count32
