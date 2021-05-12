@@ -1,5 +1,6 @@
 use std::path::{Path, PathBuf};
 use pathdiff::diff_paths;
+use std::{io, fs};
 
 pub fn repo_root() -> PathBuf {
     let crate_root = env!("CARGO_MANIFEST_DIR");
@@ -12,6 +13,10 @@ pub fn from_repo_root<P: AsRef<Path>>(s: P) -> PathBuf {
 
 pub fn relative_to_repo_root<T: AsRef<Path>>(t: T) -> Option<PathBuf> {
     diff_paths(t, repo_root())
+}
+
+pub fn files_to_strings<P: AsRef<Path>>(paths: &[P]) -> std::result::Result<Vec<String>, io::Error> {
+    return paths.into_iter().map(fs::read_to_string).collect();
 }
 
 #[cfg(test)]
