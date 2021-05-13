@@ -48,17 +48,17 @@ struct ContentView: View {
                     } else {
                         Image(systemName: "magnifyingglass.circle")
                     }
-                    Text("Combinations")
+                    Text("V1 Explore")
                 }
                 .tag(0)
-            Text("TODO: add saved items")
+            MultiSearchView()
                 .tabItem {
                     if selected == 2 {
-                        Image(systemName: "bookmark.fill")
+                        Image(systemName: "map.fill")
                     } else {
-                        Image(systemName: "bookmark")
+                        Image(systemName: "map")
                     }
-                    Text("Saved")
+                    Text("V2 Explore")
                 }
                 .tag(2)
         }
