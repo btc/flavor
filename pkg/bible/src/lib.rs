@@ -1,16 +1,20 @@
-
 use std::collections::HashSet;
 use std::convert::TryInto;
 use std::fmt::Debug;
 use std::hash::Hash;
 use std::path::PathBuf;
+use std::iter::repeat;
 
+use rayon::prelude::*;
 use anyhow::Context;
 use scraper::{ElementRef, Html};
 use thiserror::Error;
 
-use etl::{file_paths_sorted, get_titles_verbatim, line_parsing, normalize_titles};
-use flavor_common::{files_to_strings};
+use etl::{combinators, file_paths_sorted, get_titles_verbatim, line_parsing, normalize_titles};
+use flavor_common::{files_to_strings, strip_tags, filter_oks, swap, zipcopy};
+use anyhow::Result;
+use etl::combinators::{ParseResult, parse_assoc_html};
+use etl::line_parsing::IngredientHtml;
 
 #[derive(Error, Debug)]
 pub enum BibleError {
@@ -73,6 +77,34 @@ pub fn ingredient_names() -> Result<Vec<IngredientNames>, BibleError> {
     // how to write assocs to disk? serde? rocksdb?
 
     return Ok(ret);
+}
+
+fn assocs(ids: Vec<i64>, htmls: &[IngredientHtml]) {
+    let preprocess_assoc_for_parsing = |&assoc| {
+        strip_tags(assoc)
+            .to_lowercase()
+    };
+    let assocs_raw_stripped: Vec<Vec<String>> = htmls
+        .iter().map(|html| {
+        html.assocs.iter()
+            .map(preprocess_assoc_for_parsing)
+            .collect()
+    })
+        .collect();
+
+    let assocs_results: Vec<Vec<Result<ParseResult>>> = assocs_raw_stripped
+        .par_iter()
+        .map(|g| g.iter().map(|s| parse_assoc_html(s)).collect())
+        .collect();
+
+    let ids_assocs: Vec<(i64, String)> = assocs_results.iter()
+        .map(filter_oks)
+        .zip(ids.iter().cloned())
+        .map(swap)
+        .map(zipcopy)
+        .flatten()
+        .flat_map(|(id, r)| repeat(id).zip(r.names().into_iter()))
+        .collect();
 }
 
 fn to_set<T: Eq + Hash>(s: T) -> HashSet<T> {

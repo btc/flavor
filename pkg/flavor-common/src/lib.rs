@@ -1,6 +1,7 @@
 use std::path::{Path, PathBuf};
 use pathdiff::diff_paths;
 use std::{io, fs};
+use anyhow::Result;
 
 pub fn repo_root() -> PathBuf {
     let crate_root = env!("CARGO_MANIFEST_DIR");
@@ -17,6 +18,47 @@ pub fn relative_to_repo_root<T: AsRef<Path>>(t: T) -> Option<PathBuf> {
 
 pub fn files_to_strings<P: AsRef<Path>>(paths: &[P]) -> std::result::Result<Vec<String>, io::Error> {
     return paths.into_iter().map(fs::read_to_string).collect();
+}
+
+// transforms...
+// "<p>cheese and <strong>eggs</strong></p>"
+// to
+// "cheese and eggs"
+pub fn strip_tags(s: &str) -> String {
+    let mut within_tag = false;
+    let mut out = String::new();
+    for ch in s.chars() {
+
+        // enter tag state anytime '<' is encountered
+        if ch == '<' {
+            within_tag = true;
+        }
+
+        // write chars if not in tag state
+        if !within_tag {
+            out.push(ch);
+        }
+
+        // exit if '>' is encountered
+        if ch == '>' {
+            within_tag = false;
+        }
+    }
+    return out;
+}
+
+
+pub fn swap<T, U>((a, b): (T, U)) -> (U, T) {
+    (b, a)
+}
+
+pub fn filter_oks<T>(vec: &Vec<Result<T>>) -> Vec<&T> {
+    vec.iter().filter_map(|x| x.as_ref().ok()).collect()
+}
+
+// zips vec with copies of c
+pub fn zipcopy<C: Copy, T>((c, vec): (C, Vec<&T>)) -> Vec<(C, &T)> {
+    vec.into_iter().map(|t| (c, t)).collect()
 }
 
 #[cfg(test)]

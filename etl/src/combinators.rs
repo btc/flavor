@@ -26,7 +26,7 @@ use nom::sequence::{delimited, preceded, separated_pair, terminated, tuple};
 use crate::food_data::new_trie;
 
 #[derive(Default, Debug)]
-pub(crate) struct ParseResult {
+pub struct ParseResult {
     names: HashSet<String>,
 }
 
@@ -98,12 +98,12 @@ impl ParseResult {
         self.names.iter().map(|s| s.as_ref()).collect()
     }
 
-    pub(crate) fn names(&self) -> HashSet<String> {
+    pub fn names(&self) -> HashSet<String> {
         self.names.iter().map(|s| s.to_owned()).collect()
     }
 }
 
-pub(crate) fn parse_assoc_html(i: &str) -> anyhow::Result<ParseResult> {
+pub fn parse_assoc_html(i: &str) -> anyhow::Result<ParseResult> {
     let (_, result) = complete_title(i).finish().map_err(|e| {
         let prefix = i.strip_suffix(e.input).unwrap_or("NULL");
         if prefix.is_empty() {
