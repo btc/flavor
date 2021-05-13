@@ -5,6 +5,9 @@ use flavor_common::from_repo_root;
 use std::io::BufReader;
 use std::fs::File;
 use serde_json::{Value, Error};
+use anyhow::anyhow;
+use std::path::PathBuf;
+use std::iter::Filter;
 
 fn main() {
     bible::noop();
@@ -21,27 +24,46 @@ fn run() -> anyhow::Result<()> {
     Ok(())
 }
 
-fn get_nyt_values() -> io::Result<Value> {
-    let dir = from_repo_root("x/nyt/data");
-    let paths = fs::read_dir(dir)?
-        .map(|res| res.map(|e| e.path()))
-        .collect::<Result<Vec<_>, io::Error>>()?;
-
-    let nyt_tuples = TupleSearcher::new();
-    // for path in paths {
-    let path = &paths[0];
-    let buf_reader = BufReader::new(File::open(path)?);
-    let recipe: Value = serde_json::from_reader(buf_reader).unwrap();
-    return Ok(recipe)
+fn get_nyt_values() -> anyhow::Result<Searcher> {
+    let paths = get_nyt_paths()?;
+    let mut nyt_tuples = Searcher::new();
+    for path in paths {
+        let buf_reader = BufReader::new(File::open(path)?);
+        let recipe: Value = serde_json::from_reader(buf_reader)?;
+        let url = recipe["url"].as_str().ok_or(anyhow!("Failed to get url"))?;
+        let ingredients: Vec<String> = recipe["data"]["recipeIngredient"]
+            .as_array()
+            .ok_or(anyhow!("Failed to get recipeIngredient"))?
+            .iter()
+            .map(|x| x.to_string())
+            .collect();
+        for ing in ingredients {
+            nyt_tuples.insert(ing, url.to_string());
+        }
+    }
+    return Ok(nyt_tuples);
 }
 
-struct TupleSearcher {
+fn get_nyt_paths() -> anyhow::Result<Vec<PathBuf>> {
+    let dir = from_repo_root("x/nyt/data");
+    let paths: Vec<PathBuf> = fs::read_dir(dir)?
+        .map(|res| res.map(|e| e.path()))
+        .collect::<Result<Vec<_>, io::Error>>()?
+        .into_iter()
+        .filter(|p| p.extension().unwrap_or_default() == "json")
+        .collect();
+
+    assert_eq!(21068, paths.len());
+    return Ok(paths);
+}
+
+struct Searcher {
     tuples: Vec<(String, String)>,
 }
 
-impl TupleSearcher {
+impl Searcher {
     fn new() -> Self {
-        TupleSearcher { tuples: Vec::new() }
+        Searcher { tuples: Vec::new() }
     }
 
     fn insert(&mut self, k: String, v: String) {
@@ -69,7 +91,7 @@ impl TupleSearcher {
 
 #[cfg(test)]
 mod tests {
-    use crate::{TupleSearcher, get_nyt_values};
+    use crate::{Searcher, get_nyt_values};
     use std::collections::{HashSet, HashMap};
     use bible::IngredientNames;
 
@@ -120,7 +142,7 @@ mod tests {
         ]
     }
 
-    fn match_ingredients_to_recipes(phrases: &TupleSearcher, ingredient_aliases: Vec<IngredientNames>)
+    fn match_ingredients_to_recipes(phrases: &Searcher, ingredient_aliases: Vec<IngredientNames>)
                                     -> HashMap<bible::ID, HashSet<String>> {
         let mut ingredient_to_recipe = HashMap::new();
         for s in ingredient_aliases {
@@ -135,13 +157,24 @@ mod tests {
     #[test]
     fn test_nyt_value() -> anyhow::Result<()> {
         let recipe = get_nyt_values();
-        println!("{:?}", recipe);
+        match get_nyt_values() {
+            Ok(recipe) => {
+                assert!(recipe.search("flour")
+                    .contains("https://cooking.nytimes.com/recipes/1020510-7up-cake"));
+                assert!(recipe.search("flour")
+                    .contains("https://cooking.nytimes.com/recipes/4393-soft-shell-crabs-on-papaya-mango-salsa"));
+            }
+            Err(e) => {
+                println!("{}", e);
+                return Err(e);
+            }
+        }
         Ok(())
     }
 
     #[test]
     fn test_map() -> anyhow::Result<()> {
-        let mut phrases_to_recipes: TupleSearcher = TupleSearcher::new();
+        let mut phrases_to_recipes: Searcher = Searcher::new();
         phrases_to_recipes.insert_many(get_nyt_data());
 
         let ingredient_aliases = bible::ingredient_names()?;
@@ -156,7 +189,7 @@ mod tests {
         assert_eq!(phrases_to_recipes.search("Lime wedges, for garnish"), test_set);
         assert_eq!(phrases_to_recipes.search("red bell pepper"), test_set);
         // beans, green ugh
-        assert_eq!(phrases_to_recipes.search("green beans"), test_set);
+        assert!(phrases_to_recipes.search("green beans").contains("3"));
         assert_eq!(phrases_to_recipes.search("snow peas"), test_set);
 
         test_set.insert("1".to_string());
