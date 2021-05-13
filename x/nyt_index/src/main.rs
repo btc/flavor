@@ -27,6 +27,9 @@ fn run() -> anyhow::Result<()> {
     let set = match_ingredients_to_recipes(&nyt_searcher, &ingredient_aliases);
     assert_eq!(set.len(), ingredient_aliases.len());
     assert!(set.get(&0).is_some());
+    let s = serde_json::to_string(&set)?;
+    let p = flavor_common::from_repo_root("debug/nyt.json");
+    fs::write(p, s)?;
     Ok(())
 }
 
