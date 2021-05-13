@@ -24,11 +24,14 @@ fn main() {
 fn run() -> anyhow::Result<()> {
     let nyt_searcher = get_nyt_searcher()?;
     let ingredient_aliases = bible::ingredient_names()?;
-    let set = match_ingredients_to_recipes(&nyt_searcher, &ingredient_aliases);
-    assert_eq!(set.len(), ingredient_aliases.len());
-    assert!(set.get(&0).is_some());
-    let s = serde_json::to_string(&set)?;
-    let p = flavor_common::from_repo_root("debug/nyt.json");
+    let map = match_ingredients_to_recipes(&nyt_searcher, &ingredient_aliases);
+    export_to_file(&map, "debug/nyt.json")?;
+    Ok(())
+}
+
+fn export_to_file(map: &HashMap<i64, HashSet<String>>, path: &str) -> anyhow::Result<()> {
+    let s = serde_json::to_string(map)?;
+    let p = flavor_common::from_repo_root(path);
     fs::write(p, s)?;
     Ok(())
 }
@@ -101,20 +104,79 @@ impl Searcher {
         return result;
     }
 
-    fn insert_many(&mut self, recipes: Vec<Vec<String>>) {
-        for (i, lines) in recipes.iter().enumerate() {
-            for phrase in lines {
-                self.insert(phrase.to_lowercase(), i.to_string());
-            }
-        }
-    }
 }
 
 #[cfg(test)]
 mod tests {
-    use crate::{Searcher, get_nyt_searcher, match_ingredients_to_recipes, run};
+    use crate::{Searcher, get_nyt_searcher, match_ingredients_to_recipes, run, export_to_file};
     use std::collections::{HashSet, HashMap};
     use bible::IngredientNames;
+
+    #[test]
+    fn test_run() -> anyhow::Result<()> {
+        run()
+    }
+
+
+
+    #[test]
+    fn test_nyt_value() -> anyhow::Result<()> {
+        let recipe = get_nyt_searcher();
+        match get_nyt_searcher() {
+            Ok(recipe) => {
+                assert!(recipe.search("flour")
+                    .contains("https://cooking.nytimes.com/recipes/1020510-7up-cake"));
+                assert!(recipe.search("flour")
+                    .contains("https://cooking.nytimes.com/recipes/4393-soft-shell-crabs-on-papaya-mango-salsa"));
+            }
+            Err(e) => {
+                println!("{}", e);
+                return Err(e);
+            }
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn test_map() -> anyhow::Result<()> {
+        let mut phrases_to_recipes: Searcher = Searcher::new();
+        insert_many(&mut phrases_to_recipes, get_nyt_data());
+
+        let ingredient_aliases = bible::ingredient_names()?;
+        assert_eq!(ingredient_aliases.len(), 824);
+
+        let ingredient_to_recipe =
+            match_ingredients_to_recipes(&phrases_to_recipes, &ingredient_aliases);
+        assert_eq!(ingredient_to_recipe.len(), 824);
+
+        assert!(phrases_to_recipes.search("Lime wedges, for garnish").contains("3"));
+        assert_eq!(1, phrases_to_recipes.search("Lime wedges, for garnish").len());
+        assert!(phrases_to_recipes.search("red bell pepper").contains("3"));
+        assert_eq!(1, phrases_to_recipes.search("red bell pepper").len());
+        // beans, green ugh
+        assert!(phrases_to_recipes.search("green beans").contains("3"));
+        assert_eq!(1, phrases_to_recipes.search("green beans").len());
+        assert!(phrases_to_recipes.search("snow peas").contains("3"));
+        assert_eq!(1, phrases_to_recipes.search("snow peas").len());
+
+        assert!(phrases_to_recipes.search("fish sauce").contains("3"));
+        assert!(phrases_to_recipes.search("fish sauce").contains("1"));
+        assert_eq!(phrases_to_recipes.search("lime"), phrases_to_recipes.search("Lime"));
+        //no fish sauce in veg flavors
+        //TODO add aliases so lime appears too
+        // assert_eq!(ingredient_to_recipe.get("limes"), Some({});
+
+        export_to_file(&ingredient_to_recipe, "debug/test.json");
+        Ok(())
+    }
+
+    fn insert_many(searcher: &mut Searcher, recipes: Vec<Vec<String>>) {
+        for (i, lines) in recipes.iter().enumerate() {
+            for phrase in lines {
+                searcher.insert(phrase.to_lowercase(), i.to_string());
+            }
+        }
+    }
 
     fn strs_to_strings(v: Vec<&str>) -> Vec<String> {
         v.into_iter().map(String::from).collect()
@@ -163,59 +225,4 @@ mod tests {
         ]
     }
 
-    #[test]
-    fn test_run() -> anyhow::Result<()> {
-        run()
-    }
-
-
-    //
-    // #[test]
-    // fn test_nyt_value() -> anyhow::Result<()> {
-    //     let recipe = get_nyt_searcher();
-    //     match get_nyt_searcher() {
-    //         Ok(recipe) => {
-    //             assert!(recipe.search("flour")
-    //                 .contains("https://cooking.nytimes.com/recipes/1020510-7up-cake"));
-    //             assert!(recipe.search("flour")
-    //                 .contains("https://cooking.nytimes.com/recipes/4393-soft-shell-crabs-on-papaya-mango-salsa"));
-    //         }
-    //         Err(e) => {
-    //             println!("{}", e);
-    //             return Err(e);
-    //         }
-    //     }
-    //     Ok(())
-    // }
-    //
-    // #[test]
-    // fn test_map() -> anyhow::Result<()> {
-    //     let mut phrases_to_recipes: Searcher = Searcher::new();
-    //     phrases_to_recipes.insert_many(get_nyt_data());
-    //
-    //     let ingredient_aliases = bible::ingredient_names()?;
-    //     assert_eq!(ingredient_aliases.len(), 824);
-    //
-    //     let ingredient_to_recipe =
-    //         match_ingredients_to_recipes(&phrases_to_recipes, ingredient_aliases);
-    //     assert_eq!(ingredient_to_recipe.len(), 824);
-    //
-    //     let mut test_set = HashSet::new();
-    //     test_set.insert("3".to_string());
-    //     assert_eq!(phrases_to_recipes.search("Lime wedges, for garnish"), test_set);
-    //     assert_eq!(phrases_to_recipes.search("red bell pepper"), test_set);
-    //     // beans, green ugh
-    //     assert!(phrases_to_recipes.search("green beans").contains("3"));
-    //     assert_eq!(phrases_to_recipes.search("snow peas"), test_set);
-    //
-    //     test_set.insert("1".to_string());
-    //     assert_eq!(phrases_to_recipes.search("fish sauce"), test_set);
-    //     assert_eq!(phrases_to_recipes.search("Lime"), test_set);
-    //     assert_eq!(phrases_to_recipes.search("lime"), test_set);
-    //     //no fish sauce in veg flavors
-    //     //TODO add aliases so lime appears too
-    //     // assert_eq!(ingredient_to_recipe.get("limes"), Some({});
-    //
-    //     Ok(())
-    // }
 }
