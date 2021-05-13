@@ -51,6 +51,7 @@ dependencies = [
  "anyhow",
  "etl",
  "flavor-common",
+ "rayon",
  "scraper",
  "thiserror",
 ]
@@ -779,6 +780,7 @@ dependencies = [
  "anyhow",
  "bible",
  "flavor-common",
+ "rayon",
  "serde_json",
 ]
 

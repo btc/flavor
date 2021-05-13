@@ -28,12 +28,12 @@ use scraper::{ElementRef, Html, Selector};
 use serde_json::json;
 use walkdir::{DirEntry, WalkDir};
 
-use flavor_common::{files_to_strings, from_repo_root, relative_to_repo_root, repo_root};
+use flavor_common::{files_to_strings, from_repo_root, relative_to_repo_root, repo_root, strip_tags, filter_oks, swap, zipcopy};
 use recipe_index_builder::RecipeIndexBuilder;
 
 use crate::combinators::{parse_assoc_html, ParseResult};
 
-mod combinators;
+pub mod combinators;
 mod food_data;
 pub mod graph;
 mod pb;
@@ -295,19 +295,6 @@ fn connect(titles: &HashMap<i64, String>, assocs: &HashMap<&str, HashSet<i64>>) 
     return out;
 }
 
-fn swap<T, U>((a, b): (T, U)) -> (U, T) {
-    (b, a)
-}
-
-fn filter_oks<T>(vec: &Vec<Result<T>>) -> Vec<&T> {
-    vec.iter().filter_map(|x| x.as_ref().ok()).collect()
-}
-
-// zips vec with copies of c
-fn zipcopy<C: Copy, T>((c, vec): (C, Vec<&T>)) -> Vec<(C, &T)> {
-    vec.into_iter().map(|t| (c, t)).collect()
-}
-
 fn unused_files(used_indices: &[usize], paths: &[PathBuf]) -> Vec<String> {
     let used_indices = HashSet::<&usize>::from_iter(used_indices.iter());
     paths
@@ -375,33 +362,6 @@ fn preamble() {
 
         "#
     );
-}
-
-// transforms...
-// "<p>cheese and <strong>eggs</strong></p>"
-// to
-// "cheese and eggs"
-fn strip_tags(s: &str) -> String {
-    let mut within_tag = false;
-    let mut out = String::new();
-    for ch in s.chars() {
-
-        // enter tag state anytime '<' is encountered
-        if ch == '<' {
-            within_tag = true;
-        }
-
-        // write chars if not in tag state
-        if !within_tag {
-            out.push(ch);
-        }
-
-        // exit if '>' is encountered
-        if ch == '>' {
-            within_tag = false;
-        }
-    }
-    return out;
 }
 
 fn parse_html(strings: &[String]) -> Vec<Html> {
