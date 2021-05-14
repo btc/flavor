@@ -11,7 +11,7 @@ use scraper::{ElementRef, Html};
 use thiserror::Error;
 
 use etl::{combinators, file_paths_sorted, get_titles_verbatim, line_parsing, normalize_titles};
-use flavor_common::{files_to_strings, strip_tags, filter_oks, swap, zipcopy};
+use flavor_common::{read_paths_to_strings, strip_tags, filter_oks, swap, zipcopy, ReadPathsToStrings};
 use anyhow::Result;
 use etl::combinators::{ParseResult, parse_assoc_html};
 use etl::line_parsing::IngredientHtml;
@@ -44,8 +44,8 @@ impl From<(i64, HashSet<String>)> for IngredientNames {
 
 pub fn ingredient_names() -> Result<Vec<IngredientNames>, BibleError> {
     let p = book_path();
-    let paths = file_paths_sorted(p)?;
-    let strings = files_to_strings(&paths)
+    let strings = file_paths_sorted(p)?
+        .read_to_strings()
         .map_err(BibleError::IOError)?;
 
     let (_, htmls) = line_parsing::parse_lines(&strings);
