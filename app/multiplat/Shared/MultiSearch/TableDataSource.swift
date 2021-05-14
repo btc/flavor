@@ -16,24 +16,20 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, Ingredient>, 
         coordinator.strategy
     }
 
-    /*
-     TODO(btc): this is perhaps only appropriate in the initial state. when
-     transitioning to the "many" state, it may become necessary to construct
-     snapshots in response to user activity. when a user selects an ingredient,
-     the selection state will change. in response, the view model used will change.\
-     when the view model changes, the rules used to decide how everything works will
-     also change. not just the table appearance, but also the search bar and navigation
-     bar. perhaps all of these behaviors belong in a strategy.
+    static func manage(tableView: UITableView) -> TableDataSource {
+        let dataSource = TableDataSource(tableView: tableView) {
+            tableView, _, ingredient in
 
-     perhaps there is a coordinator which owns the data source. the coordinator is
-     responsible for selecting the appropriate strategy for the search state. each
-     strategy implements functionality for configuring the search, navigation, etc.
-     each strategy is responsible for registering behaviors that pertain to its functionality?
+            let ident = "UITableViewCell" // TODO: extract
+            let cell = tableView.dequeueReusableCell(
+                withIdentifier: ident) ?? UITableViewCell()
 
-     perhaps the initial strategy is what owns the initial view model.
-
-     should the strategy be the delegate? can the delegate be swapped out on the fly?
-     */
+            cell.textLabel?.text = ingredient.titleNormalized
+            return cell
+        }
+        tableView.delegate = dataSource
+        return dataSource
+    }
 
     // MARK: - DataSource
 

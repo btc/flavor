@@ -13,6 +13,7 @@ class Coordinator {
     private let store: Store
     private var initial: InitialModel
     private var many: ManyModel
+    private var dataSource: TableDataSource?
 
     init(store: Store) {
         self.store = store
@@ -20,28 +21,15 @@ class Coordinator {
         self.many = ManyModel(store: store)
     }
 
-    var dataSource: TableDataSource? {
-        didSet {
-            dataSource?.coordinator = self
-
-            // NB(btc): async because of warning in logs when performed synchronously in this location:
-            // "UITableView was told to layout its visible cells and other contents without being in the view hierarchy"
-            DispatchQueue.main.async { [weak self] in
-                guard let this = self else {
-                    return
-                }
-                let snapshot = this.strategy.snapshot()
-                this.dataSource?.apply(snapshot)
-            }
-        }
-    }
-
     private var selection: Set<GID> = [] {
         didSet {
             DispatchQueue.main.async {
                 self.strategy.update(selection: self.selection)
                 let snapshot = self.strategy.snapshot()
-                self.dataSource?.apply(snapshot)
+                self.dataSource?.apply(snapshot, animatingDifferences: true) {
+                    // TODO maybe hold reference to table view and update the headers
+                    // upon completion of apply
+                }
             }
         }
     }
@@ -62,16 +50,14 @@ class Coordinator {
     // MARK: - TableView
 
     func manage(tableView: UITableView) {
-        dataSource = TableDataSource(tableView: tableView) {
-            tableView, _, ingredient in
+        dataSource = TableDataSource.manage(tableView: tableView)
+        dataSource?.coordinator = self
 
-            let ident = "UITableViewCell" // TODO: extract
-            let cell = tableView.dequeueReusableCell(
-                withIdentifier: ident) ?? UITableViewCell()
-
-            cell.textLabel?.text = ingredient.titleNormalized
-            return cell
+        // NB(btc): async because of warning in logs when performed synchronously in this location:
+        // "UITableView was told to layout its visible cells and other contents without being in the view hierarchy"
+        DispatchQueue.main.async {
+            let snapshot = self.strategy.snapshot()
+            self.dataSource?.apply(snapshot)
         }
-        tableView.delegate = dataSource
     }
 }
