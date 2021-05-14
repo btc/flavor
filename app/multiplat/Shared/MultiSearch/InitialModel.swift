@@ -8,7 +8,7 @@
 import KitchenCommon
 import UIKit
 
-struct InitialViewModel {
+struct InitialModel {
 
     let alphas: String
     let ingredients: [String: [Ingredient]]
@@ -73,4 +73,8 @@ struct InitialViewModel {
         // TODO "is for Awareness"
         alpha(forSection: s).uppercased()
     }
+}
+
+extension InitialModel: Strategy {
+    
 }

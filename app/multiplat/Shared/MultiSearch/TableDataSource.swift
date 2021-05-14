@@ -14,8 +14,9 @@ protocol Parent {
 
 class TableDataSource: UITableViewDiffableDataSource<String, Ingredient>, UITableViewDelegate {
 
-    var parent: Parent?
-    var viewModel: InitialViewModel!
+    unowned var coordinator: Coordinator!
+
+    var viewModel: InitialModel!
 
     /*
      TODO(btc): this is perhaps only appropriate in the initial state. when
@@ -82,6 +83,6 @@ class TableDataSource: UITableViewDiffableDataSource<String, Ingredient>, UITabl
         guard let g = itemIdentifier(for: indexPath) else {
             return
         }
-        parent?.didSelect(ingredient: g)
+        coordinator.didSelect(ingredient: g)
     }
 }

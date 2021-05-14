@@ -6,3 +6,10 @@
 //
 
 import Foundation
+
+struct ManyModel {
+    
+}
+
+extension ManyModel: Strategy {
+}
