@@ -11,8 +11,6 @@ protocol SearchStrategy {
     // TODO: impacts presCtx, obscuresBG
     func usesSearchResultsController() -> Bool
     func title() -> String
-    func tableHeaderView() -> UIView?
-    func tableFooterView() -> UIView?
     func searchPlaceholder() -> String?
     func largeTitleDisplayMode() -> UINavigationItem.LargeTitleDisplayMode
     func hidesSearchBarWhenScrolling() -> Bool
