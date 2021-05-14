@@ -25,7 +25,7 @@
 import SwiftUI
 import KitchenCommon
 
-struct ContentView: View {
+struct TabbedContentView: View {
     // TODO double tap search to focus the field
     @State private var selected = 1
 
@@ -70,7 +70,7 @@ struct ContentView_Previews: PreviewProvider {
     static var store = try! Store()
 
     static var previews: some View {
-        ContentView()
+        TabbedContentView()
             .environmentObject(store)
     }
 }
