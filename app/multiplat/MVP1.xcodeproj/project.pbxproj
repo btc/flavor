@@ -40,6 +40,7 @@
 		6BE2AC2B264CD7FA0060062B /* SearchStrategyMany.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE2AC2A264CD7FA0060062B /* SearchStrategyMany.swift */; };
 		6BE2AC2D264CD80D0060062B /* SearchStrategyProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE2AC2C264CD80D0060062B /* SearchStrategyProtocol.swift */; };
 		6BE2AC2F264DFBF40060062B /* InitialIngredientViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE2AC2E264DFBF40060062B /* InitialIngredientViewModel.swift */; };
+		6BE2AC31264E06C70060062B /* TableDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE2AC30264E06C70060062B /* TableDataSource.swift */; };
 		6BE397322625056C0078EEBD /* TagCloudView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE397312625056C0078EEBD /* TagCloudView.swift */; };
 		6BE397332625056C0078EEBD /* TagCloudView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE397312625056C0078EEBD /* TagCloudView.swift */; };
 		6BFE19B22645784C00D2A98C /* Color+Style.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BFE19B12645784C00D2A98C /* Color+Style.swift */; };
@@ -96,6 +97,7 @@
 		6BE2AC2A264CD7FA0060062B /* SearchStrategyMany.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchStrategyMany.swift; sourceTree = "<group>"; };
 		6BE2AC2C264CD80D0060062B /* SearchStrategyProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchStrategyProtocol.swift; sourceTree = "<group>"; };
 		6BE2AC2E264DFBF40060062B /* InitialIngredientViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InitialIngredientViewModel.swift; sourceTree = "<group>"; };
+		6BE2AC30264E06C70060062B /* TableDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableDataSource.swift; sourceTree = "<group>"; };
 		6BE397312625056C0078EEBD /* TagCloudView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagCloudView.swift; sourceTree = "<group>"; };
 		6BFE19B12645784C00D2A98C /* Color+Style.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Style.swift"; sourceTree = "<group>"; };
 		6BFE19C02645A25500D2A98C /* IngredientView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IngredientView.swift; sourceTree = "<group>"; };
@@ -245,6 +247,7 @@
 		6BE2AC21264C635D0060062B /* MultiSearch */ = {
 			isa = PBXGroup;
 			children = (
+				6BE2AC30264E06C70060062B /* TableDataSource.swift */,
 				6BE2AC2E264DFBF40060062B /* InitialIngredientViewModel.swift */,
 				6BE2AC22264C63E80060062B /* MultiSearchView.swift */,
 				6BE2AC24264C6AAB0060062B /* MultiSearchViewController.swift */,
@@ -445,6 +448,7 @@
 				6B7C387225EF62CF00AF497F /* TabbedContentView.swift in Sources */,
 				6B43AE062639E50300F8C07E /* IngredientListDetailView.swift in Sources */,
 				6BFE19C12645A25500D2A98C /* IngredientView.swift in Sources */,
+				6BE2AC31264E06C70060062B /* TableDataSource.swift in Sources */,
 				6BE2AC2D264CD80D0060062B /* SearchStrategyProtocol.swift in Sources */,
 				6B513DC1264B110C008D3DA8 /* Util.swift in Sources */,
 				6BE2AC2B264CD7FA0060062B /* SearchStrategyMany.swift in Sources */,

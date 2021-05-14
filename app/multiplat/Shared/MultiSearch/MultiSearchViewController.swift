@@ -4,18 +4,17 @@ import SwiftUI
 
 class MultiSearchViewController: UITableViewController {
 
-    fileprivate let viewModel: ViewModel
     static let placeholder = "Veggies, Fruits, Spices, and More"
     let featureEnabledScopes = false
     let featureEnabledHeader = false
     var searchController: UISearchController!
     let store: Store!
+    var dataSource: TableDataSource!
 
     @ObservedObject var query = HomeSearchResultsView.Query()
 
     init(store: Store) {
         self.store = store
-        self.viewModel = ViewModel(store: store)
 
         super.init(nibName: nil, bundle: nil)
     }
@@ -65,6 +64,24 @@ class MultiSearchViewController: UITableViewController {
             header.view.frame = .init(x: 0, y: 0, width: 0, height: 400)
             addChild(header)
             tableView.tableHeaderView = header.view
+        }
+
+        dataSource = TableDataSource(tableView: tableView) {
+            tableView, _, ingredient in
+
+            let ident = "UITableViewCell" // TODO: extract
+            let cell = tableView.dequeueReusableCell(
+                    withIdentifier: ident) ?? UITableViewCell()
+
+            cell.textLabel?.text = ingredient.titleNormalized
+            return cell
+        }
+        dataSource.viewModel = InitialIngredientIndexViewModel(store: store)
+
+        // NB(btc): async because of warning in logs when performed synchronously in this location:
+        // "UITableView was told to layout its visible cells and other contents without being in the view hierarchy"
+        DispatchQueue.main.async { [weak self] in
+            self?.dataSource.applyInitialSnapshot()
         }
 
         // TODO show "My" section
@@ -128,6 +145,7 @@ class MultiSearchViewController: UITableViewController {
     }
 }
 
+// TODO: configure search without overlay for initial view
 extension MultiSearchViewController: UISearchResultsUpdating {
     func updateSearchResults(for searchController: UISearchController) {
         // TODO handle changes to results by reading from text
@@ -145,7 +163,7 @@ extension MultiSearchViewController: UISearchBarDelegate {
     }
 }
 
-extension MultiSearchViewController {
+extension MultiSearchViewController { // actions
 
     // TODO is [weak self] correct?
 
@@ -177,121 +195,5 @@ extension MultiSearchViewController {
         a.image = UIImage(systemName: "map", compatibleWith: .current)
         a.backgroundColor = .systemPurple
         return a
-    }
-}
-
-extension MultiSearchViewController {
-    override func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
-        viewModel.titleForHeader(inSection: section)
-    }
-
-    override func tableView(_ tableView: UITableView, willDisplayHeaderView view: UIView, forSection section: Int) {
-        style(tableViewHeader: view)
-    }
-
-    override func numberOfSections(in tableView: UITableView) -> Int {
-        viewModel.numberOfSections
-    }
-
-    override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        viewModel.numberOfRows(inSection: section)
-    }
-
-    override func tableView(_ tableView: UITableView,
-                            cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let c = UITableViewCell()
-        guard let g = viewModel.ingredient(forIndexPath: indexPath) else {
-            c.textLabel?.text = "ERRRR!"
-            return c
-        }
-        c.textLabel?.text = g.titleNormalized.uppercased()
-        style(tableViewCell: c)
-        return c
-    }
-
-    override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        tableView.deselectRow(at: indexPath, animated: true)
-        guard let g = viewModel.ingredient(forIndexPath: indexPath) else {
-            // TODO emit error
-            return
-        }
-        let swiftUI = IngredientView(ingredient: g)
-        let vc = UIHostingController(rootView: swiftUI)
-        navigationController?.pushViewController(vc, animated: true)
-    }
-
-    override func sectionIndexTitles(for tableView: UITableView) -> [String]? {
-        viewModel.sectionIndexTitles
-    }
-
-    // UISwipeActionsConfiguration
-    // https://developer.apple.com/documentation/uikit/uiswipeactionsconfiguration
-
-    override func tableView(_ tableView: UITableView, leadingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
-        let config = UISwipeActionsConfiguration(actions: [actionAddToPantry(indexPath)])
-        config.performsFirstActionWithFullSwipe = true
-        return config
-    }
-
-    override func tableView(_ tableView: UITableView, trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
-        let config = UISwipeActionsConfiguration(actions: [actionExploreCombinations(indexPath)])
-        config.performsFirstActionWithFullSwipe = true
-        return config
-    }
-}
-
-fileprivate struct ViewModel {
-    let alphas: String
-    let ingredients: [String: [Ingredient]]
-
-    init(store: Store) {
-
-        let gs = Self.loadIngredientData(store)
-
-        self.alphas = "abcdefghijklmnopqrstuvwxyz"
-            .map { $0.lowercased() }
-            .filter { gs[$0] != nil }
-            .joined()
-
-        self.ingredients = gs
-    }
-
-    private static func loadIngredientData(_ store: Store) -> [String: [Ingredient]] {
-        Dictionary(grouping: store.ingredients) {
-            $0.titleNormalized.first!.lowercased()
-        }
-        .mapValues { gs in
-            gs.sorted { (a, b) in a.titleOriginal < b.titleOriginal }
-        }
-    }
-
-    var numberOfSections: Int {
-        alphas.count
-    }
-
-    var sectionIndexTitles: [String] {
-        alphas.map { $0.uppercased() }
-    }
-
-    func alpha(forSection n: Int) -> String {
-        let i = alphas.index(alphas.startIndex, offsetBy: n)
-        return alphas[i].lowercased()
-    }
-
-    func ingredients(forSection n: Int) -> [Ingredient]? {
-        ingredients[alpha(forSection: n)]
-    }
-
-    func ingredient(forIndexPath path: IndexPath) -> Ingredient? {
-        return ingredients(forSection: path.section)?[path.row]
-    }
-
-    func numberOfRows(inSection s: Int) -> Int {
-        ingredients(forSection: s)?.count ?? 0
-    }
-
-    func titleForHeader(inSection s: Int) -> String {
-        // TODO "is for Awareness"
-        alpha(forSection: s).uppercased()
     }
 }
