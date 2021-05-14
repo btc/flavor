@@ -1,12 +1,12 @@
 use std::{fs, io};
 use std::process::exit;
 use std::collections::{HashSet, HashMap};
-use flavor_common::from_repo_root;
+use flavor_common::{from_repo_root, TakeUpTo, ReadPathsToStrings};
 use std::io::BufReader;
 use std::fs::File;
 use serde_json::{Value, Error};
 use anyhow::anyhow;
-use std::path::PathBuf;
+use std::path::{PathBuf};
 use std::iter::Filter;
 use bible::IngredientNames;
 
@@ -21,7 +21,19 @@ fn main() {
 }
 
 fn run() -> anyhow::Result<()> {
-    let nyt_searcher = get_nyt_searcher()?;
+
+    // |limit| allows for quick tests on a subset of the data. invitation to remove or refactor!
+    let limit = 10;
+    let paths = get_nyt_paths()?;
+    let files_as_strings = paths
+        .read_to_strings()?
+        .take_up_to(limit)
+        .to_owned();
+    // |serde_values| here at the top-level allows for
+    let serde_values = files_as_strings.iter()
+        .map(|s| serde_json::from_str(s))
+        .collect::<Result<Vec<Value>, _>>()?;
+    let nyt_searcher = get_nyt_searcher(serde_values)?;
     let ingredient_aliases = bible::ingredient_names()?;
     let map = match_ingredients_to_recipes(&nyt_searcher, &ingredient_aliases);
     export_to_file(&map, "debug/nyt.json")?;
@@ -35,12 +47,9 @@ fn export_to_file(map: &HashMap<i64, HashSet<String>>, path: &str) -> anyhow::Re
     Ok(())
 }
 
-fn get_nyt_searcher() -> anyhow::Result<Searcher> {
-    let paths = get_nyt_paths()?;
+fn get_nyt_searcher(values: Vec<Value>) -> anyhow::Result<Searcher> {
     let mut nyt_tuples = Searcher::new();
-    for path in paths {
-        let buf_reader = BufReader::new(File::open(path)?);
-        let recipe: Value = serde_json::from_reader(buf_reader)?;
+    for recipe in values {
         let url = recipe["url"].as_str().ok_or(anyhow!("Failed to get url"))?;
         let ingredients: Vec<String> = recipe["data"]["recipeIngredient"]
             .as_array()
