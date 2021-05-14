@@ -30,7 +30,7 @@ class MultiSearchViewController: UITableViewController {
         coordinator.parent = self
 
         let searchController = UISearchController()
-        searchController.searchResultsUpdater = coordinator
+        //searchController.searchResultsUpdater = coordinator
         searchController.searchBar.placeholder = "Veggies, Fruits, Spices, and More"
         searchController.obscuresBackgroundDuringPresentation = false
         navigationItem.searchController = searchController
