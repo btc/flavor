@@ -12,7 +12,9 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, Ingredient>, 
 
     unowned var coordinator: Coordinator!
 
-    var viewModel: InitialModel!
+    var viewModel: SnapshotStrategy {
+        coordinator.strategy
+    }
 
     /*
      TODO(btc): this is perhaps only appropriate in the initial state. when
@@ -31,27 +33,13 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, Ingredient>, 
      perhaps the initial strategy is what owns the initial view model.
 
      should the strategy be the delegate? can the delegate be swapped out on the fly?
-    */
-    func applyInitialSnapshot() {
-        apply(initialSnapshot(), animatingDifferences: true)
-    }
-
-    private func initialSnapshot() -> NSDiffableDataSourceSnapshot<TableSection, Ingredient> {
-        var snapshot = NSDiffableDataSourceSnapshot<TableSection, Ingredient>()
-        snapshot.appendSections(viewModel.sections)
-        for section in viewModel.sections {
-            guard let gs = viewModel.ingredients(forSection: section) else {
-                continue
-            }
-            snapshot.appendItems(gs, toSection: section)
-        }
-        return snapshot
-    }
+     */
 
     // MARK: - DataSource
 
     override func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
-        viewModel.titleForHeader(inSection: section)
+        let s = snapshot().sectionIdentifiers[section]
+        return viewModel.titleForHeader(inSection: s)
     }
 
     // MARK: - DataSource Index Titles
@@ -68,6 +56,8 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, Ingredient>, 
         return index
     }
 
+    // TODO(btc): want the header to refresh but want the section to be the same
+    // what is manual way to accomplish? 
     // MARK: - Delegate
 
     func tableView(_ tableView: UITableView, willDisplayHeaderView view: UIView, forSection section: Int) {

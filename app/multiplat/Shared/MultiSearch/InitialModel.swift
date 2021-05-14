@@ -8,7 +8,7 @@
 import KitchenCommon
 import UIKit
 
-struct InitialModel {
+class InitialModel: SnapshotStrategy {
 
     private let alphas: String
     private let ingredients: [String: [Ingredient]]
@@ -38,14 +38,14 @@ struct InitialModel {
         alphas.count
     }
 
-    var sectionIndexTitles: [String] {
+    var sectionIndexTitles: [String]? {
         alphas.map { $0.uppercased() }
     }
 
     var sections: [TableSection] {
         (0..<numberOfSections).map {
             let s = alpha(forSection: $0)
-            return .initial(s)
+            return .az(s)
         }
     }
 
@@ -64,7 +64,7 @@ struct InitialModel {
 
     func ingredients(forSection s: TableSection) -> [Ingredient]? {
         switch s {
-        case let .initial(value):
+        case let .az(value):
             return ingredients(forSection: value)
         default:
             return nil
@@ -79,12 +79,18 @@ struct InitialModel {
         ingredients(forSection: s)?.count ?? 0
     }
 
-    func titleForHeader(inSection s: Int) -> String {
+    func titleForHeader(inSection s: TableSection) -> String {
         // TODO "is for Awareness"
-        alpha(forSection: s).uppercased()
+        guard case let .az(value) = s else {
+            return "BUG3"
+        }
+        return value.uppercased()
     }
-}
 
-extension InitialModel: Strategy {
-    
+    func titleForHeader(inSection i: Int) -> String {
+        // TODO "is for Awareness"
+        alpha(forSection: i).uppercased()
+    }
+
+    func update(selection: Set<GID>) {} // noop
 }

@@ -8,47 +8,45 @@
 import UIKit
 import KitchenCommon
 
-protocol Strategy {
-    func noop()
-}
-
-extension Strategy {
-    func noop() {}
-}
-
-enum TableSection: Hashable {
-    case initial(String)
-    case many(Int)
-}
-
 class Coordinator {
 
     private let store: Store
-    private let initial: InitialModel
-    private let many: ManyModel
+    private var initial: InitialModel
+    private var many: ManyModel
 
     init(store: Store) {
         self.store = store
         self.initial = InitialModel(store: store)
-        self.many = ManyModel()
+        self.many = ManyModel(store: store)
     }
 
     var dataSource: TableDataSource? {
         didSet {
             dataSource?.coordinator = self
-            dataSource?.viewModel = initial // TODO rm
 
             // NB(btc): async because of warning in logs when performed synchronously in this location:
             // "UITableView was told to layout its visible cells and other contents without being in the view hierarchy"
             DispatchQueue.main.async { [weak self] in
-                self?.dataSource?.applyInitialSnapshot()
+                guard let this = self else {
+                    return
+                }
+                let snapshot = this.strategy.snapshot()
+                this.dataSource?.apply(snapshot)
             }
         }
     }
 
-    private var selection = Set<GID>()
+    private var selection: Set<GID> = [] {
+        didSet {
+            DispatchQueue.main.async {
+                self.strategy.update(selection: self.selection)
+                let snapshot = self.strategy.snapshot()
+                self.dataSource?.apply(snapshot)
+            }
+        }
+    }
 
-    private var strategy: Strategy {
+    var strategy: SnapshotStrategy {
         if selection.isEmpty {
             return initial
         }
@@ -56,7 +54,7 @@ class Coordinator {
     }
 
     // MARK: - DataSource
-
+    
     func didSelect(ingredient g: Ingredient) {
         selection.insert(g.id)
     }
@@ -69,10 +67,11 @@ class Coordinator {
 
             let ident = "UITableViewCell" // TODO: extract
             let cell = tableView.dequeueReusableCell(
-                    withIdentifier: ident) ?? UITableViewCell()
+                withIdentifier: ident) ?? UITableViewCell()
 
             cell.textLabel?.text = ingredient.titleNormalized
             return cell
         }
+        tableView.delegate = dataSource
     }
 }

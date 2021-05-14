@@ -41,6 +41,8 @@
 		6BE2AC2F264DFBF40060062B /* InitialModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE2AC2E264DFBF40060062B /* InitialModel.swift */; };
 		6BE2AC31264E06C70060062B /* TableDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE2AC30264E06C70060062B /* TableDataSource.swift */; };
 		6BE2AC33264E1EA60060062B /* Coordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE2AC32264E1EA60060062B /* Coordinator.swift */; };
+		6BE2AC35264E48930060062B /* SnapshotStrategy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE2AC34264E48930060062B /* SnapshotStrategy.swift */; };
+		6BE2AC37264E48FD0060062B /* TableSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE2AC36264E48FD0060062B /* TableSection.swift */; };
 		6BE397322625056C0078EEBD /* TagCloudView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE397312625056C0078EEBD /* TagCloudView.swift */; };
 		6BE397332625056C0078EEBD /* TagCloudView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE397312625056C0078EEBD /* TagCloudView.swift */; };
 		6BFE19B22645784C00D2A98C /* Color+Style.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BFE19B12645784C00D2A98C /* Color+Style.swift */; };
@@ -98,6 +100,8 @@
 		6BE2AC2E264DFBF40060062B /* InitialModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InitialModel.swift; sourceTree = "<group>"; };
 		6BE2AC30264E06C70060062B /* TableDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableDataSource.swift; sourceTree = "<group>"; };
 		6BE2AC32264E1EA60060062B /* Coordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Coordinator.swift; sourceTree = "<group>"; };
+		6BE2AC34264E48930060062B /* SnapshotStrategy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnapshotStrategy.swift; sourceTree = "<group>"; };
+		6BE2AC36264E48FD0060062B /* TableSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableSection.swift; sourceTree = "<group>"; };
 		6BE397312625056C0078EEBD /* TagCloudView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagCloudView.swift; sourceTree = "<group>"; };
 		6BFE19B12645784C00D2A98C /* Color+Style.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Style.swift"; sourceTree = "<group>"; };
 		6BFE19C02645A25500D2A98C /* IngredientView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IngredientView.swift; sourceTree = "<group>"; };
@@ -248,6 +252,8 @@
 			isa = PBXGroup;
 			children = (
 				6BE2AC32264E1EA60060062B /* Coordinator.swift */,
+				6BE2AC36264E48FD0060062B /* TableSection.swift */,
+				6BE2AC34264E48930060062B /* SnapshotStrategy.swift */,
 				6BE2AC2E264DFBF40060062B /* InitialModel.swift */,
 				6BE2AC28264CD7F00060062B /* SingleModel.swift */,
 				6BE2AC2A264CD7FA0060062B /* ManyModel.swift */,
@@ -443,11 +449,13 @@
 				6BE397322625056C0078EEBD /* TagCloudView.swift in Sources */,
 				6BE2AC25264C6AAB0060062B /* MultiSearchViewController.swift in Sources */,
 				6B0E97D225F4836A00198DDC /* SearchView.swift in Sources */,
+				6BE2AC35264E48930060062B /* SnapshotStrategy.swift in Sources */,
 				6BE2AC23264C63E80060062B /* MultiSearchView.swift in Sources */,
 				6BE0ADE5264424EF0000FAF8 /* HomeView.swift in Sources */,
 				6B7C387225EF62CF00AF497F /* TabbedContentView.swift in Sources */,
 				6B43AE062639E50300F8C07E /* IngredientListDetailView.swift in Sources */,
 				6BFE19C12645A25500D2A98C /* IngredientView.swift in Sources */,
+				6BE2AC37264E48FD0060062B /* TableSection.swift in Sources */,
 				6BE2AC31264E06C70060062B /* TableDataSource.swift in Sources */,
 				6BE2AC2D264CD80D0060062B /* SearchStrategyProtocol.swift in Sources */,
 				6B513DC1264B110C008D3DA8 /* Util.swift in Sources */,

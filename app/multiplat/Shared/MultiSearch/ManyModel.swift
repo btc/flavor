@@ -5,11 +5,72 @@
 //  Created by Brian Tiger Chow on 5/12/21.
 //
 
-import Foundation
+import UIKit
+import KitchenCommon
 
-struct ManyModel {
-    
+class ManyModel {
+    let store: Store
+    var results: MatrixStore.Result = MatrixStore.Result()
+
+    init(store: Store) {
+        self.store = store
+    }
 }
 
-extension ManyModel: Strategy {
+extension ManyModel: SnapshotStrategy {
+
+    func update(selection ingredients: Set<GID>) {
+        results = store.matrix.pairings(Array(ingredients))
+    }
+
+    var sectionIndexTitles: [String]? {
+        nil
+    }
+
+    var sections: [TableSection] {
+        results.ranks.map {
+            TableSection.pairings($0.id)
+        }
+    }
+
+    func ingredients(forSection s: TableSection) -> [Ingredient]? {
+        guard case let .pairings(rankID) = s else {
+            return nil
+        }
+        guard let rank = rank(id: rankID) else {
+            return nil
+        }
+        return store.matrix.ingredients(rank.ids)
+    }
+
+    func titleForHeader(inSection s: TableSection) -> String {
+        switch s {
+        case let .pairings(id):
+            guard let rank = rank(id: id) else {
+                return "BUG1"
+            }
+            return staticHeaderText(for: rank)
+        default:
+            return "BUG"
+        }
+    }
+
+    private func rank(id: Int) -> MatrixStore.Result.Rank? {
+        results.ranks.first { r in r.id == id }
+    }
+
+    private func dynamicHeaderText(for rank: MatrixStore.Result.Rank) -> String {
+        if rank.isPerfect {
+            let noun = rank.ids.count == 1 ? "pairing" : "pairings"
+            return "\(rank.ids.count) perfect \(noun)"
+        }
+        return "pairs with \(rank.matched) of \(rank.queryCount)"
+    }
+
+    private func staticHeaderText(for rank: MatrixStore.Result.Rank) -> String {
+        if rank.isPerfect {
+            return "perfect"
+        }
+        return "pairs with all but \(rank.id)"
+    }
 }
