@@ -7,6 +7,11 @@ class MultiSearchViewController: UITableViewController {
     let store: Store!
     private var coordinator: Coordinator!
 
+    lazy var selectionView: UIView = {
+        let v = UIView()
+        v.backgroundColor = .systemPurple
+        return v
+    }()
 
     init(store: Store) {
         self.store = store
@@ -30,10 +35,13 @@ class MultiSearchViewController: UITableViewController {
         searchController.searchBar.placeholder = "Veggies, Fruits, Spices, and More"
         searchController.obscuresBackgroundDuringPresentation = false
         navigationItem.searchController = searchController
+
+        navigationItem.titleView = selectionView
     }
 
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
+        selectionView.frame = CGRect(origin: .zero, size: .greatestFiniteSize)
     }
 
     override func viewWillAppear(_ animated: Bool) {
