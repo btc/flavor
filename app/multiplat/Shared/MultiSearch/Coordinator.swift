@@ -16,20 +16,12 @@ extension Strategy {
     func noop() {}
 }
 
+
 class Coordinator {
 
-    let store: Store
-    let initial: InitialModel
-    let many: ManyModel
-
-    var selection = Set<GID>()
-
-    var strategy: Strategy {
-        if selection.isEmpty {
-            return initial
-        }
-        return many
-    }
+    private let store: Store
+    private let initial: InitialModel
+    private let many: ManyModel
 
     init(store: Store) {
         self.store = store
@@ -37,7 +29,46 @@ class Coordinator {
         self.many = ManyModel()
     }
 
+    var dataSource: TableDataSource? {
+        didSet {
+            dataSource?.coordinator = self
+            dataSource?.viewModel = initial // TODO rm
+
+            // NB(btc): async because of warning in logs when performed synchronously in this location:
+            // "UITableView was told to layout its visible cells and other contents without being in the view hierarchy"
+            DispatchQueue.main.async { [weak self] in
+                self?.dataSource?.applyInitialSnapshot()
+            }
+        }
+    }
+
+    private var selection = Set<GID>()
+
+    private var strategy: Strategy {
+        if selection.isEmpty {
+            return initial
+        }
+        return many
+    }
+
+    // MARK: - DataSource
+
     func didSelect(ingredient g: Ingredient) {
         selection.insert(g.id)
+    }
+
+    // MARK: - TableView
+
+    func manage(tableView: UITableView) {
+        dataSource = TableDataSource(tableView: tableView) {
+            tableView, _, ingredient in
+
+            let ident = "UITableViewCell" // TODO: extract
+            let cell = tableView.dequeueReusableCell(
+                    withIdentifier: ident) ?? UITableViewCell()
+
+            cell.textLabel?.text = ingredient.titleNormalized
+            return cell
+        }
     }
 }

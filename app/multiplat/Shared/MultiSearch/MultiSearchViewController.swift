@@ -9,7 +9,6 @@ class MultiSearchViewController: UITableViewController {
     let featureEnabledHeader = false
     var searchController: UISearchController!
     let store: Store!
-    var dataSource: TableDataSource!
     let coordinator: Coordinator!
 
     @ObservedObject var query = HomeSearchResultsView.Query()
@@ -25,8 +24,6 @@ class MultiSearchViewController: UITableViewController {
         fatalError("init(coder:) has not been implemented")
     }
 
-    // TODO should I use loadView to load a scroll view? but then can I nest a
-    //
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -68,23 +65,7 @@ class MultiSearchViewController: UITableViewController {
             tableView.tableHeaderView = header.view
         }
 
-        dataSource = TableDataSource(tableView: tableView) {
-            tableView, _, ingredient in
-
-            let ident = "UITableViewCell" // TODO: extract
-            let cell = tableView.dequeueReusableCell(
-                    withIdentifier: ident) ?? UITableViewCell()
-
-            cell.textLabel?.text = ingredient.titleNormalized
-            return cell
-        }
-        dataSource.viewModel = InitialModel(store: store)
-
-        // NB(btc): async because of warning in logs when performed synchronously in this location:
-        // "UITableView was told to layout its visible cells and other contents without being in the view hierarchy"
-        DispatchQueue.main.async { [weak self] in
-            self?.dataSource.applyInitialSnapshot()
-        }
+        coordinator.manage(tableView: tableView)
 
         // TODO show "My" section
         // TODO My Pantry
