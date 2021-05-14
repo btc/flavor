@@ -79,3 +79,4 @@ Cargo.lock
 # Rust end
 
 node_modules
+nyt.json
