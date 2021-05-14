@@ -15,7 +15,7 @@ protocol Parent {
 class TableDataSource: UITableViewDiffableDataSource<String, Ingredient>, UITableViewDelegate {
 
     var parent: Parent?
-    var viewModel: InitialIngredientIndexViewModel!
+    var viewModel: InitialViewModel!
 
     /*
      TODO(btc): this is perhaps only appropriate in the initial state. when
