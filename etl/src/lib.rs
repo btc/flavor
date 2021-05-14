@@ -28,7 +28,7 @@ use scraper::{ElementRef, Html, Selector};
 use serde_json::json;
 use walkdir::{DirEntry, WalkDir};
 
-use flavor_common::{files_to_strings, from_repo_root, relative_to_repo_root, repo_root, strip_tags, filter_oks, swap, zipcopy};
+use flavor_common::{read_paths_to_strings, from_repo_root, relative_to_repo_root, repo_root, strip_tags, filter_oks, swap, zipcopy, ReadPathsToStrings};
 use recipe_index_builder::RecipeIndexBuilder;
 
 use crate::combinators::{parse_assoc_html, ParseResult};
@@ -59,7 +59,7 @@ pub fn run() -> Result<()> {
 
     let book_path = from_repo_root(BOOK_PATH);
     let paths = file_paths_sorted(book_path)?;
-    let strings = files_to_strings(&paths)?;
+    let strings = read_paths_to_strings(&paths)?;
 
     let num_titles = 824;
     let num_assocs = 29931;
@@ -316,7 +316,7 @@ fn debug_write_lines_sorted<P: AsRef<Path>>(path: P, xs: &[String]) -> anyhow::R
 pub fn get_some_titles() -> Result<Vec<String>> {
     let paths = &file_paths_sorted(from_repo_root(BOOK_PATH))?[11..12];
     assert_eq!(1, paths.len());
-    let strings = files_to_strings(paths)?;
+    let strings = paths.to_vec().read_to_strings()?;
     let parses = parse_html(&strings);
     let (_, elements) = get_elements(&parses);
     assert_eq!(14, elements.len());

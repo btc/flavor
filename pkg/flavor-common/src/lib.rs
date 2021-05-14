@@ -2,6 +2,7 @@ use std::path::{Path, PathBuf};
 use pathdiff::diff_paths;
 use std::{io, fs};
 use anyhow::Result;
+use std::cmp::min;
 
 pub fn repo_root() -> PathBuf {
     let crate_root = env!("CARGO_MANIFEST_DIR");
@@ -16,10 +17,29 @@ pub fn relative_to_repo_root<T: AsRef<Path>>(t: T) -> Option<PathBuf> {
     diff_paths(t, repo_root())
 }
 
-pub fn files_to_strings<P: AsRef<Path>>(paths: &[P]) -> std::result::Result<Vec<String>, io::Error> {
+pub fn read_paths_to_strings<P: AsRef<Path>>(paths: &[P]) -> std::result::Result<Vec<String>, io::Error> {
     return paths.into_iter().map(fs::read_to_string).collect();
 }
 
+pub trait ReadPathsToStrings {
+    fn read_to_strings(&self) -> Result<Vec<String>, io::Error>;
+}
+
+impl<T: AsRef<Path>> ReadPathsToStrings for Vec<T> {
+    fn read_to_strings(&self) -> Result<Vec<String>, io::Error> {
+        read_paths_to_strings(self)
+    }
+}
+
+pub trait TakeUpTo<'a, T> {
+    fn take_up_to(&'a self, n: usize) -> &'a[T];
+}
+
+impl<'a, T> TakeUpTo<'a, T> for Vec<T> {
+    fn take_up_to(&'a self, n: usize) -> &'a[T] {
+        &self[..min(n, self.len())]
+    }
+}
 // transforms...
 // "<p>cheese and <strong>eggs</strong></p>"
 // to
