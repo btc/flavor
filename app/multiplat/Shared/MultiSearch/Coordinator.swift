@@ -16,6 +16,10 @@ extension Strategy {
     func noop() {}
 }
 
+enum TableSection: Hashable {
+    case initial(String)
+    case many(Int)
+}
 
 class Coordinator {
 

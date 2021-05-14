@@ -8,11 +8,7 @@
 import UIKit
 import KitchenCommon
 
-protocol Parent {
-    func didSelect(ingredient g: Ingredient)
-}
-
-class TableDataSource: UITableViewDiffableDataSource<String, Ingredient>, UITableViewDelegate {
+class TableDataSource: UITableViewDiffableDataSource<TableSection, Ingredient>, UITableViewDelegate {
 
     unowned var coordinator: Coordinator!
 
@@ -40,8 +36,8 @@ class TableDataSource: UITableViewDiffableDataSource<String, Ingredient>, UITabl
         apply(initialSnapshot(), animatingDifferences: true)
     }
 
-    private func initialSnapshot() -> NSDiffableDataSourceSnapshot<String, Ingredient> {
-        var snapshot = NSDiffableDataSourceSnapshot<String, Ingredient>()
+    private func initialSnapshot() -> NSDiffableDataSourceSnapshot<TableSection, Ingredient> {
+        var snapshot = NSDiffableDataSourceSnapshot<TableSection, Ingredient>()
         snapshot.appendSections(viewModel.sections)
         for section in viewModel.sections {
             guard let gs = viewModel.ingredients(forSection: section) else {
