@@ -34,6 +34,19 @@ class InitialModel: SnapshotStrategy {
         }
     }
 
+    func configure(_ nc: UINavigationController) {
+        nc.navigationItem.searchController?.definesPresentationContext = false
+        nc.navigationItem.searchController?.obscuresBackgroundDuringPresentation = false
+        nc.navigationItem.hidesSearchBarWhenScrolling = false
+        nc.navigationItem.largeTitleDisplayMode = .always
+        // prefersLargeTitles enables the big title text above search bar
+        nc.navigationBar.prefersLargeTitles = true
+    }
+
+    func updateSearchResults(_ text: String) {
+
+    }
+
     var navigationTitle: String { "Search" }
 
     var numberOfSections: Int {

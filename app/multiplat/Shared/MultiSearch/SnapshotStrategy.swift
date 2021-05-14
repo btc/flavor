@@ -11,6 +11,8 @@ protocol SnapshotStrategy {
     func onCompletion(snapshot: Snapshot, tableView: UITableView)
 
     var navigationTitle: String { get }
+    func updateSearchResults(_ text: String) // TODO search strategy?
+    func configure(_ nc: UINavigationController)
 }
 
 extension SnapshotStrategy {

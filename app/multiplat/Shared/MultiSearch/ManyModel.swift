@@ -18,6 +18,19 @@ class ManyModel {
 }
 
 extension ManyModel: SnapshotStrategy {
+    func configure(_ nc: UINavigationController) {
+
+        // TODO UIViewPropertyAnimator
+        // TODO try removing some of these and see what happens
+
+        nc.navigationItem.searchController?.definesPresentationContext = true
+        nc.navigationItem.hidesSearchBarWhenScrolling = true
+        nc.navigationItem.largeTitleDisplayMode = .never
+        nc.navigationBar.prefersLargeTitles = false
+    }
+
+    func updateSearchResults(_ text: String) {} // noop
+
 
     func update(selection ingredients: Set<GID>) {
         results = store.matrix.pairings(Array(ingredients))
