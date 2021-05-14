@@ -35,12 +35,12 @@ class MultiSearchViewController: UITableViewController {
         searchController.obscuresBackgroundDuringPresentation = false
         navigationItem.searchController = searchController
 
-        navigationItem.titleView = selectionView
+        // TODO navigationItem.titleView = selectionView
     }
 
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
-        selectionView.frame = CGRect(origin: .zero, size: .greatestFiniteSize)
+        // TODO selectionView.frame = CGRect(origin: .zero, size: .greatestFiniteSize)
     }
 
     override func viewWillAppear(_ animated: Bool) {
