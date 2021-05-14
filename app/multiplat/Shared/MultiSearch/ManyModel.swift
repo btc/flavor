@@ -23,6 +23,14 @@ extension ManyModel: SnapshotStrategy {
         results = store.matrix.pairings(Array(ingredients))
     }
 
+    var navigationTitle: String {
+        if let count = results.ranks.first?.queryCount {
+            let noun = count > 1 ? "ingredients" : "ingredient"
+            return "\(count) \(noun) selected"
+        }
+        return "Explore" // TODO log error
+    }
+
     var sectionIndexTitles: [String]? {
         nil
     }

@@ -14,6 +14,13 @@ class Coordinator {
     private var initial: InitialModel
     private var many: ManyModel
     private var dataSource: TableDataSource?
+    unowned var parent: UITableViewController! {
+        didSet {
+            if let nc = self.parent.navigationController {
+                nc.visibleViewController?.title = strategy.navigationTitle
+            }
+        }
+    }
 
     init(store: Store) {
         self.store = store
@@ -25,11 +32,13 @@ class Coordinator {
         didSet {
             DispatchQueue.main.async {
                 self.strategy.update(selection: self.selection)
-                let snapshot = self.strategy.snapshot()
-                self.dataSource?.apply(snapshot, animatingDifferences: true) {
-                    // TODO maybe hold reference to table view and update the headers
-                    // upon completion of apply
+
+                if let nc = self.parent.navigationController {
+                    nc.visibleViewController?.title = self.strategy.navigationTitle
                 }
+
+                let snapshot = self.strategy.snapshot()
+                self.dataSource?.apply(snapshot, animatingDifferences: true)
             }
         }
     }

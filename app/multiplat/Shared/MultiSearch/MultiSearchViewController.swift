@@ -9,7 +9,7 @@ class MultiSearchViewController: UITableViewController {
     let featureEnabledHeader = false
     var searchController: UISearchController!
     let store: Store!
-    let coordinator: Coordinator!
+    private var coordinator: Coordinator!
 
     @ObservedObject var query = HomeSearchResultsView.Query()
 
@@ -30,12 +30,10 @@ class MultiSearchViewController: UITableViewController {
         // TODO what's the effect of pres ctx?
         // NB: value is changed to true by UINavController. when?
         definesPresentationContext = true
-
-        title = "Search"
-
         setupTableView()
         setupSearchController()
         style(tableViewController: self)
+        coordinator.parent = self
     }
 
     override func viewDidLayoutSubviews() {

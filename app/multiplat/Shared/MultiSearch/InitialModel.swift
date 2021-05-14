@@ -34,6 +34,8 @@ class InitialModel: SnapshotStrategy {
         }
     }
 
+    var navigationTitle: String { "Search" }
+
     var numberOfSections: Int {
         alphas.count
     }
