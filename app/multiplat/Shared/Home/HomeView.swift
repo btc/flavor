@@ -56,7 +56,7 @@ struct HomeView_UIKit_Previews: PreviewProvider {
 
 fileprivate class HomeViewController: UITableViewController {
 
-    fileprivate let viewModel: ViewModel
+    fileprivate let viewModel: InitialIngredientIndexViewModel
     static let placeholder = "Veggies, Fruits, Spices, and More"
     let featureEnabledScopes = false
     let featureEnabledHeader = false
@@ -67,7 +67,7 @@ fileprivate class HomeViewController: UITableViewController {
 
     init(store: Store) {
         self.store = store
-        self.viewModel = ViewModel(store: store)
+        self.viewModel = InitialIngredientIndexViewModel(store: store)
 
         super.init(nibName: nil, bundle: nil)
     }
@@ -291,61 +291,5 @@ extension HomeViewController {
         let config = UISwipeActionsConfiguration(actions: [actionExploreCombinations(indexPath)])
         config.performsFirstActionWithFullSwipe = true
         return config
-    }
-}
-
-fileprivate struct ViewModel {
-    let alphas: String
-    let ingredients: [String: [Ingredient]]
-
-    init(store: Store) {
-
-        let gs = Self.loadIngredientData(store)
-
-        self.alphas = "abcdefghijklmnopqrstuvwxyz"
-            .map { $0.lowercased() }
-            .filter { gs[$0] != nil }
-            .joined()
-
-        self.ingredients = gs
-    }
-
-    private static func loadIngredientData(_ store: Store) -> [String: [Ingredient]] {
-        Dictionary(grouping: store.ingredients) {
-            $0.titleNormalized.first!.lowercased()
-        }
-        .mapValues { gs in
-            gs.sorted { (a, b) in a.titleOriginal < b.titleOriginal }
-        }
-    }
-
-    var numberOfSections: Int {
-        alphas.count
-    }
-
-    var sectionIndexTitles: [String] {
-        alphas.map { $0.uppercased() }
-    }
-
-    func alpha(forSection n: Int) -> String {
-        let i = alphas.index(alphas.startIndex, offsetBy: n)
-        return alphas[i].lowercased()
-    }
-
-    func ingredients(forSection n: Int) -> [Ingredient]? {
-        ingredients[alpha(forSection: n)]
-    }
-
-    func ingredient(forIndexPath path: IndexPath) -> Ingredient? {
-        return ingredients(forSection: path.section)?[path.row]
-    }
-
-    func numberOfRows(inSection s: Int) -> Int {
-        ingredients(forSection: s)?.count ?? 0
-    }
-
-    func titleForHeader(inSection s: Int) -> String {
-        // TODO "is for Awareness"
-        alpha(forSection: s).uppercased()
     }
 }
