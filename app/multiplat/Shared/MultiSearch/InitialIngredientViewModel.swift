@@ -8,7 +8,7 @@
 import KitchenCommon
 import UIKit
 
-struct InitialIngredientIndexViewModel {
+struct InitialViewModel {
 
     let alphas: String
     let ingredients: [String: [Ingredient]]
