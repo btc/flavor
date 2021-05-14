@@ -56,7 +56,7 @@ struct HomeView_UIKit_Previews: PreviewProvider {
 
 fileprivate class HomeViewController: UITableViewController {
 
-    fileprivate let viewModel: InitialViewModel
+    fileprivate let viewModel: InitialModel
     static let placeholder = "Veggies, Fruits, Spices, and More"
     let featureEnabledScopes = false
     let featureEnabledHeader = false
@@ -67,7 +67,7 @@ fileprivate class HomeViewController: UITableViewController {
 
     init(store: Store) {
         self.store = store
-        self.viewModel = InitialViewModel(store: store)
+        self.viewModel = InitialModel(store: store)
 
         super.init(nibName: nil, bundle: nil)
     }

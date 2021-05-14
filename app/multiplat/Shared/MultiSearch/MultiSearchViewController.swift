@@ -10,11 +10,13 @@ class MultiSearchViewController: UITableViewController {
     var searchController: UISearchController!
     let store: Store!
     var dataSource: TableDataSource!
+    let coordinator: Coordinator!
 
     @ObservedObject var query = HomeSearchResultsView.Query()
 
     init(store: Store) {
         self.store = store
+        self.coordinator = Coordinator(store: store)
 
         super.init(nibName: nil, bundle: nil)
     }
@@ -76,7 +78,7 @@ class MultiSearchViewController: UITableViewController {
             cell.textLabel?.text = ingredient.titleNormalized
             return cell
         }
-        dataSource.viewModel = InitialViewModel(store: store)
+        dataSource.viewModel = InitialModel(store: store)
 
         // NB(btc): async because of warning in logs when performed synchronously in this location:
         // "UITableView was told to layout its visible cells and other contents without being in the view hierarchy"
