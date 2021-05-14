@@ -10,8 +10,8 @@ import UIKit
 
 struct InitialModel {
 
-    let alphas: String
-    let ingredients: [String: [Ingredient]]
+    private let alphas: String
+    private let ingredients: [String: [Ingredient]]
 
     init(store: Store) {
 
@@ -48,12 +48,12 @@ struct InitialModel {
         }
     }
 
-    func alpha(forSection n: Int) -> String {
+    private func alpha(forSection n: Int) -> String {
         let i = alphas.index(alphas.startIndex, offsetBy: n)
         return alphas[i].lowercased()
     }
 
-    func ingredients(forSection n: Int) -> [Ingredient]? {
+    private func ingredients(forSection n: Int) -> [Ingredient]? {
         ingredients[alpha(forSection: n)]
     }
 
