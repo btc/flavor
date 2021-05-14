@@ -1,0 +1,76 @@
+//
+//  InitialIngredientViewModel.swift
+//  MVP1 (iOS)
+//
+//  Created by Brian Tiger Chow on 5/13/21.
+//
+
+import KitchenCommon
+import UIKit
+
+struct InitialIngredientIndexViewModel {
+
+    let alphas: String
+    let ingredients: [String: [Ingredient]]
+
+    init(store: Store) {
+
+        let gs = Self.loadIngredientData(store)
+
+        self.alphas = "abcdefghijklmnopqrstuvwxyz"
+            .map { $0.lowercased() }
+            .filter { gs[$0] != nil }
+            .joined()
+
+        self.ingredients = gs
+    }
+
+    private static func loadIngredientData(_ store: Store) -> [String: [Ingredient]] {
+        Dictionary(grouping: store.ingredients) {
+            $0.titleNormalized.first!.lowercased()
+        }
+        .mapValues { gs in
+            gs.sorted { (a, b) in a.titleOriginal < b.titleOriginal }
+        }
+    }
+
+    var numberOfSections: Int {
+        alphas.count
+    }
+
+    var sectionIndexTitles: [String] {
+        alphas.map { $0.uppercased() }
+    }
+
+    var sections: [String] {
+        (0..<numberOfSections).map {
+            alpha(forSection: $0)
+        }
+    }
+
+    func alpha(forSection n: Int) -> String {
+        let i = alphas.index(alphas.startIndex, offsetBy: n)
+        return alphas[i].lowercased()
+    }
+
+    func ingredients(forSection n: Int) -> [Ingredient]? {
+        ingredients[alpha(forSection: n)]
+    }
+
+    func ingredients(forSection s: String) -> [Ingredient]? {
+        ingredients[s]
+    }
+
+    func ingredient(forIndexPath path: IndexPath) -> Ingredient? {
+        return ingredients(forSection: path.section)?[path.row]
+    }
+
+    func numberOfRows(inSection s: Int) -> Int {
+        ingredients(forSection: s)?.count ?? 0
+    }
+
+    func titleForHeader(inSection s: Int) -> String {
+        // TODO "is for Awareness"
+        alpha(forSection: s).uppercased()
+    }
+}
