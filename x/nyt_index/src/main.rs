@@ -11,7 +11,6 @@ use std::iter::Filter;
 use bible::IngredientNames;
 
 fn main() {
-    bible::noop();
     match run() {
         Err(e) => {
             eprintln!("Error: {:#?}", e);
