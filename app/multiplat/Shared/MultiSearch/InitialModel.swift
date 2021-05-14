@@ -93,4 +93,6 @@ class InitialModel: SnapshotStrategy {
     }
 
     func update(selection: Set<GID>) {} // noop
+
+    func onCompletion(snapshot: Snapshot, tableView: UITableView) {} // noop
 }

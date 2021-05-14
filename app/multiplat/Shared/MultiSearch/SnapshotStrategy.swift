@@ -2,16 +2,18 @@ import KitchenCommon
 import UIKit
 
 protocol SnapshotStrategy {
+    typealias Snapshot = NSDiffableDataSourceSnapshot<TableSection, Ingredient>
     var sectionIndexTitles: [String]? { get }
     var sections: [TableSection] { get }
     func ingredients(forSection s: TableSection) -> [Ingredient]?
     func titleForHeader(inSection s: TableSection) -> String
     func update(selection: Set<GID>)
+    func onCompletion(snapshot: Snapshot, tableView: UITableView)
 }
 
 extension SnapshotStrategy {
-    func snapshot() -> NSDiffableDataSourceSnapshot<TableSection, Ingredient> {
-        var snapshot = NSDiffableDataSourceSnapshot<TableSection, Ingredient>()
+    func snapshot() -> Snapshot {
+        var snapshot = Snapshot()
         snapshot.appendSections(sections)
         for section in sections {
             guard let gs = ingredients(forSection: section) else {
