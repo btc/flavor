@@ -9,6 +9,8 @@ protocol SnapshotStrategy {
     func titleForHeader(inSection s: TableSection) -> String
     func update(selection: Set<GID>)
     func onCompletion(snapshot: Snapshot, tableView: UITableView)
+
+    var navigationTitle: String { get }
 }
 
 extension SnapshotStrategy {
