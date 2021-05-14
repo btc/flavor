@@ -42,9 +42,10 @@ struct InitialModel {
         alphas.map { $0.uppercased() }
     }
 
-    var sections: [String] {
+    var sections: [TableSection] {
         (0..<numberOfSections).map {
-            alpha(forSection: $0)
+            let s = alpha(forSection: $0)
+            return .initial(s)
         }
     }
 
@@ -59,6 +60,15 @@ struct InitialModel {
 
     func ingredients(forSection s: String) -> [Ingredient]? {
         ingredients[s]
+    }
+
+    func ingredients(forSection s: TableSection) -> [Ingredient]? {
+        switch s {
+        case let .initial(value):
+            return ingredients(forSection: value)
+        default:
+            return nil
+        }
     }
 
     func ingredient(forIndexPath path: IndexPath) -> Ingredient? {
