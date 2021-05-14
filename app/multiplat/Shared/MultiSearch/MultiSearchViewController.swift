@@ -7,9 +7,8 @@ class MultiSearchViewController: UITableViewController {
     let store: Store!
     private var coordinator: Coordinator!
 
-    lazy var selectionView: UIView = {
-        let v = UIView()
-        v.backgroundColor = .systemPurple
+    lazy var selectionView: SelectionView = {
+        let v = SelectionView()
         return v
     }()
 
