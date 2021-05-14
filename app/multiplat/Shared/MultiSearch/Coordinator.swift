@@ -50,8 +50,7 @@ class Coordinator {
     // MARK: - TableView
 
     func manage(tableView: UITableView) {
-        dataSource = TableDataSource.manage(tableView: tableView)
-        dataSource?.coordinator = self
+        dataSource = TableDataSource.manage(tableView: tableView, coordinator: self)
 
         // NB(btc): async because of warning in logs when performed synchronously in this location:
         // "UITableView was told to layout its visible cells and other contents without being in the view hierarchy"

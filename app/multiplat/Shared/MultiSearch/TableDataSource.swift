@@ -10,13 +10,14 @@ import KitchenCommon
 
 class TableDataSource: UITableViewDiffableDataSource<TableSection, Ingredient>, UITableViewDelegate {
 
-    unowned var coordinator: Coordinator!
+    private unowned var coordinator: Coordinator!
+    private unowned var tableView: UITableView!
 
-    var viewModel: SnapshotStrategy {
+    private var viewModel: SnapshotStrategy {
         coordinator.strategy
     }
 
-    static func manage(tableView: UITableView) -> TableDataSource {
+    static func manage(tableView: UITableView, coordinator: Coordinator) -> TableDataSource {
         let dataSource = TableDataSource(tableView: tableView) {
             tableView, _, ingredient in
 
@@ -28,9 +29,20 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, Ingredient>, 
             return cell
         }
         tableView.delegate = dataSource
+        dataSource.tableView = tableView
+        dataSource.coordinator = coordinator
         return dataSource
     }
 
+    override func apply(_ snapshot: NSDiffableDataSourceSnapshot<TableSection, Ingredient>,
+                        animatingDifferences: Bool = true, completion: (() -> Void)? = nil) {
+
+        super.apply(snapshot, animatingDifferences: animatingDifferences) {
+            self.viewModel.onCompletion(snapshot: snapshot, tableView: self.tableView)
+            completion?()
+        }
+    }
+    
     // MARK: - DataSource
 
     override func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {

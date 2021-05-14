@@ -49,9 +49,22 @@ extension ManyModel: SnapshotStrategy {
             guard let rank = rank(id: id) else {
                 return "BUG1"
             }
-            return staticHeaderText(for: rank)
+            return dynamicHeaderText(for: rank)
         default:
             return "BUG"
+        }
+    }
+
+    func onCompletion(snapshot: Snapshot, tableView: UITableView) {
+        for s in snapshot.sectionIdentifiers {
+            guard let idx = snapshot.indexOfSection(s) else {
+                return
+            }
+            guard let h = tableView.headerView(forSection: idx) else {
+                return
+            }
+            h.textLabel?.text = titleForHeader(inSection: s)
+            h.textLabel?.sizeToFit()
         }
     }
 
