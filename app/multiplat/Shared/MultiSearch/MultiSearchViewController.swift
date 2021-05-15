@@ -4,16 +4,10 @@ import SwiftUI
 
 class MultiSearchViewController: UITableViewController {
 
-    let store: Store!
+    // TODO subscribe and unsub from coordinator like Flux pattern from Allegro
     private var coordinator: Coordinator!
 
-    lazy var selectionView: SelectionView = {
-        let v = SelectionView()
-        return v
-    }()
-
     init(store: Store) {
-        self.store = store
         self.coordinator = Coordinator(store: store)
 
         super.init(nibName: nil, bundle: nil)
@@ -29,18 +23,15 @@ class MultiSearchViewController: UITableViewController {
         coordinator.manage(tableView: tableView)
         coordinator.parent = self
 
+        // TODO show scopes in many mode
+
         let searchController = UISearchController()
-        //searchController.searchResultsUpdater = coordinator
         searchController.searchBar.placeholder = "Veggies, Fruits, Spices, and More"
         searchController.obscuresBackgroundDuringPresentation = false
         navigationItem.searchController = searchController
 
-        // TODO navigationItem.titleView = selectionView
     }
 
-    override func viewDidLayoutSubviews() {
-        super.viewDidLayoutSubviews()
-        // TODO selectionView.frame = CGRect(origin: .zero, size: .greatestFiniteSize)
     }
 
     override func viewWillAppear(_ animated: Bool) {
