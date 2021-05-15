@@ -37,6 +37,7 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, Ingredient>, 
 
             return cell
         }
+        tableView.allowsMultipleSelection = true
         tableView.delegate = dataSource
         dataSource.tableView = tableView
         dataSource.coordinator = coordinator
