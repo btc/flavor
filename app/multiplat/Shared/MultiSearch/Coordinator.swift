@@ -11,6 +11,10 @@ import KitchenCommon
 class Coordinator {
 
     private let store: Store
+    enum Mode {
+        case initial
+        case many
+    }
     private var initial: InitialModel
     private var many: ManyModel
     private var dataSource: TableDataSource?
