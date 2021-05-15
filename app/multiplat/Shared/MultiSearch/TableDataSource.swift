@@ -62,6 +62,25 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, Ingredient>, 
         return viewModel.titleForHeader(inSection: s)
     }
 
+    /*
+
+     TODO add UIButtonTypeSystem to $selected ingredients header entitled "clear"
+
+     func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
+
+         let frame = tableView.frame
+         let button = UIButton(frame: CGRect(x: 5, y: 10, width: 15, height: 15))
+         button.tag = section
+         button.setImage(UIImage(named: "remove_button"), for: UIControl.State.normal)
+         button.addTarget(self,action:#selector(buttonClicked),for:.touchUpInside)
+
+         let headerView = UIView(frame: CGRect(x: 0, y: 0, width: frame.size.width, height: frame.size.height))
+         headerView.addSubview(button)
+
+         return headerView
+     }
+     */
+
     // MARK: - DataSource Index Titles
 
     override func sectionIndexTitles(for tableView: UITableView) -> [String]? {
