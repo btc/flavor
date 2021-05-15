@@ -70,9 +70,8 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, Ingredient>, 
             .forEach { indexPath in
                 self.tableView.deselectRow(at: indexPath, animated: false)
             }
-        self.coordinator.selection
-            .forEach { gid in
-                let g = self.coordinator.store.matrix.ingredient(withGID: gid)
+        self.coordinator.selectedIngredients
+            .forEach { g in
                 guard let indexPath = self.indexPath(for: g) else {
                     return
                 }
