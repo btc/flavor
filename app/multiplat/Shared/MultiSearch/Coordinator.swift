@@ -60,6 +60,10 @@ class Coordinator {
         selection.insert(g.id)
     }
 
+    func didDeselect(ingredient g: Ingredient) {
+        selection.remove(g.id)
+    }
+
     // MARK: - TableView
 
     func manage(tableView: UITableView) {
