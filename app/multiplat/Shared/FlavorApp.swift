@@ -14,7 +14,7 @@ struct FlavorApp: App {
     
     var body: some Scene {
         WindowGroup {
-            TabbedContentView()
+            MultiSearchView()
                 .environmentObject(store)
         }
     }
