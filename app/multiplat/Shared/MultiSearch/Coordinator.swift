@@ -15,6 +15,7 @@ class Coordinator {
         case initial
         case many
     }
+
     private var initial: InitialModel
     private var many: ManyModel
     private var dataSource: TableDataSource?
@@ -55,6 +56,12 @@ class Coordinator {
             return initial
         }
         return many
+    }
+
+    var selectedIngredients: [Ingredient] {
+        selection.map { gid in
+            store.matrix.ingredient(withGID: gid)
+        }
     }
 
     // MARK: - DataSource
