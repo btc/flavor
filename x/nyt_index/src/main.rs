@@ -1,3 +1,5 @@
+mod json;
+
 use std::{fs, io};
 use std::process::exit;
 use std::collections::{HashSet, HashMap};
@@ -10,6 +12,7 @@ use std::path::{PathBuf};
 use std::iter::Filter;
 use bible::IngredientNames;
 use itertools::Itertools;
+use crate::json::deserialize_recipes;
 
 fn main() {
     match run() {
@@ -41,15 +44,10 @@ fn export_to_file(map: &HashMap<i64, HashSet<String>>, path: &str) -> anyhow::Re
 
 fn get_nyt_searcher<S: AsRef<str>>(strings: &[S]) -> anyhow::Result<Searcher> {
     let mut nyt_tuples = Searcher::new();
-    for s in strings {
-        let recipe: Value = serde_json::from_str(s.as_ref())?;
-        let url = recipe["url"].as_str().ok_or(anyhow!("Failed to get url"))?;
-        let ingredients: Vec<String> = recipe["data"]["recipeIngredient"]
-            .as_array()
-            .ok_or(anyhow!("Failed to get recipeIngredient"))?
-            .iter()
-            .map(|x| x.to_string())
-            .collect();
+    let recipes = deserialize_recipes(strings)?;
+    for recipe in recipes {
+        let url = recipe.url;
+        let ingredients: Vec<String> = recipe.schema.ingredient_phrases;
         for ing in ingredients {
             nyt_tuples.insert(ing, url.to_string());
         }
