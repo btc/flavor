@@ -12,7 +12,7 @@ use std::path::{PathBuf};
 use std::iter::Filter;
 use bible::IngredientNames;
 use itertools::Itertools;
-use crate::json::deserialize_recipes;
+use crate::json::{Recipe, DeserializeRecipes};
 
 fn main() {
     match run() {
@@ -25,10 +25,10 @@ fn main() {
 }
 
 fn run() -> anyhow::Result<()> {
-    let files = get_nyt_paths()?
+    let recipes: Vec<json::Recipe> = get_nyt_paths()?
         .read_to_strings()?
-        .to_owned();
-    let nyt_searcher = get_nyt_searcher(&files)?;
+        .deserialize_recipes()?;
+    let nyt_searcher = get_nyt_searcher(&recipes)?;
     let ingredient_aliases = bible::ingredient_names()?;
     let map = match_ingredients_to_recipes(&nyt_searcher, &ingredient_aliases);
     export_to_file(&map, "debug/nyt.json")?;
@@ -42,14 +42,11 @@ fn export_to_file(map: &HashMap<i64, HashSet<String>>, path: &str) -> anyhow::Re
     Ok(())
 }
 
-fn get_nyt_searcher<S: AsRef<str>>(strings: &[S]) -> anyhow::Result<Searcher> {
+fn get_nyt_searcher(recipes: &[Recipe]) -> anyhow::Result<Searcher> {
     let mut nyt_tuples = Searcher::new();
-    let recipes = deserialize_recipes(strings)?;
     for recipe in recipes {
-        let url = recipe.url;
-        let ingredients: Vec<String> = recipe.schema.ingredient_phrases;
-        for ing in ingredients {
-            nyt_tuples.insert(ing, url.to_string());
+        for ing in &recipe.schema.ingredient_phrases {
+            nyt_tuples.insert(ing.to_owned(), recipe.url.to_owned());
         }
     }
     return Ok(nyt_tuples);
@@ -120,11 +117,11 @@ mod tests {
             ]),
         ];
         let limit = 10;
-        let files = get_nyt_paths()?
+        let recipes = get_nyt_paths()?
             .take_up_to(limit).to_vec()
             .read_to_strings()?
-            .to_owned();
-        match get_nyt_searcher(&files) {
+            .deserialize_recipes()?;
+        match get_nyt_searcher(&recipes) {
             Ok(recipe) => {
                 for (query, values) in test_cases {
                     for expected in values {

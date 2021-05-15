@@ -1,7 +1,7 @@
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub(crate) struct Recipe {
+pub struct Recipe {
     pub url: String,
 
     #[serde(rename(deserialize = "data"))]
@@ -13,7 +13,7 @@ see https://schema.org/Recipe
 also https://developers.google.com/search/docs/data-types/recipe#structured-data-type-definitions
  */
 #[derive(Deserialize)]
-pub(crate) struct RecipeSchemaMarkup {
+pub struct RecipeSchemaMarkup {
 
     pub image: String,
 
@@ -38,16 +38,21 @@ pub(crate) struct RecipeSchemaMarkup {
 }
 
 #[derive(Deserialize)]
-pub(crate) struct Rating {
+pub struct Rating {
     #[serde(rename(deserialize = "ratingValue"))]
     pub value: i32,
     #[serde(rename(deserialize = "ratingCount"))]
     pub count: i32,
 }
 
-pub(crate) fn deserialize_recipes<S: AsRef<str>>(strings: &[S]) -> serde_json::Result<Vec<Recipe>> {
-    strings
-        .iter()
-        .map(|s| serde_json::from_str(s.as_ref()))
-        .collect()
+pub trait DeserializeRecipes {
+    fn deserialize_recipes(&self) -> serde_json::Result<Vec<Recipe>>;
+}
+
+impl<T: AsRef<str>> DeserializeRecipes for Vec<T> {
+    fn deserialize_recipes(&self) -> serde_json::Result<Vec<Recipe>> {
+        self.iter()
+            .map(|s| serde_json::from_str(s.as_ref()))
+            .collect()
+    }
 }
