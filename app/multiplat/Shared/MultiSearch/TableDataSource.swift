@@ -55,6 +55,7 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, Ingredient>, 
     private func onCompletion(_ snapshot: NSDiffableDataSourceSnapshot<TableSection, Ingredient>) {
         self.viewModel.onCompletion(snapshot: snapshot, tableView: self.tableView)
         reconcileRowSelection()
+        tableView.reloadSectionIndexTitles()
 
         // TODO: this is a fix for the view appearing weird when scrolling to top
         if self.tableView.indexPathsForSelectedRows?.count ?? 0 == 1 {
