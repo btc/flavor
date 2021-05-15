@@ -7,7 +7,7 @@ protocol SnapshotStrategy {
     var sections: [TableSection] { get }
     func ingredients(forSection s: TableSection) -> [Ingredient]?
     func titleForHeader(inSection s: TableSection) -> String
-    func update(selection: Set<GID>)
+    func update(selection: MatrixStore.Selection)
     func onCompletion(snapshot: Snapshot, tableView: UITableView)
 
     var navigationTitle: String { get }

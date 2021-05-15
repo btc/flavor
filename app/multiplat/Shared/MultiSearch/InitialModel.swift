@@ -94,7 +94,7 @@ class InitialModel: SnapshotStrategy {
         alpha(forSection: i).uppercased()
     }
 
-    func update(selection: Set<GID>) {} // noop
+    func update(selection: MatrixStore.Selection) {} // noop
 
     func onCompletion(snapshot: Snapshot, tableView: UITableView) {} // noop
 }
