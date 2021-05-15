@@ -25,7 +25,7 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, Ingredient>, 
             let cell = tableView.dequeueReusableCell(
                 withIdentifier: ident) ?? UITableViewCell()
 
-            cell.textLabel?.text = ingredient.titleNormalized
+            cell.textLabel?.text = ingredient.titleNormalized.uppercased()
             return cell
         }
         tableView.delegate = dataSource
