@@ -17,6 +17,12 @@ class MultiSearchViewController: UITableViewController {
         fatalError("init(coder:) has not been implemented")
     }
 
+    // TODO subscribe to state changes
+    @inline(__always)
+    var mode: Coordinator.Mode {
+        coordinator.mode
+    }
+
     override func viewDidLoad() {
         super.viewDidLoad()
 
