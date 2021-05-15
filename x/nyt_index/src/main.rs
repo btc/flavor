@@ -1,18 +1,21 @@
-mod json;
-
 use std::{fs, io};
-use std::process::exit;
-use std::collections::{HashSet, HashMap};
-use flavor_common::{from_repo_root, TakeUpTo, ReadPathsToStrings};
-use std::io::BufReader;
+use std::collections::{HashMap, HashSet};
 use std::fs::File;
-use serde_json::{Value, Error};
-use anyhow::anyhow;
-use std::path::{PathBuf};
+use std::io::BufReader;
 use std::iter::Filter;
-use bible::IngredientNames;
+use std::path::PathBuf;
+use std::process::exit;
+
+use anyhow::anyhow;
 use itertools::Itertools;
-use crate::json::{Recipe, DeserializeRecipes};
+use serde_json::{Error, Value};
+
+use bible::IngredientNames;
+use flavor_common::{from_repo_root, ReadPathsToStrings, TakeUpTo};
+
+use crate::json::{DeserializeRecipes, Recipe};
+
+mod json;
 
 fn main() {
     match run() {
@@ -104,9 +107,11 @@ impl Searcher {
 
 #[cfg(test)]
 mod tests {
-    use crate::*;
-    use std::collections::{HashSet, HashMap};
+    use std::collections::{HashMap, HashSet};
+
     use bible::IngredientNames;
+
+    use crate::*;
 
     #[test]
     fn test_nyt_value() -> anyhow::Result<()> {
@@ -224,5 +229,4 @@ mod tests {
             strs_to_strings(recipe_4),
         ]
     }
-
 }
