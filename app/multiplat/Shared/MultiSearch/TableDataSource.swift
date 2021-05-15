@@ -22,10 +22,19 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, Ingredient>, 
             tableView, _, ingredient in
 
             let ident = "UITableViewCell" // TODO: extract
-            let cell = tableView.dequeueReusableCell(
-                withIdentifier: ident) ?? UITableViewCell()
+            let cell = tableView
+                .dequeueReusableCell(withIdentifier: ident) ?? {
+                    let c = UITableViewCell()
+                    c.selectedBackgroundView = {
+                        let v = UIView()
+                        v.backgroundColor = UIColor.systemGray6
+                        return v
+                    }()
+                    return c
+                }()
 
             cell.textLabel?.text = ingredient.titleNormalized.uppercased()
+
             return cell
         }
         tableView.delegate = dataSource
