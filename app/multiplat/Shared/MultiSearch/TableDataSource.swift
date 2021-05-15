@@ -51,10 +51,28 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, Ingredient>, 
             completion?()
         }
     }
-    
+
     private func onCompletion(_ snapshot: NSDiffableDataSourceSnapshot<TableSection, Ingredient>) {
         self.viewModel.onCompletion(snapshot: snapshot, tableView: self.tableView)
+        reconcileRowSelection()
     }
+
+    // this method ameliorates issues with selections being inconsistent after `apply`
+    private func reconcileRowSelection() {
+        self.tableView.indexPathsForSelectedRows?
+            .forEach { indexPath in
+                self.tableView.deselectRow(at: indexPath, animated: false)
+            }
+        self.coordinator.selection
+            .forEach { gid in
+                let g = self.coordinator.store.matrix.ingredient(withGID: gid)
+                guard let indexPath = self.indexPath(for: g) else {
+                    return
+                }
+                self.tableView.selectRow(at: indexPath, animated: false, scrollPosition: .none)
+            }
+    }
+
     // MARK: - DataSource
 
     override func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
