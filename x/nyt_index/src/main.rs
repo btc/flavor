@@ -9,6 +9,7 @@ use anyhow::anyhow;
 use std::path::{PathBuf};
 use std::iter::Filter;
 use bible::IngredientNames;
+use itertools::Itertools;
 
 fn main() {
     match run() {
@@ -21,19 +22,10 @@ fn main() {
 }
 
 fn run() -> anyhow::Result<()> {
-
-    // |limit| allows for quick tests on a subset of the data. invitation to remove or refactor!
-    let limit = 10;
-    let paths = get_nyt_paths()?;
-    let files_as_strings = paths
+    let files = get_nyt_paths()?
         .read_to_strings()?
-        .take_up_to(limit)
         .to_owned();
-    // |serde_values| here at the top-level allows for
-    let serde_values = files_as_strings.iter()
-        .map(|s| serde_json::from_str(s))
-        .collect::<Result<Vec<Value>, _>>()?;
-    let nyt_searcher = get_nyt_searcher(serde_values)?;
+    let nyt_searcher = get_nyt_searcher(&files)?;
     let ingredient_aliases = bible::ingredient_names()?;
     let map = match_ingredients_to_recipes(&nyt_searcher, &ingredient_aliases);
     export_to_file(&map, "debug/nyt.json")?;
@@ -47,9 +39,10 @@ fn export_to_file(map: &HashMap<i64, HashSet<String>>, path: &str) -> anyhow::Re
     Ok(())
 }
 
-fn get_nyt_searcher(values: Vec<Value>) -> anyhow::Result<Searcher> {
+fn get_nyt_searcher<S: AsRef<str>>(strings: &[S]) -> anyhow::Result<Searcher> {
     let mut nyt_tuples = Searcher::new();
-    for recipe in values {
+    for s in strings {
+        let recipe: Value = serde_json::from_str(s.as_ref())?;
         let url = recipe["url"].as_str().ok_or(anyhow!("Failed to get url"))?;
         let ingredients: Vec<String> = recipe["data"]["recipeIngredient"]
             .as_array()
@@ -71,6 +64,7 @@ fn get_nyt_paths() -> anyhow::Result<Vec<PathBuf>> {
         .collect::<Result<Vec<_>, io::Error>>()?
         .into_iter()
         .filter(|p| p.extension().unwrap_or_default() == "json")
+        .sorted()
         .collect();
 
     assert_eq!(21068, paths.len());
@@ -111,31 +105,34 @@ impl Searcher {
         }
         return result;
     }
-
 }
 
 #[cfg(test)]
 mod tests {
-    use crate::{Searcher, get_nyt_searcher, match_ingredients_to_recipes, run, export_to_file};
+    use crate::*;
     use std::collections::{HashSet, HashMap};
     use bible::IngredientNames;
 
     #[test]
-    fn test_run() -> anyhow::Result<()> {
-        run()
-    }
-
-
-
-    #[test]
     fn test_nyt_value() -> anyhow::Result<()> {
-        let recipe = get_nyt_searcher();
-        match get_nyt_searcher() {
+        let test_cases = vec![
+            ("flour", vec![
+                "https://cooking.nytimes.com/recipes/1019593-baked-apple-cider-doughnuts",
+                "https://cooking.nytimes.com/recipes/11289-multicolored-tomato-tartlets",
+            ]),
+        ];
+        let limit = 10;
+        let files = get_nyt_paths()?
+            .take_up_to(limit).to_vec()
+            .read_to_strings()?
+            .to_owned();
+        match get_nyt_searcher(&files) {
             Ok(recipe) => {
-                assert!(recipe.search("flour")
-                    .contains("https://cooking.nytimes.com/recipes/1020510-7up-cake"));
-                assert!(recipe.search("flour")
-                    .contains("https://cooking.nytimes.com/recipes/4393-soft-shell-crabs-on-papaya-mango-salsa"));
+                for (query, values) in test_cases {
+                    for expected in values {
+                        assert!(recipe.search(query).contains(expected));
+                    }
+                }
             }
             Err(e) => {
                 println!("{}", e);
