@@ -47,6 +47,9 @@ class Coordinator {
         }
     }
 
+    @inline(__always)
+    var mode: Mode { selection.isEmpty ? .initial : .many }
+
     var strategy: SnapshotStrategy {
         if selection.isEmpty {
             return initial
