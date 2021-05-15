@@ -35,7 +35,7 @@ extension ManyModel: SnapshotStrategy {
         if aSingleIngredientIsSelected, let gid = results.selection.gids.first {
             return store.matrix.normalizedTitle(of: gid).uppercased()
         }
-        let noun = count > 1 ? "ingredients" : "ingredient"
+        let noun = count > 1 ? "flavors" : "flavor"
         return "\(count) \(noun)".uppercased()
     }
 
@@ -80,8 +80,7 @@ extension ManyModel: SnapshotStrategy {
         case .footer:
             return "END"
         case .pairingsSelection:
-            let plural = count > 1 ? "S" : ""
-            return "$ELECTED INGREDIENT\(plural)"
+            return "SELECTED FLAVOR$"
         case let .pairings(id):
             guard let rank = rank(id: id) else {
                 return "BUG1"
