@@ -47,11 +47,14 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, Ingredient>, 
                         animatingDifferences: Bool = true, completion: (() -> Void)? = nil) {
 
         super.apply(snapshot, animatingDifferences: animatingDifferences) {
-            self.viewModel.onCompletion(snapshot: snapshot, tableView: self.tableView)
+            self.onCompletion(snapshot)
             completion?()
         }
     }
     
+    private func onCompletion(_ snapshot: NSDiffableDataSourceSnapshot<TableSection, Ingredient>) {
+        self.viewModel.onCompletion(snapshot: snapshot, tableView: self.tableView)
+    }
     // MARK: - DataSource
 
     override func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
