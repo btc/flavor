@@ -20,10 +20,6 @@ public class MatrixStore: NSObject {
         Int32(Protos.count)
     }()
 
-    func newSelection() -> Selection {
-        Selection(count: Int(count))
-    }
-
     public func ingredient(withGID gid: GID) -> Ingredient {
         var g = Ingredient()
         g.id = gid
@@ -37,9 +33,21 @@ public class MatrixStore: NSObject {
         }
     }
 
+    public func ingredients(_ s: Selection) -> [Ingredient] {
+        return s.gids.map(ingredient).sorted { a, b in
+            a.titleNormalized < b.titleNormalized
+        }
+    }
+
     public func pairings(_ gids: [GID]) -> Result {
-        var s = newSelection()
+        var s = Selection()
         gids.forEach { s.insert($0) }
+        let threshold = max(1, s.count / 2)
+        let results = cliques(forSelection: s, withAnLeastNMatches: threshold)
+        return results
+    }
+
+    public func pairings(_ s: Selection) -> Result {
         let threshold = max(1, s.count / 2)
         let results = cliques(forSelection: s, withAnLeastNMatches: threshold)
         return results
@@ -76,7 +84,7 @@ public class MatrixStore: NSObject {
             Int32(stride)
         )
 
-        return Result(max: s.count, vec: y, threshold: threshold, selection: s)
+        return Result(vec: y, threshold: threshold, selection: s)
     }
 
     public func normalizedTitle(of gid: GID) -> String {
@@ -86,21 +94,26 @@ public class MatrixStore: NSObject {
     public struct Selection {
 
         fileprivate var vec: [Float]
-        private var gids: Set<GID> = []
+        // TODO maybe public isnt the best for this
+        // TODO are we making unnecessary conversions?
+        public var gids: Set<GID> = []
         public var count: Int {
             gids.count
         }
-
-        fileprivate init(count: Int) {
-            vec = Array(repeating: 0.0, count: count)
+        public var isEmpty: Bool {
+            gids.isEmpty
         }
 
-        mutating func insert(_ gid: GID) {
+        public init() {
+            vec = Array(repeating: 0.0, count: Int(Protos.count))
+        }
+
+        public mutating func insert(_ gid: GID) {
             gids.insert(gid)
             vec[indexOf(gid)] = 1.0
         }
 
-        mutating func remove(_ gid: GID) {
+        public mutating func remove(_ gid: GID) {
             gids.remove(gid)
             vec[indexOf(gid)] = 0.0
         }
@@ -141,6 +154,8 @@ public class MatrixStore: NSObject {
             }
         }
 
+        public var selection: Selection
+
         public let ranks: [Rank]
 
         var first: Rank? {
@@ -149,9 +164,10 @@ public class MatrixStore: NSObject {
 
         public init() {
             ranks = []
+            selection = Selection()
         }
 
-        init(max: Int, vec: [Float], threshold: Int, selection: Selection) {
+        init(vec: [Float], threshold: Int, selection: Selection) {
 
             let entries: [(GID, Int)] = vec
                 .enumerated()
@@ -164,9 +180,11 @@ public class MatrixStore: NSObject {
 
             ranks = grouped
                 .map { rank, gids in
-                    Rank(matched: rank, queryCount: max, ids: gids)
+                    Rank(matched: rank, queryCount: selection.count, ids: gids)
                 }
                 .sorted { a, b in a.matched > b.matched }
+
+            self.selection = selection
         }
 
         func hasPerfectPairings() -> Bool {

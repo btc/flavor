@@ -31,9 +31,10 @@ class Coordinator {
         self.store = store
         self.initial = InitialModel(store: store)
         self.many = ManyModel(store: store)
+        self.selection = MatrixStore.Selection()
     }
 
-    private var selection: Set<GID> = [] {
+    private var selection: MatrixStore.Selection {
         didSet {
             DispatchQueue.main.async {
                 self.strategy.update(selection: self.selection)
@@ -59,7 +60,7 @@ class Coordinator {
     }
 
     var selectedIngredients: [Ingredient] {
-        selection.map { gid in
+        selection.gids.map { gid in
             store.matrix.ingredient(withGID: gid)
         }
     }

@@ -12,6 +12,14 @@ class ManyModel {
     let store: Store
     var results: MatrixStore.Result = MatrixStore.Result()
 
+    var count: Int {
+        results.selection.count
+    }
+
+    var aSingleIngredientIsSelected: Bool {
+        count == 1
+    }
+
     init(store: Store) {
         self.store = store
     }
@@ -19,40 +27,61 @@ class ManyModel {
 
 extension ManyModel: SnapshotStrategy {
 
-    func update(selection ingredients: Set<GID>) {
-        results = store.matrix.pairings(Array(ingredients))
+    func update(selection s: MatrixStore.Selection) {
+        results = store.matrix.pairings(s)
     }
 
     var navigationTitle: String {
-        if let count = results.ranks.first?.queryCount {
-            let noun = count > 1 ? "ingredients" : "ingredient"
-            return "\(count) \(noun) selected"
+        if aSingleIngredientIsSelected, let gid = results.selection.gids.first {
+            return store.matrix.normalizedTitle(of: gid).uppercased()
         }
-        return "Explore" // TODO log error
+        let noun = count > 1 ? "ingredients" : "ingredient"
+        return "\(count) \(noun)".uppercased()
     }
 
     var sectionIndexTitles: [String]? {
-        nil
+        if aSingleIngredientIsSelected {
+            return nil
+        }
+        return ["$"] // for selected
+            + results.ranks.map { r in
+                r.isPerfect ? "P" : String(r.matched)
+            }
+            + ["E"] // is for End
     }
 
     var sections: [TableSection] {
-        results.ranks.map {
-            TableSection.pairings($0.id)
+        var ret = [TableSection.pairingsSelection]
+            + results.ranks.map { TableSection.pairings($0.id) }
+
+        if !aSingleIngredientIsSelected {
+            ret.append(.footer)
         }
+        return ret
     }
 
     func ingredients(forSection s: TableSection) -> [Ingredient]? {
-        guard case let .pairings(rankID) = s else {
+
+        switch s {
+        case let .pairings(rankID):
+            guard let rank = rank(id: rankID) else {
+                return nil
+            }
+            return store.matrix.ingredients(rank.ids)
+        case .pairingsSelection:
+            return store.matrix.ingredients(results.selection)
+        default:
             return nil
         }
-        guard let rank = rank(id: rankID) else {
-            return nil
-        }
-        return store.matrix.ingredients(rank.ids)
     }
 
     func titleForHeader(inSection s: TableSection) -> String {
         switch s {
+        case .footer:
+            return "END"
+        case .pairingsSelection:
+            let plural = count > 1 ? "S" : ""
+            return "$ELECTED INGREDIENT\(plural)"
         case let .pairings(id):
             guard let rank = rank(id: id) else {
                 return "BUG1"
@@ -82,10 +111,12 @@ extension ManyModel: SnapshotStrategy {
 
     private func dynamicHeaderText(for rank: MatrixStore.Result.Rank) -> String {
         if rank.isPerfect {
-            let noun = rank.ids.count == 1 ? "pairing" : "pairings"
-            return "\(rank.ids.count) perfect \(noun)"
+            let noun = rank.ids.count == 1 ? "PAIRING" : "PAIRINGS"
+            return "\(rank.ids.count) PERFECT \(noun)"
+        } else {
+            return "PAIRS WITH \(rank.matched) OF \(rank.queryCount)"
         }
-        return "pairs with \(rank.matched) of \(rank.queryCount)"
+
     }
 
     private func staticHeaderText(for rank: MatrixStore.Result.Rank) -> String {
