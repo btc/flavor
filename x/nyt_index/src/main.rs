@@ -6,12 +6,10 @@ use std::iter::Filter;
 use std::path::PathBuf;
 use std::process::exit;
 
-use anyhow::anyhow;
 use itertools::Itertools;
-use serde_json::{Error, Value};
 
 use bible::IngredientNames;
-use flavor_common::{from_repo_root, ReadPathsToStrings, TakeUpTo};
+use flavor_common::{from_repo_root, ReadPathsToStrings};
 
 use crate::json::{DeserializeRecipes, Recipe};
 
@@ -110,6 +108,7 @@ mod tests {
     use std::collections::{HashMap, HashSet};
 
     use bible::IngredientNames;
+    use flavor_common::TakeUpTo;
 
     use crate::*;
 
