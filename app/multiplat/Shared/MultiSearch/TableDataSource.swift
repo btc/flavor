@@ -91,4 +91,11 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, Ingredient>, 
         }
         coordinator.didSelect(ingredient: g)
     }
+
+    func tableView(_ tableView: UITableView, didDeselectRowAt indexPath: IndexPath) {
+        guard let g = itemIdentifier(for: indexPath) else {
+            return
+        }
+        coordinator.didDeselect(ingredient: g)
+    }
 }
