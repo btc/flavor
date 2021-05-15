@@ -33,10 +33,23 @@ class MultiSearchViewController: UITableViewController {
 
         let searchController = UISearchController()
         searchController.searchBar.placeholder = "Veggies, Fruits, Spices, and More"
-        searchController.obscuresBackgroundDuringPresentation = false
         navigationItem.searchController = searchController
+        searchController.obscuresBackgroundDuringPresentation = mode == .many
 
-    }
+        guard let nc = navigationController else {
+            fatalError()
+        }
+        nc.navigationItem.searchController?.definesPresentationContext
+            = mode == .many
+        nc.navigationItem.searchController?.obscuresBackgroundDuringPresentation
+            = mode == .many
+        nc.navigationItem.hidesSearchBarWhenScrolling
+            = false // mode == .many // TODO
+        nc.navigationItem.largeTitleDisplayMode
+            = mode == .initial ? .always : .always // TODO maybe revert
+        // prefersLargeTitles enables the big title text above search bar
+        nc.navigationBar.prefersLargeTitles
+            = mode == .initial ? true : true
 
     }
 
