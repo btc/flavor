@@ -20,14 +20,18 @@ class Coordinator {
     // MARK: - Props
 
     private let store: Store
-    private var query: String?
     private var initial: InitialModel
     private var many: ManyModel
     private var dataSource: TableDataSource?
 
-    unowned var parent: UITableViewController! {
+    private var query: String?
+
+    // TODO consider refactoring so that the title is read from the coordinator instead
+    // of the coordinator being aware of the controller. keep the view stuff separate,
+    // in the view controller.
+    weak var parent: UITableViewController? {
         didSet {
-            if let nc = self.parent.navigationController {
+            if let nc = self.parent?.navigationController {
                 nc.visibleViewController?.title = strategy.navigationTitle
             }
         }
@@ -38,7 +42,7 @@ class Coordinator {
             DispatchQueue.main.async {
                 self.strategy.update(selection: self.selection)
 
-                if let nc = self.parent.navigationController {
+                if let nc = self.parent?.navigationController {
                     nc.visibleViewController?.title = self.strategy.navigationTitle
                 }
 
