@@ -35,6 +35,7 @@ class MultiSearchViewController: UITableViewController {
         searchController.searchBar.placeholder = "Veggies, Fruits, Spices, and More"
         navigationItem.searchController = searchController
         searchController.obscuresBackgroundDuringPresentation = mode == .many
+        searchController.searchResultsUpdater = self
 
         guard let nc = navigationController else {
             fatalError()
@@ -59,5 +60,12 @@ class MultiSearchViewController: UITableViewController {
         // sizeToFit fixed the desire to have large title appear immediately
         // https://stackoverflow.com/a/59318201
         navigationController?.navigationBar.sizeToFit()
+    }
+}
+
+
+extension MultiSearchViewController: UISearchResultsUpdating {
+    func updateSearchResults(for searchController: UISearchController) {
+        coordinator.updateSearchResults(with: searchController.searchBar.text)
     }
 }
