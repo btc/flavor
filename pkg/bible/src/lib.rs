@@ -29,7 +29,7 @@ const BOOK_PATH: &str = "book";
 pub const DEBUG_UNUSED_FILES: &str = "debug/etl/unused-files.txt";
 
 #[derive(Error, Debug)]
-pub enum BibleError {
+pub enum Error {
     #[error("error regarding the location of the book on disk")]
     BookPathError,
     #[error("IO Error")]
@@ -126,7 +126,7 @@ pub fn get_titles_verbatim(elems: &[ElementRef]) -> Result<Vec<String>> {
         let name = elem
             .select(&sel)
             .next()
-            .ok_or(BibleError::GetTitleHtml {
+            .ok_or(Error::GetTitleHtml {
                 index: i,
                 html: elem.html(),
             })
@@ -141,11 +141,11 @@ pub fn get_titles_verbatim(elems: &[ElementRef]) -> Result<Vec<String>> {
     Ok(out)
 }
 
-pub fn ingredient_names() -> Result<Vec<IngredientNames>, BibleError> {
+pub fn ingredient_names() -> Result<Vec<IngredientNames>, Error> {
     let p = book_path();
     let strings = file_paths_sorted(p)?
         .read_to_strings()
-        .map_err(BibleError::IOError)?;
+        .map_err(Error::IOError)?;
 
     let (_, htmls) = line_parsing::parse_lines(&strings);
 
