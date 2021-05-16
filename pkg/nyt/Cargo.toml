@@ -1,5 +1,5 @@
 [package]
-name = "nyt_index"
+name = "nyt"
 version = "0.1.0"
 authors = ["btc <734339+btc@users.noreply.github.com>"]
 edition = "2018"
@@ -8,8 +8,8 @@ edition = "2018"
 
 [dependencies]
 anyhow = "*"
-bible = { path = "../../pkg/bible" }
-flavor-common = { path = "../../pkg/flavor-common" }
+bible = { path = "../bible" }
+flavor-common = { path = "../flavor-common" }
 serde_json = "*"
 itertools = "*"
 serde = { version = "1.0.126", features = ["derive"] }

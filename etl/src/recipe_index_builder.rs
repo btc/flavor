@@ -1,4 +1,5 @@
 use std::collections::HashMap;
+use nyt::index::Index;
 
 use crate::pb::{recipe_index, RecipeIndex};
 
@@ -15,6 +16,7 @@ for all ingredients,
 #[derive(Default)]
 pub(crate) struct RecipeIndexBuilder {
     use_idf: bool,
+    index: Index,
 }
 
 impl RecipeIndexBuilder {
@@ -29,7 +31,7 @@ impl RecipeIndexBuilder {
 
             let mut doc_scores = Vec::default();
 
-            for recipe in self.recipes_containing_ingredient(ingredient) {
+            for recipe in self.index.recipes_containing_ingredient(ingredient) {
                 let doc_score = recipe_index::postings::DocumentScore {
                     document: recipe,
                     score: self.tfidf(ingredient, recipe),
@@ -50,50 +52,27 @@ impl RecipeIndexBuilder {
     fn tfidf(&self, g: i64, r: i64) -> f32 {
 
         // "term frequency adjusted for document length"
-        let term_freq = 1f32 / self.num_ingredients_in_recipe(r) as f32;
+        let term_freq = 1f32 / self.index.num_ingredients_in_recipe(r) as f32;
 
         if self.use_idf {
 
             // num_recipes is equivalent to N (the total number of documents in the corpus)
-            let num_recipes = self.num_recipes() as f32;
+            let num_recipes = self.index.num_recipes() as f32;
 
             // this is the number of documents in which the term appears
             //
             // TODO consider normalizing by adding 1:
             // "If the term is not in the corpus, this will lead to a division-by-zero.
             // It is therefore common to adjust the denominator"
-            let num_recipes_containing = self.num_recipes_containing(g) as f32;
+            let num_recipes_containing = self.index.num_recipes_containing(g) as f32;
 
             return (1.0 + term_freq.log10()) * (num_recipes / num_recipes_containing).log10();
         }
         return term_freq;
     }
 
-    fn num_recipes_containing(&self, ingredient: i64) -> usize {
-        self.recipes_containing_ingredient(ingredient).len()
-    }
-
-    fn ingredient_count(&self) -> usize {
-        self.all_ingredients().len()
-    }
-
     // TODO implement as O(1) lookup
-    fn num_ingredients_in_recipe(&self, r: i64) -> usize {
-        unimplemented!()
-    }
-
-    // TODO implement as O(1) lookup
-    fn recipes_containing_ingredient(&self, ingredient: i64) -> Vec<i64> {
-        unimplemented!()
-    }
-
-    // TODO implement as O(1) lookup
-    fn num_recipes(&self) -> usize {
-        unimplemented!()
-    }
-
-    // TODO implement as O(1) lookup
-    fn all_ingredients(&self) -> Vec<i64> {
+    fn all_ingredients(&self) -> Vec<bible::ID> {
         unimplemented!()
     }
 }

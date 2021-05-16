@@ -1,8 +1,5 @@
 use std::{fs, io};
 use std::collections::{HashMap, HashSet};
-use std::fs::File;
-use std::io::BufReader;
-use std::iter::Filter;
 use std::path::PathBuf;
 use std::process::exit;
 
@@ -10,12 +7,13 @@ use itertools::Itertools;
 
 use bible::IngredientNames;
 use flavor_common::{from_repo_root, ReadPathsToStrings};
+use nyt::index::Index;
+use nyt::json;
+use nyt::json::{DeserializeRecipes, Recipe};
 
-use crate::json::{DeserializeRecipes, Recipe};
-
-mod json;
 
 fn main() {
+    let i = Index::default();
     match run() {
         Err(e) => {
             eprintln!("Error: {:#?}", e);

@@ -338,6 +338,7 @@ dependencies = [
  "literal",
  "log",
  "nom",
+ "nyt",
  "pretty_env_logger",
  "prost",
  "prost-build",
@@ -668,13 +669,13 @@ dependencies = [
 ]
 
 [[package]]
-name = "nyt_index"
+name = "nyt"
 version = "0.1.0"
 dependencies = [
  "anyhow",
  "bible",
  "flavor-common",
- "itertools 0.10.0",
+ "itertools 0.9.0",
  "serde",
  "serde_json",
 ]
