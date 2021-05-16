@@ -42,7 +42,7 @@ public class SQL: Indexer {
     struct IngredientsFTS {
         static let table = VirtualTable("ings_fts")
         static let id = Expression<Int64>("id")
-        static let titleOriginal = Expression<String>("title_original")
+        static let title = Expression<String>("title")
     }
 
     struct Assocs {
@@ -188,7 +188,7 @@ public class SQL: Indexer {
             .where(
                 SQL.IngredientsFTS.table.match("*\(query)*")
         )
-            .order([IngredientsFTS.titleOriginal.asc])
+            .order([IngredientsFTS.title.asc])
             .select(IngredientsFTS.id)
         return try db.prepare(q).map {
             try $0.get(IngredientsFTS.id)
@@ -205,7 +205,7 @@ public class SQL: Indexer {
                 .tokenizer(.Porter)
                 .order(.asc)
                 .prefix([1,2,3,4,5,6,7,8])
-                .column(IngredientsFTS.titleOriginal)
+                .column(IngredientsFTS.title)
                 .column(IngredientsFTS.id, [.unindexed])
 
             try db.run(IngredientsFTS.table.create(.FTS4(config)))
@@ -213,7 +213,7 @@ public class SQL: Indexer {
             try db.transaction {
                 try ingredients.forEach {
                     try db.run(IngredientsFTS.table.insert(
-                        IngredientsFTS.titleOriginal <- $0.titleOriginal,
+                        IngredientsFTS.title <- $0.titleNormalized,
                         IngredientsFTS.id <- $0.id
                     ))
                 }
