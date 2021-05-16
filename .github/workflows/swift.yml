@@ -12,6 +12,8 @@ jobs:
 
     steps:
     - uses: actions/checkout@v2
+      with:
+        clean: false
     - name: generate code
       run: make generate
     - name: Build
