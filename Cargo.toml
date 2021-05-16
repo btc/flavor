@@ -1,6 +1,6 @@
 [workspace]
 members = [
-    "etl",
+    "pkg/etl",
     "pkg/bible",
     "pkg/flavor-common",
     "pkg/nyt",
