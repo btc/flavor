@@ -34,7 +34,7 @@ impl<T: Default + Hash + Eq + Copy> Graph<T> {
             return vec![];
         }
         let mut out = Vec::<HashSet<T>>::new();
-        let mut Q: Vec<Option<T>> = vec![None];
+        let mut big_q: Vec<Option<T>> = vec![None]; // Q in literature
         let mut subg = self.nodes.clone();
         let mut cand = self.nodes.clone();
         let uu = self.node_in_subg_with_largest_cand_intersection(&subg, &cand);
@@ -46,20 +46,20 @@ impl<T: Default + Hash + Eq + Copy> Graph<T> {
                 let q = ext_u.pop_front().unwrap(); // NB: !is_empty
                 cand.remove(&q);
                 {
-                    let idx = Q.len() - 1;
-                    let entry = Q.get_mut(idx).unwrap();
+                    let idx = big_q.len() - 1;
+                    let entry = big_q.get_mut(idx).unwrap();
                     *entry = Some(q);
                 }
                 let adj_q = self.adj.get(&q).unwrap();
                 let subg_q: Vec<T> = subg.intersection(adj_q).copied().collect();
                 if subg_q.is_empty() {
-                    let v: HashSet<T> = Q.iter().map(|x| x.unwrap()).collect();
+                    let v: HashSet<T> = big_q.iter().map(|x| x.unwrap()).collect();
                     out.push(v);
                 } else {
                     let cand_q: Vec<T> = cand.intersection(adj_q).copied().collect();
                     if !cand_q.is_empty() {
                         &stack.push((subg, cand, ext_u));
-                        Q.push(None);
+                        big_q.push(None);
                         subg = subg_q.iter().copied().collect();
                         cand = cand_q.iter().copied().collect();
                         let u = self.node_in_subg_with_largest_cand_intersection(&subg, &cand);
@@ -67,7 +67,7 @@ impl<T: Default + Hash + Eq + Copy> Graph<T> {
                     }
                 }
             } else {
-                Q.pop();
+                big_q.pop();
                 if let Some(tup) = stack.pop() {
                     subg = tup.0;
                     cand = tup.1;
