@@ -10,28 +10,27 @@ import KitchenCommon
 
 class Coordinator {
 
-    private let store: Store
+    // MARK: - Types
+
     enum Mode {
         case initial
         case many
     }
 
+    // MARK: - Props
+
+    private let store: Store
+    private var query: String?
     private var initial: InitialModel
     private var many: ManyModel
     private var dataSource: TableDataSource?
+
     unowned var parent: UITableViewController! {
         didSet {
             if let nc = self.parent.navigationController {
                 nc.visibleViewController?.title = strategy.navigationTitle
             }
         }
-    }
-
-    init(store: Store) {
-        self.store = store
-        self.initial = InitialModel(store: store)
-        self.many = ManyModel(store: store)
-        self.selection = MatrixStore.Selection()
     }
 
     private var selection: MatrixStore.Selection {
@@ -63,6 +62,21 @@ class Coordinator {
         selection.gids.map { gid in
             store.matrix.ingredient(withGID: gid)
         }
+    }
+
+    // MARK: - Init
+
+    init(store: Store) {
+        self.store = store
+        self.initial = InitialModel(store: store)
+        self.many = ManyModel(store: store)
+        self.selection = MatrixStore.Selection()
+    }
+
+    // MARK: - Search
+
+    func updateSearchResults(with query: String?) {
+        self.query = query
     }
 
     // MARK: - DataSource
