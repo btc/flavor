@@ -84,7 +84,7 @@ public class MatrixStore: NSObject {
             Int32(stride)
         )
 
-        return Result(vec: y, threshold: threshold, selection: s)
+        return Result(raw: y, threshold: threshold, selection: s)
     }
 
     public func normalizedTitle(of gid: GID) -> String {
@@ -144,11 +144,6 @@ public class MatrixStore: NSObject {
                 queryCount - matched
             }
 
-            // in [0, 100]
-            public var percentage: Float {
-                Float(matched) / Float(queryCount) * 100
-            }
-
             public var isPerfect: Bool {
                 matched == queryCount
             }
@@ -167,12 +162,12 @@ public class MatrixStore: NSObject {
             selection = Selection()
         }
 
-        init(vec: [Float], threshold: Int, selection: Selection) {
+        init(raw vec: [Float], threshold: Int, selection: Selection) {
 
             let entries: [(GID, Int)] = vec
                 .enumerated()
                 .filter { Int($0.element) >= threshold }
-                .map { gid, rank in (GID(gid), Int(rank)) }
+                .map { index, rank in (GID(index), Int(rank)) }
                 .filter { !selection.contains($0.0) }
 
             let grouped = Dictionary(grouping: entries, by: { _, rank in rank })
