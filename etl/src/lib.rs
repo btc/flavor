@@ -244,7 +244,7 @@ pub fn run() -> Result<()> {
 
     let mut recipes = pb::RecipeIndex::default();
     let builder = RecipeIndexBuilder::default();
-    builder.build(&mut recipes);
+    // TODO: builder.build(&mut recipes);
 
     let mut container = pb::TransferContainer::default();
     container.matrix = matrix;
