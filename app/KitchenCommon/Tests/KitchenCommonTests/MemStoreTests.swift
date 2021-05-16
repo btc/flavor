@@ -15,6 +15,8 @@ class MemStoreTests: XCTestCase {
     }
 
     func testMaxCliquesReturnValueCharacteristics() throws {
+        throw XCTSkip()
+
         let m = MemStore()
         let allCliques = m.findMaxCliques(forIngredients: Protos.ingredients.map { $0.id }, includingSingles: true)
 
