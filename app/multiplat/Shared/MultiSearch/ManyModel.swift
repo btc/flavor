@@ -27,10 +27,6 @@ class ManyModel {
 
 extension ManyModel: SnapshotStrategy {
 
-    func update(selection s: MatrixStore.Selection) {
-        results = store.matrix.pairings(s)
-    }
-
     var navigationTitle: String {
         if aSingleIngredientIsSelected, let gid = results.selection.gids.first {
             return store.matrix.normalizedTitle(of: gid).uppercased()
@@ -59,6 +55,12 @@ extension ManyModel: SnapshotStrategy {
         }
         return ret
     }
+
+    func update(selection s: MatrixStore.Selection) {
+        results = store.matrix.pairings(s)
+    }
+
+    func update(searchQuery: String) {} // noop
 
     func ingredients(forSection s: TableSection) -> [Ingredient]? {
 

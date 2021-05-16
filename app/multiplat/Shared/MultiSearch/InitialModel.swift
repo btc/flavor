@@ -10,23 +10,28 @@ import UIKit
 
 class InitialModel: SnapshotStrategy {
 
-    private let alphas: String
-    private let ingredients: [String: [Ingredient]]
+    private var alphas: String
+    private let store: Store
+    private var ingredients: [String: [Ingredient]]
 
     init(store: Store) {
+        let gs = Self.groupIngredients(store.ingredients)
+        self.alphas = Self.computeAlphas(gs)
+        self.ingredients = gs
+        self.store = store
+    }
 
-        let gs = Self.loadIngredientData(store)
+    // MARK: - STATIC
 
-        self.alphas = "abcdefghijklmnopqrstuvwxyz"
+    private static func computeAlphas(_ gs: [String: [Ingredient]]) -> String {
+        "abcdefghijklmnopqrstuvwxyz"
             .map { $0.lowercased() }
             .filter { gs[$0] != nil }
             .joined()
-
-        self.ingredients = gs
     }
 
-    private static func loadIngredientData(_ store: Store) -> [String: [Ingredient]] {
-        Dictionary(grouping: store.ingredients) {
+    private static func groupIngredients(_ gs: [Ingredient]) -> [String: [Ingredient]] {
+        Dictionary(grouping: gs) {
             $0.titleNormalized.first!.lowercased()
         }
         .mapValues { gs in
@@ -92,6 +97,15 @@ class InitialModel: SnapshotStrategy {
     func titleForHeader(inSection i: Int) -> String {
         // TODO "is for Awareness"
         alpha(forSection: i).uppercased()
+    }
+
+    func update(searchQuery: String) {
+        // TODO maybe better to deal with optional closer to the source, depending
+        // on how other strategy intends to deal with it
+        let gs = store.search(searchQuery)
+        let grouped = Self.groupIngredients(gs)
+        self.alphas = Self.computeAlphas(grouped)
+        self.ingredients = grouped
     }
 
     func update(selection: MatrixStore.Selection) {} // noop
