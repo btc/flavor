@@ -12,6 +12,8 @@ jobs:
 
     steps:
     - uses: actions/checkout@v2
+    - name: generate code
+      run: make generate
     - name: Build
       run: swift build -v
       working-directory: app/KitchenCommon
