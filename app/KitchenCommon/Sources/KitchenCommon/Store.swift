@@ -47,7 +47,7 @@ public class Store: NSObject, ObservableObject {
                     $0.value.0 != .removed ||
                     $0.value.1.timeIntervalSinceNow > -5 // (seconds)
             }
-            .keys.compactMap { mem.findIngredient(withID: $0) }
+            .keys.compactMap { matrix.ingredient(withGID: $0) }
                 .sorted(by: { $0.titleNormalized < $1.titleNormalized })
         }
     }
@@ -82,7 +82,7 @@ public class Store: NSObject, ObservableObject {
         self.matrix = MatrixStore()
 
         super.init()
-        try! self.searcher.index(ingredients: MemStore.protos.ingredients)
+        try! self.searcher.index(ingredients: Protos.ingredients)
         listUpdates = try loadViewModel(forListWithID: SQL.idOfInventoryList)
     }
 
@@ -95,7 +95,7 @@ public class Store: NSObject, ObservableObject {
     }
 
     public func findIngredient(withID gid: GID) -> Ingredient? {
-        return mem.findIngredient(withID: gid)
+        return matrix.ingredient(withGID: gid)
     }
 
     public func publisher(
@@ -119,7 +119,7 @@ public class Store: NSObject, ObservableObject {
             return Store.protos.ingredients
         }
         let r = try! searcher.search(query: query)
-        return r.compactMap { mem.findIngredient(withID: $0) }
+        return r.compactMap { matrix.ingredient(withGID: $0) }
     }
 
     func loadViewModel(forListWithID id: Int64) throws -> ListViewModel {
@@ -150,7 +150,7 @@ public class Store: NSObject, ObservableObject {
 
 extension Store: IngredientActionDelegate {
     public func updateEntry(list id: Int64, ingredient g: Int64, state: SQL.Entries.State) throws {
-        selected = mem.findIngredient(withID: g)
+        selected = matrix.ingredient(withGID: g)
         try sql.updateEntry(list: id, ingredient: g, state: state)
         listUpdates = try loadViewModel(forListWithID: id)
     }
