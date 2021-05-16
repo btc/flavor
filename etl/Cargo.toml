@@ -28,6 +28,7 @@ pretty_env_logger = "*"
 base64 = "*"
 serde_json = "1.0"
 flavor-common = { path = "../pkg/flavor-common" }
+bible = { path = "../pkg/bible" }
 
 [dev-dependencies]
 criterion = "0.3"

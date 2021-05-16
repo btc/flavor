@@ -5,39 +5,50 @@
 // what is the status of the assocs errors?
 // TODO convert collect calls to collect vec where appropriate?
 
-use std::{fs, io};
 use std::cmp::{max, min};
 use std::collections::HashSet;
 use std::convert::{TryFrom, TryInto};
+use std::fs;
 use std::iter::FromIterator;
 use std::iter::repeat;
 use std::num::TryFromIntError;
 use std::path::Path;
 use std::path::PathBuf;
 
-use anyhow::{Context, Result};
 use anyhow::anyhow;
+use anyhow::Result;
 use itertools::{Itertools, izip};
-use lazy_static::lazy_static;
 use log::{error, info, warn};
 use nom::lib::std::collections::HashMap;
 use prost::Message;
 use rayon::prelude::*;
-use regex::Regex;
-use scraper::{ElementRef, Html, Selector};
+use scraper::{ElementRef, Html};
 use serde_json::json;
-use walkdir::{DirEntry, WalkDir};
 
-use flavor_common::{read_paths_to_strings, from_repo_root, relative_to_repo_root, repo_root, strip_tags, filter_oks, swap, zipcopy, ReadPathsToStrings};
+use bible::{
+    combinators::{
+        parse_assoc_html,
+        ParseResult,
+    },
+    DEBUG_UNUSED_FILES,
+    file_paths_sorted,
+    get_titles_verbatim,
+    line_parsing::parse_lines,
+    normalize_titles,
+};
+use flavor_common::{
+    filter_oks,
+    from_repo_root,
+    graph,
+    read_paths_to_strings,
+    relative_to_repo_root,
+    strip_tags,
+    swap,
+    zipcopy,
+};
 use recipe_index_builder::RecipeIndexBuilder;
 
-use crate::combinators::{parse_assoc_html, ParseResult};
-
-pub mod combinators;
-mod food_data;
-pub mod graph;
 mod pb;
-pub mod line_parsing;
 mod recipe_index_builder;
 
 const BOOK_PATH: &str = "book";
@@ -47,7 +58,6 @@ const DEBUG_ASSOCS_PARSED_OK_PATH: &str = "debug/etl/assocs.parsed.ok.txt";
 const DEBUG_TITLES_NORM_PATH: &str = "debug/etl/titles-norm.txt";
 const DEBUG_TITLES_PATH: &str = "debug/etl/titles-verbatim.txt";
 const DEBUG_TITLES_WO_ASSOCS_PATH: &str = "debug/etl/titles-woassocs.txt";
-const DEBUG_UNUSED_FILES: &str = "debug/etl/unused-files.txt";
 
 pub fn run() -> Result<()> {
     let start = std::time::Instant::now();
@@ -66,7 +76,7 @@ pub fn run() -> Result<()> {
     let assocs_per_title = 36;
     assert_eq!(assocs_per_title, num_assocs / num_titles);
 
-    let (parse_indices, htmls) = line_parsing::parse_lines(&strings);
+    let (parse_indices, htmls) = parse_lines(&strings);
     elapsed("parsed");
     assert_eq!(num_titles, htmls.len());
 
@@ -313,16 +323,6 @@ fn debug_write_lines_sorted<P: AsRef<Path>>(path: P, xs: &[String]) -> anyhow::R
     Ok(())
 }
 
-pub fn get_some_titles() -> Result<Vec<String>> {
-    let paths = &file_paths_sorted(from_repo_root(BOOK_PATH))?[11..12];
-    assert_eq!(1, paths.len());
-    let strings = paths.to_vec().read_to_strings()?;
-    let parses = parse_html(&strings);
-    let (_, elements) = get_elements(&parses);
-    assert_eq!(14, elements.len());
-    let titles_verbatim = get_titles_verbatim(&elements)?;
-    Ok(titles_verbatim)
-}
 
 fn names_for_matching(_titles_og: &[String]) -> Vec<HashSet<String>> {
     // TODO: import nom. create an initial parser that can handle some simple case
@@ -364,118 +364,6 @@ fn preamble() {
     );
 }
 
-fn parse_html(strings: &[String]) -> Vec<Html> {
-    return strings.iter().map(|s| Html::parse_document(&s)).collect();
-}
-
-pub fn normalize_titles(titles: &Vec<String>) -> Result<Vec<String>> {
-    let mut out = Vec::new();
-    for t in titles {
-        out.push(normalize_title(t));
-    }
-    Ok(out)
-}
-
-fn normalize_title(title: &str) -> String {
-    lazy_static! {
-        static ref DROP_PARENS: Regex = Regex::new(r"([^\(]+) \(").unwrap();
-        static ref DROP_IN_GENERAL: Regex = Regex::new(r"(.+)—IN GENERAL").unwrap();
-    }
-    let f = |input: &str| -> String {
-        let input = DROP_PARENS.capture_first_group_or_default(input);
-        let input = DROP_IN_GENERAL.capture_first_group_or_default(&input);
-        let input = input.to_lowercase();
-        let input = input.trim();
-        return input.to_string();
-    };
-    f(title)
-}
-
-fn get_elements(parses: &Vec<Html>) -> (Vec<usize>, Vec<ElementRef>) {
-    let sel = Selector::parse(".recipe").unwrap(); // TODO
-    let mut out = Vec::new();
-    let mut idxs = Vec::new();
-    for (i, parse) in parses.iter().enumerate() {
-        for elem in parse.select(&sel) {
-            out.push(elem);
-            idxs.push(i);
-        }
-    }
-    (idxs, out)
-}
-
-fn get_assoc_htmls(titles: &[String], elems: &[ElementRef]) -> Vec<Result<Vec<String>>> {
-    let sel = Selector::parse(".ingredient").unwrap(); // TODO
-    let f = |title: &str, elem: &ElementRef| {
-        let mut inner = Vec::new();
-        for assoc in elem.select(&sel) {
-            let s = assoc.inner_html();
-            inner.push(s);
-        }
-        if inner.is_empty() {
-            return Err(Error::IngredientHasNoAssocs {
-                title: title.to_string(),
-                html: elem.html(),
-            });
-        }
-        Ok(inner)
-    };
-    let mut v = Vec::new();
-    for (i, (title, elem)) in izip!(titles, elems).enumerate() {
-        let val = f(title, elem).context(format!("0-index: {}", i));
-        v.push(val);
-    }
-    v
-}
-
-pub fn get_titles_verbatim(elems: &[ElementRef]) -> Result<Vec<String>> {
-    let sel = Selector::parse(".recipe-title span.b1").unwrap(); // TODO
-    let mut out: Vec<String> = Vec::new();
-    for (i, elem) in elems.iter().enumerate() {
-        let name = elem
-            .select(&sel)
-            .next()
-            .ok_or(Error::GetTitleHtml {
-                index: i,
-                html: elem.html(),
-            })
-            .context(format!(
-                "last successful title was {}",
-                out.last().unwrap_or(&"<NIL>".to_string()).clone(),
-            ))?
-            .inner_html();
-
-        out.push(name);
-    }
-    Ok(out)
-}
-
-pub fn file_paths_sorted<P: AsRef<Path>>(book_path: P) -> Result<Vec<PathBuf>> {
-    let exclude = files_to_skip()?;
-    let to_string = |e: &PathBuf| {
-        // NB: this assumes path is UTF-8 which is true for the etl use-case
-        e.to_str().unwrap().to_string()
-    };
-    let mut paths: Vec<PathBuf> = WalkDir::new(book_path)
-        .into_iter()
-        .collect::<std::result::Result<Vec<_>, walkdir::Error>>()?
-        .iter()
-        .filter(|e| is_xhtml(&e))
-        .map(|e| e.path().to_owned())
-        .filter(|e| !exclude.contains(&to_string(e)))
-        .collect();
-    paths.sort();
-    Ok(paths)
-}
-
-fn is_xhtml(entry: &DirEntry) -> bool {
-    entry
-        .file_name()
-        .to_str()
-        .map(|s| s.ends_with("xhtml"))
-        .unwrap_or(false)
-}
-
 pub fn cliques() -> Vec<pb::Clique> {
     /* TODO
     self.graph.add_node(g.id);
@@ -493,15 +381,6 @@ pub fn cliques() -> Vec<pb::Clique> {
     return cliques;
 }
 
-fn files_to_skip() -> Result<HashSet<String>> {
-    let f = fs::read_to_string(from_repo_root(DEBUG_UNUSED_FILES))?;
-    let xs = f.lines()
-        .map(from_repo_root)
-        .map(pathbuf_to_string)
-        .collect::<Result<HashSet<_>>>()?;
-    Ok(xs)
-}
-
 fn relativize_paths<T: AsRef<Path>>(xs: Vec<T>) -> Result<Vec<String>> {
     let out = xs
         .into_iter()
@@ -517,23 +396,6 @@ fn relativize_paths<T: AsRef<Path>>(xs: Vec<T>) -> Result<Vec<String>> {
 fn pathbuf_to_string(p: PathBuf) -> Result<String, anyhow::Error> {
     p.into_os_string().into_string()
         .map_err(|_| anyhow!("failed to convert PathBuf to String"))
-}
-
-trait CaptureExt {
-    fn capture_first_group_or_default(&self, s: &str) -> String;
-}
-
-impl CaptureExt for Regex {
-    fn capture_first_group_or_default(&self, s: &str) -> String {
-        let caps = self.captures(s);
-        let out = if caps.is_some() {
-            let caps = caps.unwrap(); // safe because we first check `is_some()`
-            caps.get(1).map_or(s, |m| m.as_str())
-        } else {
-            s
-        };
-        out.to_string()
-    }
 }
 
 #[derive(thiserror::Error, Debug)]
@@ -560,6 +422,7 @@ pub enum Error {
 mod tests {
     use anyhow::anyhow;
     use literal::{set, SetLiteral};
+    use scraper::Selector;
 
     use super::*;
 
