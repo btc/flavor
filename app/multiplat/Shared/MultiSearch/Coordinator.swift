@@ -19,41 +19,33 @@ class Coordinator {
 
     // MARK: - Props
 
+    var navigationTitle: String { strategy.navigationTitle }
+
+    var mode: Mode { selection.isEmpty ? .initial : .many }
+
     private let store: Store
+
     private var initial: InitialModel
+
     private var many: ManyModel
+
     private var dataSource: TableDataSource?
 
-    private var query: String?
+    private var observers: [Observation] = [Observation]()
 
-    // TODO consider refactoring so that the title is read from the coordinator instead
-    // of the coordinator being aware of the controller. keep the view stuff separate,
-    // in the view controller.
-    weak var parent: UITableViewController? {
+    private var animatingDifferences: Bool { mode == .many }
+
+    private var query: String? {
         didSet {
-            if let nc = self.parent?.navigationController {
-                nc.visibleViewController?.title = strategy.navigationTitle
-            }
+            self.update()
         }
     }
 
     private var selection: MatrixStore.Selection {
         didSet {
-            DispatchQueue.main.async {
-                self.strategy.update(selection: self.selection)
-
-                if let nc = self.parent?.navigationController {
-                    nc.visibleViewController?.title = self.strategy.navigationTitle
-                }
-
-                let snapshot = self.strategy.snapshot()
-                self.dataSource?.apply(snapshot, animatingDifferences: true)
-            }
+            self.update() // TODO async?
         }
     }
-
-    @inline(__always)
-    var mode: Mode { selection.isEmpty ? .initial : .many }
 
     var strategy: SnapshotStrategy {
         if selection.isEmpty {
@@ -97,12 +89,43 @@ class Coordinator {
 
     func manage(tableView: UITableView) {
         dataSource = TableDataSource.manage(tableView: tableView, coordinator: self)
+        update()
+    }
 
-        // NB(btc): async because of warning in logs when performed synchronously in this location:
-        // "UITableView was told to layout its visible cells and other contents without being in the view hierarchy"
+    // MARK: - Observers
+
+    // general notification must always be sent to observers
+    private func notify() {
+        // prunes released objects as it iterates
+        observers = observers.filter {
+            guard let value = $0.value else { return false }
+            value.coordinatorChanged()
+            return true
+        }
+    }
+
+    func subscribe(_ observer: CoordinatorObserver) {
+        observers.append(Observation(observer))
+        observer.coordinatorChanged()
+    }
+
+    func unsubscribe(_ observer: CoordinatorObserver) {
+        observers = observers.filter {
+            guard let value = $0.value else { return false } // prune released objects
+            return value !== observer
+        }
+    }
+
+    // MARK: - Snapshotting
+
+    private func update() {
         DispatchQueue.main.async {
+            self.strategy.update(searchQuery: self.query ?? "")
+            self.strategy.update(selection: self.selection)
             let snapshot = self.strategy.snapshot()
-            self.dataSource?.apply(snapshot)
+            self.dataSource?.apply(snapshot,
+                                   animatingDifferences: self.animatingDifferences)
+            self.notify()
         }
     }
 }

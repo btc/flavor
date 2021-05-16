@@ -26,9 +26,6 @@ class MultiSearchViewController: UITableViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        coordinator.manage(tableView: tableView)
-        coordinator.parent = self
-
         // TODO show scopes in many mode
 
         let searchController = UISearchController()
@@ -52,6 +49,8 @@ class MultiSearchViewController: UITableViewController {
         nc.navigationBar.prefersLargeTitles
             = mode == .initial ? true : true
 
+        coordinator.manage(tableView: tableView)
+        coordinator.subscribe(self)
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -67,5 +66,12 @@ class MultiSearchViewController: UITableViewController {
 extension MultiSearchViewController: UISearchResultsUpdating {
     func updateSearchResults(for searchController: UISearchController) {
         coordinator.updateSearchResults(with: searchController.searchBar.text)
+    }
+}
+
+
+extension MultiSearchViewController: CoordinatorObserver {
+    func coordinatorChanged() {
+        title = coordinator.navigationTitle
     }
 }
