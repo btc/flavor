@@ -10,7 +10,6 @@ use std::iter::FromIterator;
 use std::ops::Add;
 
 use anyhow::anyhow;
-use itertools::Itertools;
 use lazy_static::lazy_static;
 use nom::branch::alt;
 use nom::bytes::complete::tag;
@@ -94,7 +93,7 @@ impl ParseResult {
         self.names.insert(s);
     }
 
-    pub(crate) fn names_as_refs(&self) -> HashSet<&str> {
+    pub fn names_as_refs(&self) -> HashSet<&str> {
         self.names.iter().map(|s| s.as_ref()).collect()
     }
 

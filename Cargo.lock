@@ -50,9 +50,16 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "flavor-common",
+ "itertools 0.10.0",
+ "lazy_static",
+ "literal",
+ "nom",
  "rayon",
+ "regex",
  "scraper",
  "thiserror",
+ "trie-rs",
+ "walkdir",
 ]
 
 [[package]]
@@ -333,6 +340,7 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "base64",
+ "bible",
  "bytes",
  "criterion",
  "flavor-common",
@@ -375,6 +383,7 @@ name = "flavor-common"
 version = "0.1.0"
 dependencies = [
  "anyhow",
+ "literal",
  "pathdiff",
 ]
 

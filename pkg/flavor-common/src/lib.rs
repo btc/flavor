@@ -4,6 +4,8 @@ use std::{io, fs};
 use anyhow::Result;
 use std::cmp::min;
 
+pub mod graph;
+
 pub fn repo_root() -> PathBuf {
     let crate_root = env!("CARGO_MANIFEST_DIR");
     Path::new(crate_root).join("../..").to_owned()
