@@ -5,7 +5,7 @@ import XCTest
 class MatrixStoreTests: XCTestCase {
     func testResult() throws {
 
-        // count, threshold, input, ranks.count, hasPerfectPairings, perfectPairing
+        // count, threshold, raw, ranks.count, hasPerfectPairings, perfectPairing
         let testCases: [(Int, Int, [Float], Int, Bool, [GID]?)] = [
             (2, 1, [1.0, 0, 0, 2.0], 2, true, [3]), // simple perfect pairing example
             (3, 1, [1.0, 0], 1, false, nil), // pairing, but not perfect
@@ -15,7 +15,13 @@ class MatrixStoreTests: XCTestCase {
             (1, 2, [0.0], 0, false, nil), // invalid threshold should be ok
         ]
         for c in testCases {
-            let r = MatrixStore.Result(max: c.0, vec: c.2, threshold: c.1)
+            var s = MatrixStore.Selection()
+            (0..<c.0)
+                .map { $0 + 10 } // for testing, get outside the range of indices
+                .map { GID($0) }
+                .forEach { s.insert($0) }
+            XCTAssertEqual(c.0, s.count)
+            let r = MatrixStore.Result(raw: c.2, threshold: c.1, selection: s)
             XCTAssertEqual(c.4, r.hasPerfectPairings())
             if c.4 {
                 XCTAssertEqual(c.5, r.perfectPairings())
@@ -26,7 +32,7 @@ class MatrixStoreTests: XCTestCase {
 
     func testMatrixOperation() throws {
         let store = MatrixStore()
-        var query = store.newSelection()
+        var query = MatrixStore.Selection()
         (0...100).forEach {
             query.insert($0)
         }
@@ -34,13 +40,12 @@ class MatrixStoreTests: XCTestCase {
 
         let result = store.cliques(forSelection: query,
                                    withAnLeastNMatches: 1)
-        XCTAssertEqual(42, result.ranks.count)
-        XCTAssertEqual(60, Int(result.first!.percentage()))
+        XCTAssertEqual(39, result.ranks.count)
         XCTAssertEqual(101, Int(result.first!.queryCount))
-        XCTAssertEqual(61, result.first!.matched)
+        XCTAssertEqual(63, result.first!.matched)
 
-        let titles = result.ranks[1].ingredients.map {
-            store.ingredientTitle(forID: $0)
+        let titles = result.ranks[1].ids.map {
+            store.normalizedTitle(of: $0)
         }
         XCTAssertEqual(1, titles.count)
 
@@ -48,13 +53,13 @@ class MatrixStoreTests: XCTestCase {
 
     func testMatrixOperationBenchmark() throws {
         let store = MatrixStore()
-        var query = store.newSelection()
+        var query = MatrixStore.Selection()
         (0...100).forEach {
             query.insert($0)
         }
 
         measure {
-            let result = store.cliques(forSelection: query,
+            let _ = store.cliques(forSelection: query,
                                        withAnLeastNMatches: 2)
         }
     }
