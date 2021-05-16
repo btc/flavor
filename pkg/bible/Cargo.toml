@@ -9,7 +9,6 @@ edition = "2018"
 [dependencies]
 anyhow = "*"
 flavor-common = { path = "../flavor-common" }
-etl = { path = "../../etl" }
 scraper = "*"
 thiserror = "1.0.24"
 rayon = "1.5.0"
