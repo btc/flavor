@@ -1,4 +1,4 @@
-use etl::graph::new_test_graph;
+use flavor_common::graph::new_test_graph;
 
 use criterion::{criterion_group, criterion_main, Criterion};
 

@@ -325,16 +325,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "env_logger"
-version = "0.8.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "17392a012ea30ef05a610aa97dfb49496e71c9f676b27879922ea5bdf60d9d3f"
-dependencies = [
- "log",
- "regex",
-]
-
-[[package]]
 name = "etl"
 version = "0.1.0"
 dependencies = [
@@ -342,7 +332,6 @@ dependencies = [
  "base64",
  "bible",
  "bytes",
- "criterion",
  "flavor-common",
  "itertools 0.10.0",
  "lazy_static",
@@ -352,8 +341,6 @@ dependencies = [
  "pretty_env_logger",
  "prost",
  "prost-build",
- "quickcheck",
- "quickcheck_macros",
  "rayon",
  "regex",
  "scraper",
@@ -383,6 +370,7 @@ name = "flavor-common"
 version = "0.1.0"
 dependencies = [
  "anyhow",
+ "criterion",
  "literal",
  "pathdiff",
 ]
@@ -822,7 +810,7 @@ version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "926d36b9553851b8b0005f1275891b392ee4d2d833852c417ed025477350fb9d"
 dependencies = [
- "env_logger 0.7.1",
+ "env_logger",
  "log",
 ]
 
@@ -897,28 +885,6 @@ name = "quick-error"
 version = "1.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a1d01941d82fa2ab50be1e79e6714289dd7cde78eba4c074bc5a4374f650dfe0"
-
-[[package]]
-name = "quickcheck"
-version = "1.0.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "588f6378e4dd99458b60ec275b4477add41ce4fa9f64dcba6f15adccb19b50d6"
-dependencies = [
- "env_logger 0.8.3",
- "log",
- "rand 0.8.3",
-]
-
-[[package]]
-name = "quickcheck_macros"
-version = "1.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b22a693222d716a9587786f37ac3f6b4faedb5b80c23914e7303ff5a1d8016e9"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn",
-]
 
 [[package]]
 name = "quote"

@@ -10,3 +10,10 @@ edition = "2018"
 pathdiff = "0.2.0"
 anyhow = "1.0.40"
 literal = "*"
+
+[[bench]]
+name = "find_cliques"
+harness = false
+
+[dev-dependencies]
+criterion = "0.3"
