@@ -1,4 +1,4 @@
-![alt text][motivation]
+![alt text][banner]
 
 ---
 
@@ -78,6 +78,6 @@ ETL is executed as a Rust binary that operates on the ebook. The book exists und
 
 [mac]: #mac-and-ios-getting-started
 [swift]: app/macapp/flavordb/AppDelegate.swift
-[motivation]: docs/motivation.png
+[banner]: docs/uspto.png
 [cart]: https://github.com/Carthage/Carthage#adding-frameworks-to-an-application
 [combine]: https://developer.apple.com/documentation/combine/receiving_and_handling_events_with_combine
