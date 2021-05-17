@@ -24,7 +24,7 @@ impl RecipeIndexBuilder {
         let mut ingredients = HashMap::default();
 
         // iterate over all ingredients
-        for ingredient in self.all_ingredients() {
+        for ingredient in self.index.all_ingredients() {
             /*
             for each ingredient, iterate over it's associated recipes, computing a score for each
              */
@@ -69,10 +69,5 @@ impl RecipeIndexBuilder {
             return (1.0 + term_freq.log10()) * (num_recipes / num_recipes_containing).log10();
         }
         return term_freq;
-    }
-
-    // TODO implement as O(1) lookup
-    fn all_ingredients(&self) -> Vec<bible::ID> {
-        unimplemented!()
     }
 }
