@@ -147,6 +147,7 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, Ingredient>, 
         let id = snapshot().sectionIdentifiers[section]
         let v = TableHeaderView.dequeue(from: tableView, forSection: id)
         v.textLabel?.text = viewModel.titleForHeader(inSection: id)
+        v.coordinator = coordinator
         return v
     }
 }
