@@ -12,6 +12,7 @@
 		6B0E97D225F4836A00198DDC /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B0E97D125F4836A00198DDC /* SearchView.swift */; };
 		6B0E97D325F4836A00198DDC /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B0E97D125F4836A00198DDC /* SearchView.swift */; };
 		6B1ABFA925F74DE500D66230 /* SwiftUIX in Frameworks */ = {isa = PBXBuildFile; productRef = 6B1ABFA825F74DE500D66230 /* SwiftUIX */; };
+		6B416F4D2652E32900099DF7 /* SnapKit in Frameworks */ = {isa = PBXBuildFile; productRef = 6B416F4C2652E32900099DF7 /* SnapKit */; };
 		6B43AE062639E50300F8C07E /* IngredientListDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B43AE052639E50300F8C07E /* IngredientListDetailView.swift */; };
 		6B43AE072639E50300F8C07E /* IngredientListDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B43AE052639E50300F8C07E /* IngredientListDetailView.swift */; };
 		6B513DC1264B110C008D3DA8 /* Util.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B513DC0264B110C008D3DA8 /* Util.swift */; };
@@ -27,6 +28,7 @@
 		6B7C388A25EF62E900AF497F /* KitchenCommon in Frameworks */ = {isa = PBXBuildFile; productRef = 6B7C388925EF62E900AF497F /* KitchenCommon */; };
 		6B7C389025EF634900AF497F /* KitchenCommon in Frameworks */ = {isa = PBXBuildFile; productRef = 6B7C388F25EF634900AF497F /* KitchenCommon */; };
 		6B915B1B26509AC700F45CD9 /* Observer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B915B1A26509AC700F45CD9 /* Observer.swift */; };
+		6B915B1D265203CE00F45CD9 /* TableHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B915B1C265203CE00F45CD9 /* TableHeaderView.swift */; };
 		6B9B28E025F4A07600B1E611 /* SwiftUIX in Frameworks */ = {isa = PBXBuildFile; productRef = 6B9B28DF25F4A07600B1E611 /* SwiftUIX */; };
 		6BBB91E826488AE100D8856E /* HomeTableHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BBB91E726488AE100D8856E /* HomeTableHeaderView.swift */; };
 		6BBB91E926488AE100D8856E /* HomeTableHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BBB91E726488AE100D8856E /* HomeTableHeaderView.swift */; };
@@ -91,6 +93,7 @@
 		6B7C386D25EF62CF00AF497F /* Tests_macOS.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tests_macOS.swift; sourceTree = "<group>"; };
 		6B7C386F25EF62CF00AF497F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		6B915B1A26509AC700F45CD9 /* Observer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Observer.swift; sourceTree = "<group>"; };
+		6B915B1C265203CE00F45CD9 /* TableHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableHeaderView.swift; sourceTree = "<group>"; };
 		6BBB91E726488AE100D8856E /* HomeTableHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeTableHeaderView.swift; sourceTree = "<group>"; };
 		6BDC126E264F13B300175AA2 /* SelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectionView.swift; sourceTree = "<group>"; };
 		6BE0ADCF26435F650000FAF8 /* HomeSearchResultsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeSearchResultsView.swift; sourceTree = "<group>"; };
@@ -115,6 +118,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				6B416F4D2652E32900099DF7 /* SnapKit in Frameworks */,
 				6B7C388A25EF62E900AF497F /* KitchenCommon in Frameworks */,
 				6B9B28E025F4A07600B1E611 /* SwiftUIX in Frameworks */,
 			);
@@ -254,6 +258,7 @@
 			isa = PBXGroup;
 			children = (
 				6BE2AC32264E1EA60060062B /* Coordinator.swift */,
+				6B915B1C265203CE00F45CD9 /* TableHeaderView.swift */,
 				6B915B1A26509AC700F45CD9 /* Observer.swift */,
 				6BDC126E264F13B300175AA2 /* SelectionView.swift */,
 				6BE2AC34264E48930060062B /* SnapshotStrategy.swift */,
@@ -295,6 +300,7 @@
 			packageProductDependencies = (
 				6B7C388925EF62E900AF497F /* KitchenCommon */,
 				6B9B28DF25F4A07600B1E611 /* SwiftUIX */,
+				6B416F4C2652E32900099DF7 /* SnapKit */,
 			);
 			productName = "multiplat (iOS)";
 			productReference = 6B7C384E25EF62CF00AF497F /* MVP1.app */;
@@ -393,6 +399,7 @@
 			mainGroup = 6B7C384125EF62CE00AF497F;
 			packageReferences = (
 				6B9B28DE25F4A07600B1E611 /* XCRemoteSwiftPackageReference "SwiftUIX" */,
+				6B416F4B2652E32900099DF7 /* XCRemoteSwiftPackageReference "SnapKit" */,
 			);
 			productRefGroup = 6B7C384F25EF62CF00AF497F /* Products */;
 			projectDirPath = "";
@@ -460,6 +467,7 @@
 				6B7C387225EF62CF00AF497F /* TabbedContentView.swift in Sources */,
 				6B43AE062639E50300F8C07E /* IngredientListDetailView.swift in Sources */,
 				6BFE19C12645A25500D2A98C /* IngredientView.swift in Sources */,
+				6B915B1D265203CE00F45CD9 /* TableHeaderView.swift in Sources */,
 				6BE2AC37264E48FD0060062B /* TableSection.swift in Sources */,
 				6BE2AC31264E06C70060062B /* TableDataSource.swift in Sources */,
 				6B513DC1264B110C008D3DA8 /* Util.swift in Sources */,
@@ -874,6 +882,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		6B416F4B2652E32900099DF7 /* XCRemoteSwiftPackageReference "SnapKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/SnapKit/SnapKit.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.0.1;
+			};
+		};
 		6B9B28DE25F4A07600B1E611 /* XCRemoteSwiftPackageReference "SwiftUIX" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/SwiftUIX/SwiftUIX";
@@ -889,6 +905,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 6B9B28DE25F4A07600B1E611 /* XCRemoteSwiftPackageReference "SwiftUIX" */;
 			productName = SwiftUIX;
+		};
+		6B416F4C2652E32900099DF7 /* SnapKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6B416F4B2652E32900099DF7 /* XCRemoteSwiftPackageReference "SnapKit" */;
+			productName = SnapKit;
 		};
 		6B7C388925EF62E900AF497F /* KitchenCommon */ = {
 			isa = XCSwiftPackageProductDependency;

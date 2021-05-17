@@ -37,6 +37,7 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, Ingredient>, 
 
             return cell
         }
+        TableHeaderView.registerForReuse(on: tableView)
         tableView.allowsMultipleSelection = true
         tableView.delegate = dataSource
         dataSource.tableView = tableView
@@ -140,5 +141,12 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, Ingredient>, 
             return
         }
         coordinator.didDeselect(ingredient: g)
+    }
+
+    func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
+        let id = snapshot().sectionIdentifiers[section]
+        let v = TableHeaderView.dequeue(from: tableView, forSection: id)
+        v.textLabel?.text = viewModel.titleForHeader(inSection: id)
+        return v
     }
 }
