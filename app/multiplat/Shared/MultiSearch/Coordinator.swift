@@ -76,7 +76,11 @@ class Coordinator {
     }
 
     // MARK: - DataSource
-    
+
+    func clearSelection() {
+        selection.clear()
+    }
+
     func didSelect(ingredient g: Ingredient) {
         selection.insert(g.id)
     }

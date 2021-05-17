@@ -118,6 +118,12 @@ public class MatrixStore: NSObject {
             vec[indexOf(gid)] = 0.0
         }
 
+        public mutating func clear() {
+            for gid in gids {
+                remove(gid)
+            }
+        }
+
         func contains(_ gid: GID) -> Bool {
             gids.contains(gid)
         }
