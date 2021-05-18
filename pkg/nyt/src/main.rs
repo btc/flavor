@@ -13,7 +13,6 @@ use nyt::json::{DeserializeRecipes, Recipe};
 
 
 fn main() {
-    let i = Index::default();
     match run() {
         Err(e) => {
             eprintln!("Error: {:#?}", e);
@@ -27,6 +26,7 @@ fn run() -> anyhow::Result<()> {
     let recipes: Vec<json::Recipe> = get_nyt_paths()?
         .read_to_strings()?
         .deserialize_recipes()?;
+    let identified = Index::<i64, i64>::identify_recipes(&recipes);
     let nyt_searcher = get_nyt_searcher(&recipes)?;
     let ingredient_aliases = bible::ingredient_names()?;
     let map = match_ingredients_to_recipes(&nyt_searcher, &ingredient_aliases);

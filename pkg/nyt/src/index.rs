@@ -1,18 +1,36 @@
+use std::borrow::Borrow;
+use std::collections::{HashMap, HashSet};
+use std::collections::hash_map::Entry;
+use std::convert::TryFrom;
+use std::hash::Hash;
+use std::iter::FromIterator;
+
+use anyhow::Result;
+use itertools::Itertools;
+
 use crate::json::Recipe;
 
 #[derive(Default)]
-pub struct Index {
+pub struct Index<G, R> {
+    gs: Vec<G>,
+    recipe_ingredients: HashMap<R, HashSet<G>>,
+    ingredients_recipes: HashMap<G, HashSet<R>>,
 }
 
-impl Index {
-
-    // add_recipes ingests the recipes in order to compute unique identifiers
-    pub fn add_recipes(rs: &[Recipe]) {
-        let count = rs.len();
-        let ids: Vec<usize> = (0..count).into_iter().collect();
+impl<G, R> Index<G, R> where
+    G: Default + Hash + Eq + Copy,
+    R: From<i32> + Default + Hash + Eq + Copy {
+    // computes unique identifiers
+    pub fn identify_recipes(rs: &[Recipe]) -> Result<HashMap<R, &Recipe>> {
+        let ids = (0..).into_iter()
+            .map(|n|R::from(n));
+        let identified = ids
+            .zip(rs.iter());
+        let map = HashMap::<R, &Recipe>::from_iter(identified);
+        Ok(map)
     }
 
-    pub fn num_recipes_containing(&self, ingredient: i64) -> usize {
+    pub fn num_recipes_containing(&self, ingredient: G) -> usize {
         self.recipes_containing_ingredient(ingredient).len()
     }
 
@@ -20,23 +38,21 @@ impl Index {
         self.all_ingredients().len()
     }
 
-    // TODO implement as O(1) lookup
-    pub fn num_ingredients_in_recipe(&self, r: i64) -> usize {
-        unimplemented!()
+    pub fn num_ingredients_in_recipe(&self, r: R) -> usize {
+        self.recipe_ingredients.get(&r).map_or(0, HashSet::len)
     }
 
-    // TODO implement as O(1) lookup
-    pub fn recipes_containing_ingredient(&self, ingredient: i64) -> Vec<i64> {
-        unimplemented!()
+    pub fn recipes_containing_ingredient(&self, ingredient: G) -> Vec<R> {
+        self.ingredients_recipes.get(&ingredient)
+            .map_or_else(Default::default,
+                         |s| s.clone().into_iter().collect())
     }
 
-    // TODO implement as O(1) lookup
     pub fn num_recipes(&self) -> usize {
-        unimplemented!()
+        self.recipe_ingredients.len()
     }
 
-    // TODO implement as O(1) lookup
-    pub fn all_ingredients(&self) -> Vec<i64> {
-        unimplemented!()
+    pub fn all_ingredients(&self) -> &[G] {
+        &self.gs
     }
 }
