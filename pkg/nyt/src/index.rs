@@ -12,7 +12,7 @@ use crate::json::Recipe;
 
 #[derive(Default)]
 pub struct Index<G, R> {
-    gs: Vec<G>,
+    ingredients: Vec<G>,
     recipe_ingredients: HashMap<R, HashSet<G>>,
     ingredients_recipes: HashMap<G, HashSet<R>>,
 }
@@ -53,6 +53,6 @@ impl<G, R> Index<G, R> where
     }
 
     pub fn all_ingredients(&self) -> &[G] {
-        &self.gs
+        &self.ingredients
     }
 }
