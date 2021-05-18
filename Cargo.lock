@@ -674,6 +674,7 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "bible",
+ "derive_more",
  "flavor-common",
  "itertools 0.10.0",
  "serde",

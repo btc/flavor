@@ -13,3 +13,4 @@ flavor-common = { path = "../flavor-common" }
 serde_json = "*"
 itertools = "*"
 serde = { version = "1.0.126", features = ["derive"] }
+derive_more = "0.99.14"
