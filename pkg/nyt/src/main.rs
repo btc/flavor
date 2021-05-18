@@ -9,7 +9,7 @@ use itertools::Itertools;
 use bible::IngredientNames;
 use flavor_common::{from_repo_root, ReadPathsToStrings};
 use nyt::index::Index;
-use nyt::json;
+use nyt::{json, RecipeID};
 use nyt::json::{DeserializeRecipes, Recipe};
 
 fn main() {
@@ -26,8 +26,8 @@ fn run() -> anyhow::Result<()> {
     let recipes: Vec<json::Recipe> = get_nyt_paths()?
         .read_to_strings()?
         .deserialize_recipes()?;
-    let _identified = Index::<i64, i64>::identify_recipes(&recipes);
-    let nyt_searcher = get_nyt_searcher(&recipes)?;
+    let identified = Index::<bible::ID, RecipeID>::identify_recipes(&recipes)?;
+    let nyt_searcher = get_nyt_searcher(&identified);
     let ingredient_aliases = bible::ingredient_names()?;
     let map = match_ingredients_to_recipes(&nyt_searcher, &ingredient_aliases);
     export_to_file(map, "debug/nyt.json")?;
@@ -42,14 +42,15 @@ fn export_to_file<T>(map: HashMap<i64, HashSet<T>>, path: &str) -> anyhow::Resul
     Ok(())
 }
 
-fn get_nyt_searcher(recipes: &[Recipe]) -> anyhow::Result<Searcher<String>> {
-    let mut nyt_tuples = Searcher::new();
-    for recipe in recipes {
+fn get_nyt_searcher<T>(recipes: &HashMap<T, &Recipe>)-> Searcher<T>
+    where T: Hash + Eq + Clone {
+    let mut searcher = Searcher::new();
+    for (id, recipe) in recipes {
         for ing in &recipe.schema.ingredient_phrases {
-            nyt_tuples.insert(ing.to_owned(), recipe.url.to_owned());
+            searcher.insert(ing.to_owned(), id.clone())
         }
     }
-    return Ok(nyt_tuples);
+    return searcher;
 }
 
 fn get_nyt_paths() -> anyhow::Result<Vec<PathBuf>> {
@@ -109,6 +110,7 @@ impl<V> Searcher<V> where
 #[cfg(test)]
 mod tests {
     use flavor_common::TakeUpTo;
+    use anyhow::anyhow;
 
     use crate::*;
 
@@ -125,17 +127,16 @@ mod tests {
             .take_up_to(limit).to_vec()
             .read_to_strings()?
             .deserialize_recipes()?;
-        match get_nyt_searcher(&recipes) {
-            Ok(recipe) => {
-                for (query, values) in test_cases {
-                    for expected in values {
-                        assert!(recipe.search(query).contains(expected));
-                    }
-                }
-            }
-            Err(e) => {
-                println!("{}", e);
-                return Err(e);
+        let identified = Index::<i64, RecipeID>::identify_recipes(&recipes)?;
+        let urls = Index::<i64, RecipeID>::map_urls_to_ids(&identified)?;
+
+        let searcher = get_nyt_searcher(&identified);
+
+        for (query, values) in test_cases {
+            for value in values {
+                let expected = urls.get(value)
+                    .ok_or(anyhow!("url should be present"))?;
+                assert!(searcher.search(query).contains(expected));
             }
         }
         Ok(())
