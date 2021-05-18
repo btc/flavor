@@ -20,10 +20,11 @@ pub struct Index<G, R> {
 impl<G, R> Index<G, R> where
     G: Default + Hash + Eq + Copy,
     R: From<i32> + Default + Hash + Eq + Copy {
+
     // computes unique identifiers
     pub fn identify_recipes(rs: &[Recipe]) -> Result<HashMap<R, &Recipe>> {
         let ids = (0..).into_iter()
-            .map(|n|R::from(n));
+            .map(|n| R::from(n));
         let identified = ids
             .zip(rs.iter());
         let map = HashMap::<R, &Recipe>::from_iter(identified);
