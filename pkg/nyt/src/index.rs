@@ -27,6 +27,14 @@ impl<G, R> Index<G, R> where
         Ok(map)
     }
 
+    pub fn map_urls_to_ids<'a>(identified: &HashMap<R, &'a Recipe>) -> Result<HashMap<&'a str, R>> {
+        let iter = identified
+            .iter()
+            .map(|(&id, r)| (r.url.as_str(), id));
+        let map = HashMap::from_iter(iter);
+        Ok(map)
+    }
+
     pub fn num_recipes_containing(&self, ingredient: G) -> usize {
         self.recipes_containing_ingredient(ingredient).len()
     }
