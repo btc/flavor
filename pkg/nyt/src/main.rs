@@ -10,6 +10,8 @@ use flavor_common::{from_repo_root, ReadPathsToStrings};
 use nyt::index::Index;
 use nyt::json;
 use nyt::json::{DeserializeRecipes, Recipe};
+use std::hash::Hash;
+use serde::Serialize;
 
 
 fn main() {
@@ -30,18 +32,19 @@ fn run() -> anyhow::Result<()> {
     let nyt_searcher = get_nyt_searcher(&recipes)?;
     let ingredient_aliases = bible::ingredient_names()?;
     let map = match_ingredients_to_recipes(&nyt_searcher, &ingredient_aliases);
-    export_to_file(&map, "debug/nyt.json")?;
+    export_to_file(map, "debug/nyt.json")?;
     Ok(())
 }
 
-fn export_to_file(map: &HashMap<i64, HashSet<String>>, path: &str) -> anyhow::Result<()> {
-    let s = serde_json::to_string(map)?;
+fn export_to_file<T>(map: HashMap<i64, HashSet<T>>, path: &str) -> anyhow::Result<()>
+    where T: serde::Serialize + Hash + Eq {
+    let s = serde_json::to_string(&map)?;
     let p = flavor_common::from_repo_root(path);
     fs::write(p, s)?;
     Ok(())
 }
 
-fn get_nyt_searcher(recipes: &[Recipe]) -> anyhow::Result<Searcher> {
+fn get_nyt_searcher(recipes: &[Recipe]) -> anyhow::Result<Searcher<String>> {
     let mut nyt_tuples = Searcher::new();
     for recipe in recipes {
         for ing in &recipe.schema.ingredient_phrases {
@@ -65,8 +68,11 @@ fn get_nyt_paths() -> anyhow::Result<Vec<PathBuf>> {
     return Ok(paths);
 }
 
-fn match_ingredients_to_recipes(phrases: &Searcher, ingredient_aliases: &Vec<IngredientNames>)
-                                -> HashMap<bible::ID, HashSet<String>> {
+fn match_ingredients_to_recipes<T>(phrases: &Searcher<T>,
+                                   ingredient_aliases: &Vec<IngredientNames>)
+                                -> HashMap<bible::ID, HashSet<T>>
+    where T: Eq + Hash + Clone {
+
     let mut ingredient_to_recipe = HashMap::new();
     for s in ingredient_aliases {
         for alias in &s.aliases {
@@ -77,24 +83,26 @@ fn match_ingredients_to_recipes(phrases: &Searcher, ingredient_aliases: &Vec<Ing
     return ingredient_to_recipe;
 }
 
-struct Searcher {
-    tuples: Vec<(String, String)>,
+struct Searcher<T> {
+    // (ingredient phrase, recipe ID)
+    tuples: Vec<(String, T)>,
 }
 
-impl Searcher {
+impl<V> Searcher<V> where
+    V: Eq + Hash + Clone {
     fn new() -> Self {
         Searcher { tuples: Vec::new() }
     }
 
-    fn insert(&mut self, k: String, v: String) {
+    fn insert(&mut self, k: String, v: V) {
         self.tuples.push((k.to_string().to_lowercase(), v))
     }
 
-    fn search(&self, query: &str) -> HashSet<String> {
+    fn search(&self, query: &str) -> HashSet<V> {
         let mut result = HashSet::new();
         for x in &self.tuples {
             if x.0.contains(&query.to_lowercase()) {
-                result.insert(x.1.to_owned());
+                result.insert(x.1.clone());
             }
         }
         return result;
@@ -141,7 +149,7 @@ mod tests {
 
     #[test]
     fn test_map() -> anyhow::Result<()> {
-        let mut phrases_to_recipes: Searcher = Searcher::new();
+        let mut phrases_to_recipes: Searcher<String> = Searcher::new();
         insert_many(&mut phrases_to_recipes, get_nyt_data());
 
         let ingredient_aliases = bible::ingredient_names()?;
@@ -168,11 +176,11 @@ mod tests {
         //TODO add aliases so lime appears too
         // assert_eq!(ingredient_to_recipe.get("limes"), Some({});
 
-        export_to_file(&ingredient_to_recipe, "debug/test.json");
+        export_to_file(ingredient_to_recipe, "debug/test.json");
         Ok(())
     }
 
-    fn insert_many(searcher: &mut Searcher, recipes: Vec<Vec<String>>) {
+    fn insert_many(searcher: &mut Searcher<String>, recipes: Vec<Vec<String>>) {
         for (i, lines) in recipes.iter().enumerate() {
             for phrase in lines {
                 searcher.insert(phrase.to_lowercase(), i.to_string());
