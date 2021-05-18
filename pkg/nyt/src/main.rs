@@ -1,5 +1,6 @@
 use std::{fs, io};
 use std::collections::{HashMap, HashSet};
+use std::hash::Hash;
 use std::path::PathBuf;
 use std::process::exit;
 
@@ -10,9 +11,6 @@ use flavor_common::{from_repo_root, ReadPathsToStrings};
 use nyt::index::Index;
 use nyt::json;
 use nyt::json::{DeserializeRecipes, Recipe};
-use std::hash::Hash;
-use serde::Serialize;
-
 
 fn main() {
     match run() {
@@ -28,7 +26,7 @@ fn run() -> anyhow::Result<()> {
     let recipes: Vec<json::Recipe> = get_nyt_paths()?
         .read_to_strings()?
         .deserialize_recipes()?;
-    let identified = Index::<i64, i64>::identify_recipes(&recipes);
+    let _identified = Index::<i64, i64>::identify_recipes(&recipes);
     let nyt_searcher = get_nyt_searcher(&recipes)?;
     let ingredient_aliases = bible::ingredient_names()?;
     let map = match_ingredients_to_recipes(&nyt_searcher, &ingredient_aliases);
@@ -70,9 +68,8 @@ fn get_nyt_paths() -> anyhow::Result<Vec<PathBuf>> {
 
 fn match_ingredients_to_recipes<T>(phrases: &Searcher<T>,
                                    ingredient_aliases: &Vec<IngredientNames>)
-                                -> HashMap<bible::ID, HashSet<T>>
+                                   -> HashMap<bible::ID, HashSet<T>>
     where T: Eq + Hash + Clone {
-
     let mut ingredient_to_recipe = HashMap::new();
     for s in ingredient_aliases {
         for alias in &s.aliases {
@@ -111,9 +108,6 @@ impl<V> Searcher<V> where
 
 #[cfg(test)]
 mod tests {
-    use std::collections::{HashMap, HashSet};
-
-    use bible::IngredientNames;
     use flavor_common::TakeUpTo;
 
     use crate::*;
@@ -176,7 +170,7 @@ mod tests {
         //TODO add aliases so lime appears too
         // assert_eq!(ingredient_to_recipe.get("limes"), Some({});
 
-        export_to_file(ingredient_to_recipe, "debug/test.json");
+        export_to_file(ingredient_to_recipe, "debug/test.json")?;
         Ok(())
     }
 
