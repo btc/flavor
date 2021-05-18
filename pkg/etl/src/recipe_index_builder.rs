@@ -1,7 +1,11 @@
 use std::collections::HashMap;
 use nyt::index::Index;
-
 use crate::pb::{recipe_index, RecipeIndex};
+use tfidf::idf::{
+    InverseFrequencySmoothIdf};
+use tfidf::tf::DoubleHalfNormalizationTf;
+use tfidf::{Tf, Idf, ProcessedDocument};
+use std::borrow::Borrow;
 
 /*
 
@@ -20,6 +24,27 @@ pub(crate) struct RecipeIndexBuilder {
 }
 
 impl RecipeIndexBuilder {
+    fn build_with_open_src(&self, proto: &mut RecipeIndex) {
+        for g in self.index.all_ingredients() {
+            // compute idf
+            let mut docs = Vec::new();
+
+            docs.push(vec![("this", 1), ("is", 1), ("a", 2), ("sample", 1)]);
+            let idf = InverseFrequencySmoothIdf::idf("this", docs.iter()).as_f32();
+
+            for r in self.index.recipes_containing_ingredient(g) {
+                let tf = self.tf(g, r);
+                let tfidf = tf * idf;
+            }
+
+        }
+    }
+
+    // "term frequency adjusted for document length"
+    fn tf(&self, term: i64, doc: i64) -> f32 {
+        1f32 / self.index.num_ingredients_in_recipe(doc) as f32
+    }
+
     pub fn build(&self, proto: &mut RecipeIndex) {
         let mut ingredients = HashMap::default();
 
