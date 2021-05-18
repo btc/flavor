@@ -41,3 +41,6 @@ graph:
 
 uniques:
 	@git log --date=short --pretty=format:"%ad" | uniq | sort | wc -l
+
+install_fastlane_macos:
+	brew install fastlane
