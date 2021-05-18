@@ -24,7 +24,7 @@ impl RecipeIndexBuilder {
         let mut ingredients = HashMap::default();
 
         // iterate over all ingredients
-        for ingredient in self.index.all_ingredients() {
+        for &ingredient in self.index.all_ingredients() {
             /*
             for each ingredient, iterate over it's associated recipes, computing a score for each
              */
