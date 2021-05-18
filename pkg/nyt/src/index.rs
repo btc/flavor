@@ -27,7 +27,7 @@ impl<G, R> Index<G, R> where
         Ok(map)
     }
 
-    pub fn map_urls_to_ids<'a>(identified: &HashMap<R, &'a Recipe>) -> Result<HashMap<&'a str, R>> {
+    pub fn map_urls_to_ids<'a>(identified: &'a HashMap<R, &Recipe>) -> Result<HashMap<&'a str, R>> {
         let iter = identified
             .iter()
             .map(|(&id, r)| (r.url.as_str(), id));
