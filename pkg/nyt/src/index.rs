@@ -39,15 +39,15 @@ where
     }
 
     pub fn invert(
-        by_ingredient: &MapOfSets<G, R>,
+        input: &MapOfSets<G, R>,
     ) -> MapOfSets<R, G> {
-        let mut map = MapOfSets::new();
-        for (&g, set) in by_ingredient {
+        let mut output = MapOfSets::new();
+        for (&g, set) in input {
             for &r in set {
-                map.entry(r).or_default().insert(g);
+                output.entry(r).or_default().insert(g);
             }
         }
-        map
+        output
     }
 
     pub fn num_recipes_containing(&self, ingredient: G) -> usize {
