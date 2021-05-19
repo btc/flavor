@@ -4,12 +4,12 @@ use std::hash::Hash;
 use crate::json::Recipe;
 use crate::searcher::Searcher;
 use bible::IngredientNames;
+use std::collections::hash_map::Keys;
 
 type MapOfSets<A, B> = HashMap<A, HashSet<B>>;
 
 #[derive(Default)]
 pub struct Index<G, R> {
-    pub ingredients: Vec<G>,
     pub recipe_ingredients: MapOfSets<R, G>,
     pub ingredients_recipes: MapOfSets<G, R>,
 }
@@ -50,12 +50,20 @@ where
         output
     }
 
+    pub fn new(ingredient_memberships: MapOfSets<G, R>) -> Self {
+        let recipes = Self::invert(&ingredient_memberships);
+        Self {
+            recipe_ingredients: recipes,
+            ingredients_recipes: ingredient_memberships,
+        }
+    }
+
     pub fn num_recipes_containing(&self, ingredient: G) -> usize {
         self.recipes_containing_ingredient(ingredient).len()
     }
 
     pub fn ingredient_count(&self) -> usize {
-        self.all_ingredients().len()
+        self.ingredients_recipes.len()
     }
 
     pub fn num_ingredients_in_recipe(&self, r: R) -> usize {
@@ -77,8 +85,10 @@ where
         self.recipe_ingredients.len()
     }
 
-    pub fn all_ingredients(&self) -> &[G] {
-        &self.ingredients
+    // TODO is this exposing too much information
+    pub fn all_ingredients(&self) -> Keys<'_, G, HashSet<R>>
+    {
+        self.ingredients_recipes.keys()
     }
 }
 

@@ -39,14 +39,7 @@ fn run() -> anyhow::Result<()> {
         &ingredients_recipes,
         "nyt.json",
     )?;
-    let _ingredients: Vec<bible::IngredientID> =
-        ingredient_aliases.iter().map(|elem| elem.id).collect();
-    let recipe_ingredients = Index::invert(&ingredients_recipes);
-    let _index = Index {
-        ingredients: _ingredients,
-        recipe_ingredients: recipe_ingredients,
-        ingredients_recipes: ingredients_recipes,
-    };
+    let _index = Index::new(ingredients_recipes);
     Ok(())
 }
 
