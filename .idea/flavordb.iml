@@ -2,7 +2,6 @@
 <module type="PYTHON_MODULE" version="4">
   <component name="NewModuleRootManager">
     <content url="file://$MODULE_DIR$">
-      <sourceFolder url="file://$MODULE_DIR$/rustdataprep/src" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/x/nytrs/src" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/pkg/bible/src" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/pkg/flavor-common/src" isTestSource="false" />
@@ -10,7 +9,6 @@
       <sourceFolder url="file://$MODULE_DIR$/pkg/flavor-common/benches" isTestSource="true" />
       <sourceFolder url="file://$MODULE_DIR$/pkg/nyt/src" isTestSource="false" />
       <excludeFolder url="file://$MODULE_DIR$/.venv" />
-      <excludeFolder url="file://$MODULE_DIR$/rustdataprep/target" />
       <excludeFolder url="file://$MODULE_DIR$/target" />
       <excludeFolder url="file://$MODULE_DIR$/pkg/etl/target" />
     </content>
