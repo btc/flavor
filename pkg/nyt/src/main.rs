@@ -1,17 +1,16 @@
-use std::collections::{HashMap};
+use std::{fs, io};
+use std::collections::HashMap;
 use std::hash::Hash;
 use std::path::PathBuf;
 use std::process::exit;
-use std::{fs, io};
 
 use itertools::Itertools;
 
-
 use flavor_common::{from_repo_root, ReadPathsToStrings};
+use nyt::{index, json, RecipeID};
 use nyt::index::Index;
 use nyt::json::{DeserializeRecipes, Recipe};
 use nyt::searcher::Searcher;
-use nyt::{index, json, RecipeID};
 
 fn main() {
     match run() {
@@ -28,11 +27,11 @@ fn run() -> anyhow::Result<()> {
     let identified = Index::<bible::IngredientID, RecipeID>::identify_recipes(&recipes);
     let nyt_searcher = get_nyt_searcher(&identified);
     let ingredient_aliases = bible::ingredient_names()?;
-    let map = index::match_ingredients_to_recipes(
+    let ingredients_recipes = index::match_ingredients_to_recipes(
         &nyt_searcher,
         &ingredient_aliases,
     );
-    flavor_common::debug_write_json(map, "nyt.json")?;
+    flavor_common::debug_write_json(ingredients_recipes, "nyt.json")?;
     Ok(())
 }
 
@@ -68,7 +67,6 @@ mod tests {
     use anyhow::anyhow;
 
     use flavor_common::{debug_write_json, TakeUpTo};
-    
     use nyt::searcher;
 
     use crate::*;
