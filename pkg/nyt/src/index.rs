@@ -1,18 +1,17 @@
 use std::collections::{HashMap, HashSet};
 use std::hash::Hash;
 
-use bible::IngredientNames;
-
 use crate::json::Recipe;
 use crate::searcher::Searcher;
+use bible::IngredientNames;
 
 type MapOfSets<A, B> = HashMap<A, HashSet<B>>;
 
 #[derive(Default)]
 pub struct Index<G, R> {
-    ingredients: Vec<G>,
-    recipe_ingredients: MapOfSets<R, G>,
-    ingredients_recipes: MapOfSets<G, R>,
+    pub ingredients: Vec<G>,
+    pub recipe_ingredients: MapOfSets<R, G>,
+    pub ingredients_recipes: MapOfSets<G, R>,
 }
 
 impl<G, R> Index<G, R>
@@ -39,10 +38,12 @@ where
             .collect()
     }
 
-    pub fn invert(by_ingredient: MapOfSets<G, R>) -> MapOfSets<R, G> {
+    pub fn invert(
+        by_ingredient: &MapOfSets<G, R>,
+    ) -> MapOfSets<R, G> {
         let mut map = MapOfSets::new();
-        for (g, set) in by_ingredient {
-            for r in set {
+        for (&g, set) in by_ingredient {
+            for &r in set {
                 map.entry(r).or_default().insert(g);
             }
         }
