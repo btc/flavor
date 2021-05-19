@@ -40,6 +40,7 @@ pub enum Error {
     GetTitleHtml { index: usize, html: String },
 }
 
+// TODO use struct newtype impl
 pub type IngredientID = i64;
 
 pub struct IngredientNames {

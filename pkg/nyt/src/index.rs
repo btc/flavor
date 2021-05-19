@@ -6,11 +6,15 @@ use bible::IngredientNames;
 use crate::json::Recipe;
 use crate::searcher::Searcher;
 
+type MapOfSets<A, B> = HashMap<A, HashSet<B>>;
+
 #[derive(Default)]
 pub struct Index<G, R> {
+
+
     ingredients: Vec<G>,
-    recipe_ingredients: HashMap<R, HashSet<G>>,
-    ingredients_recipes: HashMap<G, HashSet<R>>,
+    recipe_ingredients: MapOfSets<R, G>,
+    ingredients_recipes: MapOfSets<G, R>,
 }
 
 impl<G, R> Index<G, R>
@@ -31,6 +35,16 @@ where
             .iter()
             .map(|(&id, r)| (r.url.as_str(), id))
             .collect()
+    }
+
+    pub fn invert(by_ingredient: MapOfSets<G, R>) -> MapOfSets<R, G> {
+        let mut map = MapOfSets::new();
+        for (g, set) in by_ingredient {
+            for r in set {
+                map.entry(r).or_default().insert(g);
+            }
+        }
+        map
     }
 
     pub fn num_recipes_containing(&self, ingredient: G) -> usize {
@@ -63,7 +77,7 @@ where
 pub fn match_ingredients_to_recipes<T>(
     phrases: &Searcher<T>,
     ingredient_aliases: &Vec<IngredientNames>,
-) -> HashMap<bible::IngredientID, HashSet<T>>
+) -> MapOfSets<bible::IngredientID, T>
     where
         T: Eq + Hash + Clone,
 {
