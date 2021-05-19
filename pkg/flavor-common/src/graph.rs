@@ -37,9 +37,13 @@ impl<T: Default + Hash + Eq + Copy> Graph<T> {
         let mut big_q: Vec<Option<T>> = vec![None]; // Q in literature
         let mut subg = self.nodes.clone();
         let mut cand = self.nodes.clone();
-        let uu = self.node_in_subg_with_largest_cand_intersection(&subg, &cand);
-        let mut ext_u: VecDeque<T> = cand.difference(&self.adj[&uu]).copied().collect();
-        let mut stack: Vec<(HashSet<T>, HashSet<T>, VecDeque<T>)> = Vec::new();
+        let uu = self.node_in_subg_with_largest_cand_intersection(
+            &subg, &cand,
+        );
+        let mut ext_u: VecDeque<T> =
+            cand.difference(&self.adj[&uu]).copied().collect();
+        let mut stack: Vec<(HashSet<T>, HashSet<T>, VecDeque<T>)> =
+            Vec::new();
 
         loop {
             if !ext_u.is_empty() {
@@ -51,19 +55,25 @@ impl<T: Default + Hash + Eq + Copy> Graph<T> {
                     *entry = Some(q);
                 }
                 let adj_q = self.adj.get(&q).unwrap();
-                let subg_q: Vec<T> = subg.intersection(adj_q).copied().collect();
+                let subg_q: Vec<T> =
+                    subg.intersection(adj_q).copied().collect();
                 if subg_q.is_empty() {
-                    let v: HashSet<T> = big_q.iter().map(|x| x.unwrap()).collect();
+                    let v: HashSet<T> =
+                        big_q.iter().map(|x| x.unwrap()).collect();
                     out.push(v);
                 } else {
-                    let cand_q: Vec<T> = cand.intersection(adj_q).copied().collect();
+                    let cand_q: Vec<T> =
+                        cand.intersection(adj_q).copied().collect();
                     if !cand_q.is_empty() {
                         &stack.push((subg, cand, ext_u));
                         big_q.push(None);
                         subg = subg_q.iter().copied().collect();
                         cand = cand_q.iter().copied().collect();
                         let u = self.node_in_subg_with_largest_cand_intersection(&subg, &cand);
-                        ext_u = cand.difference(&self.adj[&u]).copied().collect();
+                        ext_u = cand
+                            .difference(&self.adj[&u])
+                            .copied()
+                            .collect();
                     }
                 }
             } else {
@@ -84,13 +94,24 @@ impl<T: Default + Hash + Eq + Copy> Graph<T> {
         subg: &HashSet<T>,
         cand: &HashSet<T>,
     ) -> T {
-        let counts = subg.iter().fold(HashMap::<T, usize>::new(), |mut acc, &u| {
-            let adj_u = self.adj.get(&u).unwrap(); // it is guaranteed u in adj
-            let count = cand.intersection(adj_u).collect::<Vec<&T>>().len();
-            *acc.entry(u).or_default() = count;
-            acc
-        });
-        return counts.iter().max_by(|a, b| a.1.cmp(b.1)).unwrap().0.clone();
+        let counts = subg.iter().fold(
+            HashMap::<T, usize>::new(),
+            |mut acc, &u| {
+                let adj_u = self.adj.get(&u).unwrap(); // it is guaranteed u in adj
+                let count = cand
+                    .intersection(adj_u)
+                    .collect::<Vec<&T>>()
+                    .len();
+                *acc.entry(u).or_default() = count;
+                acc
+            },
+        );
+        return counts
+            .iter()
+            .max_by(|a, b| a.1.cmp(b.1))
+            .unwrap()
+            .0
+            .clone();
     }
 }
 
@@ -122,7 +143,8 @@ pub mod tests {
     fn test_find_cliques() -> anyhow::Result<()> {
         let (g, expected) = new_test_graph();
         let results = g.find_cliques();
-        let _to_set = |x: &Vec<i64>| HashSet::<i64>::from_iter(x.clone());
+        let _to_set =
+            |x: &Vec<i64>| HashSet::<i64>::from_iter(x.clone());
         //let results: Vec<HashSet<i64>> = results.iter().map(to_set).collect();
         for r in &expected {
             assert!(

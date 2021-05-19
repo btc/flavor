@@ -10,7 +10,9 @@ pub struct IngredientHtml<'a> {
     pub affinities: Vec<&'a str>,
 }
 
-pub fn parse_lines(files: &[String]) -> (Vec<usize>, Vec<IngredientHtml>) {
+pub fn parse_lines(
+    files: &[String],
+) -> (Vec<usize>, Vec<IngredientHtml>) {
     let mut indices = HashSet::<usize>::new();
     let mut out = Vec::new();
     let mut curr = IngredientHtml::default();
@@ -47,7 +49,8 @@ pub fn parse_lines(files: &[String]) -> (Vec<usize>, Vec<IngredientHtml>) {
             }
 
             // NB: function remains in affinities until next recipe
-            in_affinities = in_affinities || is_affinities_delim_start(line);
+            in_affinities =
+                in_affinities || is_affinities_delim_start(line);
 
             // NB: remains in headnote for just one line
             in_headnote = is_headnote_delim_start(line);
@@ -77,7 +80,8 @@ fn is_recipe_delim_start(s: &str) -> bool {
 
 fn is_affinities_delim_start(s: &str) -> bool {
     // TODO test that there are 436 in book
-    s.contains(r#"ingredients-title"#) && s.contains(r#"Flavor Affinities"#)
+    s.contains(r#"ingredients-title"#)
+        && s.contains(r#"Flavor Affinities"#)
 }
 
 fn is_title(s: &str) -> bool {
@@ -86,7 +90,6 @@ fn is_title(s: &str) -> bool {
 
 #[cfg(test)]
 mod tests {
-    
 
     use super::*;
 

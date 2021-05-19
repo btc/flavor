@@ -1,16 +1,16 @@
-use std::{fs, io};
 use std::collections::HashMap;
 use std::hash::Hash;
 use std::path::PathBuf;
 use std::process::exit;
+use std::{fs, io};
 
 use itertools::Itertools;
 
 use flavor_common::{from_repo_root, ReadPathsToStrings};
-use nyt::{index, json, RecipeID};
 use nyt::index::Index;
 use nyt::json::{DeserializeRecipes, Recipe};
 use nyt::searcher::Searcher;
+use nyt::{index, json, RecipeID};
 
 fn main() {
     match run() {
@@ -23,19 +23,21 @@ fn main() {
 }
 
 fn run() -> anyhow::Result<()> {
-    let recipes: Vec<json::Recipe> = get_nyt_paths()?.read_to_strings()?.deserialize_recipes()?;
-    let identified = Index::<bible::IngredientID, RecipeID>::identify_recipes(&recipes);
+    let recipes: Vec<json::Recipe> =
+        get_nyt_paths()?.read_to_strings()?.deserialize_recipes()?;
+    let identified =
+        Index::<bible::IngredientID, RecipeID>::identify_recipes(
+            &recipes,
+        );
     let nyt_searcher = get_nyt_searcher(&identified);
     let ingredient_aliases = bible::ingredient_names()?;
     let ingredients_recipes = index::match_ingredients_to_recipes(
         &nyt_searcher,
         &ingredient_aliases,
     );
-    let ingredients: Vec<bible::IngredientID> = ingredient_aliases
-        .iter()
-        .map(|elem| elem.id)
-        .collect();
     flavor_common::debug_write_json(ingredients_recipes, "nyt.json")?;
+    let _ingredients: Vec<bible::IngredientID> =
+        ingredient_aliases.iter().map(|elem| elem.id).collect();
     Ok(())
 }
 
@@ -90,14 +92,18 @@ mod tests {
             .to_vec()
             .read_to_strings()?
             .deserialize_recipes()?;
-        let identified = Index::<i64, RecipeID>::identify_recipes(&recipes);
-        let urls = Index::<i64, RecipeID>::map_urls_to_ids(&identified);
+        let identified =
+            Index::<i64, RecipeID>::identify_recipes(&recipes);
+        let urls =
+            Index::<i64, RecipeID>::map_urls_to_ids(&identified);
 
         let searcher = get_nyt_searcher(&identified);
 
         for (query, values) in test_cases {
             for value in values {
-                let expected = urls.get(value).ok_or(anyhow!("url should be present"))?;
+                let expected = urls
+                    .get(value)
+                    .ok_or(anyhow!("url should be present"))?;
                 assert!(searcher.search(query).contains(expected));
             }
         }
@@ -106,14 +112,21 @@ mod tests {
 
     #[test]
     fn test_map() -> anyhow::Result<()> {
-        let mut phrases_to_recipes: Searcher<String> = Searcher::new();
-        searcher::insert_many(&mut phrases_to_recipes, get_nyt_data());
+        let mut phrases_to_recipes: Searcher<String> =
+            Searcher::new();
+        searcher::insert_many(
+            &mut phrases_to_recipes,
+            get_nyt_data(),
+        );
 
         let ingredient_aliases = bible::ingredient_names()?;
         assert_eq!(ingredient_aliases.len(), 824);
 
         let ingredient_to_recipe =
-            index::match_ingredients_to_recipes(&phrases_to_recipes, &ingredient_aliases);
+            index::match_ingredients_to_recipes(
+                &phrases_to_recipes,
+                &ingredient_aliases,
+            );
         assert_eq!(ingredient_to_recipe.len(), 824);
 
         assert!(phrases_to_recipes
@@ -121,18 +134,31 @@ mod tests {
             .contains("3"));
         assert_eq!(
             1,
-            phrases_to_recipes.search("Lime wedges, for garnish").len()
+            phrases_to_recipes
+                .search("Lime wedges, for garnish")
+                .len()
         );
-        assert!(phrases_to_recipes.search("red bell pepper").contains("3"));
-        assert_eq!(1, phrases_to_recipes.search("red bell pepper").len());
+        assert!(phrases_to_recipes
+            .search("red bell pepper")
+            .contains("3"));
+        assert_eq!(
+            1,
+            phrases_to_recipes.search("red bell pepper").len()
+        );
         // beans, green ugh
-        assert!(phrases_to_recipes.search("green beans").contains("3"));
+        assert!(phrases_to_recipes
+            .search("green beans")
+            .contains("3"));
         assert_eq!(1, phrases_to_recipes.search("green beans").len());
         assert!(phrases_to_recipes.search("snow peas").contains("3"));
         assert_eq!(1, phrases_to_recipes.search("snow peas").len());
 
-        assert!(phrases_to_recipes.search("fish sauce").contains("3"));
-        assert!(phrases_to_recipes.search("fish sauce").contains("1"));
+        assert!(phrases_to_recipes
+            .search("fish sauce")
+            .contains("3"));
+        assert!(phrases_to_recipes
+            .search("fish sauce")
+            .contains("1"));
         assert_eq!(
             phrases_to_recipes.search("lime"),
             phrases_to_recipes.search("Lime")

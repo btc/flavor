@@ -18,7 +18,9 @@ use nom::character::complete::multispace1;
 use nom::combinator::{all_consuming, map, recognize};
 use nom::error::{ErrorKind, ParseError};
 use nom::multi::separated_list1;
-use nom::sequence::{delimited, preceded, separated_pair, terminated, tuple};
+use nom::sequence::{
+    delimited, preceded, separated_pair, terminated, tuple,
+};
 use nom::Finish;
 use nom::IResult;
 
@@ -58,7 +60,9 @@ impl From<(ParseResult, ParseResult)> for ParseResult {
 }
 
 impl FromIterator<ParseResult> for ParseResult {
-    fn from_iter<I: IntoIterator<Item = ParseResult>>(iter: I) -> Self {
+    fn from_iter<I: IntoIterator<Item = ParseResult>>(
+        iter: I,
+    ) -> Self {
         let mut p = ParseResult::default();
         for other in iter {
             for elem in other.names {
@@ -151,7 +155,8 @@ impl<I> ParseError<I> for CustomError<I> {
 
 fn fallback(i: &str) -> IResult<&str, ParseResult> {
     let mut p = ParseResult::default();
-    if i == "adobo sauce and/or seasoning (see also chiles, chipotle)" {
+    if i == "adobo sauce and/or seasoning (see also chiles, chipotle)"
+    {
         p.insert_str("adobo sauce");
         p.insert_str("adobo seasoning");
         p.insert_str("chiles, chipotle"); // TODO reverse
@@ -187,7 +192,11 @@ fn leftside(i: &str) -> IResult<&str, ParseResult> {
 fn parenthesized(i: &str) -> IResult<&str, ParseResult> {
     alt((
         map(
-            separated_pair(see_also, tag(", e.g., "), ingredient_list),
+            separated_pair(
+                see_also,
+                tag(", e.g., "),
+                ingredient_list,
+            ),
             ParseResult::from,
         ),
         map(
@@ -216,7 +225,11 @@ fn see_also(i: &str) -> IResult<&str, ParseResult> {
                 terminated(ingredient_list, tag(", etc.")),
                 conjunction,
                 map(
-                    separated_pair(ingredient_list, tag(", "), and_ing),
+                    separated_pair(
+                        ingredient_list,
+                        tag(", "),
+                        and_ing,
+                    ),
                     ParseResult::from,
                 ),
                 ingredient_list,
@@ -246,8 +259,11 @@ fn aka(i: &str) -> IResult<&str, ParseResult> {
 }
 
 fn general_eg_specifics(i: &str) -> IResult<&str, ParseResult> {
-    let (i, (general, _, specifics)) =
-        tuple((word, tag(", e.g., "), separated_list1(tag(", "), word)))(i)?;
+    let (i, (general, _, specifics)) = tuple((
+        word,
+        tag(", e.g., "),
+        separated_list1(tag(", "), word),
+    ))(i)?;
 
     let mut result = ParseResult::default();
 
@@ -283,7 +299,10 @@ fn or_ing(i: &str) -> IResult<&str, ParseResult> {
 }
 
 fn ing_in_general(i: &str) -> IResult<&str, ParseResult> {
-    terminated(ingredient, alt((tag("—in general"), tag(", in general"))))(i)
+    terminated(
+        ingredient,
+        alt((tag("—in general"), tag(", in general"))),
+    )(i)
 }
 
 fn ingredient(i: &str) -> IResult<&str, ParseResult> {
@@ -364,7 +383,8 @@ fn is_keyword(s: &str) -> bool {
 }
 
 fn starts_with_keyword(s: &str) -> bool {
-    const KEYWORDS: [&str; 5] = ["and/or", "or ", "and ", "e.g.", "etc."];
+    const KEYWORDS: [&str; 5] =
+        ["and/or", "or ", "and ", "e.g.", "etc."];
     for kw in &KEYWORDS {
         if s.starts_with(kw) {
             return true;
@@ -482,7 +502,10 @@ mod tests {
             ),
             // TODO add valid qualifiers ("beans, black", set! {"beans, black", "black, beans"}),
         ];
-        return run_test_cases_on_combinator(complete_title, cases.as_slice());
+        return run_test_cases_on_combinator(
+            complete_title,
+            cases.as_slice(),
+        );
     }
 
     #[test]
@@ -501,7 +524,10 @@ mod tests {
             ("garlic, in general", set! {"garlic"}),
             // TODO add valid qualifiers ("beans, black", set! {"beans, black", "black, beans"}),
         ];
-        return run_test_cases_on_combinator(leftside, cases.as_slice());
+        return run_test_cases_on_combinator(
+            leftside,
+            cases.as_slice(),
+        );
     }
 
     #[test]
@@ -519,10 +545,19 @@ mod tests {
                 set! {"carrots", "apples", "sticks"},
             ),
             ("aka apples", set! {"apples"}),
-            ("aka apples; see also sticks", set! {"apples", "sticks"}),
-            ("and apples; see also sticks", set! {"apples", "sticks"}),
+            (
+                "aka apples; see also sticks",
+                set! {"apples", "sticks"},
+            ),
+            (
+                "and apples; see also sticks",
+                set! {"apples", "sticks"},
+            ),
         ];
-        return run_test_cases_on_combinator(parenthesized, cases.as_slice());
+        return run_test_cases_on_combinator(
+            parenthesized,
+            cases.as_slice(),
+        );
     }
 
     #[test]
@@ -531,7 +566,10 @@ mod tests {
             ("eggs—in general", set! {"eggs"}),
             ("garlic, in general", set! {"garlic"}),
         ];
-        return run_test_cases_on_combinator(ing_in_general, cases.as_slice());
+        return run_test_cases_on_combinator(
+            ing_in_general,
+            cases.as_slice(),
+        );
     }
 
     #[test]
@@ -554,7 +592,10 @@ mod tests {
             ),
             ("see eggplant, bokchoy", set! {"eggplant", "bokchoy"}),
         ];
-        return run_test_cases_on_combinator(see_also, cases.as_slice());
+        return run_test_cases_on_combinator(
+            see_also,
+            cases.as_slice(),
+        );
     }
 
     #[test]
@@ -563,7 +604,10 @@ mod tests {
             "beans, e.g., black, fava",
             set! {"beans, fava", "fava beans", "beans, black", "black beans"},
         )];
-        return run_test_cases_on_combinator(general_eg_specifics, cases.as_slice());
+        return run_test_cases_on_combinator(
+            general_eg_specifics,
+            cases.as_slice(),
+        );
     }
 
     #[test]
@@ -588,7 +632,10 @@ mod tests {
                 set! {"nice green eggs", "eggs, nice green", "hearts of palm", "palm, hearts of"},
             ),
         ];
-        return run_test_cases_on_combinator(ingredient_list, cases.as_slice());
+        return run_test_cases_on_combinator(
+            ingredient_list,
+            cases.as_slice(),
+        );
     }
 
     #[test]
@@ -640,7 +687,10 @@ mod tests {
                 set! {"nice green eggs", "eggs, nice green", "hearts of palm", "palm, hearts of"},
             ),
         ];
-        return run_test_cases_on_combinator(conjunction, cases.as_slice());
+        return run_test_cases_on_combinator(
+            conjunction,
+            cases.as_slice(),
+        );
     }
 
     #[test]
@@ -655,7 +705,10 @@ mod tests {
                 set! {"hearts of palm", "palm, hearts of"},
             ),
         ];
-        return run_test_cases_on_combinator(or_ing, cases.as_slice());
+        return run_test_cases_on_combinator(
+            or_ing,
+            cases.as_slice(),
+        );
     }
 
     #[test]
@@ -664,13 +717,19 @@ mod tests {
             ("and light blue cheese", set! {"light blue cheese"}),
             ("and blue cheese", set! {"blue cheese"}),
             ("and cheese", set! {"cheese"}),
-            ("and pepper, bell", set! {"bell pepper", "pepper, bell"}),
+            (
+                "and pepper, bell",
+                set! {"bell pepper", "pepper, bell"},
+            ),
             (
                 "and palm, hearts of",
                 set! {"hearts of palm", "palm, hearts of"},
             ),
         ];
-        return run_test_cases_on_combinator(and_ing, cases.as_slice());
+        return run_test_cases_on_combinator(
+            and_ing,
+            cases.as_slice(),
+        );
     }
 
     #[test]
@@ -686,7 +745,10 @@ mod tests {
             ),
             ("apple", set! {"apple"}),
         ];
-        return run_test_cases_on_combinator(ingredient, cases.as_slice());
+        return run_test_cases_on_combinator(
+            ingredient,
+            cases.as_slice(),
+        );
     }
 
     #[test]
@@ -719,12 +781,16 @@ mod tests {
             ("apple ", "apple"),
             ("LAMB’S-QUARTER", "LAMB’S-QUARTER"),
         ];
-        return run_test_cases_on_str_combinator(word, cases.as_slice());
+        return run_test_cases_on_str_combinator(
+            word,
+            cases.as_slice(),
+        );
     }
 
     #[test]
     fn test_word2() -> anyhow::Result<()> {
-        let cases: Vec<TestCasePrimitive> = vec![("red pepper", "red pepper"), ("a b c", "a b")];
+        let cases: Vec<TestCasePrimitive> =
+            vec![("red pepper", "red pepper"), ("a b c", "a b")];
         run_test_cases_on_str_combinator(word2, cases.as_slice())?;
 
         /*
@@ -743,9 +809,14 @@ mod tests {
         Ok(())
     }
 
-    fn run_test_cases_on_combinator(f: Combinator, cases: &[TestCase]) -> anyhow::Result<()> {
-        f("").expect_err("expected empty input to result in an error");
-        f("&*(&*(").expect_err("expected empty input to result in an error");
+    fn run_test_cases_on_combinator(
+        f: Combinator,
+        cases: &[TestCase],
+    ) -> anyhow::Result<()> {
+        f("")
+            .expect_err("expected empty input to result in an error");
+        f("&*(&*(")
+            .expect_err("expected empty input to result in an error");
         for test_case in cases {
             let input = test_case.0.to_lowercase();
             match &test_case.1 {
@@ -765,7 +836,11 @@ mod tests {
                 },
                 Expect::Ok(set) => match f(&input) {
                     Err(e) => {
-                        return Err(anyhow!("input was: '{}'; err: {}", input, e));
+                        return Err(anyhow!(
+                            "input was: '{}'; err: {}",
+                            input,
+                            e
+                        ));
                     }
                     Ok((remainder, result)) => {
                         assert_eq!(

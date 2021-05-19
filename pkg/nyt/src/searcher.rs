@@ -29,7 +29,10 @@ where
     }
 }
 
-pub fn insert_many(searcher: &mut Searcher<String>, recipes: Vec<Vec<String>>) {
+pub fn insert_many(
+    searcher: &mut Searcher<String>,
+    recipes: Vec<Vec<String>>,
+) {
     for (i, lines) in recipes.iter().enumerate() {
         for phrase in lines {
             searcher.insert(phrase.to_lowercase(), i.to_string());

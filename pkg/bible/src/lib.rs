@@ -16,7 +16,10 @@ use scraper::{ElementRef, Html, Selector};
 use thiserror::Error;
 use walkdir::{DirEntry, WalkDir};
 
-use flavor_common::{filter_oks, from_repo_root, strip_tags, swap, zipcopy, ReadPathsToStrings};
+use flavor_common::{
+    filter_oks, from_repo_root, strip_tags, swap, zipcopy,
+    ReadPathsToStrings,
+};
 
 use crate::combinators::*;
 use crate::line_parsing::*;
@@ -91,12 +94,15 @@ fn files_to_skip() -> Result<HashSet<String>> {
 
 fn normalize_title(title: &str) -> String {
     lazy_static! {
-        static ref DROP_PARENS: Regex = Regex::new(r"([^\(]+) \(").unwrap();
-        static ref DROP_IN_GENERAL: Regex = Regex::new(r"(.+)—IN GENERAL").unwrap();
+        static ref DROP_PARENS: Regex =
+            Regex::new(r"([^\(]+) \(").unwrap();
+        static ref DROP_IN_GENERAL: Regex =
+            Regex::new(r"(.+)—IN GENERAL").unwrap();
     }
     let f = |input: &str| -> String {
         let input = DROP_PARENS.capture_first_group_or_default(input);
-        let input = DROP_IN_GENERAL.capture_first_group_or_default(&input);
+        let input =
+            DROP_IN_GENERAL.capture_first_group_or_default(&input);
         let input = input.to_lowercase();
         let input = input.trim();
         return input.to_string();
@@ -121,7 +127,9 @@ impl CaptureExt for Regex {
     }
 }
 
-pub fn get_titles_verbatim(elems: &[ElementRef]) -> Result<Vec<String>> {
+pub fn get_titles_verbatim(
+    elems: &[ElementRef],
+) -> Result<Vec<String>> {
     let sel = Selector::parse(".recipe-title span.b1").unwrap(); // TODO
     let mut out: Vec<String> = Vec::new();
     for (i, elem) in elems.iter().enumerate() {
@@ -157,13 +165,17 @@ pub fn ingredient_names() -> Result<Vec<IngredientNames>, Error> {
         .context("failed to cast usize into i64")?;
     let ids: Vec<i64> = (0..count).into_iter().collect();
 
-    let titles_raw: Vec<&str> = htmls.iter().map(|x| x.title).collect();
-    let titles_htmls: Vec<Html> = titles_raw.iter().map(|t| Html::parse_document(t)).collect();
-    let titles_elems: Vec<ElementRef> = titles_htmls.iter().map(|doc| doc.root_element()).collect();
+    let titles_raw: Vec<&str> =
+        htmls.iter().map(|x| x.title).collect();
+    let titles_htmls: Vec<Html> =
+        titles_raw.iter().map(|t| Html::parse_document(t)).collect();
+    let titles_elems: Vec<ElementRef> =
+        titles_htmls.iter().map(|doc| doc.root_element()).collect();
     let titles_verbatim = get_titles_verbatim(&titles_elems)?;
     let titles_norm = normalize_titles(&titles_verbatim)?;
 
-    let sets: Vec<HashSet<String>> = titles_norm.into_iter().map(to_set).collect();
+    let sets: Vec<HashSet<String>> =
+        titles_norm.into_iter().map(to_set).collect();
 
     let ret = ids
         .into_iter()
@@ -178,7 +190,8 @@ pub fn ingredient_names() -> Result<Vec<IngredientNames>, Error> {
 }
 
 fn assocs(ids: Vec<i64>, htmls: &[IngredientHtml]) {
-    let preprocess_assoc_for_parsing = |&assoc| strip_tags(assoc).to_lowercase();
+    let preprocess_assoc_for_parsing =
+        |&assoc| strip_tags(assoc).to_lowercase();
     let assocs_raw_stripped: Vec<Vec<String>> = htmls
         .iter()
         .map(|html| {
@@ -189,10 +202,11 @@ fn assocs(ids: Vec<i64>, htmls: &[IngredientHtml]) {
         })
         .collect();
 
-    let assocs_results: Vec<Vec<Result<ParseResult>>> = assocs_raw_stripped
-        .par_iter()
-        .map(|g| g.iter().map(|s| parse_assoc_html(s)).collect())
-        .collect();
+    let assocs_results: Vec<Vec<Result<ParseResult>>> =
+        assocs_raw_stripped
+            .par_iter()
+            .map(|g| g.iter().map(|s| parse_assoc_html(s)).collect())
+            .collect();
 
     // TODO add assocs to computation
     let _ids_assocs: Vec<(i64, String)> = assocs_results
@@ -220,11 +234,15 @@ fn get_elements(parses: &Vec<Html>) -> (Vec<usize>, Vec<ElementRef>) {
 }
 
 fn parse_html(strings: &[String]) -> Vec<Html> {
-    return strings.iter().map(|s| Html::parse_document(&s)).collect();
+    return strings
+        .iter()
+        .map(|s| Html::parse_document(&s))
+        .collect();
 }
 
 pub fn get_some_titles() -> Result<Vec<String>> {
-    let paths = &file_paths_sorted(from_repo_root(BOOK_PATH))?[11..12];
+    let paths =
+        &file_paths_sorted(from_repo_root(BOOK_PATH))?[11..12];
     assert_eq!(1, paths.len());
     let strings = paths.to_vec().read_to_strings()?;
     let parses = parse_html(&strings);
@@ -247,7 +265,9 @@ fn book_path() -> PathBuf {
     flavor_common::from_repo_root("book")
 }
 
-pub fn file_paths_sorted<P: AsRef<Path>>(book_path: P) -> Result<Vec<PathBuf>> {
+pub fn file_paths_sorted<P: AsRef<Path>>(
+    book_path: P,
+) -> Result<Vec<PathBuf>> {
     let exclude = files_to_skip()?;
     let to_string = |e: &PathBuf| {
         // NB: this assumes path is UTF-8 which is true for the etl use-case
