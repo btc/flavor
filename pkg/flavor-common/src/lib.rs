@@ -144,6 +144,7 @@ where
     T: serde::Serialize,
 {
     let s = serde_json::to_string(&data)?;
+    let path = Path::new("debug").join(path)?;
     let p = from_repo_root(path);
     fs::write(p, s)?;
     Ok(())

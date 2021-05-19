@@ -29,7 +29,7 @@ fn run() -> anyhow::Result<()> {
     let nyt_searcher = get_nyt_searcher(&identified);
     let ingredient_aliases = bible::ingredient_names()?;
     let map = match_ingredients_to_recipes(&nyt_searcher, &ingredient_aliases);
-    flavor_common::debug_write_json(map, "debug/nyt.json")?;
+    flavor_common::debug_write_json(map, "nyt.json")?;
     Ok(())
 }
 
@@ -152,7 +152,7 @@ mod tests {
         //TODO add aliases so lime appears too
         // assert_eq!(ingredient_to_recipe.get("limes"), Some({});
 
-        debug_write_json(ingredient_to_recipe, "debug/test.json")?;
+        debug_write_json(ingredient_to_recipe, "test.json")?;
         Ok(())
     }
 
