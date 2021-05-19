@@ -128,7 +128,7 @@ mod tests {
     #[test]
     fn test_map() -> anyhow::Result<()> {
         let mut phrases_to_recipes: Searcher<String> = Searcher::new();
-        insert_many(&mut phrases_to_recipes, get_nyt_data());
+        searcher::insert_many(&mut phrases_to_recipes, get_nyt_data());
 
         let ingredient_aliases = bible::ingredient_names()?;
         assert_eq!(ingredient_aliases.len(), 824);
@@ -164,14 +164,6 @@ mod tests {
 
         export_to_file(ingredient_to_recipe, "debug/test.json")?;
         Ok(())
-    }
-
-    fn insert_many(searcher: &mut Searcher<String>, recipes: Vec<Vec<String>>) {
-        for (i, lines) in recipes.iter().enumerate() {
-            for phrase in lines {
-                searcher.insert(phrase.to_lowercase(), i.to_string());
-            }
-        }
     }
 
     fn strs_to_strings(v: Vec<&str>) -> Vec<String> {
