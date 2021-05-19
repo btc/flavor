@@ -32,8 +32,8 @@ use bible::{
     normalize_titles, DEBUG_UNUSED_FILES,
 };
 use flavor_common::{
-    filter_oks, from_repo_root, graph, read_paths_to_strings, relative_to_repo_root, strip_tags,
-    swap, zipcopy,
+    filter_oks, from_repo_root, graph, read_paths_to_strings,
+    relative_to_repo_root, strip_tags, swap, zipcopy,
 };
 use recipe_index_builder::RecipeIndexBuilder;
 
@@ -41,12 +41,16 @@ mod pb;
 mod recipe_index_builder;
 
 const BOOK_PATH: &str = "book";
-const DEBUG_ASSOCS_SAMPLE_RAW_PATH: &str = "debug/etl/assocs.first.raw.txt";
-const DEBUG_ASSOCS_PARSED_ERR_PATH: &str = "debug/etl/assocs.parsed.err.txt";
-const DEBUG_ASSOCS_PARSED_OK_PATH: &str = "debug/etl/assocs.parsed.ok.txt";
+const DEBUG_ASSOCS_SAMPLE_RAW_PATH: &str =
+    "debug/etl/assocs.first.raw.txt";
+const DEBUG_ASSOCS_PARSED_ERR_PATH: &str =
+    "debug/etl/assocs.parsed.err.txt";
+const DEBUG_ASSOCS_PARSED_OK_PATH: &str =
+    "debug/etl/assocs.parsed.ok.txt";
 const DEBUG_TITLES_NORM_PATH: &str = "debug/etl/titles-norm.txt";
 const DEBUG_TITLES_PATH: &str = "debug/etl/titles-verbatim.txt";
-const DEBUG_TITLES_WO_ASSOCS_PATH: &str = "debug/etl/titles-woassocs.txt";
+const DEBUG_TITLES_WO_ASSOCS_PATH: &str =
+    "debug/etl/titles-woassocs.txt";
 
 pub fn run() -> Result<()> {
     let start = std::time::Instant::now();
@@ -85,15 +89,21 @@ pub fn run() -> Result<()> {
         debug_write_lines_sorted(DEBUG_UNUSED_FILES, &unused)?;
     }
 
-    let titles_raw: Vec<&str> = htmls.iter().map(|x| x.title).collect();
+    let titles_raw: Vec<&str> =
+        htmls.iter().map(|x| x.title).collect();
     assert_eq!(titles_raw.iter().unique().count(), titles_raw.len());
 
-    let titles_htmls: Vec<Html> = titles_raw.into_iter().map(Html::parse_document).collect();
-    let titles_elems: Vec<ElementRef> = titles_htmls.iter().map(|doc| doc.root_element()).collect();
+    let titles_htmls: Vec<Html> =
+        titles_raw.into_iter().map(Html::parse_document).collect();
+    let titles_elems: Vec<ElementRef> =
+        titles_htmls.iter().map(|doc| doc.root_element()).collect();
     let titles_verbatim = get_titles_verbatim(&titles_elems)?;
     let titles_norm = normalize_titles(&titles_verbatim)?;
     assert_eq!(num_titles, titles_verbatim.len());
-    assert_eq!(titles_norm.iter().unique().count() + 1, titles_norm.len());
+    assert_eq!(
+        titles_norm.iter().unique().count() + 1,
+        titles_norm.len()
+    );
     assert_eq!(titles_norm.len(), ids.len());
 
     // indices without assocs ought to be considered as aliases,
@@ -113,16 +123,21 @@ pub fn run() -> Result<()> {
     assert_eq!(187, titles_without_assocs.len());
     assert_eq!(637, htmls.len() - titles_without_assocs.len());
 
-    debug_write_lines_sorted(DEBUG_TITLES_WO_ASSOCS_PATH, &titles_without_assocs)?;
+    debug_write_lines_sorted(
+        DEBUG_TITLES_WO_ASSOCS_PATH,
+        &titles_without_assocs,
+    )?;
     debug_write_lines_sorted(DEBUG_TITLES_PATH, &titles_verbatim)?;
     debug_write_lines_sorted(DEBUG_TITLES_NORM_PATH, &titles_norm)?;
 
     elapsed("titles");
 
-    let num_assocs_found: usize = htmls.iter().map(|x| x.assocs.len()).sum();
+    let num_assocs_found: usize =
+        htmls.iter().map(|x| x.assocs.len()).sum();
     assert_eq!(num_assocs, num_assocs_found);
 
-    let preprocess_assoc_for_parsing = |&assoc| strip_tags(assoc).to_lowercase();
+    let preprocess_assoc_for_parsing =
+        |&assoc| strip_tags(assoc).to_lowercase();
     let assocs_raw_stripped: Vec<Vec<String>> = htmls
         .iter()
         .map(|html| {
@@ -135,13 +150,18 @@ pub fn run() -> Result<()> {
 
     elapsed("assocs stripped");
 
-    let first_raw: &Vec<String> = assocs_raw_stripped.first().unwrap();
-    debug_write_lines_sorted(DEBUG_ASSOCS_SAMPLE_RAW_PATH, &first_raw)?;
+    let first_raw: &Vec<String> =
+        assocs_raw_stripped.first().unwrap();
+    debug_write_lines_sorted(
+        DEBUG_ASSOCS_SAMPLE_RAW_PATH,
+        &first_raw,
+    )?;
 
-    let assocs_results: Vec<Vec<Result<ParseResult>>> = assocs_raw_stripped
-        .par_iter()
-        .map(|g| g.iter().map(|s| parse_assoc_html(s)).collect())
-        .collect();
+    let assocs_results: Vec<Vec<Result<ParseResult>>> =
+        assocs_raw_stripped
+            .par_iter()
+            .map(|g| g.iter().map(|s| parse_assoc_html(s)).collect())
+            .collect();
 
     elapsed("assocs parsed");
 
@@ -157,13 +177,13 @@ pub fn run() -> Result<()> {
     elapsed("assocs zipped");
 
     // assocs (NB: unique) mapped to the ingredients they're referenced by
-    let assocs: HashMap<&str, HashSet<i64>> =
-        ids_assocs
-            .iter()
-            .fold(Default::default(), |mut m, (id, assoc)| {
-                m.entry(assoc).or_default().insert(*id);
-                m
-            });
+    let assocs: HashMap<&str, HashSet<i64>> = ids_assocs.iter().fold(
+        Default::default(),
+        |mut m, (id, assoc)| {
+            m.entry(assoc).or_default().insert(*id);
+            m
+        },
+    );
     assert_eq!(3607, assocs.len());
 
     let (ok, err) = assocs_results
@@ -212,13 +232,13 @@ pub fn run() -> Result<()> {
      this should be handled by parsing the tit
      */
 
-    let title_terms: HashMap<i64, String> =
-        ids.iter()
-            .zip(titles_norm.iter())
-            .fold(Default::default(), |mut m, (&id, s)| {
-                m.insert(id, s.clone());
-                m
-            });
+    let title_terms: HashMap<i64, String> = ids
+        .iter()
+        .zip(titles_norm.iter())
+        .fold(Default::default(), |mut m, (&id, s)| {
+            m.insert(id, s.clone());
+            m
+        });
 
     let cxns: HashSet<(i64, i64)> = connect(&title_terms, &assocs);
     assert_eq!(17040, cxns.len());
@@ -231,7 +251,8 @@ pub fn run() -> Result<()> {
     elapsed("matrix filled");
 
     let mut ingredients: Vec<pb::Ingredient> = Vec::new();
-    for (id, title, norm) in izip!(ids, titles_verbatim, titles_norm) {
+    for (id, title, norm) in izip!(ids, titles_verbatim, titles_norm)
+    {
         let mut g = pb::Ingredient::default();
         g.id = id;
         g.title_original = title.to_string();
@@ -305,8 +326,12 @@ fn connect(
     return out;
 }
 
-fn unused_files(used_indices: &[usize], paths: &[PathBuf]) -> Vec<String> {
-    let used_indices = HashSet::<&usize>::from_iter(used_indices.iter());
+fn unused_files(
+    used_indices: &[usize],
+    paths: &[PathBuf],
+) -> Vec<String> {
+    let used_indices =
+        HashSet::<&usize>::from_iter(used_indices.iter());
     paths
         .iter()
         .enumerate()
@@ -315,9 +340,13 @@ fn unused_files(used_indices: &[usize], paths: &[PathBuf]) -> Vec<String> {
         .collect::<Vec<String>>()
 }
 
-fn debug_write_lines_sorted<P: AsRef<Path>>(path: P, xs: &[String]) -> anyhow::Result<()> {
+fn debug_write_lines_sorted<P: AsRef<Path>>(
+    path: P,
+    xs: &[String],
+) -> anyhow::Result<()> {
     let path = from_repo_root(path);
-    let sorted: Vec<String> = xs.to_vec().into_iter().sorted().collect();
+    let sorted: Vec<String> =
+        xs.to_vec().into_iter().sorted().collect();
     let out = sorted.join("\n");
     fs::write(path, out)?;
     Ok(())
@@ -380,7 +409,9 @@ pub fn cliques() -> Vec<pb::Clique> {
     return cliques;
 }
 
-fn relativize_paths<T: AsRef<Path>>(xs: Vec<T>) -> Result<Vec<String>> {
+fn relativize_paths<T: AsRef<Path>>(
+    xs: Vec<T>,
+) -> Result<Vec<String>> {
     let out = xs
         .into_iter()
         .map(relative_to_repo_root)
@@ -410,7 +441,9 @@ pub enum Error {
     TitleNormalization(String),
     #[error("ingredient {title:?} has no assocs. html: {html:?}")]
     IngredientHasNoAssocs { title: String, html: String },
-    #[error("failed to capture regex group (op {op:?}, str {str:?})")]
+    #[error(
+        "failed to capture regex group (op {op:?}, str {str:?})"
+    )]
     RegexCapture { op: String, str: String },
     #[error(transparent)]
     Walkdir(#[from] walkdir::Error),
@@ -434,7 +467,8 @@ mod tests {
 
     #[test]
     fn test_readfiles() -> anyhow::Result<()> {
-        let htmls = file_paths_sorted(from_repo_root(BOOK_PATH)).unwrap();
+        let htmls =
+            file_paths_sorted(from_repo_root(BOOK_PATH)).unwrap();
         let files = htmls.into_iter().map(|p| fs::read_to_string(&p));
         assert_num_files(files.len());
         Ok(())
@@ -470,7 +504,8 @@ mod tests {
             ("Acai (acai) ", "acai"),
         ];
         for test_case in cases {
-            let out = normalize_titles(&vec![test_case.0.to_owned()])?;
+            let out =
+                normalize_titles(&vec![test_case.0.to_owned()])?;
             if let out = out.first().ok_or(anyhow!("w/e"))? {
                 assert_eq!(out, test_case.1);
                 continue;
@@ -484,14 +519,16 @@ mod tests {
     }
 
     #[test]
-    fn test_a_to_z_extraction_all_titles() -> Result<(), anyhow::Error> {
+    fn test_a_to_z_extraction_all_titles() -> Result<(), anyhow::Error>
+    {
         let from = from_repo_root("book/OEBPS/A-Z.xhtml");
         let f = fs::read_to_string(from)?;
         let doc = Html::parse_document(&f);
         let sel = select_html_az_title();
 
         let selection = doc.select(&sel);
-        let titles: Vec<String> = selection.into_iter().map(|e| e.inner_html()).collect();
+        let titles: Vec<String> =
+            selection.into_iter().map(|e| e.inner_html()).collect();
         assert_eq!(829, titles.len());
         Ok(())
     }
@@ -517,7 +554,10 @@ mod tests {
             ("cheese and eggs", "cheese and eggs"),
             ("<p>cheese and eggs</p>", "cheese and eggs"),
             ("<>cheese and eggs</p>", "cheese and eggs"),
-            ("<p>cheese and <strong>eggs</strong></p>", "cheese and eggs"),
+            (
+                "<p>cheese and <strong>eggs</strong></p>",
+                "cheese and eggs",
+            ),
         ];
         for case in cases {
             let got = strip_tags(case.0);
@@ -542,9 +582,11 @@ mod tests {
                  "squash, hubbard", "hubbard squash", "squash, kabocha", "kabocha squash" }),
         ];
         for test_case in cases {
-            let out = names_for_matching(&vec![test_case.0.to_owned()]);
+            let out =
+                names_for_matching(&vec![test_case.0.to_owned()]);
             if let out = out.first().ok_or(anyhow!("w/e"))? {
-                let out: HashSet<&str> = out.iter().map(|s| s.as_str()).collect();
+                let out: HashSet<&str> =
+                    out.iter().map(|s| s.as_str()).collect();
                 assert_eq!(out, test_case.1);
                 continue;
             }

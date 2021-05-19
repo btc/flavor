@@ -16,7 +16,9 @@ pub fn from_repo_root<P: AsRef<Path>>(s: P) -> PathBuf {
     repo_root().join(s).to_owned()
 }
 
-pub fn relative_to_repo_root<T: AsRef<Path>>(t: T) -> Option<PathBuf> {
+pub fn relative_to_repo_root<T: AsRef<Path>>(
+    t: T,
+) -> Option<PathBuf> {
     diff_paths(t, repo_root())
 }
 
@@ -89,14 +91,15 @@ mod tests {
     use std::fs;
     use std::path::Path;
 
-    use anyhow::{anyhow};
+    use anyhow::anyhow;
 
     use crate::{from_repo_root, relative_to_repo_root, repo_root};
 
     #[test]
     fn test_relative_to_repo_root() -> anyhow::Result<()> {
         let repo_root = from_repo_root("foo");
-        let v = relative_to_repo_root(repo_root).ok_or(anyhow!("hmm..."))?;
+        let v = relative_to_repo_root(repo_root)
+            .ok_or(anyhow!("hmm..."))?;
         assert_eq!(Path::new("foo"), v);
         Ok(())
     }

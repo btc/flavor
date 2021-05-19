@@ -31,14 +31,18 @@ impl RecipeIndexBuilder {
 
             let mut doc_scores = Vec::default();
 
-            for recipe in self.index.recipes_containing_ingredient(ingredient) {
-                let doc_score = recipe_index::postings::DocumentScore {
-                    document: recipe,
-                    score: self.tfidf(ingredient, recipe),
-                };
+            for recipe in
+                self.index.recipes_containing_ingredient(ingredient)
+            {
+                let doc_score =
+                    recipe_index::postings::DocumentScore {
+                        document: recipe,
+                        score: self.tfidf(ingredient, recipe),
+                    };
                 doc_scores.push(doc_score);
             }
-            let mut ingredient_index = recipe_index::Postings::default();
+            let mut ingredient_index =
+                recipe_index::Postings::default();
             ingredient_index.scores = doc_scores;
             ingredients.entry(ingredient).or_insert(ingredient_index);
         }
@@ -51,7 +55,8 @@ impl RecipeIndexBuilder {
     // consider using crate https://docs.rs/rust-tfidf/1.1.0/tfidf/
     fn tfidf(&self, g: i64, r: i64) -> f32 {
         // "term frequency adjusted for document length"
-        let term_freq = 1f32 / self.index.num_ingredients_in_recipe(r) as f32;
+        let term_freq =
+            1f32 / self.index.num_ingredients_in_recipe(r) as f32;
 
         if self.use_idf {
             // num_recipes is equivalent to N (the total number of documents in the corpus)
@@ -62,9 +67,11 @@ impl RecipeIndexBuilder {
             // TODO consider normalizing by adding 1:
             // "If the term is not in the corpus, this will lead to a division-by-zero.
             // It is therefore common to adjust the denominator"
-            let num_recipes_containing = self.index.num_recipes_containing(g) as f32;
+            let num_recipes_containing =
+                self.index.num_recipes_containing(g) as f32;
 
-            return (1.0 + term_freq.log10()) * (num_recipes / num_recipes_containing).log10();
+            return (1.0 + term_freq.log10())
+                * (num_recipes / num_recipes_containing).log10();
         }
         return term_freq;
     }

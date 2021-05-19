@@ -10,8 +10,6 @@ type MapOfSets<A, B> = HashMap<A, HashSet<B>>;
 
 #[derive(Default)]
 pub struct Index<G, R> {
-
-
     ingredients: Vec<G>,
     recipe_ingredients: MapOfSets<R, G>,
     ingredients_recipes: MapOfSets<G, R>,
@@ -23,14 +21,18 @@ where
     R: From<i32> + Default + Hash + Eq + Copy,
 {
     // computes unique identifiers
-    pub fn identify_recipes<'a, I>(recipes: I) -> HashMap<R, &'a Recipe>
+    pub fn identify_recipes<'a, I>(
+        recipes: I,
+    ) -> HashMap<R, &'a Recipe>
     where
         I: IntoIterator<Item = &'a Recipe>,
     {
         (0..).map(R::from).zip(recipes).collect()
     }
 
-    pub fn map_urls_to_ids<'a>(identified: &'a HashMap<R, &Recipe>) -> HashMap<&'a str, R> {
+    pub fn map_urls_to_ids<'a>(
+        identified: &'a HashMap<R, &Recipe>,
+    ) -> HashMap<&'a str, R> {
         identified
             .iter()
             .map(|(&id, r)| (r.url.as_str(), id))
@@ -59,10 +61,15 @@ where
         self.recipe_ingredients.get(&r).map_or(0, HashSet::len)
     }
 
-    pub fn recipes_containing_ingredient(&self, ingredient: G) -> Vec<R> {
+    pub fn recipes_containing_ingredient(
+        &self,
+        ingredient: G,
+    ) -> Vec<R> {
         self.ingredients_recipes
             .get(&ingredient)
-            .map_or_else(Default::default, |s| s.clone().into_iter().collect())
+            .map_or_else(Default::default, |s| {
+                s.clone().into_iter().collect()
+            })
     }
 
     pub fn num_recipes(&self) -> usize {
@@ -78,8 +85,8 @@ pub fn match_ingredients_to_recipes<T>(
     phrases: &Searcher<T>,
     ingredient_aliases: &Vec<IngredientNames>,
 ) -> MapOfSets<bible::IngredientID, T>
-    where
-        T: Eq + Hash + Clone,
+where
+    T: Eq + Hash + Clone,
 {
     let mut ingredient_to_recipe = HashMap::new();
     for s in ingredient_aliases {

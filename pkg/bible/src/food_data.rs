@@ -26,18 +26,23 @@ mod food_data {
     fn test_convert_file() -> anyhow::Result<()> {
         fn food_desc_line(i: &str) -> IResult<&str, &str> {
             map(
-                separated_list1(tag("^"), delimited(tag("~"), take_until("~"), tag("~"))),
+                separated_list1(
+                    tag("^"),
+                    delimited(tag("~"), take_until("~"), tag("~")),
+                ),
                 |list: Vec<&str>| *list.get(2).unwrap(),
             )(i)
         }
 
         let _line = "~01141~^~0100~^~Egg, turkey, whole, fresh, raw~^~EGG,TURKEY,WHL,FRSH,RAW~^~~^~~^~~^~Shell~^12^~~^6.25^4.36^9.02^3.68";
-        let name = "/Users/btc/Projects/src/flavordb/etl/food_data.txt";
+        let name =
+            "/Users/btc/Projects/src/flavordb/etl/food_data.txt";
         let out_file = "/Users/btc/Projects/src/flavordb/etl/food_data.parsed.txt";
         let file = fs::read_to_string(name)?;
         let mut output = Vec::new();
         for line in file.lines() {
-            let (_, out) = food_desc_line(line).map_err(|e| anyhow!("{}", e))?;
+            let (_, out) =
+                food_desc_line(line).map_err(|e| anyhow!("{}", e))?;
             output.push(out.to_lowercase().to_string());
         }
 
@@ -51,7 +56,10 @@ mod food_data {
     fn test_trie() -> anyhow::Result<()> {
         let t = new_trie();
         assert_eq!(true, t.predictive_search("abi").len() > 0);
-        assert_eq!(false, t.predictive_search("fdfjksdjfklsd").len() > 0);
+        assert_eq!(
+            false,
+            t.predictive_search("fdfjksdjfklsd").len() > 0
+        );
         Ok(())
     }
 }
