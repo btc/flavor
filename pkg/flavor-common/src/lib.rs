@@ -89,7 +89,7 @@ mod tests {
     use std::fs;
     use std::path::Path;
 
-    use anyhow::{anyhow, Result};
+    use anyhow::{anyhow};
 
     use crate::{from_repo_root, relative_to_repo_root, repo_root};
 

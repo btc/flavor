@@ -194,7 +194,7 @@ fn assocs(ids: Vec<i64>, htmls: &[IngredientHtml]) {
         .collect();
 
     // TODO add assocs to computation
-    let ids_assocs: Vec<(i64, String)> = assocs_results
+    let _ids_assocs: Vec<(i64, String)> = assocs_results
         .iter()
         .map(filter_oks)
         .zip(ids.iter().cloned())

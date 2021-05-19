@@ -1,7 +1,10 @@
 use std::collections::{HashMap, HashSet};
 use std::hash::Hash;
 
+use bible::IngredientNames;
+
 use crate::json::Recipe;
+use crate::searcher::Searcher;
 
 #[derive(Default)]
 pub struct Index<G, R> {
@@ -55,4 +58,21 @@ where
     pub fn all_ingredients(&self) -> &[G] {
         &self.ingredients
     }
+}
+
+pub fn match_ingredients_to_recipes<T>(
+    phrases: &Searcher<T>,
+    ingredient_aliases: &Vec<IngredientNames>,
+) -> HashMap<bible::IngredientID, HashSet<T>>
+    where
+        T: Eq + Hash + Clone,
+{
+    let mut ingredient_to_recipe = HashMap::new();
+    for s in ingredient_aliases {
+        for alias in &s.aliases {
+            let matches = phrases.search(&alias);
+            ingredient_to_recipe.insert(s.id, matches);
+        }
+    }
+    return ingredient_to_recipe;
 }
