@@ -1,4 +1,4 @@
-use std::collections::{HashMap, HashSet};
+use std::collections::{HashMap};
 use std::hash::Hash;
 use std::path::PathBuf;
 use std::process::exit;
@@ -6,12 +6,12 @@ use std::{fs, io};
 
 use itertools::Itertools;
 
-use bible::IngredientNames;
+
 use flavor_common::{from_repo_root, ReadPathsToStrings};
 use nyt::index::Index;
 use nyt::json::{DeserializeRecipes, Recipe};
 use nyt::searcher::Searcher;
-use nyt::{json, RecipeID};
+use nyt::{index, json, RecipeID};
 
 fn main() {
     match run() {
@@ -28,7 +28,10 @@ fn run() -> anyhow::Result<()> {
     let identified = Index::<bible::IngredientID, RecipeID>::identify_recipes(&recipes);
     let nyt_searcher = get_nyt_searcher(&identified);
     let ingredient_aliases = bible::ingredient_names()?;
-    let map = match_ingredients_to_recipes(&nyt_searcher, &ingredient_aliases);
+    let map = index::match_ingredients_to_recipes(
+        &nyt_searcher,
+        &ingredient_aliases,
+    );
     flavor_common::debug_write_json(map, "nyt.json")?;
     Ok(())
 }
@@ -60,28 +63,12 @@ fn get_nyt_paths() -> anyhow::Result<Vec<PathBuf>> {
     return Ok(paths);
 }
 
-fn match_ingredients_to_recipes<T>(
-    phrases: &Searcher<T>,
-    ingredient_aliases: &Vec<IngredientNames>,
-) -> HashMap<bible::IngredientID, HashSet<T>>
-where
-    T: Eq + Hash + Clone,
-{
-    let mut ingredient_to_recipe = HashMap::new();
-    for s in ingredient_aliases {
-        for alias in &s.aliases {
-            let matches = phrases.search(&alias);
-            ingredient_to_recipe.insert(s.id, matches);
-        }
-    }
-    return ingredient_to_recipe;
-}
-
 #[cfg(test)]
 mod tests {
     use anyhow::anyhow;
 
     use flavor_common::{debug_write_json, TakeUpTo};
+    
     use nyt::searcher;
 
     use crate::*;
@@ -124,7 +111,7 @@ mod tests {
         assert_eq!(ingredient_aliases.len(), 824);
 
         let ingredient_to_recipe =
-            match_ingredients_to_recipes(&phrases_to_recipes, &ingredient_aliases);
+            index::match_ingredients_to_recipes(&phrases_to_recipes, &ingredient_aliases);
         assert_eq!(ingredient_to_recipe.len(), 824);
 
         assert!(phrases_to_recipes

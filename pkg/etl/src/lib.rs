@@ -241,8 +241,8 @@ pub fn run() -> Result<()> {
 
     // TODO https://github.com/danburkert/prost/pull/232/files
 
-    let mut recipes = pb::RecipeIndex::default();
-    let builder = RecipeIndexBuilder::default();
+    let recipes = pb::RecipeIndex::default();
+    let _builder = RecipeIndexBuilder::default();
     // TODO: builder.build(&mut recipes);
 
     let mut container = pb::TransferContainer::default();
