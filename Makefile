@@ -47,3 +47,4 @@ install_fastlane_macos:
 
 fmt:
 	cargo fmt
+	cargo fix
