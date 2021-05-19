@@ -166,10 +166,6 @@ mod tests {
         Ok(())
     }
 
-    fn strs_to_strings(v: Vec<&str>) -> Vec<String> {
-        v.into_iter().map(String::from).collect()
-    }
-
     fn get_nyt_data() -> Vec<Vec<String>> {
         let recipe_1: Vec<&str> = vec![
             "1/4 cup lightly packed cilantro leaves and stems (white roots, too, if available)",
@@ -211,10 +207,10 @@ mod tests {
         ];
 
         vec![
-            strs_to_strings(recipe_1),
-            strs_to_strings(recipe_2),
-            strs_to_strings(recipe_3),
-            strs_to_strings(recipe_4),
+            flavor_common::strs_to_strings(recipe_1),
+            flavor_common::strs_to_strings(recipe_2),
+            flavor_common::strs_to_strings(recipe_3),
+            flavor_common::strs_to_strings(recipe_4),
         ]
     }
 }

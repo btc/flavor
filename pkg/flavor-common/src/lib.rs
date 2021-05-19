@@ -1,8 +1,9 @@
-use anyhow::Result;
-use pathdiff::diff_paths;
+use std::{fs, io};
 use std::cmp::min;
 use std::path::{Path, PathBuf};
-use std::{fs, io};
+
+use anyhow::Result;
+use pathdiff::diff_paths;
 
 pub mod graph;
 
@@ -85,10 +86,12 @@ pub fn zipcopy<C: Copy, T>((c, vec): (C, Vec<&T>)) -> Vec<(C, &T)> {
 
 #[cfg(test)]
 mod tests {
-    use crate::{from_repo_root, relative_to_repo_root, repo_root};
-    use anyhow::{anyhow, Result};
     use std::fs;
     use std::path::Path;
+
+    use anyhow::{anyhow, Result};
+
+    use crate::{from_repo_root, relative_to_repo_root, repo_root};
 
     #[test]
     fn test_relative_to_repo_root() -> anyhow::Result<()> {
@@ -130,4 +133,8 @@ mod tests {
             .to_owned();
         assert_eq!(expected_first_line, got);
     }
+}
+
+pub fn strs_to_strings(v: Vec<&str>) -> Vec<String> {
+    v.into_iter().map(String::from).collect()
 }
