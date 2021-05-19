@@ -8,7 +8,6 @@ use std::collections::hash_map::Keys;
 
 type MapOfSets<A, B> = HashMap<A, HashSet<B>>;
 
-#[derive(Default)]
 pub struct Index<G, R> {
     pub recipe_ingredients: MapOfSets<R, G>,
     pub ingredients_recipes: MapOfSets<G, R>,
