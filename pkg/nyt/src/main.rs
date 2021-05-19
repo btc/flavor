@@ -1,16 +1,17 @@
+use std::{fs, io};
 use std::collections::{HashMap, HashSet};
 use std::hash::Hash;
 use std::path::PathBuf;
 use std::process::exit;
-use std::{fs, io};
 
 use itertools::Itertools;
 
 use bible::IngredientNames;
 use flavor_common::{from_repo_root, ReadPathsToStrings};
+use nyt::{json, RecipeID};
 use nyt::index::Index;
 use nyt::json::{DeserializeRecipes, Recipe};
-use nyt::{json, RecipeID};
+use nyt::searcher::Searcher;
 
 fn main() {
     match run() {
@@ -86,38 +87,12 @@ where
     return ingredient_to_recipe;
 }
 
-struct Searcher<T> {
-    // (ingredient phrase, recipe ID)
-    tuples: Vec<(String, T)>,
-}
-
-impl<V> Searcher<V>
-where
-    V: Eq + Hash + Clone,
-{
-    fn new() -> Self {
-        Searcher { tuples: Vec::new() }
-    }
-
-    fn insert(&mut self, k: String, v: V) {
-        self.tuples.push((k.to_string().to_lowercase(), v))
-    }
-
-    fn search(&self, query: &str) -> HashSet<V> {
-        let mut result = HashSet::new();
-        for x in &self.tuples {
-            if x.0.contains(&query.to_lowercase()) {
-                result.insert(x.1.clone());
-            }
-        }
-        return result;
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use anyhow::anyhow;
+
     use flavor_common::TakeUpTo;
+    use nyt::searcher;
 
     use crate::*;
 
