@@ -18,21 +18,20 @@ impl<G, R> Index<G, R> where
     R: From<i32> + Default + Hash + Eq + Copy {
 
     // computes unique identifiers
-    pub fn identify_recipes(rs: &[Recipe]) -> Result<HashMap<R, &Recipe>> {
-        let ids = (0..).into_iter()
-            .map(|n| R::from(n));
-        let identified = ids
-            .zip(rs.iter());
-        let map = HashMap::<R, &Recipe>::from_iter(identified);
-        Ok(map)
+    pub fn identify_recipes<'a, I>(recipes: I) -> HashMap<R, &'a Recipe>
+        where I: IntoIterator<Item=&'a Recipe> {
+
+        (0..)
+            .map(R::from)
+            .zip(recipes)
+            .collect()
     }
 
-    pub fn map_urls_to_ids<'a>(identified: &'a HashMap<R, &Recipe>) -> Result<HashMap<&'a str, R>> {
-        let iter = identified
+    pub fn map_urls_to_ids<'a>(identified: &'a HashMap<R, &Recipe>) -> HashMap<&'a str, R> {
+        identified
             .iter()
-            .map(|(&id, r)| (r.url.as_str(), id));
-        let map = HashMap::from_iter(iter);
-        Ok(map)
+            .map(|(&id, r)| (r.url.as_str(), id))
+            .collect()
     }
 
     pub fn num_recipes_containing(&self, ingredient: G) -> usize {
