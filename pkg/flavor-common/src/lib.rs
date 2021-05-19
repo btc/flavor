@@ -138,3 +138,13 @@ mod tests {
 pub fn strs_to_strings(v: Vec<&str>) -> Vec<String> {
     v.into_iter().map(String::from).collect()
 }
+
+pub fn debug_write_json<T>(data: T, path: &str) -> anyhow::Result<()>
+where
+    T: serde::Serialize,
+{
+    let s = serde_json::to_string(&data)?;
+    let p = from_repo_root(path);
+    fs::write(p, s)?;
+    Ok(())
+}

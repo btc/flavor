@@ -374,6 +374,8 @@ dependencies = [
  "criterion",
  "literal",
  "pathdiff",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]
