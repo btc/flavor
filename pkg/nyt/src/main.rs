@@ -26,7 +26,7 @@ fn run() -> anyhow::Result<()> {
     let recipes: Vec<json::Recipe> = get_nyt_paths()?
         .read_to_strings()?
         .deserialize_recipes()?;
-    let identified = Index::<bible::ID, RecipeID>::identify_recipes(&recipes)?;
+    let identified = Index::<bible::ID, RecipeID>::identify_recipes(&recipes);
     let nyt_searcher = get_nyt_searcher(&identified);
     let ingredient_aliases = bible::ingredient_names()?;
     let map = match_ingredients_to_recipes(&nyt_searcher, &ingredient_aliases);
@@ -127,8 +127,8 @@ mod tests {
             .take_up_to(limit).to_vec()
             .read_to_strings()?
             .deserialize_recipes()?;
-        let identified = Index::<i64, RecipeID>::identify_recipes(&recipes)?;
-        let urls = Index::<i64, RecipeID>::map_urls_to_ids(&identified)?;
+        let identified = Index::<i64, RecipeID>::identify_recipes(&recipes);
+        let urls = Index::<i64, RecipeID>::map_urls_to_ids(&identified);
 
         let searcher = get_nyt_searcher(&identified);
 
