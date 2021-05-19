@@ -1,27 +1,30 @@
-use nyt::index::Index;
 use std::collections::HashMap;
 
+use nyt::index::Index;
+
 use crate::pb::{recipe_index, RecipeIndex};
+use std::hash::Hash;
 
-/*
-
-the indexing process results in a
-
-for all ingredients,
-
-    for ingredient g,
-        what are all of the documents in which it appears?
-
- */
-#[derive(Default)]
-pub(crate) struct RecipeIndexBuilder {
+pub(crate) struct RecipeIndexBuilder<G, R> {
     use_idf: bool,
-    index: Index<bible::IngredientID, i64>,
+    index: Index<G, R>,
 }
 
-impl RecipeIndexBuilder {
-    pub fn build(&self, proto: &mut RecipeIndex) {
-        let mut ingredients = HashMap::default();
+impl<G, R> RecipeIndexBuilder<G, R>
+where
+    G: Copy,
+    R: Copy,
+{
+    pub fn new(index: Index<G, R>) -> Self {
+        Self {
+            index,
+            use_idf: true,
+        }
+    }
+
+    pub fn build(&self) -> RecipeIndex {
+        let proto = RecipeIndex::default();
+        let mut ingredients = HashMap::<i64, _>::default();
 
         // iterate over all ingredients
         for &ingredient in self.index.all_ingredients() {
@@ -48,12 +51,14 @@ impl RecipeIndexBuilder {
         }
 
         proto.ingredients = ingredients;
+
+        proto
     }
 
     // TF*IDF computed according to https://en.wikipedia.org/wiki/Tf–idf#Definition
     //
     // consider using crate https://docs.rs/rust-tfidf/1.1.0/tfidf/
-    fn tfidf(&self, g: i64, r: i64) -> f32 {
+    fn tfidf(&self, g: G, r: R) -> f32 {
         // "term frequency adjusted for document length"
         let term_freq =
             1f32 / self.index.num_ingredients_in_recipe(r) as f32;

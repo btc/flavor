@@ -262,8 +262,9 @@ pub fn run() -> Result<()> {
 
     // TODO https://github.com/danburkert/prost/pull/232/files
 
-    let recipes = pb::RecipeIndex::default();
-    let _builder = RecipeIndexBuilder::default();
+    let map = HashMap::default();
+    let index = nyt::index::Index::<bible::IngredientID, nyt::RecipeID>::new(map);
+    let _builder = RecipeIndexBuilder::new(index);
     // TODO: builder.build(&mut recipes);
 
     let mut container = pb::TransferContainer::default();
@@ -271,7 +272,7 @@ pub fn run() -> Result<()> {
     container.count = i64::try_from(title_terms.len())?;
     container.titles = title_terms;
     container.ingredients = ingredients;
-    container.recipes = Some(recipes);
+    container.recipes = Some(_builder.build());
 
     let mut buf: Vec<u8> = Vec::new();
     container.encode(&mut buf)?;
