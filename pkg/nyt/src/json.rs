@@ -14,7 +14,6 @@ also https://developers.google.com/search/docs/data-types/recipe#structured-data
  */
 #[derive(Deserialize)]
 pub struct RecipeSchemaMarkup {
-
     pub image: String,
 
     #[serde(rename(deserialize = "recipeIngredient"))]
@@ -22,7 +21,6 @@ pub struct RecipeSchemaMarkup {
 
     #[serde(rename(deserialize = "aggregateRating"))]
     pub rating: Option<Rating>,
-
     /*
     TODO(btc): additionally, can parse these fields:
 

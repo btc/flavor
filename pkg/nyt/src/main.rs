@@ -1,16 +1,16 @@
-use std::{fs, io};
 use std::collections::{HashMap, HashSet};
 use std::hash::Hash;
 use std::path::PathBuf;
 use std::process::exit;
+use std::{fs, io};
 
 use itertools::Itertools;
 
 use bible::IngredientNames;
 use flavor_common::{from_repo_root, ReadPathsToStrings};
 use nyt::index::Index;
-use nyt::{json, RecipeID};
 use nyt::json::{DeserializeRecipes, Recipe};
+use nyt::{json, RecipeID};
 
 fn main() {
     match run() {
@@ -23,9 +23,7 @@ fn main() {
 }
 
 fn run() -> anyhow::Result<()> {
-    let recipes: Vec<json::Recipe> = get_nyt_paths()?
-        .read_to_strings()?
-        .deserialize_recipes()?;
+    let recipes: Vec<json::Recipe> = get_nyt_paths()?.read_to_strings()?.deserialize_recipes()?;
     let identified = Index::<bible::ID, RecipeID>::identify_recipes(&recipes);
     let nyt_searcher = get_nyt_searcher(&identified);
     let ingredient_aliases = bible::ingredient_names()?;
@@ -35,15 +33,19 @@ fn run() -> anyhow::Result<()> {
 }
 
 fn export_to_file<T>(map: HashMap<i64, HashSet<T>>, path: &str) -> anyhow::Result<()>
-    where T: serde::Serialize + Hash + Eq {
+where
+    T: serde::Serialize + Hash + Eq,
+{
     let s = serde_json::to_string(&map)?;
     let p = flavor_common::from_repo_root(path);
     fs::write(p, s)?;
     Ok(())
 }
 
-fn get_nyt_searcher<T>(recipes: &HashMap<T, &Recipe>)-> Searcher<T>
-    where T: Hash + Eq + Clone {
+fn get_nyt_searcher<T>(recipes: &HashMap<T, &Recipe>) -> Searcher<T>
+where
+    T: Hash + Eq + Clone,
+{
     let mut searcher = Searcher::new();
     for (id, recipe) in recipes {
         for ing in &recipe.schema.ingredient_phrases {
@@ -67,10 +69,13 @@ fn get_nyt_paths() -> anyhow::Result<Vec<PathBuf>> {
     return Ok(paths);
 }
 
-fn match_ingredients_to_recipes<T>(phrases: &Searcher<T>,
-                                   ingredient_aliases: &Vec<IngredientNames>)
-                                   -> HashMap<bible::ID, HashSet<T>>
-    where T: Eq + Hash + Clone {
+fn match_ingredients_to_recipes<T>(
+    phrases: &Searcher<T>,
+    ingredient_aliases: &Vec<IngredientNames>,
+) -> HashMap<bible::ID, HashSet<T>>
+where
+    T: Eq + Hash + Clone,
+{
     let mut ingredient_to_recipe = HashMap::new();
     for s in ingredient_aliases {
         for alias in &s.aliases {
@@ -86,8 +91,10 @@ struct Searcher<T> {
     tuples: Vec<(String, T)>,
 }
 
-impl<V> Searcher<V> where
-    V: Eq + Hash + Clone {
+impl<V> Searcher<V>
+where
+    V: Eq + Hash + Clone,
+{
     fn new() -> Self {
         Searcher { tuples: Vec::new() }
     }
@@ -109,22 +116,24 @@ impl<V> Searcher<V> where
 
 #[cfg(test)]
 mod tests {
-    use flavor_common::TakeUpTo;
     use anyhow::anyhow;
+    use flavor_common::TakeUpTo;
 
     use crate::*;
 
     #[test]
     fn test_nyt_value() -> anyhow::Result<()> {
-        let test_cases = vec![
-            ("flour", vec![
+        let test_cases = vec![(
+            "flour",
+            vec![
                 "https://cooking.nytimes.com/recipes/1019593-baked-apple-cider-doughnuts",
                 "https://cooking.nytimes.com/recipes/11289-multicolored-tomato-tartlets",
-            ]),
-        ];
+            ],
+        )];
         let limit = 10;
         let recipes = get_nyt_paths()?
-            .take_up_to(limit).to_vec()
+            .take_up_to(limit)
+            .to_vec()
             .read_to_strings()?
             .deserialize_recipes()?;
         let identified = Index::<i64, RecipeID>::identify_recipes(&recipes);
@@ -134,8 +143,7 @@ mod tests {
 
         for (query, values) in test_cases {
             for value in values {
-                let expected = urls.get(value)
-                    .ok_or(anyhow!("url should be present"))?;
+                let expected = urls.get(value).ok_or(anyhow!("url should be present"))?;
                 assert!(searcher.search(query).contains(expected));
             }
         }
@@ -154,8 +162,13 @@ mod tests {
             match_ingredients_to_recipes(&phrases_to_recipes, &ingredient_aliases);
         assert_eq!(ingredient_to_recipe.len(), 824);
 
-        assert!(phrases_to_recipes.search("Lime wedges, for garnish").contains("3"));
-        assert_eq!(1, phrases_to_recipes.search("Lime wedges, for garnish").len());
+        assert!(phrases_to_recipes
+            .search("Lime wedges, for garnish")
+            .contains("3"));
+        assert_eq!(
+            1,
+            phrases_to_recipes.search("Lime wedges, for garnish").len()
+        );
         assert!(phrases_to_recipes.search("red bell pepper").contains("3"));
         assert_eq!(1, phrases_to_recipes.search("red bell pepper").len());
         // beans, green ugh
@@ -166,7 +179,10 @@ mod tests {
 
         assert!(phrases_to_recipes.search("fish sauce").contains("3"));
         assert!(phrases_to_recipes.search("fish sauce").contains("1"));
-        assert_eq!(phrases_to_recipes.search("lime"), phrases_to_recipes.search("Lime"));
+        assert_eq!(
+            phrases_to_recipes.search("lime"),
+            phrases_to_recipes.search("Lime")
+        );
         //no fish sauce in veg flavors
         //TODO add aliases so lime appears too
         // assert_eq!(ingredient_to_recipe.get("limes"), Some({});
@@ -188,27 +204,32 @@ mod tests {
     }
 
     fn get_nyt_data() -> Vec<Vec<String>> {
-        let recipe_1: Vec<&str> = vec!["1/4 cup lightly packed cilantro leaves and stems (white roots, too, if available)",
-                                       "2 cloves garlic, roughly chopped",
-                                       "1 shallot, sliced",
-                                       "1 fresh hot red chile,seeded and roughly chopped",
-                                       "2 tablespoons prepared Thai red curry paste"];
+        let recipe_1: Vec<&str> = vec![
+            "1/4 cup lightly packed cilantro leaves and stems (white roots, too, if available)",
+            "2 cloves garlic, roughly chopped",
+            "1 shallot, sliced",
+            "1 fresh hot red chile,seeded and roughly chopped",
+            "2 tablespoons prepared Thai red curry paste",
+        ];
 
-        let recipe_2: Vec<&str> = vec!["1 tablespoon coconut oil",
-                                       "1 tablespoon grated fresh ginger",
-                                       "1 lemongrass stalk, tough outer leaves trimmed off, inner leaves finely chopped",
-                                       "Finely grated zest and juice of 1 lime",
-                                       "2 teaspoons Asian fish sauce",
-                                       "1 teaspoon curry powder"];
+        let recipe_2: Vec<&str> = vec![
+            "1 tablespoon coconut oil",
+            "1 tablespoon grated fresh ginger",
+            "1 lemongrass stalk, tough outer leaves trimmed off, inner leaves finely chopped",
+            "Finely grated zest and juice of 1 lime",
+            "2 teaspoons Asian fish sauce",
+            "1 teaspoon curry powder",
+        ];
 
-        let recipe_3: Vec<&str> = vec!["3/4 teaspoon cumin seeds",
-                                       "1/2 teaspoon ground coriander",
-                                       "3 tablespoons coconut oil",
-                                       "5 ounces sliced shiitake mushrooms (about 3 cups)",
-                                       "6 scallions, thinly sliced",
-                                       "3 cloves garlic, thinly sliced",
-                                       "1 fresh hot red chile, seeded and thinly sliced",
-                                       "Kosher salt",
+        let recipe_3: Vec<&str> = vec![
+            "3/4 teaspoon cumin seeds",
+            "1/2 teaspoon ground coriander",
+            "3 tablespoons coconut oil",
+            "5 ounces sliced shiitake mushrooms (about 3 cups)",
+            "6 scallions, thinly sliced",
+            "3 cloves garlic, thinly sliced",
+            "1 fresh hot red chile, seeded and thinly sliced",
+            "Kosher salt",
         ];
 
         let recipe_4: Vec<&str> = vec!["4 ounces thin dried noodles, such as ramen, egg noodles, rice noodles, etc.",

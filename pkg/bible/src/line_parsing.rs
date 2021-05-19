@@ -93,9 +93,7 @@ mod tests {
     #[test]
     fn test_is_title() -> anyhow::Result<()> {
         assert!(!is_recipe_delim_start(""));
-        assert!(is_recipe_delim_start(
-            r#"<div class="recipe">"#
-        ));
+        assert!(is_recipe_delim_start(r#"<div class="recipe">"#));
         Ok(())
     }
 
@@ -132,9 +130,7 @@ mod tests {
 </div>
 <p class="lineh1"> </p>
     "#;
-        let strings = vec![
-            FRAGMENT.to_string(),
-        ];
+        let strings = vec![FRAGMENT.to_string()];
         let (_, htmls) = parse_lines(&strings);
         assert_eq!(1, htmls.len());
         assert_eq!(2, htmls.get(0).unwrap().headnotes.len());

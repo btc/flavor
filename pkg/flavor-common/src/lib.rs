@@ -1,8 +1,8 @@
-use std::path::{Path, PathBuf};
-use pathdiff::diff_paths;
-use std::{io, fs};
 use anyhow::Result;
+use pathdiff::diff_paths;
 use std::cmp::min;
+use std::path::{Path, PathBuf};
+use std::{fs, io};
 
 pub mod graph;
 
@@ -19,7 +19,9 @@ pub fn relative_to_repo_root<T: AsRef<Path>>(t: T) -> Option<PathBuf> {
     diff_paths(t, repo_root())
 }
 
-pub fn read_paths_to_strings<P: AsRef<Path>>(paths: &[P]) -> std::result::Result<Vec<String>, io::Error> {
+pub fn read_paths_to_strings<P: AsRef<Path>>(
+    paths: &[P],
+) -> std::result::Result<Vec<String>, io::Error> {
     return paths.into_iter().map(fs::read_to_string).collect();
 }
 
@@ -34,11 +36,11 @@ impl<T: AsRef<Path>> ReadPathsToStrings for Vec<T> {
 }
 
 pub trait TakeUpTo<'a, T> {
-    fn take_up_to(&'a self, n: usize) -> &'a[T];
+    fn take_up_to(&'a self, n: usize) -> &'a [T];
 }
 
 impl<'a, T> TakeUpTo<'a, T> for Vec<T> {
-    fn take_up_to(&'a self, n: usize) -> &'a[T] {
+    fn take_up_to(&'a self, n: usize) -> &'a [T] {
         &self[..min(n, self.len())]
     }
 }
@@ -50,7 +52,6 @@ pub fn strip_tags(s: &str) -> String {
     let mut within_tag = false;
     let mut out = String::new();
     for ch in s.chars() {
-
         // enter tag state anytime '<' is encountered
         if ch == '<' {
             within_tag = true;
@@ -69,7 +70,6 @@ pub fn strip_tags(s: &str) -> String {
     return out;
 }
 
-
 pub fn swap<T, U>((a, b): (T, U)) -> (U, T) {
     (b, a)
 }
@@ -85,9 +85,9 @@ pub fn zipcopy<C: Copy, T>((c, vec): (C, Vec<&T>)) -> Vec<(C, &T)> {
 
 #[cfg(test)]
 mod tests {
-    use crate::{repo_root, from_repo_root, relative_to_repo_root};
+    use crate::{from_repo_root, relative_to_repo_root, repo_root};
+    use anyhow::{anyhow, Result};
     use std::fs;
-    use anyhow::{Result, anyhow};
     use std::path::Path;
 
     #[test]
@@ -104,7 +104,8 @@ mod tests {
         let cargo_file = p.join("Cargo.toml");
         let expected_first_line = "[workspace]";
         let s = fs::read_to_string(cargo_file).unwrap();
-        let got = s.lines()
+        let got = s
+            .lines()
             .into_iter()
             .take(1)
             .collect::<Vec<_>>()
@@ -119,7 +120,8 @@ mod tests {
         let cargo_file = from_repo_root("Cargo.toml");
         let expected_first_line = "[workspace]";
         let s = fs::read_to_string(cargo_file).unwrap();
-        let got = s.lines()
+        let got = s
+            .lines()
             .into_iter()
             .take(1)
             .collect::<Vec<_>>()
