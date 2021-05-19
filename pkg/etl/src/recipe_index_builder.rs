@@ -16,7 +16,7 @@ for all ingredients,
 #[derive(Default)]
 pub(crate) struct RecipeIndexBuilder {
     use_idf: bool,
-    index: Index<bible::ID, i64>,
+    index: Index<bible::IngredientID, i64>,
 }
 
 impl RecipeIndexBuilder {

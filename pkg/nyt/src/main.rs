@@ -24,7 +24,7 @@ fn main() {
 
 fn run() -> anyhow::Result<()> {
     let recipes: Vec<json::Recipe> = get_nyt_paths()?.read_to_strings()?.deserialize_recipes()?;
-    let identified = Index::<bible::ID, RecipeID>::identify_recipes(&recipes);
+    let identified = Index::<bible::IngredientID, RecipeID>::identify_recipes(&recipes);
     let nyt_searcher = get_nyt_searcher(&identified);
     let ingredient_aliases = bible::ingredient_names()?;
     let map = match_ingredients_to_recipes(&nyt_searcher, &ingredient_aliases);
@@ -72,7 +72,7 @@ fn get_nyt_paths() -> anyhow::Result<Vec<PathBuf>> {
 fn match_ingredients_to_recipes<T>(
     phrases: &Searcher<T>,
     ingredient_aliases: &Vec<IngredientNames>,
-) -> HashMap<bible::ID, HashSet<T>>
+) -> HashMap<bible::IngredientID, HashSet<T>>
 where
     T: Eq + Hash + Clone,
 {
