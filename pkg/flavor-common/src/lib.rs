@@ -1,6 +1,6 @@
-use std::{fs, io};
 use std::cmp::min;
 use std::path::{Path, PathBuf};
+use std::{fs, io};
 
 use anyhow::Result;
 use pathdiff::diff_paths;
@@ -139,13 +139,14 @@ pub fn strs_to_strings(v: Vec<&str>) -> Vec<String> {
     v.into_iter().map(String::from).collect()
 }
 
-pub fn debug_write_json<T>(data: T, path: &str) -> anyhow::Result<()>
+pub fn debug_write_json<T, P>(data: T, path: P) -> anyhow::Result<()>
 where
     T: serde::Serialize,
+    P: AsRef<Path>,
 {
     let s = serde_json::to_string(&data)?;
-    let path = Path::new("debug").join(path)?;
-    let p = from_repo_root(path);
+    let debug = Path::new("debug").join(path);
+    let p = from_repo_root(debug);
     fs::write(p, s)?;
     Ok(())
 }

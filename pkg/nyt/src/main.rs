@@ -1,17 +1,17 @@
-use std::{fs, io};
 use std::collections::{HashMap, HashSet};
 use std::hash::Hash;
 use std::path::PathBuf;
 use std::process::exit;
+use std::{fs, io};
 
 use itertools::Itertools;
 
 use bible::IngredientNames;
 use flavor_common::{from_repo_root, ReadPathsToStrings};
-use nyt::{json, RecipeID};
 use nyt::index::Index;
 use nyt::json::{DeserializeRecipes, Recipe};
 use nyt::searcher::Searcher;
+use nyt::{json, RecipeID};
 
 fn main() {
     match run() {
