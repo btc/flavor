@@ -40,10 +40,10 @@ pub enum Error {
     GetTitleHtml { index: usize, html: String },
 }
 
-pub type ID = i64;
+pub type IngredientID = i64;
 
 pub struct IngredientNames {
-    pub id: ID,
+    pub id: IngredientID,
     pub aliases: HashSet<String>,
 }
 
@@ -279,8 +279,8 @@ mod tests {
     #[test]
     fn test_gids_have_useful_properties() -> anyhow::Result<()> {
         // i.e. can be used as hash keys and be compared
-        let gid = ID::from(1);
-        let other = ID::from(2);
+        let gid = IngredientID::from(1);
+        let other = IngredientID::from(2);
         let mut h = HashSet::new();
         h.insert(gid);
         assert_eq!(gid, gid);
