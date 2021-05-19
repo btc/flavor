@@ -1,8 +1,5 @@
 use std::collections::{HashMap, HashSet};
 use std::hash::Hash;
-use std::iter::FromIterator;
-
-use anyhow::Result;
 
 use crate::json::Recipe;
 
@@ -13,18 +10,17 @@ pub struct Index<G, R> {
     ingredients_recipes: HashMap<G, HashSet<R>>,
 }
 
-impl<G, R> Index<G, R> where
+impl<G, R> Index<G, R>
+where
     G: Default + Hash + Eq + Copy,
-    R: From<i32> + Default + Hash + Eq + Copy {
-
+    R: From<i32> + Default + Hash + Eq + Copy,
+{
     // computes unique identifiers
     pub fn identify_recipes<'a, I>(recipes: I) -> HashMap<R, &'a Recipe>
-        where I: IntoIterator<Item=&'a Recipe> {
-
-        (0..)
-            .map(R::from)
-            .zip(recipes)
-            .collect()
+    where
+        I: IntoIterator<Item = &'a Recipe>,
+    {
+        (0..).map(R::from).zip(recipes).collect()
     }
 
     pub fn map_urls_to_ids<'a>(identified: &'a HashMap<R, &Recipe>) -> HashMap<&'a str, R> {
@@ -47,9 +43,9 @@ impl<G, R> Index<G, R> where
     }
 
     pub fn recipes_containing_ingredient(&self, ingredient: G) -> Vec<R> {
-        self.ingredients_recipes.get(&ingredient)
-            .map_or_else(Default::default,
-                         |s| s.clone().into_iter().collect())
+        self.ingredients_recipes
+            .get(&ingredient)
+            .map_or_else(Default::default, |s| s.clone().into_iter().collect())
     }
 
     pub fn num_recipes(&self) -> usize {

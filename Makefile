@@ -44,3 +44,6 @@ uniques:
 
 install_fastlane_macos:
 	brew install fastlane
+
+fmt:
+	cargo fmt

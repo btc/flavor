@@ -16,14 +16,14 @@ use scraper::{ElementRef, Html, Selector};
 use thiserror::Error;
 use walkdir::{DirEntry, WalkDir};
 
-use flavor_common::{filter_oks, from_repo_root, ReadPathsToStrings, strip_tags, swap, zipcopy};
+use flavor_common::{filter_oks, from_repo_root, strip_tags, swap, zipcopy, ReadPathsToStrings};
 
 use crate::combinators::*;
 use crate::line_parsing::*;
 
 pub mod combinators;
-pub mod line_parsing;
 mod food_data;
+pub mod line_parsing;
 
 const BOOK_PATH: &str = "book";
 pub const DEBUG_UNUSED_FILES: &str = "debug/etl/unused-files.txt";
@@ -57,7 +57,8 @@ impl From<(i64, HashSet<String>)> for IngredientNames {
 }
 
 fn pathbuf_to_string(p: PathBuf) -> Result<String, anyhow::Error> {
-    p.into_os_string().into_string()
+    p.into_os_string()
+        .into_string()
         .map_err(|_| anyhow!("failed to convert PathBuf to String"))
 }
 
@@ -69,7 +70,6 @@ fn is_xhtml(entry: &DirEntry) -> bool {
         .unwrap_or(false)
 }
 
-
 pub fn normalize_titles(titles: &Vec<String>) -> Result<Vec<String>> {
     let mut out = Vec::new();
     for t in titles {
@@ -80,7 +80,8 @@ pub fn normalize_titles(titles: &Vec<String>) -> Result<Vec<String>> {
 
 fn files_to_skip() -> Result<HashSet<String>> {
     let f = fs::read_to_string(from_repo_root(DEBUG_UNUSED_FILES))?;
-    let xs = f.lines()
+    let xs = f
+        .lines()
         .map(from_repo_root)
         .map(pathbuf_to_string)
         .collect::<Result<HashSet<_>>>()?;
@@ -149,25 +150,22 @@ pub fn ingredient_names() -> Result<Vec<IngredientNames>, Error> {
 
     let (_, htmls) = line_parsing::parse_lines(&strings);
 
-    let count: i64 = htmls.len().try_into()
+    let count: i64 = htmls
+        .len()
+        .try_into()
         .context("failed to cast usize into i64")?;
     let ids: Vec<i64> = (0..count).into_iter().collect();
 
-    let titles_raw: Vec<&str> = htmls
-        .iter().map(|x| x.title).collect();
-    let titles_htmls: Vec<Html> = titles_raw
-        .iter().map(|t| Html::parse_document(t)).collect();
-    let titles_elems: Vec<ElementRef> = titles_htmls
-        .iter().map(|doc| doc.root_element()).collect();
+    let titles_raw: Vec<&str> = htmls.iter().map(|x| x.title).collect();
+    let titles_htmls: Vec<Html> = titles_raw.iter().map(|t| Html::parse_document(t)).collect();
+    let titles_elems: Vec<ElementRef> = titles_htmls.iter().map(|doc| doc.root_element()).collect();
     let titles_verbatim = get_titles_verbatim(&titles_elems)?;
     let titles_norm = normalize_titles(&titles_verbatim)?;
 
-    let sets: Vec<HashSet<String>> = titles_norm
-        .into_iter()
-        .map(to_set)
-        .collect();
+    let sets: Vec<HashSet<String>> = titles_norm.into_iter().map(to_set).collect();
 
-    let ret = ids.into_iter()
+    let ret = ids
+        .into_iter()
         .zip(sets)
         .map(IngredientNames::from)
         .collect();
@@ -179,16 +177,15 @@ pub fn ingredient_names() -> Result<Vec<IngredientNames>, Error> {
 }
 
 fn assocs(ids: Vec<i64>, htmls: &[IngredientHtml]) {
-    let preprocess_assoc_for_parsing = |&assoc| {
-        strip_tags(assoc)
-            .to_lowercase()
-    };
+    let preprocess_assoc_for_parsing = |&assoc| strip_tags(assoc).to_lowercase();
     let assocs_raw_stripped: Vec<Vec<String>> = htmls
-        .iter().map(|html| {
-        html.assocs.iter()
-            .map(preprocess_assoc_for_parsing)
-            .collect()
-    })
+        .iter()
+        .map(|html| {
+            html.assocs
+                .iter()
+                .map(preprocess_assoc_for_parsing)
+                .collect()
+        })
         .collect();
 
     let assocs_results: Vec<Vec<Result<ParseResult>>> = assocs_raw_stripped
@@ -197,7 +194,8 @@ fn assocs(ids: Vec<i64>, htmls: &[IngredientHtml]) {
         .collect();
 
     // TODO add assocs to computation
-    let ids_assocs: Vec<(i64, String)> = assocs_results.iter()
+    let ids_assocs: Vec<(i64, String)> = assocs_results
+        .iter()
         .map(filter_oks)
         .zip(ids.iter().cloned())
         .map(swap)

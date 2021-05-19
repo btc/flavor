@@ -1,13 +1,13 @@
-use std::collections::{HashMap, HashSet};
 use std::collections::VecDeque;
+use std::collections::{HashMap, HashSet};
 use std::hash::Hash;
 
 use literal::{set, SetLiteral};
 
 #[derive(Default)]
 pub struct Graph<T>
-    where
-        T: Default,
+where
+    T: Default,
 {
     nodes: HashSet<T>,
     adj: HashMap<T, HashSet<T>>,

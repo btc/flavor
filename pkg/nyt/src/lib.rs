@@ -1,9 +1,7 @@
 pub mod index;
 pub mod json;
 extern crate derive_more;
-use derive_more::{
-    From,
-};
+use derive_more::From;
 use serde::Serialize;
 
 #[derive(Serialize, Default, Copy, Clone, Eq, Hash, PartialOrd, PartialEq, From)]

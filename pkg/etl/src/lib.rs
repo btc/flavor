@@ -9,15 +9,15 @@ use std::cmp::{max, min};
 use std::collections::HashSet;
 use std::convert::{TryFrom, TryInto};
 use std::fs;
-use std::iter::FromIterator;
 use std::iter::repeat;
+use std::iter::FromIterator;
 use std::num::TryFromIntError;
 use std::path::Path;
 use std::path::PathBuf;
 
 use anyhow::anyhow;
 use anyhow::Result;
-use itertools::{Itertools, izip};
+use itertools::{izip, Itertools};
 use log::{error, info, warn};
 use nom::lib::std::collections::HashMap;
 use prost::Message;
@@ -26,25 +26,14 @@ use scraper::{ElementRef, Html};
 use serde_json::json;
 
 use bible::{
-    combinators::{
-        parse_assoc_html,
-        ParseResult,
-    },
-    DEBUG_UNUSED_FILES,
-    file_paths_sorted,
-    get_titles_verbatim,
+    combinators::{parse_assoc_html, ParseResult},
+    file_paths_sorted, get_titles_verbatim,
     line_parsing::parse_lines,
-    normalize_titles,
+    normalize_titles, DEBUG_UNUSED_FILES,
 };
 use flavor_common::{
-    filter_oks,
-    from_repo_root,
-    graph,
-    read_paths_to_strings,
-    relative_to_repo_root,
-    strip_tags,
-    swap,
-    zipcopy,
+    filter_oks, from_repo_root, graph, read_paths_to_strings, relative_to_repo_root, strip_tags,
+    swap, zipcopy,
 };
 use recipe_index_builder::RecipeIndexBuilder;
 
@@ -96,14 +85,11 @@ pub fn run() -> Result<()> {
         debug_write_lines_sorted(DEBUG_UNUSED_FILES, &unused)?;
     }
 
-    let titles_raw: Vec<&str> = htmls.iter()
-        .map(|x| x.title).collect();
+    let titles_raw: Vec<&str> = htmls.iter().map(|x| x.title).collect();
     assert_eq!(titles_raw.iter().unique().count(), titles_raw.len());
 
-    let titles_htmls: Vec<Html> = titles_raw.into_iter()
-        .map(Html::parse_document).collect();
-    let titles_elems: Vec<ElementRef> = titles_htmls.iter()
-        .map(|doc| doc.root_element()).collect();
+    let titles_htmls: Vec<Html> = titles_raw.into_iter().map(Html::parse_document).collect();
+    let titles_elems: Vec<ElementRef> = titles_htmls.iter().map(|doc| doc.root_element()).collect();
     let titles_verbatim = get_titles_verbatim(&titles_elems)?;
     let titles_norm = normalize_titles(&titles_verbatim)?;
     assert_eq!(num_titles, titles_verbatim.len());
@@ -113,13 +99,15 @@ pub fn run() -> Result<()> {
     // indices without assocs ought to be considered as aliases,
     // perhaps using the same parsing techniques as used on assocs
     let indices_without_assocs: Vec<usize> = htmls
-        .iter().enumerate()
+        .iter()
+        .enumerate()
         .filter(|(_, x)| x.assocs.len() == 0)
         .map(|(i, _)| i)
         .collect();
 
     let titles_without_assocs: Vec<String> = indices_without_assocs
-        .iter().map(|&i| titles_verbatim[i].clone())
+        .iter()
+        .map(|&i| titles_verbatim[i].clone())
         .collect();
 
     assert_eq!(187, titles_without_assocs.len());
@@ -131,20 +119,18 @@ pub fn run() -> Result<()> {
 
     elapsed("titles");
 
-    let num_assocs_found: usize = htmls
-        .iter().map(|x| x.assocs.len()).sum();
+    let num_assocs_found: usize = htmls.iter().map(|x| x.assocs.len()).sum();
     assert_eq!(num_assocs, num_assocs_found);
 
-    let preprocess_assoc_for_parsing = |&assoc| {
-        strip_tags(assoc)
-            .to_lowercase()
-    };
+    let preprocess_assoc_for_parsing = |&assoc| strip_tags(assoc).to_lowercase();
     let assocs_raw_stripped: Vec<Vec<String>> = htmls
-        .iter().map(|html| {
-        html.assocs.iter()
-            .map(preprocess_assoc_for_parsing)
-            .collect()
-    })
+        .iter()
+        .map(|html| {
+            html.assocs
+                .iter()
+                .map(preprocess_assoc_for_parsing)
+                .collect()
+        })
         .collect();
 
     elapsed("assocs stripped");
@@ -159,7 +145,8 @@ pub fn run() -> Result<()> {
 
     elapsed("assocs parsed");
 
-    let ids_assocs: Vec<(i64, String)> = assocs_results.iter()
+    let ids_assocs: Vec<(i64, String)> = assocs_results
+        .iter()
         .map(filter_oks)
         .zip(ids.iter().cloned())
         .map(swap)
@@ -170,11 +157,13 @@ pub fn run() -> Result<()> {
     elapsed("assocs zipped");
 
     // assocs (NB: unique) mapped to the ingredients they're referenced by
-    let assocs: HashMap<&str, HashSet<i64>> = ids_assocs.iter()
-        .fold(Default::default(), |mut m, (id, assoc)| {
-            m.entry(assoc).or_default().insert(*id);
-            m
-        });
+    let assocs: HashMap<&str, HashSet<i64>> =
+        ids_assocs
+            .iter()
+            .fold(Default::default(), |mut m, (id, assoc)| {
+                m.entry(assoc).or_default().insert(*id);
+                m
+            });
     assert_eq!(3607, assocs.len());
 
     let (ok, err) = assocs_results
@@ -223,19 +212,19 @@ pub fn run() -> Result<()> {
      this should be handled by parsing the tit
      */
 
-    let title_terms: HashMap<i64, String> = ids.iter().zip(titles_norm.iter())
-        .fold(Default::default(), |mut m, (&id, s)| {
-            m.insert(id, s.clone());
-            m
-        });
+    let title_terms: HashMap<i64, String> =
+        ids.iter()
+            .zip(titles_norm.iter())
+            .fold(Default::default(), |mut m, (&id, s)| {
+                m.insert(id, s.clone());
+                m
+            });
 
     let cxns: HashSet<(i64, i64)> = connect(&title_terms, &assocs);
     assert_eq!(17040, cxns.len());
     elapsed("cxns created");
 
-    assert_eq!(0,
-               cxns.iter().filter(|(a, b)| a == b).count()
-    );
+    assert_eq!(0, cxns.iter().filter(|(a, b)| a == b).count());
 
     let matrix: Vec<f32> = make_matrix(title_terms.len(), &cxns);
 
@@ -269,7 +258,10 @@ pub fn run() -> Result<()> {
     let js = json!({
         "b64": s,
     });
-    fs::write(from_repo_root("build/generated/ingredients.protodata.json"), js.to_string())?;
+    fs::write(
+        from_repo_root("build/generated/ingredients.protodata.json"),
+        js.to_string(),
+    )?;
 
     elapsed("done");
     Ok(())
@@ -291,11 +283,19 @@ fn make_matrix(count: usize, cxns: &HashSet<(i64, i64)>) -> Vec<f32> {
     out
 }
 
-fn connect(titles: &HashMap<i64, String>, assocs: &HashMap<&str, HashSet<i64>>) -> HashSet<(i64, i64)> {
+fn connect(
+    titles: &HashMap<i64, String>,
+    assocs: &HashMap<&str, HashSet<i64>>,
+) -> HashSet<(i64, i64)> {
     let mut out: HashSet<(i64, i64)> = Default::default();
     for (id, title) in titles.iter() {
         if assocs.contains_key(title.as_str()) {
-            for id2 in assocs.get(title.as_str()).or(Default::default()).unwrap().iter() {
+            for id2 in assocs
+                .get(title.as_str())
+                .or(Default::default())
+                .unwrap()
+                .iter()
+            {
                 let fst = min(id, id2);
                 let snd = max(id, id2);
                 &out.insert((*fst, *snd));
@@ -322,7 +322,6 @@ fn debug_write_lines_sorted<P: AsRef<Path>>(path: P, xs: &[String]) -> anyhow::R
     fs::write(path, out)?;
     Ok(())
 }
-
 
 fn names_for_matching(_titles_og: &[String]) -> Vec<HashSet<String>> {
     // TODO: import nom. create an initial parser that can handle some simple case
@@ -394,7 +393,8 @@ fn relativize_paths<T: AsRef<Path>>(xs: Vec<T>) -> Result<Vec<String>> {
 }
 
 fn pathbuf_to_string(p: PathBuf) -> Result<String, anyhow::Error> {
-    p.into_os_string().into_string()
+    p.into_os_string()
+        .into_string()
         .map_err(|_| anyhow!("failed to convert PathBuf to String"))
 }
 
@@ -491,14 +491,10 @@ mod tests {
         let sel = select_html_az_title();
 
         let selection = doc.select(&sel);
-        let titles: Vec<String> = selection
-            .into_iter()
-            .map(|e| e.inner_html())
-            .collect();
+        let titles: Vec<String> = selection.into_iter().map(|e| e.inner_html()).collect();
         assert_eq!(829, titles.len());
         Ok(())
     }
-
 
     #[test]
     fn test_a_to_z_extraction_simple() -> Result<(), anyhow::Error> {
@@ -513,7 +509,6 @@ mod tests {
         assert_eq!("ZUCCHINI BLOSSOMS", txt);
         Ok(())
     }
-
 
     #[test]
     fn test_strip_tags() -> anyhow::Result<()> {

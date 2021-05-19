@@ -1,5 +1,5 @@
-use std::collections::HashMap;
 use nyt::index::Index;
+use std::collections::HashMap;
 
 use crate::pb::{recipe_index, RecipeIndex};
 
@@ -50,12 +50,10 @@ impl RecipeIndexBuilder {
     //
     // consider using crate https://docs.rs/rust-tfidf/1.1.0/tfidf/
     fn tfidf(&self, g: i64, r: i64) -> f32 {
-
         // "term frequency adjusted for document length"
         let term_freq = 1f32 / self.index.num_ingredients_in_recipe(r) as f32;
 
         if self.use_idf {
-
             // num_recipes is equivalent to N (the total number of documents in the corpus)
             let num_recipes = self.index.num_recipes() as f32;
 
