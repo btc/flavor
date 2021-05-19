@@ -10,6 +10,8 @@ edition = "2018"
 pathdiff = "0.2.0"
 anyhow = "1.0.40"
 literal = "*"
+serde_json = "*"
+serde = "*"
 
 [[bench]]
 name = "find_cliques"

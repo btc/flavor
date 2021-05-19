@@ -29,17 +29,7 @@ fn run() -> anyhow::Result<()> {
     let nyt_searcher = get_nyt_searcher(&identified);
     let ingredient_aliases = bible::ingredient_names()?;
     let map = match_ingredients_to_recipes(&nyt_searcher, &ingredient_aliases);
-    export_to_file(map, "debug/nyt.json")?;
-    Ok(())
-}
-
-fn export_to_file<T>(map: HashMap<i64, HashSet<T>>, path: &str) -> anyhow::Result<()>
-where
-    T: serde::Serialize + Hash + Eq,
-{
-    let s = serde_json::to_string(&map)?;
-    let p = flavor_common::from_repo_root(path);
-    fs::write(p, s)?;
+    flavor_common::debug_write_json(map, "debug/nyt.json")?;
     Ok(())
 }
 
@@ -91,7 +81,7 @@ where
 mod tests {
     use anyhow::anyhow;
 
-    use flavor_common::TakeUpTo;
+    use flavor_common::{debug_write_json, TakeUpTo};
     use nyt::searcher;
 
     use crate::*;
@@ -162,7 +152,7 @@ mod tests {
         //TODO add aliases so lime appears too
         // assert_eq!(ingredient_to_recipe.get("limes"), Some({});
 
-        export_to_file(ingredient_to_recipe, "debug/test.json")?;
+        debug_write_json(ingredient_to_recipe, "debug/test.json")?;
         Ok(())
     }
 
