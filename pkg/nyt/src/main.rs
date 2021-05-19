@@ -31,6 +31,10 @@ fn run() -> anyhow::Result<()> {
         &nyt_searcher,
         &ingredient_aliases,
     );
+    let ingredients: Vec<bible::IngredientID> = ingredient_aliases
+        .iter()
+        .map(|elem| elem.id)
+        .collect();
     flavor_common::debug_write_json(ingredients_recipes, "nyt.json")?;
     Ok(())
 }
