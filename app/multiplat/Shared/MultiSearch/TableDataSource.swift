@@ -39,6 +39,7 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, U
             case let .ingredient(g):
                 config.text = g.titleNormalized.uppercased()
             case let .recipe(r):
+                config.text = r.title
             }
             cell.contentConfiguration = config
 

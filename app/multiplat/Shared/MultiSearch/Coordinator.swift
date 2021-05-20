@@ -85,7 +85,7 @@ class Coordinator {
         switch item {
         case let .ingredient(g):
             selection.insert(g.id)
-
+        default: break
         }
     }
 
@@ -93,6 +93,7 @@ class Coordinator {
         switch item {
         case let .ingredient(g):
             selection.remove(g.id)
+        default: break
         }
     }
 
