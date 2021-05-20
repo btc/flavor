@@ -13,7 +13,7 @@ gen_swift:
 	cd app/codegen && ./swiftgen
 
 gen_json: build/generated
-	cd pkg/etl && cargo run
+	cd pkg/etl && RUST_LOG=info cargo run
 	make print_json_size
 
 update_json_shasum:
