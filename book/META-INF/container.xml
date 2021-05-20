@@ -1,5 +1,3 @@
-<?xml version="1.0" encoding="UTF-8"?><container xmlns="urn:oasis:names:tc:opendocument:xmlns:container" xmlns:svg="http://www.w3.org/2000/svg" version="1.0">
-<rootfiles>
-<rootfile full-path="OEBPS/package.opf" media-type="application/oebps-package+xml"/>
-</rootfiles>
-</container>
+version https://git-lfs.github.com/spec/v1
+oid sha256:69b1125982291ad400565b3534e7a16cc52469ec75d2c573036d7fae8ad40633
+size 281
