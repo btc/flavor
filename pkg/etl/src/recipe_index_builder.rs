@@ -24,7 +24,7 @@ where
 
     pub fn build(&self) -> RecipeIndex {
         let proto = RecipeIndex::default();
-        let mut ingredients = HashMap::<i64, _>::default();
+        let mut ingredients = HashMap::default();
 
         // iterate over all ingredients
         for &ingredient in self.index.all_ingredients() {
