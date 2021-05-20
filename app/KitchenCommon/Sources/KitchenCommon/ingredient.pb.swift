@@ -98,6 +98,10 @@ public struct Flavordb_RecipeIndex {
 
   public var ingredients: Dictionary<Int64,Flavordb_RecipeIndex.Postings> = [:]
 
+  public var recipeURL: Dictionary<Int64,String> = [:]
+
+  public var recipeTitle: Dictionary<Int64,String> = [:]
+
   public var unknownFields = SwiftProtobuf.UnknownStorage()
 
   public struct Postings {
@@ -298,6 +302,8 @@ extension Flavordb_RecipeIndex: SwiftProtobuf.Message, SwiftProtobuf._MessageImp
   public static let protoMessageName: String = _protobuf_package + ".RecipeIndex"
   public static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
     1: .same(proto: "ingredients"),
+    2: .standard(proto: "recipe_url"),
+    3: .standard(proto: "recipe_title"),
   ]
 
   public mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
@@ -307,6 +313,8 @@ extension Flavordb_RecipeIndex: SwiftProtobuf.Message, SwiftProtobuf._MessageImp
       // enabled. https://github.com/apple/swift-protobuf/issues/1034
       switch fieldNumber {
       case 1: try { try decoder.decodeMapField(fieldType: SwiftProtobuf._ProtobufMessageMap<SwiftProtobuf.ProtobufInt64,Flavordb_RecipeIndex.Postings>.self, value: &self.ingredients) }()
+      case 2: try { try decoder.decodeMapField(fieldType: SwiftProtobuf._ProtobufMap<SwiftProtobuf.ProtobufInt64,SwiftProtobuf.ProtobufString>.self, value: &self.recipeURL) }()
+      case 3: try { try decoder.decodeMapField(fieldType: SwiftProtobuf._ProtobufMap<SwiftProtobuf.ProtobufInt64,SwiftProtobuf.ProtobufString>.self, value: &self.recipeTitle) }()
       default: break
       }
     }
@@ -316,11 +324,19 @@ extension Flavordb_RecipeIndex: SwiftProtobuf.Message, SwiftProtobuf._MessageImp
     if !self.ingredients.isEmpty {
       try visitor.visitMapField(fieldType: SwiftProtobuf._ProtobufMessageMap<SwiftProtobuf.ProtobufInt64,Flavordb_RecipeIndex.Postings>.self, value: self.ingredients, fieldNumber: 1)
     }
+    if !self.recipeURL.isEmpty {
+      try visitor.visitMapField(fieldType: SwiftProtobuf._ProtobufMap<SwiftProtobuf.ProtobufInt64,SwiftProtobuf.ProtobufString>.self, value: self.recipeURL, fieldNumber: 2)
+    }
+    if !self.recipeTitle.isEmpty {
+      try visitor.visitMapField(fieldType: SwiftProtobuf._ProtobufMap<SwiftProtobuf.ProtobufInt64,SwiftProtobuf.ProtobufString>.self, value: self.recipeTitle, fieldNumber: 3)
+    }
     try unknownFields.traverse(visitor: &visitor)
   }
 
   public static func ==(lhs: Flavordb_RecipeIndex, rhs: Flavordb_RecipeIndex) -> Bool {
     if lhs.ingredients != rhs.ingredients {return false}
+    if lhs.recipeURL != rhs.recipeURL {return false}
+    if lhs.recipeTitle != rhs.recipeTitle {return false}
     if lhs.unknownFields != rhs.unknownFields {return false}
     return true
   }
