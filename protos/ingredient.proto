@@ -28,6 +28,8 @@ message RecipeIndex {
     repeated DocumentScore scores = 1; 
   }
   map<int64, Postings> ingredients = 1;
+  map<int64, string> recipe_url = 2;
+  map<int64, string> recipe_title = 3;
 }
 
 message Clique {
