@@ -22,7 +22,7 @@ where
         }
     }
 
-    pub fn build(&self) -> RecipeIndex {
+    pub fn build(&self) -> HashMap<i64, recipe_index::Postings> {
         let mut ingredients = HashMap::default();
 
         // iterate over all ingredients
@@ -51,7 +51,7 @@ where
                 .or_insert(ingredient_index);
         }
 
-        RecipeIndex { ingredients }
+        ingredients
     }
 
     // TF*IDF computed according to https://en.wikipedia.org/wiki/Tf–idf#Definition

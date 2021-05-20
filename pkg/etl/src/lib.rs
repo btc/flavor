@@ -283,14 +283,25 @@ pub fn run() -> Result<()> {
         ingredients_recipes,
     );
     let builder = RecipeIndexBuilder::new(index);
-
+    let postings = builder.build();
+    let recipe_index = pb::RecipeIndex {
+        ingredients: postings,
+        recipe_url: identified
+            .iter()
+            .map(|(&id, recipe)| (id, recipe.url.clone()))
+            .collect(),
+        recipe_title: identified
+            .iter()
+            .map(|(&id, recipe)| (id, recipe.schema.name.clone()))
+            .collect(),
+    };
+    elapsed("index built");
     let mut container = pb::TransferContainer::default();
     container.matrix = matrix;
     container.count = i64::try_from(title_terms.len())?;
     container.titles = title_terms;
     container.ingredients = ingredients;
-    container.recipes = Some(builder.build());
-    elapsed("index built");
+    container.recipes = Some(recipe_index);
 
     let mut buf: Vec<u8> = Vec::new();
     container.encode(&mut buf)?;
