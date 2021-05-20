@@ -38,7 +38,7 @@ where
             {
                 let doc_score =
                     recipe_index::postings::DocumentScore {
-                        document: recipe,
+                        document: recipe.into(),
                         score: self.tfidf(ingredient, recipe),
                     };
                 doc_scores.push(doc_score);
@@ -46,7 +46,7 @@ where
             let mut ingredient_index =
                 recipe_index::Postings::default();
             ingredient_index.scores = doc_scores;
-            ingredients.entry(ingredient).or_insert(ingredient_index);
+            ingredients.entry(ingredient.into()).or_insert(ingredient_index);
         }
 
         RecipeIndex {
