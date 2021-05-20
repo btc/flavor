@@ -23,13 +23,14 @@ fn main() {
 }
 
 fn run() -> anyhow::Result<()> {
-    let recipes: Vec<json::Recipe> =
-        get_nyt_paths()?.read_to_strings()?.deserialize_recipes()?;
+    let recipes: Vec<json::Recipe> = nyt::json::paths()?
+        .read_to_strings()?
+        .deserialize_recipes()?;
     let identified =
         Index::<bible::IngredientID, RecipeID>::identify_recipes(
             &recipes,
         );
-    let nyt_searcher = get_nyt_searcher(&identified);
+    let nyt_searcher = Searcher::from_recipes(&identified);
     let ingredient_aliases = bible::ingredient_names()?;
     let ingredients_recipes = index::match_ingredients_to_recipes(
         &nyt_searcher,
@@ -43,38 +44,12 @@ fn run() -> anyhow::Result<()> {
     Ok(())
 }
 
-fn get_nyt_searcher<T>(recipes: &HashMap<T, &Recipe>) -> Searcher<T>
-where
-    T: Hash + Eq + Clone,
-{
-    let mut searcher = Searcher::new();
-    for (id, recipe) in recipes {
-        for ing in &recipe.schema.ingredient_phrases {
-            searcher.insert(ing.to_owned(), id.clone())
-        }
-    }
-    return searcher;
-}
-
-fn get_nyt_paths() -> anyhow::Result<Vec<PathBuf>> {
-    let dir = from_repo_root("x/nyt/data");
-    let paths: Vec<PathBuf> = fs::read_dir(dir)?
-        .map(|res| res.map(|e| e.path()))
-        .collect::<Result<Vec<_>, io::Error>>()?
-        .into_iter()
-        .filter(|p| p.extension().unwrap_or_default() == "json")
-        .sorted()
-        .collect();
-
-    assert_eq!(21068, paths.len());
-    return Ok(paths);
-}
-
 #[cfg(test)]
 mod tests {
     use anyhow::anyhow;
 
     use flavor_common::{debug_write_json, TakeUpTo};
+    use nyt::json::paths;
     use nyt::searcher;
 
     use crate::*;
@@ -89,7 +64,7 @@ mod tests {
             ],
         )];
         let limit = 10;
-        let recipes = get_nyt_paths()?
+        let recipes = paths()?
             .take_up_to(limit)
             .to_vec()
             .read_to_strings()?
@@ -99,7 +74,7 @@ mod tests {
         let urls =
             Index::<i64, RecipeID>::map_urls_to_ids(&identified);
 
-        let searcher = get_nyt_searcher(&identified);
+        let searcher = Searcher::from_recipes(&identified);
 
         for (query, values) in test_cases {
             for value in values {

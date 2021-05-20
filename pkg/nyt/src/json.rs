@@ -1,4 +1,10 @@
+use std::path::PathBuf;
+use std::{fs, io};
+
+use itertools::Itertools;
 use serde::Deserialize;
+
+use flavor_common::from_repo_root;
 
 #[derive(Deserialize)]
 pub struct Recipe {
@@ -53,4 +59,18 @@ impl<T: AsRef<str>> DeserializeRecipes for Vec<T> {
             .map(|s| serde_json::from_str(s.as_ref()))
             .collect()
     }
+}
+
+pub fn paths() -> anyhow::Result<Vec<PathBuf>> {
+    let dir = from_repo_root("x/nyt/data");
+    let paths: Vec<PathBuf> = fs::read_dir(dir)?
+        .map(|res| res.map(|e| e.path()))
+        .collect::<Result<Vec<_>, io::Error>>()?
+        .into_iter()
+        .filter(|p| p.extension().unwrap_or_default() == "json")
+        .sorted()
+        .collect();
+
+    assert_eq!(21068, paths.len());
+    return Ok(paths);
 }
