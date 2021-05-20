@@ -1,10 +1,17 @@
 import SwiftPriorityQueue
+import Foundation
 
-typealias RID = Int64
+public typealias RID = Int64
 
-struct RecipeIndex {
+public struct Recipe: Hashable {
+    public let url: URL?
+    public let title: String
+    public let id: RID
+}
 
-    var index: Flavordb_RecipeIndex {
+public struct RecipeIndex {
+
+    private var index: Flavordb_RecipeIndex {
         Protos.recipes
     }
 
@@ -13,7 +20,7 @@ struct RecipeIndex {
     // for info about the algorithm, see:
     // https://nlp.stanford.edu/IR-book/html/htmledition/efficient-scoring-and-ranking-1.html
     //
-    func search(ingredients query: [GID], limit k: Int = 100000) -> [RID] {
+    public func search(ingredients query: [GID], limit k: Int = 100000) -> [RID] {
 
         let docScores: [Flavordb_RecipeIndex.Postings.DocumentScore] = query
             .map(getScores) // gets a list of scores for each id in query
@@ -28,6 +35,22 @@ struct RecipeIndex {
         // TODO return docScores.count
 
         return Self.top(k: k, of: cumulativeScores)
+    }
+
+    public func name(ofRecipe rid: RID) -> String? {
+        index.recipeTitle[rid]
+    }
+
+    public func url(ofRecipe rid: RID) -> String? {
+        index.recipeURL[rid]
+    }
+
+    public func recipe(_ id: RID) -> Recipe {
+        Recipe(
+            url: NSURL(string: index.recipeURL[id] ?? "") as URL?,
+            title: index.recipeTitle[id] ?? "",
+            id: id
+        )
     }
 
     private func getScores(for g: GID) -> [Flavordb_RecipeIndex.Postings.DocumentScore] {
