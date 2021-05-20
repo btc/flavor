@@ -1,10 +1,11 @@
 use std::path::PathBuf;
 use std::{fs, io};
 
+use anyhow::anyhow;
 use itertools::Itertools;
 use serde::Deserialize;
 
-use flavor_common::from_repo_root;
+use flavor_common::{from_repo_root, ReadPathsToStrings};
 
 #[derive(Deserialize)]
 pub struct Recipe {
@@ -59,6 +60,13 @@ impl<T: AsRef<str>> DeserializeRecipes for Vec<T> {
             .map(|s| serde_json::from_str(s.as_ref()))
             .collect()
     }
+}
+
+pub fn recipes() -> anyhow::Result<Vec<Recipe>> {
+    paths()?
+        .read_to_strings()?
+        .deserialize_recipes()
+        .map_err(|_| anyhow!("failed to deserialize"))
 }
 
 pub fn paths() -> anyhow::Result<Vec<PathBuf>> {

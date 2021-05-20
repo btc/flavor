@@ -37,9 +37,7 @@ where
             .collect()
     }
 
-    pub fn invert(
-        input: &MapOfSets<G, R>,
-    ) -> MapOfSets<R, G> {
+    pub fn invert(input: &MapOfSets<G, R>) -> MapOfSets<R, G> {
         let mut output = MapOfSets::new();
         for (&g, set) in input {
             for &r in set {
@@ -85,8 +83,7 @@ where
     }
 
     // TODO is this exposing too much information
-    pub fn all_ingredients(&self) -> Keys<'_, G, HashSet<R>>
-    {
+    pub fn all_ingredients(&self) -> Keys<'_, G, HashSet<R>> {
         self.ingredients_recipes.keys()
     }
 }
