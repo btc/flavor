@@ -8,6 +8,7 @@
 // TODO rename identifiers according to comments
 enum TableSection: Hashable {
     case az(String) // alphabetical index
+    case recipes
     case pairingsSelection // selected ingredients
     case pairings(Int)
     case footer // shown for long lists in many mode
