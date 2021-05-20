@@ -59,8 +59,7 @@ where
     // consider using crate https://docs.rs/rust-tfidf/1.1.0/tfidf/
     fn tfidf(&self, g: G, r: R) -> f32 {
         // "term frequency adjusted for document length"
-        let term_freq =
-            1f32 / self.index.num_ingredients_in_recipe(r) as f32;
+        let term_freq = 1f32;
 
         if self.use_idf {
             // num_recipes is equivalent to N (the total number of documents in the corpus)
