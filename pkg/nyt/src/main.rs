@@ -23,9 +23,7 @@ fn main() {
 }
 
 fn run() -> anyhow::Result<()> {
-    let recipes: Vec<json::Recipe> = nyt::json::paths()?
-        .read_to_strings()?
-        .deserialize_recipes()?;
+    let recipes: Vec<json::Recipe> = json::recipes()?;
     let identified =
         Index::<bible::IngredientID, RecipeID>::identify_recipes(
             &recipes,

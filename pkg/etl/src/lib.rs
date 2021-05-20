@@ -35,6 +35,9 @@ use flavor_common::{
     filter_oks, from_repo_root, graph, read_paths_to_strings,
     relative_to_repo_root, strip_tags, swap, zipcopy,
 };
+use nyt::index::Index;
+use nyt::json;
+use nyt::searcher::Searcher;
 use recipe_index_builder::RecipeIndexBuilder;
 
 mod pb;
@@ -262,17 +265,32 @@ pub fn run() -> Result<()> {
 
     // TODO https://github.com/danburkert/prost/pull/232/files
 
-    let map = HashMap::default();
-    let index = nyt::index::Index::<bible::IngredientID, nyt::RecipeID>::new(map);
-    let _builder = RecipeIndexBuilder::new(index);
-    // TODO: builder.build(&mut recipes);
+    let recipes = json::recipes()?;
+    elapsed("json recipes deserialized into memory");
+    let identified =
+        Index::<bible::IngredientID, nyt::RecipeID>::identify_recipes(
+            &recipes,
+        );
+    let ingredient_aliases = bible::ingredient_names()?;
+    let searcher = Searcher::from_recipes(&identified);
+    let ingredients_recipes =
+        nyt::index::match_ingredients_to_recipes(
+            &searcher,
+            &ingredient_aliases,
+        );
+    elapsed("recipes matched to ingredients");
+    let index = Index::<bible::IngredientID, nyt::RecipeID>::new(
+        ingredients_recipes,
+    );
+    let builder = RecipeIndexBuilder::new(index);
 
     let mut container = pb::TransferContainer::default();
     container.matrix = matrix;
     container.count = i64::try_from(title_terms.len())?;
     container.titles = title_terms;
     container.ingredients = ingredients;
-    container.recipes = Some(_builder.build());
+    container.recipes = Some(builder.build());
+    elapsed("index built");
 
     let mut buf: Vec<u8> = Vec::new();
     container.encode(&mut buf)?;
@@ -354,11 +372,6 @@ fn debug_write_lines_sorted<P: AsRef<Path>>(
 }
 
 fn names_for_matching(_titles_og: &[String]) -> Vec<HashSet<String>> {
-    // TODO: import nom. create an initial parser that can handle some simple case
-    //
-    // https://github.com/Geal/nom
-    //
-
     /*
             # TODO
     #
