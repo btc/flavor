@@ -15,8 +15,8 @@ pub struct Index<G, R> {
 
 impl<G, R> Index<G, R>
 where
-    G: Default + Hash + Eq + Copy,
-    R: From<i32> + Default + Hash + Eq + Copy,
+    G: Hash + Eq + Copy,
+    R: From<i32> + Hash + Eq + Copy,
 {
     // computes unique identifiers
     pub fn identify_recipes<'a, I>(
