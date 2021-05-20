@@ -18,7 +18,7 @@ where
     pub fn new(index: Index<G, R>) -> Self {
         Self {
             index,
-            use_idf: true,
+            use_idf: false,
         }
     }
 
