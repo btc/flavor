@@ -3,7 +3,7 @@ import UIKit
 
 protocol SnapshotStrategy {
 
-    typealias Snapshot = NSDiffableDataSourceSnapshot<TableSection, Ingredient>
+    typealias Snapshot = NSDiffableDataSourceSnapshot<TableSection, TableItem>
 
     var navigationTitle: String { get }
 
@@ -11,7 +11,7 @@ protocol SnapshotStrategy {
 
     var sections: [TableSection] { get }
 
-    func ingredients(forSection s: TableSection) -> [Ingredient]?
+    func items(forSection s: TableSection) -> [TableItem]?
 
     func titleForHeader(inSection s: TableSection) -> String
 
@@ -28,7 +28,7 @@ extension SnapshotStrategy {
         var snapshot = Snapshot()
         snapshot.appendSections(sections)
         for section in sections {
-            guard let gs = ingredients(forSection: section) else {
+            guard let gs = items(forSection: section) else {
                 continue
             }
             snapshot.appendItems(gs, toSection: section)

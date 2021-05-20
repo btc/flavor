@@ -81,12 +81,19 @@ class Coordinator {
         selection.clear()
     }
 
-    func didSelect(ingredient g: Ingredient) {
-        selection.insert(g.id)
+    func didSelect(item: TableItem) {
+        switch item {
+        case let .ingredient(g):
+            selection.insert(g.id)
+
+        }
     }
 
-    func didDeselect(ingredient g: Ingredient) {
-        selection.remove(g.id)
+    func didDeselect(item: TableItem) {
+        switch item {
+        case let .ingredient(g):
+            selection.remove(g.id)
+        }
     }
 
     // MARK: - TableView
