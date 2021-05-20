@@ -30,6 +30,8 @@ public class Store: NSObject, ObservableObject {
 
     public let matrix: MatrixStore
 
+    public let recipes: RecipeIndex
+
     static public let protos: TransferContainer = Protos
 
     public var ingredients: [Ingredient] {
@@ -80,6 +82,7 @@ public class Store: NSObject, ObservableObject {
 
         self.mem = MemStore()
         self.matrix = MatrixStore()
+        self.recipes = RecipeIndex()
 
         super.init()
         try! self.searcher.index(ingredients: Protos.ingredients)

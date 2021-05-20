@@ -62,16 +62,20 @@ extension ManyModel: SnapshotStrategy {
 
     func update(searchQuery: String) {} // noop
 
-    func ingredients(forSection s: TableSection) -> [Ingredient]? {
+    func items(forSection s: TableSection) -> [TableItem]? {
 
         switch s {
         case let .pairings(rankID):
             guard let rank = rank(id: rankID) else {
                 return nil
             }
-            return store.matrix.ingredients(rank.ids)
+            return store.matrix.ingredients(rank.ids).map {
+                .ingredient($0)
+            }
         case .pairingsSelection:
-            return store.matrix.ingredients(results.selection)
+            return store.matrix.ingredients(results.selection).map  {
+                .ingredient($0)
+            }
         default:
             return nil
         }
