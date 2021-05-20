@@ -46,12 +46,12 @@ where
             let mut ingredient_index =
                 recipe_index::Postings::default();
             ingredient_index.scores = doc_scores;
-            ingredients.entry(ingredient.into()).or_insert(ingredient_index);
+            ingredients
+                .entry(ingredient.into())
+                .or_insert(ingredient_index);
         }
 
-        RecipeIndex {
-            ingredients,
-        }
+        RecipeIndex { ingredients }
     }
 
     // TF*IDF computed according to https://en.wikipedia.org/wiki/Tf–idf#Definition
