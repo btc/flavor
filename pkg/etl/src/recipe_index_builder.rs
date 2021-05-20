@@ -12,8 +12,8 @@ pub(crate) struct RecipeIndexBuilder<G, R> {
 
 impl<G, R> RecipeIndexBuilder<G, R>
 where
-    G: Copy,
-    R: Copy,
+    G: Hash + Eq + Copy + Into<i64>,
+    R: From<i32> + Hash + Eq + Copy + Into<i64>,
 {
     pub fn new(index: Index<G, R>) -> Self {
         Self {
