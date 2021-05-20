@@ -23,7 +23,6 @@ where
     }
 
     pub fn build(&self) -> RecipeIndex {
-        let proto = RecipeIndex::default();
         let mut ingredients = HashMap::default();
 
         // iterate over all ingredients
@@ -50,9 +49,9 @@ where
             ingredients.entry(ingredient).or_insert(ingredient_index);
         }
 
-        proto.ingredients = ingredients;
-
-        proto
+        RecipeIndex {
+            ingredients,
+        }
     }
 
     // TF*IDF computed according to https://en.wikipedia.org/wiki/Tf–idf#Definition
