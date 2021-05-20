@@ -21,7 +21,10 @@ also https://developers.google.com/search/docs/data-types/recipe#structured-data
  */
 #[derive(Deserialize)]
 pub struct RecipeSchemaMarkup {
+
     pub image: String,
+
+    pub name: String,
 
     #[serde(rename(deserialize = "recipeIngredient"))]
     pub ingredient_phrases: Vec<String>,
