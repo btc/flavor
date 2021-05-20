@@ -1,5 +1,7 @@
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use std::hash::Hash;
+
+use crate::json::Recipe;
 
 pub struct Searcher<T> {
     // (ingredient phrase, recipe ID)
@@ -10,6 +12,19 @@ impl<V> Searcher<V>
 where
     V: Eq + Hash + Clone,
 {
+    pub fn from_recipes(recipes: &HashMap<V, &Recipe>) -> Self
+    where
+        V: Hash + Eq + Clone,
+    {
+        let mut searcher = Searcher::new();
+        for (id, recipe) in recipes {
+            for ing in &recipe.schema.ingredient_phrases {
+                searcher.insert(ing.to_owned(), id.clone())
+            }
+        }
+        return searcher;
+    }
+
     pub fn new() -> Self {
         Searcher { tuples: Vec::new() }
     }
