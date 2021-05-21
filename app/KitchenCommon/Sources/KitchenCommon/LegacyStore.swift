@@ -2,9 +2,9 @@
 import Foundation
 import Combine
 
-class MemStore: NSObject {
+public class LegacyStore: NSObject {
 
-    static public let protos: TransferContainer = Protos
+    static private let protos: TransferContainer = Protos
 
     private var idToIng = Dictionary<GID, Ingredient>()
 
@@ -12,8 +12,6 @@ class MemStore: NSObject {
 
     // maps from ingredient to the indices of cliques to which it belongs
     // (i.e. indices in Protos.cliques)
-
-    // NB: presently left empty
     private var cliqueMemberships = Dictionary<GID, Set<Int>>()
 
     override init() {
@@ -24,11 +22,17 @@ class MemStore: NSObject {
     private func initDataStructures() {
         Store.protos.ingredients.forEach { p in idToIng[p.id] = p }
         Store.protos.ingredients.forEach { p in titleNormToIng[p.titleNormalized] = p }
+
+        Store.protos.ingredients.forEach { g in cliqueMemberships[g.id] = Set() }
+        for (index, clique) in Protos.cliques.enumerated() {
+            for id in clique.ids {
+                cliqueMemberships[id]?.insert(index)
+            }
+        }
     }
 
     func getIntersection(forIngredients gids: [GID]) -> [Ingredient] {
-        fatalError("TODO: replace initialization of cliqueMemberships")
-        
+
         // a list of all clique indices for which these gids are members
         let memberships = gids.compactMap { cliqueMemberships[$0] }
 
@@ -65,8 +69,7 @@ class MemStore: NSObject {
         return getCliquesDescriptions(forIngredients: gids)
     }
 
-    func getCliquesDescriptions(forIngredients gids: [GID], omitInputs: Bool = false) -> [[String]] {
-        fatalError("TODO: replace initialization of cliqueMemberships")
+    public func getCliquesDescriptions(forIngredients gids: [GID], omitInputs: Bool = false) -> [[String]] {
 
         // a list of all clique indices for which these gids are members
         let memberships = gids.compactMap { cliqueMemberships[$0] }
@@ -101,7 +104,7 @@ class MemStore: NSObject {
         return idToIng[gid]
     }
     
-    func findIngredient(withTitleNorm title: String) -> Ingredient? {
+    public func findIngredient(withTitleNorm title: String) -> Ingredient? {
         return titleNormToIng[title]
     }
 

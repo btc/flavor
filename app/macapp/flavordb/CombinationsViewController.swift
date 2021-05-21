@@ -84,7 +84,7 @@ class CombinationsViewController: NSViewController, NSTableViewDataSource, NSTab
 
         let findCliques: ([Ingredient]) -> [String] = { gs in
             let ids = gs.map { $0.id }
-            let results = store.getCliquesDescriptions(forIngredients: ids)
+            let results = store.legacy.getCliquesDescriptions(forIngredients: ids, omitInputs: true)
             return results.map { $0.joined(separator: " + ") }
         }
 
@@ -185,7 +185,7 @@ extension CombinationsViewController: NSTokenFieldDelegate, NSTokenFieldCellDele
 
     func tokenField(_ tokenField: NSTokenField, representedObjectForEditing editingString: String) -> Any? {
         tokenChanged()
-        if let found = store.findIngredient(withTitleNorm: editingString) {
+        if let found = store.legacy.findIngredient(withTitleNorm: editingString) {
             return found
         }
         return nil
