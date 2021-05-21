@@ -31,7 +31,7 @@ class MultiSearchViewController: UITableViewController {
         let searchController = UISearchController()
         searchController.searchBar.placeholder = "Veggies, Fruits, Spices, and More"
         navigationItem.searchController = searchController
-        searchController.obscuresBackgroundDuringPresentation = mode == .many
+        searchController.obscuresBackgroundDuringPresentation = true
         searchController.searchResultsUpdater = self
 
         guard let nc = navigationController else {
