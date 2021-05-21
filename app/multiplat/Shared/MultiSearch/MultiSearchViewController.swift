@@ -4,7 +4,8 @@ import SwiftUI
 
 class MultiSearchViewController: UITableViewController {
 
-    // TODO subscribe and unsub from coordinator like Flux pattern from Allegro
+    @ObservedObject private var query = HomeSearchResultsView.Query()
+
     private var coordinator: Coordinator!
 
     init(store: Store) {
@@ -26,28 +27,34 @@ class MultiSearchViewController: UITableViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
+        let swiftUI = HomeSearchResultsView(query: query)
+            .onIngredientSelected { [weak self] g in
+                guard let this = self else {
+                    fatalError("y u no self!")
+                }
+                this.coordinator.didSelect(item: .ingredient(g))
+                guard let searchController = this.navigationItem.searchController else {
+                    fatalError("y u no search controller!")
+                }
+                searchController.dismiss(animated: true)
+                searchController.searchBar.text = nil
+            }
+
+        let resultsController = UIHostingController(rootView: swiftUI)
         // TODO show scopes in many mode
 
-        let searchController = UISearchController()
+
+        let searchController = UISearchController(searchResultsController: resultsController)
+        searchController.searchResultsUpdater = self
         searchController.searchBar.placeholder = "Veggies, Fruits, Spices, and More"
         navigationItem.searchController = searchController
         searchController.obscuresBackgroundDuringPresentation = true
-        searchController.searchResultsUpdater = self
+        searchController.definesPresentationContext = true // why?
 
-        guard let nc = navigationController else {
-            fatalError()
-        }
-        nc.navigationItem.searchController?.definesPresentationContext
-            = mode == .many
-        nc.navigationItem.searchController?.obscuresBackgroundDuringPresentation
-            = mode == .many
-        nc.navigationItem.hidesSearchBarWhenScrolling
-            = false // mode == .many // TODO
-        nc.navigationItem.largeTitleDisplayMode
-            = mode == .initial ? .always : .always // TODO maybe revert
-        // prefersLargeTitles enables the big title text above search bar
-        nc.navigationBar.prefersLargeTitles
-            = mode == .initial ? true : true
+        navigationItem.hidesSearchBarWhenScrolling = false
+        navigationItem.largeTitleDisplayMode = .always
+        navigationController?.navigationBar.prefersLargeTitles = true
+
 
         coordinator.manage(tableView: tableView)
         coordinator.subscribe(self)
@@ -65,13 +72,14 @@ class MultiSearchViewController: UITableViewController {
 
 extension MultiSearchViewController: UISearchResultsUpdating {
     func updateSearchResults(for searchController: UISearchController) {
-        coordinator.updateSearchResults(with: searchController.searchBar.text)
+        query.text = searchController.searchBar.text ?? ""
     }
 }
 
 
 extension MultiSearchViewController: CoordinatorObserver {
     func coordinatorChanged() {
+        // TODO use combine for this?
         title = coordinator.navigationTitle
     }
 }

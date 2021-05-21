@@ -131,11 +131,6 @@ fileprivate class HomeViewController: UITableViewController {
 
     private func setupSearchController() {
 
-        // TODO how to ...
-        // UIHostingController Binding
-
-
-        // TODO connect the search query
         let swiftUI = HomeSearchResultsView(query: query)
         let resultsController = UIHostingController(rootView: swiftUI)
 
