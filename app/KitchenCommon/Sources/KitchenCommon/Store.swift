@@ -26,7 +26,9 @@ public class Store: NSObject, ObservableObject {
 
     private let sql: SQL
 
-    private let mem: MemStore
+    #if os(macOS)
+    public let legacy: LegacyStore
+    #endif
 
     public let matrix: MatrixStore
 
@@ -80,7 +82,9 @@ public class Store: NSObject, ObservableObject {
         self.sql = db
         self.searcher = searcher ?? db
 
-        self.mem = MemStore()
+        #if os(macOS)
+        self.legacy = LegacyStore()
+        #endif
         self.matrix = MatrixStore()
         self.recipes = RecipeIndex()
 
@@ -91,10 +95,6 @@ public class Store: NSObject, ObservableObject {
 
     public func close() {
         sql.close()
-    }
-
-    public func findIngredient(withTitleNorm title: String) -> Ingredient? {
-        return mem.findIngredient(withTitleNorm: title)
     }
 
     public func findIngredient(withID gid: GID) -> Ingredient? {
@@ -144,10 +144,6 @@ public class Store: NSObject, ObservableObject {
         }
 
         return ListViewModel(name: name, id: id, entries: es)
-    }
-
-    public func getCliquesDescriptions(forIngredients gids: [GID]) -> [[String]] {
-        return mem.getCliquesDescriptions(forIngredients: gids, omitInputs: true)
     }
 }
 

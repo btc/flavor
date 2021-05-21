@@ -47,7 +47,7 @@ class CliquesTableViewController: NSViewController, NSTableViewDataSource, NSTab
         super.init(nibName: nil, bundle: nil)
 
         let findCliques: ([GID]) -> [String] = { ids in
-            let results = store.getCliquesDescriptions(forIngredients: ids)
+            let results = store.legacy.getCliquesDescriptions(forIngredients: ids, omitInputs: true)
             return results.map { $0.joined(separator: " + ") }
         }
 

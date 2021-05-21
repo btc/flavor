@@ -27,6 +27,6 @@ class StoreTests: XCTestCase {
     }
 
     func testInitCliqueMemberships() throws {
-        let _ = MemStore() // implicit
+        let _ = LegacyStore() // implicit
     }
 }

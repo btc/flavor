@@ -6,7 +6,7 @@ class MemStoreTests: XCTestCase {
     func testFindCliques() throws {
         throw XCTSkip()
 
-        let m = MemStore()
+        let m = LegacyStore()
         self.measure {
             let g = Protos.ingredients.map { $0.id as GID }
             let results = m.findMaxCliques(forIngredients: g, includingSingles: false)
@@ -17,7 +17,7 @@ class MemStoreTests: XCTestCase {
     func testMaxCliquesReturnValueCharacteristics() throws {
         throw XCTSkip()
 
-        let m = MemStore()
+        let m = LegacyStore()
         let allCliques = m.findMaxCliques(forIngredients: Protos.ingredients.map { $0.id }, includingSingles: true)
 
         let sizeOfLargestClique = allCliques.map { $0.count }.max()!
@@ -88,7 +88,7 @@ class MemStoreTests: XCTestCase {
     func testFindCliquesFull() throws {
         throw XCTSkip()
 
-        let m = MemStore()
+        let m = LegacyStore()
 
         let g = Protos.ingredients.map { $0.id }
         let iter = m.findMaxCliques(forIngredients: g,
@@ -114,7 +114,7 @@ class MemStoreTests: XCTestCase {
     func testFindCliquesIterativeVersusRecursive() throws {
         throw XCTSkip()
 
-        let m = MemStore()
+        let m = LegacyStore()
         let limit: GID = 100
         for i: GID in 0..<limit {
             for j: GID in i..<limit {
