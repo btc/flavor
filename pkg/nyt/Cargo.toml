@@ -17,6 +17,7 @@ derive_more = "0.99.14"
 reqwest = { version = "*", features = ["blocking"] }
 image = "*"
 rayon = "*"
+backoff = "0.3.0"
 
 [[bin]]
 name = "dl_images"

@@ -3,14 +3,15 @@ use flavor_common::from_repo_root;
 use itertools::Itertools;
 use nyt::index::Index;
 use nyt::RecipeID;
+use rayon::prelude::*;
 use std::collections::{HashMap, HashSet};
 use std::ffi::{OsStr, OsString};
 use std::fs;
 use std::fs::DirEntry;
 use std::path::{Path, PathBuf};
 use std::process::exit;
-use rayon::prelude::*;
 
+use backoff::{retry, Error, ExponentialBackoff};
 // TODO: https://stackoverflow.com/questions/51044467/how-can-i-perform-parallel-asynchronous-http-get-requests-with-reqwest
 
 fn main() {
@@ -35,9 +36,15 @@ fn run() -> anyhow::Result<()> {
     let downloaded = downloaded(&images_dir)?;
     let (_, to_download): (_, HashMap<RecipeID, &str>) =
         images.iter().partition(|(id, _)| downloaded.contains(id));
-    let to_download: Vec<(RecipeID, &str)> = to_download.into_iter().collect();
+    let to_download: Vec<(RecipeID, &str)> =
+        to_download.into_iter().collect();
     for (id, image) in to_download {
-        let bytes = reqwest::blocking::get(image)?.bytes()?;
+        let get = || {
+            reqwest::blocking::get(image).map_err(Error::Transient)
+        };
+        let backoff = ExponentialBackoff::default();
+        let response = retry(backoff, get)?;
+        let bytes = response.bytes()?;
         let ext = image::guess_format(&bytes)?
             .extensions_str()
             .first()
@@ -55,7 +62,7 @@ fn downloaded<P: AsRef<Path>>(
         .collect::<Result<Vec<_>, _>>()?
         .into_iter()
         .map(|e| e.path())
-        .filter(|p|p.file_name().unwrap_or_default() != ".DS_Store")
+        .filter(|p| p.file_name().unwrap_or_default() != ".DS_Store")
         .collect();
     let stems = paths
         .iter()
