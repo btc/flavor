@@ -1,9 +1,10 @@
+use std::{fs, io};
 use std::cmp::min;
 use std::path::{Path, PathBuf};
-use std::{fs, io};
 
 use anyhow::Result;
 use pathdiff::diff_paths;
+use itertools::Itertools;
 
 pub mod graph;
 
@@ -148,8 +149,31 @@ where
     P: AsRef<Path>,
 {
     let s = serde_json::to_string(&data)?;
-    let debug = Path::new("debug").join(path);
-    let p = from_repo_root(debug);
+    let p = repo_root().join("debug").join(path);
     fs::write(p, s)?;
+    Ok(())
+}
+
+pub fn debug_write_sorted<P: AsRef<Path>>(
+    xs: &[String],
+    path: P,
+) -> anyhow::Result<()> {
+    let path = repo_root().join("debug").join(path);
+    let sorted: Vec<String> =
+        xs.to_vec().into_iter().sorted().collect();
+    let out = sorted.join("\n");
+    fs::write(path, out)?;
+    Ok(())
+}
+
+pub fn debug_write_lines_sorted_legacy<P: AsRef<Path>>(
+    path: P,
+    xs: &[String],
+) -> anyhow::Result<()> {
+    let path = from_repo_root(path);
+    let sorted: Vec<String> =
+        xs.to_vec().into_iter().sorted().collect();
+    let out = sorted.join("\n");
+    fs::write(path, out)?;
     Ok(())
 }
