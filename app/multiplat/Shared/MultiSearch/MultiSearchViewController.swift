@@ -47,26 +47,17 @@ class MultiSearchViewController: UITableViewController {
         let searchController = UISearchController(searchResultsController: resultsController)
         searchController.searchResultsUpdater = self
         searchController.searchBar.placeholder = "Veggies, Fruits, Spices, and More"
-        navigationItem.searchController = searchController
         searchController.obscuresBackgroundDuringPresentation = true
         searchController.definesPresentationContext = true // why?
-
+        navigationItem.searchController = searchController
         navigationItem.hidesSearchBarWhenScrolling = false
         navigationItem.largeTitleDisplayMode = .always
         navigationController?.navigationBar.prefersLargeTitles = true
-
 
         coordinator.manage(tableView: tableView)
         coordinator.subscribe(self)
     }
 
-    override func viewWillAppear(_ animated: Bool) {
-        super.viewWillAppear(animated)
-
-        // sizeToFit fixed the desire to have large title appear immediately
-        // https://stackoverflow.com/a/59318201
-        navigationController?.navigationBar.sizeToFit()
-    }
 }
 
 
