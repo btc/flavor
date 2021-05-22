@@ -5,8 +5,11 @@
 //  Created by Brian Tiger Chow on 5/15/21.
 //
 
+import KitchenCommon
+
 protocol CoordinatorObserver: AnyObject {
     func coordinatorChanged()
+    func recipeSelected(r: Recipe)
 }
 
 extension CoordinatorObserver {

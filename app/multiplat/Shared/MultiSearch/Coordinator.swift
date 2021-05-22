@@ -29,7 +29,7 @@ class Coordinator {
 
     private var many: ManyModel
 
-    private var dataSource: TableDataSource?
+    var dataSource: TableDataSource?
 
     private var observers: [Observation] = [Observation]()
 
@@ -85,7 +85,11 @@ class Coordinator {
         switch item {
         case let .ingredient(g):
             selection.insert(g.id)
-        default: break
+        case let .recipe(r):
+            observers
+                .forEach {
+                    $0.value?.recipeSelected(r: r)
+                }
         }
     }
 
@@ -93,7 +97,8 @@ class Coordinator {
         switch item {
         case let .ingredient(g):
             selection.remove(g.id)
-        default: break
+        case .recipe:
+            print("shouldn't be able to deselect")
         }
     }
 
@@ -132,6 +137,14 @@ class Coordinator {
 
     private func update() {
         DispatchQueue.main.async {
+            let recipes = self.store.recipes.search(ingredients: self.selection.gids.makeIterator())
+            let top = recipes.prefix(5)
+            for r in top {
+                print(self.store.recipes.name(ofRecipe: r) ?? "has no name")
+                print(self.store.recipes.url(ofRecipe: r) ?? "has no url")
+                print("\n")
+                print("\n")
+            }
             self.strategy.update(searchQuery: self.query ?? "")
             self.strategy.update(selection: self.selection)
             let snapshot = self.strategy.snapshot()
