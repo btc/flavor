@@ -73,7 +73,7 @@ pub fn recipes() -> anyhow::Result<Vec<Recipe>> {
 }
 
 pub fn paths() -> anyhow::Result<Vec<PathBuf>> {
-    let dir = from_repo_root("x/nyt/data");
+    let dir = from_repo_root("data/nyt/rsm");
     let paths: Vec<PathBuf> = fs::read_dir(dir)?
         .map(|res| res.map(|e| e.path()))
         .collect::<Result<Vec<_>, io::Error>>()?
