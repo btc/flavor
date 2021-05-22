@@ -5,21 +5,21 @@ use crate::json::Recipe;
 
 pub struct Searcher<T> {
     // (ingredient phrase, recipe ID)
-    tuples: Vec<(String, T)>,
+    tuples: Vec<(String, (T, usize))>,
 }
 
-impl<V> Searcher<V>
-where
-    V: Eq + Hash + Clone,
-{
-    pub fn from_recipes(recipes: &HashMap<V, &Recipe>) -> Self
+impl<ID> Searcher<ID>
     where
-        V: Hash + Eq + Clone,
+        ID: Eq + Hash + Clone,
+{
+    pub fn from_recipes(recipes: &HashMap<ID, &Recipe>) -> Self
+        where
+            ID: Hash + Eq + Clone,
     {
         let mut searcher = Searcher::new();
         for (id, recipe) in recipes {
-            for ing in &recipe.schema.ingredient_phrases {
-                searcher.insert(ing.to_owned(), id.clone())
+            for (i, ing) in &mut recipe.schema.ingredient_phrases.iter().enumerate() {
+                searcher.insert(ing.to_owned(), (id.clone(), i))
             }
         }
         return searcher;
@@ -29,11 +29,11 @@ where
         Searcher { tuples: Vec::new() }
     }
 
-    pub fn insert(&mut self, k: String, v: V) {
+    pub fn insert(&mut self, k: String, v: (ID, usize)) {
         self.tuples.push((k.to_string().to_lowercase(), v))
     }
 
-    pub fn search(&self, query: &str) -> HashSet<V> {
+    pub fn searchX(&self, query: &str) -> HashSet<(ID, usize)> {
         let mut result = HashSet::new();
         for x in &self.tuples {
             if x.0.contains(&query.to_lowercase()) {
@@ -41,6 +41,14 @@ where
             }
         }
         return result;
+    }
+
+    pub fn search(&self, query: &str) -> HashSet<ID> {
+        return self
+            .searchX(query)
+            .iter()
+            .map(|(id, _)| id.clone())
+            .collect();
     }
 }
 
@@ -50,7 +58,7 @@ pub fn insert_many(
 ) {
     for (i, lines) in recipes.iter().enumerate() {
         for phrase in lines {
-            searcher.insert(phrase.to_lowercase(), i.to_string());
+            searcher.insert(phrase.to_lowercase(), (i.to_string(), i));
         }
     }
 }

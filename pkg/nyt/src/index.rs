@@ -14,16 +14,16 @@ pub struct Index<G, R> {
 }
 
 impl<G, R> Index<G, R>
-where
-    G: Hash + Eq + Copy,
-    R: From<i32> + Hash + Eq + Copy,
+    where
+        G: Hash + Eq + Copy,
+        R: From<i32> + Hash + Eq + Copy,
 {
     // computes unique identifiers
     pub fn identify_recipes<'a, I>(
         recipes: I,
     ) -> HashMap<R, &'a Recipe>
-    where
-        I: IntoIterator<Item = &'a Recipe>,
+        where
+            I: IntoIterator<Item=&'a Recipe>,
     {
         (0..).map(R::from).zip(recipes).collect()
     }
@@ -92,13 +92,16 @@ pub fn match_ingredients_to_recipes<T>(
     phrases: &Searcher<T>,
     ingredient_aliases: &Vec<IngredientNames>,
 ) -> MapOfSets<bible::IngredientID, T>
-where
-    T: Eq + Hash + Clone,
+    where
+        T: Eq + Hash + Clone,
 {
     let mut ingredient_to_recipe = HashMap::new();
     for s in ingredient_aliases {
         for alias in &s.aliases {
-            let matches = phrases.search(&alias);
+            let matches: HashSet<T> = phrases.search(&alias);
+            if matches.is_empty() {
+                //TODO this alias matches no recipe lines
+            }
             ingredient_to_recipe.insert(s.id, matches);
         }
     }
