@@ -12,6 +12,7 @@ anyhow = "1.0.40"
 literal = "*"
 serde_json = "*"
 serde = "*"
+itertools = "*"
 
 [[bench]]
 name = "find_cliques"
