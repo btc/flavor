@@ -154,7 +154,9 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, U
     func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
         let id = snapshot().sectionIdentifiers[section]
         let v = TableHeaderView.dequeue(from: tableView, forSection: id)
-        v.textLabel?.text = viewModel.titleForHeader(inSection: id)
+        var config = v.defaultContentConfiguration()
+        config.text = viewModel.titleForHeader(inSection: id)
+        v.contentConfiguration = config
         v.coordinator = coordinator
         return v
     }

@@ -39,7 +39,7 @@ extension ManyModel: SnapshotStrategy {
         if aSingleIngredientIsSelected {
             return nil
         }
-        return ["$"] // for selected
+        return ["$", "R"] // for selected and recipes
             + results.ranks.map { r in
                 r.isPerfect ? "P" : String(r.matched)
             }
@@ -47,7 +47,7 @@ extension ManyModel: SnapshotStrategy {
     }
 
     var sections: [TableSection] {
-        var ret = [TableSection.pairingsSelection]
+        var ret = [TableSection.pairingsSelection, TableSection.recipes]
             + results.ranks.map { TableSection.pairings($0.id) }
 
         if !aSingleIngredientIsSelected {
@@ -76,6 +76,11 @@ extension ManyModel: SnapshotStrategy {
             return store.matrix.ingredients(results.selection).map  {
                 .ingredient($0)
             }
+        case .recipes:
+            return store.recipes.search(ingredients: results.selection.gids.makeIterator(), limit: 3)
+                .map {
+                    .recipe(store.recipes.recipe($0))
+                }
         default:
             return nil
         }
@@ -83,6 +88,8 @@ extension ManyModel: SnapshotStrategy {
 
     func titleForHeader(inSection s: TableSection) -> String {
         switch s {
+        case .recipes:
+            return "RECIPE IDEAS"
         case .footer:
             return "END"
         case .pairingsSelection:
