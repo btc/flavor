@@ -57,7 +57,7 @@ where
     // TF*IDF computed according to https://en.wikipedia.org/wiki/Tf–idf#Definition
     //
     // consider using crate https://docs.rs/rust-tfidf/1.1.0/tfidf/
-    fn tfidf(&self, g: G, r: R) -> f32 {
+    fn tfidf(&self, g: G, _: R) -> f32 {
         // "term frequency adjusted for document length"
         let term_freq = 1f32;
 
