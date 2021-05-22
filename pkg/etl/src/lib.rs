@@ -9,15 +9,15 @@ use std::cmp::{max, min};
 use std::collections::HashSet;
 use std::convert::{TryFrom, TryInto};
 use std::fs;
-use std::iter::repeat;
 use std::iter::FromIterator;
+use std::iter::repeat;
 use std::num::TryFromIntError;
 use std::path::Path;
 use std::path::PathBuf;
 
 use anyhow::anyhow;
 use anyhow::Result;
-use itertools::{izip, Itertools};
+use itertools::{Itertools, izip};
 use log::{error, info, warn};
 use nom::lib::std::collections::HashMap;
 use prost::Message;
@@ -27,9 +27,9 @@ use serde_json::json;
 
 use bible::{
     combinators::{parse_assoc_html, ParseResult},
-    file_paths_sorted, get_titles_verbatim,
-    line_parsing::parse_lines,
-    normalize_titles, DEBUG_UNUSED_FILES,
+    DEBUG_UNUSED_FILES, file_paths_sorted,
+    get_titles_verbatim,
+    line_parsing::parse_lines, normalize_titles,
 };
 use flavor_common::{
     filter_oks, from_repo_root, graph, read_paths_to_strings,
@@ -89,7 +89,7 @@ pub fn run() -> Result<()> {
             unused.len()
         );
         let unused = relativize_paths(unused)?;
-        debug_write_lines_sorted(DEBUG_UNUSED_FILES, &unused)?;
+        flavor_common::debug_write_lines_sorted_legacy(DEBUG_UNUSED_FILES, &unused)?;
     }
 
     let titles_raw: Vec<&str> =
@@ -126,12 +126,12 @@ pub fn run() -> Result<()> {
     assert_eq!(187, titles_without_assocs.len());
     assert_eq!(637, htmls.len() - titles_without_assocs.len());
 
-    debug_write_lines_sorted(
+    flavor_common::debug_write_lines_sorted_legacy(
         DEBUG_TITLES_WO_ASSOCS_PATH,
         &titles_without_assocs,
     )?;
-    debug_write_lines_sorted(DEBUG_TITLES_PATH, &titles_verbatim)?;
-    debug_write_lines_sorted(DEBUG_TITLES_NORM_PATH, &titles_norm)?;
+    flavor_common::debug_write_lines_sorted_legacy(DEBUG_TITLES_PATH, &titles_verbatim)?;
+    flavor_common::debug_write_lines_sorted_legacy(DEBUG_TITLES_NORM_PATH, &titles_norm)?;
 
     elapsed("titles");
 
@@ -155,7 +155,7 @@ pub fn run() -> Result<()> {
 
     let first_raw: &Vec<String> =
         assocs_raw_stripped.first().unwrap();
-    debug_write_lines_sorted(
+    flavor_common::debug_write_lines_sorted_legacy(
         DEBUG_ASSOCS_SAMPLE_RAW_PATH,
         &first_raw,
     )?;
@@ -203,7 +203,7 @@ pub fn run() -> Result<()> {
         .map(|x| x.names().iter().sorted().join(" | "))
         .unique()
         .collect();
-    debug_write_lines_sorted(DEBUG_ASSOCS_PARSED_OK_PATH, &oks)?;
+    flavor_common::debug_write_lines_sorted_legacy(DEBUG_ASSOCS_PARSED_OK_PATH, &oks)?;
 
     let errs: Vec<String> = err
         .iter()
@@ -211,7 +211,7 @@ pub fn run() -> Result<()> {
         .map(|x| x.to_string())
         .unique()
         .collect();
-    debug_write_lines_sorted(DEBUG_ASSOCS_PARSED_ERR_PATH, &errs)?;
+    flavor_common::debug_write_lines_sorted_legacy(DEBUG_ASSOCS_PARSED_ERR_PATH, &errs)?;
 
     /*
      TODO za'atar appears twice in book. right now, we treat titles as unique. the implication is that when we perform matching,
@@ -368,18 +368,6 @@ fn unused_files(
         .filter(|(i, _)| !used_indices.contains(i))
         .map(|(_, e)| e.to_string_lossy().into_owned())
         .collect::<Vec<String>>()
-}
-
-fn debug_write_lines_sorted<P: AsRef<Path>>(
-    path: P,
-    xs: &[String],
-) -> anyhow::Result<()> {
-    let path = from_repo_root(path);
-    let sorted: Vec<String> =
-        xs.to_vec().into_iter().sorted().collect();
-    let out = sorted.join("\n");
-    fs::write(path, out)?;
-    Ok(())
 }
 
 fn names_for_matching(_titles_og: &[String]) -> Vec<HashSet<String>> {
