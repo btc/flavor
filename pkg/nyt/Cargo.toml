@@ -14,3 +14,10 @@ serde_json = "*"
 itertools = "*"
 serde = { version = "1.0.126", features = ["derive"] }
 derive_more = "0.99.14"
+reqwest = { version = "*", features = ["blocking"] }
+image = "*"
+rayon = "*"
+
+[[bin]]
+name = "dl_images"
+path = "src/dl_images/main.rs"
