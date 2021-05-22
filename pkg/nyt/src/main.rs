@@ -29,7 +29,7 @@ fn run() -> anyhow::Result<()> {
             &recipes,
         );
     let nyt_searcher = Searcher::from_recipes(&identified);
-    let ingredient_aliases = bible::ingredient_names()?;
+    let ingredient_aliases = bible::names::ingredient_names()?;
     let ingredients_recipes = index::match_ingredients_to_recipes(
         &nyt_searcher,
         &ingredient_aliases,
@@ -94,7 +94,7 @@ mod tests {
             get_nyt_data(),
         );
 
-        let ingredient_aliases = bible::ingredient_names()?;
+        let ingredient_aliases = bible::names::ingredient_names()?;
         assert_eq!(ingredient_aliases.len(), 824);
 
         let ingredient_to_recipe =

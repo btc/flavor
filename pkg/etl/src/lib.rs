@@ -271,7 +271,7 @@ pub fn run() -> Result<()> {
         Index::<bible::IngredientID, nyt::RecipeID>::identify_recipes(
             &recipes,
         );
-    let ingredient_aliases = bible::ingredient_names()?;
+    let ingredient_aliases = bible::names::ingredient_names()?;
     let searcher = Searcher::from_recipes(&identified);
     let ingredients_recipes =
         nyt::index::match_ingredients_to_recipes(

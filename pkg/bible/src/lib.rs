@@ -17,8 +17,8 @@ use thiserror::Error;
 use walkdir::{DirEntry, WalkDir};
 
 use flavor_common::{
-    filter_oks, from_repo_root, strip_tags, swap, zipcopy,
-    ReadPathsToStrings,
+    filter_oks, from_repo_root, ReadPathsToStrings, strip_tags, swap,
+    zipcopy,
 };
 
 use crate::combinators::*;
@@ -27,6 +27,7 @@ use crate::line_parsing::*;
 pub mod combinators;
 mod food_data;
 pub mod line_parsing;
+pub mod names;
 
 const BOOK_PATH: &str = "book";
 pub const DEBUG_UNUSED_FILES: &str = "debug/etl/unused-files.txt";
@@ -151,44 +152,6 @@ pub fn get_titles_verbatim(
     Ok(out)
 }
 
-pub fn ingredient_names() -> Result<Vec<IngredientNames>, Error> {
-    let p = book_path();
-    let strings = file_paths_sorted(p)?
-        .read_to_strings()
-        .map_err(Error::IOError)?;
-
-    let (_, htmls) = line_parsing::parse_lines(&strings);
-
-    let count: i64 = htmls
-        .len()
-        .try_into()
-        .context("failed to cast usize into i64")?;
-    let ids: Vec<i64> = (0..count).into_iter().collect();
-
-    let titles_raw: Vec<&str> =
-        htmls.iter().map(|x| x.title).collect();
-    let titles_htmls: Vec<Html> =
-        titles_raw.iter().map(|t| Html::parse_document(t)).collect();
-    let titles_elems: Vec<ElementRef> =
-        titles_htmls.iter().map(|doc| doc.root_element()).collect();
-    let titles_verbatim = get_titles_verbatim(&titles_elems)?;
-    let titles_norm = normalize_titles(&titles_verbatim)?;
-
-    let sets: Vec<HashSet<String>> =
-        titles_norm.into_iter().map(to_set).collect();
-
-    let ret = ids
-        .into_iter()
-        .zip(sets)
-        .map(IngredientNames::from)
-        .collect();
-
-    // TODO add assocs to the set
-    // how to write assocs to disk? serde? rocksdb?
-
-    return Ok(ret);
-}
-
 fn assocs(ids: Vec<i64>, htmls: &[IngredientHtml]) {
     let preprocess_assoc_for_parsing =
         |&assoc| strip_tags(assoc).to_lowercase();
@@ -288,6 +251,7 @@ pub fn file_paths_sorted<P: AsRef<Path>>(
 #[cfg(test)]
 mod tests {
     use crate::*;
+    use crate::names::ingredient_names;
 
     #[test]
     fn test_ingredient_names() -> anyhow::Result<()> {
