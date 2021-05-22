@@ -86,7 +86,7 @@ mod tests {
     }
 
     #[test]
-    fn test_map() -> anyhow::Result<()> {
+    fn test_match_ingredients_to_recipes() -> anyhow::Result<()> {
         let mut phrases_to_recipes: Searcher<String> =
             Searcher::new();
         searcher::insert_many(
