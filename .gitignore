@@ -4,6 +4,7 @@ build
 **/ingredient.protodata.swift
 .venv
 venv
+**/.DS_Store
 
 xcuserdata/
 
