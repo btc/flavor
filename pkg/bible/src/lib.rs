@@ -29,7 +29,7 @@ mod food_data;
 pub mod line_parsing;
 pub mod names;
 
-const BOOK_PATH: &str = "book";
+const BOOK_PATH: &str = "data/vfb";
 pub const DEBUG_UNUSED_FILES: &str = "debug/etl/unused-files.txt";
 
 #[derive(Error, Debug)]
@@ -224,8 +224,8 @@ fn to_set<T: Eq + Hash>(s: T) -> HashSet<T> {
 // TODO: remove
 pub fn noop() {}
 
-fn book_path() -> PathBuf {
-    flavor_common::from_repo_root("book")
+pub fn book_path() -> PathBuf {
+    flavor_common::from_repo_root(BOOK_PATH)
 }
 
 pub fn file_paths_sorted<P: AsRef<Path>>(

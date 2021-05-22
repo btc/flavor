@@ -25,12 +25,7 @@ use rayon::prelude::*;
 use scraper::{ElementRef, Html};
 use serde_json::json;
 
-use bible::{
-    combinators::{parse_assoc_html, ParseResult},
-    DEBUG_UNUSED_FILES, file_paths_sorted,
-    get_titles_verbatim,
-    line_parsing::parse_lines, normalize_titles,
-};
+use bible::{combinators::{parse_assoc_html, ParseResult}, DEBUG_UNUSED_FILES, file_paths_sorted, get_titles_verbatim, line_parsing::parse_lines, normalize_titles, book_path};
 use flavor_common::{
     filter_oks, from_repo_root, graph, read_paths_to_strings,
     relative_to_repo_root, strip_tags, swap, zipcopy,
@@ -43,7 +38,6 @@ use recipe_index_builder::RecipeIndexBuilder;
 mod pb;
 mod recipe_index_builder;
 
-const BOOK_PATH: &str = "book";
 const DEBUG_ASSOCS_SAMPLE_RAW_PATH: &str =
     "debug/etl/assocs.first.raw.txt";
 const DEBUG_ASSOCS_PARSED_ERR_PATH: &str =
@@ -63,7 +57,7 @@ pub fn run() -> Result<()> {
     pretty_env_logger::init();
     preamble();
 
-    let book_path = from_repo_root(BOOK_PATH);
+    let book_path = book_path();
     let paths = file_paths_sorted(book_path)?;
     let strings = read_paths_to_strings(&paths)?;
 
@@ -481,7 +475,7 @@ mod tests {
     #[test]
     fn test_readfiles() -> anyhow::Result<()> {
         let htmls =
-            file_paths_sorted(from_repo_root(BOOK_PATH)).unwrap();
+            file_paths_sorted(book_path()).unwrap();
         let files = htmls.into_iter().map(|p| fs::read_to_string(&p));
         assert_num_files(files.len());
         Ok(())
@@ -489,7 +483,7 @@ mod tests {
 
     #[test]
     fn test_filepaths() {
-        let htmls = file_paths_sorted(from_repo_root(BOOK_PATH));
+        let htmls = file_paths_sorted(book_path());
         match htmls {
             Ok(htmls) => assert_num_files(htmls.len()),
             Err(e) => println!("{}", e),
