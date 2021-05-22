@@ -272,6 +272,13 @@ pub fn run() -> Result<()> {
             &searcher,
             &ingredient_aliases,
         );
+
+    // TODO Only for debugging
+    nyt::index::write_ingredient_to_recipe_debug_files(
+        &searcher,
+        &ingredient_aliases,
+    )?;
+    println!("I RAN MOMMY!");
     elapsed("recipes matched to ingredients");
     let index = Index::<bible::IngredientID, nyt::RecipeID>::new(
         ingredients_recipes,

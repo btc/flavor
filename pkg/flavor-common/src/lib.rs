@@ -5,6 +5,7 @@ use std::path::{Path, PathBuf};
 use anyhow::Result;
 use pathdiff::diff_paths;
 use itertools::Itertools;
+use anyhow::anyhow;
 
 pub mod graph;
 
@@ -162,6 +163,7 @@ pub fn debug_write_sorted<P: AsRef<Path>>(
     let sorted: Vec<String> =
         xs.to_vec().into_iter().sorted().collect();
     let out = sorted.join("\n");
+    fs::create_dir_all(path.parent().ok_or(anyhow!("Path had no parent"))?)?;
     fs::write(path, out)?;
     Ok(())
 }

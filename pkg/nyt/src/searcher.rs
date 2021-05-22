@@ -33,7 +33,7 @@ impl<ID> Searcher<ID>
         self.tuples.push((k.to_string().to_lowercase(), v))
     }
 
-    pub fn searchX(&self, query: &str) -> HashSet<(ID, usize)> {
+    pub fn search_debug(&self, query: &str) -> HashSet<(ID, usize)> {
         let mut result = HashSet::new();
         for x in &self.tuples {
             if x.0.contains(&query.to_lowercase()) {
@@ -45,7 +45,7 @@ impl<ID> Searcher<ID>
 
     pub fn search(&self, query: &str) -> HashSet<ID> {
         return self
-            .searchX(query)
+            .search_debug(query)
             .iter()
             .map(|(id, _)| id.clone())
             .collect();
