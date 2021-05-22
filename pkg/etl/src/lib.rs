@@ -528,7 +528,7 @@ mod tests {
     #[test]
     fn test_a_to_z_extraction_all_titles() -> Result<(), anyhow::Error>
     {
-        let from = from_repo_root("book/OEBPS/A-Z.xhtml");
+        let from = book_path().join("OEBPS/A-Z.xhtml");
         let f = fs::read_to_string(from)?;
         let doc = Html::parse_document(&f);
         let sel = select_html_az_title();
@@ -542,7 +542,7 @@ mod tests {
 
     #[test]
     fn test_a_to_z_extraction_simple() -> Result<(), anyhow::Error> {
-        let from = from_repo_root("book/OEBPS/A-Z.xhtml");
+        let from = book_path().join("OEBPS/A-Z.xhtml");
         let f = fs::read_to_string(from)?;
         let doc = Html::parse_document(&f);
         let sel = select_html_az_title();
