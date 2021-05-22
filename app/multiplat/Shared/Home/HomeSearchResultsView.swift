@@ -26,7 +26,7 @@ struct HomeSearchResultsView: View {
             id: \.self
         ) { g in
             HStack {
-                Text(g.titleNormalized)
+                Text(g.titleNormalized.uppercased())
                 Spacer()
             }
             .contentShape(Rectangle()) // so entire bar is tappable
