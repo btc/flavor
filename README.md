@@ -36,7 +36,7 @@ For more info, see: https://git-lfs.github.com
 # PYTHON
 ## getting started
 * This project uses [poetry.](https://python-poetry.org/docs/basic-usage/) [Install](https://python-poetry.org/docs/#osx-linux-bashonwindows-install-instructions)
-* For managing Python versions on your local machine, we recommended [pyenv.](https://github.com/pyenv/pyenv#installation) Install: `brew install pyenv
+* For managing Python versions on your local machine, we recommended [pyenv](https://github.com/pyenv/pyenv#installation). Install: `brew install pyenv`
 
 [basecamp]: https://3.basecamp.com/4989531/buckets/20889696/questionnaires/3479060290
 [figma]: https://www.figma.com/file/kMzZ2PSjAURY9ikHp5KFmf/Flavor-DB-(Brain-%2B-Sage-version)?node-id=0%3A1
