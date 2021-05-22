@@ -1,6 +1,7 @@
 import UIKit
 import KitchenCommon
 import SwiftUI
+import SafariServices
 
 class MultiSearchViewController: UITableViewController {
 
@@ -57,7 +58,6 @@ class MultiSearchViewController: UITableViewController {
         coordinator.manage(tableView: tableView)
         coordinator.subscribe(self)
     }
-
 }
 
 
@@ -72,5 +72,15 @@ extension MultiSearchViewController: CoordinatorObserver {
     func coordinatorChanged() {
         // TODO use combine for this?
         title = coordinator.navigationTitle
+    }
+
+    func recipeSelected(r: Recipe) {
+        if let url = r.url {
+            let vc = SFSafariViewController(url: url)
+            present(vc, animated: true)
+        }
+        if let indexPath = coordinator.dataSource?.indexPath(for: .recipe(r)) {
+            tableView.deselectRow(at: indexPath, animated: false)
+        }
     }
 }
