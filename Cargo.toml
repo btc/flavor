@@ -4,4 +4,5 @@ members = [
     "pkg/bible",
     "pkg/flavor-common",
     "pkg/nyt",
+    "pkg/service",
 ]
