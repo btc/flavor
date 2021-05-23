@@ -1,13 +1,9 @@
 use anyhow::anyhow;
 use flavor_common::from_repo_root;
-use itertools::Itertools;
 use nyt::index::Index;
 use nyt::RecipeID;
-use rayon::prelude::*;
 use std::collections::{HashMap, HashSet};
-use std::ffi::{OsStr, OsString};
 use std::fs;
-use std::fs::DirEntry;
 use std::path::{Path, PathBuf};
 use std::process::exit;
 
