@@ -264,7 +264,7 @@ pub fn run() -> Result<()> {
 
     assert_eq!(0, cxns.iter().filter(|(a, b)| a == b).count());
 
-    let matrix: Vec<f32> = make_matrix(title_terms.len(), &cxns);
+    let matrix: Vec<f32> = make_matrix(title_terms.len(), &cxns)?;
 
     elapsed("matrix filled");
 
@@ -337,7 +337,7 @@ pub fn run() -> Result<()> {
     Ok(())
 }
 
-fn make_matrix(count: usize, cxns: &HashSet<(i64, i64)>) -> Vec<f32> {
+fn make_matrix(count: usize, cxns: &HashSet<(i64, i64)>) -> Result<Vec<f32>> {
     let mut out: Vec<f32> = vec![0.0; count * count];
     let mut insert = |a: usize, b: usize| {
         let r: usize = a;
@@ -345,12 +345,12 @@ fn make_matrix(count: usize, cxns: &HashSet<(i64, i64)>) -> Vec<f32> {
         out[count * r + c] = 1.0;
     };
     for (a, b) in cxns.iter() {
-        let a = (*a).try_into().unwrap();
-        let b = (*b).try_into().unwrap();
+        let a = (*a).try_into()?;
+        let b = (*b).try_into()?;
         insert(a, b);
         insert(b, a);
     }
-    out
+    Ok(out)
 }
 
 fn connect(
