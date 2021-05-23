@@ -98,9 +98,9 @@ public struct Flavordb_RecipeIndex {
 
   public var ingredients: Dictionary<Int64,Flavordb_RecipeIndex.Postings> = [:]
 
-  public var recipeURL: Dictionary<Int64,String> = [:]
+  public var recipeURL: Dictionary<Int32,String> = [:]
 
-  public var recipeTitle: Dictionary<Int64,String> = [:]
+  public var recipeTitle: Dictionary<Int32,String> = [:]
 
   public var unknownFields = SwiftProtobuf.UnknownStorage()
 
@@ -118,7 +118,7 @@ public struct Flavordb_RecipeIndex {
       // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
       // methods supported on all messages.
 
-      public var document: Int64 = 0
+      public var document: Int32 = 0
 
       public var score: Float = 0
 
@@ -313,8 +313,8 @@ extension Flavordb_RecipeIndex: SwiftProtobuf.Message, SwiftProtobuf._MessageImp
       // enabled. https://github.com/apple/swift-protobuf/issues/1034
       switch fieldNumber {
       case 1: try { try decoder.decodeMapField(fieldType: SwiftProtobuf._ProtobufMessageMap<SwiftProtobuf.ProtobufInt64,Flavordb_RecipeIndex.Postings>.self, value: &self.ingredients) }()
-      case 2: try { try decoder.decodeMapField(fieldType: SwiftProtobuf._ProtobufMap<SwiftProtobuf.ProtobufInt64,SwiftProtobuf.ProtobufString>.self, value: &self.recipeURL) }()
-      case 3: try { try decoder.decodeMapField(fieldType: SwiftProtobuf._ProtobufMap<SwiftProtobuf.ProtobufInt64,SwiftProtobuf.ProtobufString>.self, value: &self.recipeTitle) }()
+      case 2: try { try decoder.decodeMapField(fieldType: SwiftProtobuf._ProtobufMap<SwiftProtobuf.ProtobufInt32,SwiftProtobuf.ProtobufString>.self, value: &self.recipeURL) }()
+      case 3: try { try decoder.decodeMapField(fieldType: SwiftProtobuf._ProtobufMap<SwiftProtobuf.ProtobufInt32,SwiftProtobuf.ProtobufString>.self, value: &self.recipeTitle) }()
       default: break
       }
     }
@@ -325,10 +325,10 @@ extension Flavordb_RecipeIndex: SwiftProtobuf.Message, SwiftProtobuf._MessageImp
       try visitor.visitMapField(fieldType: SwiftProtobuf._ProtobufMessageMap<SwiftProtobuf.ProtobufInt64,Flavordb_RecipeIndex.Postings>.self, value: self.ingredients, fieldNumber: 1)
     }
     if !self.recipeURL.isEmpty {
-      try visitor.visitMapField(fieldType: SwiftProtobuf._ProtobufMap<SwiftProtobuf.ProtobufInt64,SwiftProtobuf.ProtobufString>.self, value: self.recipeURL, fieldNumber: 2)
+      try visitor.visitMapField(fieldType: SwiftProtobuf._ProtobufMap<SwiftProtobuf.ProtobufInt32,SwiftProtobuf.ProtobufString>.self, value: self.recipeURL, fieldNumber: 2)
     }
     if !self.recipeTitle.isEmpty {
-      try visitor.visitMapField(fieldType: SwiftProtobuf._ProtobufMap<SwiftProtobuf.ProtobufInt64,SwiftProtobuf.ProtobufString>.self, value: self.recipeTitle, fieldNumber: 3)
+      try visitor.visitMapField(fieldType: SwiftProtobuf._ProtobufMap<SwiftProtobuf.ProtobufInt32,SwiftProtobuf.ProtobufString>.self, value: self.recipeTitle, fieldNumber: 3)
     }
     try unknownFields.traverse(visitor: &visitor)
   }
@@ -387,7 +387,7 @@ extension Flavordb_RecipeIndex.Postings.DocumentScore: SwiftProtobuf.Message, Sw
       // allocates stack space for every case branch when no optimizations are
       // enabled. https://github.com/apple/swift-protobuf/issues/1034
       switch fieldNumber {
-      case 1: try { try decoder.decodeSingularInt64Field(value: &self.document) }()
+      case 1: try { try decoder.decodeSingularInt32Field(value: &self.document) }()
       case 2: try { try decoder.decodeSingularFloatField(value: &self.score) }()
       default: break
       }
@@ -396,7 +396,7 @@ extension Flavordb_RecipeIndex.Postings.DocumentScore: SwiftProtobuf.Message, Sw
 
   public func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
     if self.document != 0 {
-      try visitor.visitSingularInt64Field(value: self.document, fieldNumber: 1)
+      try visitor.visitSingularInt32Field(value: self.document, fieldNumber: 1)
     }
     if self.score != 0 {
       try visitor.visitSingularFloatField(value: self.score, fieldNumber: 2)
