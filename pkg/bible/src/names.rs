@@ -6,7 +6,8 @@ use scraper::{ElementRef, Html};
 
 use flavor_common::ReadPathsToStrings;
 
-use crate::{Error, IngredientNames, line_parsing};
+use crate::{Error, IngredientNames};
+use crate::ingredient_html::IngredientHtml;
 
 pub fn ingredient_names() -> anyhow::Result<Vec<IngredientNames>, Error> {
     let p = crate::book_path();
@@ -14,7 +15,7 @@ pub fn ingredient_names() -> anyhow::Result<Vec<IngredientNames>, Error> {
         .read_to_strings()
         .map_err(Error::IOError)?;
 
-    let (_, htmls) = line_parsing::parse_lines(&strings);
+    let (_, htmls) = IngredientHtml::parse_lines(&strings);
 
     let count: i64 = htmls
         .len()
