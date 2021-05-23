@@ -8,6 +8,7 @@
       <sourceFolder url="file://$MODULE_DIR$/pkg/etl/src" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/pkg/flavor-common/benches" isTestSource="true" />
       <sourceFolder url="file://$MODULE_DIR$/pkg/nyt/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/pkg/service/src" isTestSource="false" />
       <excludeFolder url="file://$MODULE_DIR$/.venv" />
       <excludeFolder url="file://$MODULE_DIR$/target" />
       <excludeFolder url="file://$MODULE_DIR$/pkg/etl/target" />
