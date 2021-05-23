@@ -22,11 +22,11 @@ use flavor_common::{
 };
 
 use crate::combinators::*;
-use crate::line_parsing::*;
+use crate::ingredient_html::*;
 
 pub mod combinators;
 mod food_data;
-pub mod line_parsing;
+pub mod ingredient_html;
 pub mod names;
 
 const BOOK_PATH: &str = "data/vfb";

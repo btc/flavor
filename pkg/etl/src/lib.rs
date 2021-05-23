@@ -29,7 +29,6 @@ use bible::{
     book_path,
     combinators::{parse_assoc_html, ParseResult},
     file_paths_sorted, get_titles_verbatim,
-    line_parsing::parse_lines,
     normalize_titles, DEBUG_UNUSED_FILES,
 };
 use flavor_common::{
@@ -40,6 +39,7 @@ use nyt::index::Index;
 use nyt::{json, index};
 use nyt::searcher::Searcher;
 use recipe_index_builder::RecipeIndexBuilder;
+use bible::ingredient_html::IngredientHtml;
 
 mod pb;
 mod recipe_index_builder;
@@ -72,7 +72,7 @@ pub fn run() -> Result<()> {
     let assocs_per_title = 36;
     assert_eq!(assocs_per_title, num_assocs / num_titles);
 
-    let (parse_indices, htmls) = parse_lines(&strings);
+    let (parse_indices, htmls) = IngredientHtml::parse_lines(&strings);
     elapsed("parsed");
     assert_eq!(num_titles, htmls.len());
 
