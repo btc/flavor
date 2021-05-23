@@ -1,14 +1,12 @@
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 use std::fs;
-use std::path::{Path, PathBuf};
 use std::process::exit;
 
-use anyhow::anyhow;
-use backoff::{Error, ExponentialBackoff, retry};
+use backoff::{retry, Error, ExponentialBackoff};
 
-use flavor_common::from_repo_root;
-use nyt::{images, RecipeID};
 use nyt::index::Index;
+use nyt::{images, RecipeID};
+use reqwest::blocking::Response;
 
 // TODO: https://stackoverflow.com/questions/51044467/how-can-i-perform-parallel-asynchronous-http-get-requests-with-reqwest
 
@@ -40,18 +38,19 @@ fn run() -> anyhow::Result<()> {
     let to_download: Vec<(RecipeID, &str)> =
         to_download.into_iter().collect();
     for (id, image) in to_download {
-        let get = || {
-            reqwest::blocking::get(image).map_err(Error::Transient)
-        };
-        let backoff = ExponentialBackoff::default();
-        let response = retry(backoff, get)?;
-        let bytes = response.bytes()?;
-        let ext = image::guess_format(&bytes)?
-            .extensions_str()
-            .first()
-            .ok_or(anyhow!("couldn't identify an extension"))?;
-        let path = images_dir.join(images::file_name(id, ext));
-        fs::write(path, bytes)?;
+        let response = get_with_retries(image)?;
+        images::write(id, &response.bytes()?)?;
     }
     Ok(())
+}
+
+fn get_with_retries<S: AsRef<str>>(
+    url: S,
+) -> anyhow::Result<Response> {
+    let get = || {
+        reqwest::blocking::get(url.as_ref()).map_err(Error::Transient)
+    };
+    let backoff = ExponentialBackoff::default();
+    let response = retry(backoff, get)?;
+    Ok(response)
 }
