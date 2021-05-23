@@ -13,6 +13,7 @@ use crate::searcher::Searcher;
 pub mod index;
 pub mod json;
 pub mod searcher;
+pub mod images;
 
 // TODO(btc): figure out issue with i64 newtype
 //
