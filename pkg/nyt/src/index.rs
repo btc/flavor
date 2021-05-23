@@ -6,6 +6,7 @@ use crate::searcher::Searcher;
 use bible::IngredientNames;
 use std::collections::hash_map::Keys;
 use flavor_common::debug_write_sorted;
+use crate::RecipeID;
 
 const DEBUG_ALIASES_PATH: &str = "nyt/not-in-any-recipe.txt";
 
@@ -21,16 +22,6 @@ impl<G, R> Index<G, R>
         G: Hash + Eq + Copy,
         R: From<i32> + Hash + Eq + Copy,
 {
-    // computes unique identifiers
-    pub fn identify_recipes<'a, I>(
-        recipes: I,
-    ) -> HashMap<R, &'a Recipe>
-        where
-            I: IntoIterator<Item=&'a Recipe>,
-    {
-        (0..).map(R::from).zip(recipes).collect()
-    }
-
     pub fn map_urls_to_ids<'a>(
         identified: &'a HashMap<R, &Recipe>,
     ) -> HashMap<&'a str, R> {
@@ -89,6 +80,15 @@ impl<G, R> Index<G, R>
     pub fn all_ingredients(&self) -> Keys<'_, G, HashSet<R>> {
         self.ingredients_recipes.keys()
     }
+}
+
+pub fn identify_recipes<'a, I>(
+    recipes: I,
+) -> HashMap<RecipeID, &'a Recipe>
+    where
+        I: IntoIterator<Item=&'a Recipe>,
+{
+    (0..).map(RecipeID::from).zip(recipes).collect()
 }
 
 pub fn match_ingredients_to_recipes<T>(

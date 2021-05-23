@@ -4,8 +4,7 @@ use std::process::exit;
 
 use backoff::{retry, Error, ExponentialBackoff};
 
-use nyt::index::Index;
-use nyt::{images, RecipeID};
+use nyt::{images, index, RecipeID};
 use reqwest::blocking::Response;
 
 // TODO: https://stackoverflow.com/questions/51044467/how-can-i-perform-parallel-asynchronous-http-get-requests-with-reqwest
@@ -23,7 +22,7 @@ fn main() {
 fn run() -> anyhow::Result<()> {
     let recipes = nyt::json::recipes()?;
     let images: HashMap<RecipeID, &str> =
-        Index::<(), _>::identify_recipes(&recipes)
+        index::identify_recipes(&recipes)
             .iter()
             .map(|(&id, r)| (id, r.schema.image.as_str()))
             .collect();

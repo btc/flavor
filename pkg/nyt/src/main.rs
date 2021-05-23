@@ -7,6 +7,7 @@ use std::{fs, io};
 use itertools::Itertools;
 
 use flavor_common::{from_repo_root, ReadPathsToStrings};
+use index::identify_recipes;
 use nyt::index::Index;
 use nyt::json::{DeserializeRecipes, Recipe};
 use nyt::searcher::Searcher;
@@ -24,10 +25,7 @@ fn main() {
 
 fn run() -> anyhow::Result<()> {
     let recipes: Vec<json::Recipe> = json::recipes()?;
-    let identified =
-        Index::<bible::IngredientID, RecipeID>::identify_recipes(
-            &recipes,
-        );
+    let identified = identify_recipes(&recipes);
     let nyt_searcher = Searcher::from_recipes(&identified);
     let ingredient_aliases = bible::names::ingredient_names()?;
     let ingredients_recipes = index::match_ingredients_to_recipes(
@@ -68,7 +66,7 @@ mod tests {
             .read_to_strings()?
             .deserialize_recipes()?;
         let identified =
-            Index::<i64, RecipeID>::identify_recipes(&recipes);
+            identify_recipes(&recipes);
         let urls =
             Index::<i64, RecipeID>::map_urls_to_ids(&identified);
 
