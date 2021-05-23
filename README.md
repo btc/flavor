@@ -1,5 +1,7 @@
 ![alt text][banner]
 
+[![Rust](https://github.com/btc/flavordb/actions/workflows/rust.yml/badge.svg)](https://github.com/btc/flavordb/actions/workflows/rust.yml)
+
 ---
 # RUST
 ## getting started
