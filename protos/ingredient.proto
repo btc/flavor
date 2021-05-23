@@ -22,14 +22,14 @@ message TransferContainer {
 message RecipeIndex {
   message Postings {
     message DocumentScore {
-      int64 document = 1;
+      int32 document = 1;
       float score = 2; 
     }
     repeated DocumentScore scores = 1; 
   }
   map<int64, Postings> ingredients = 1;
-  map<int64, string> recipe_url = 2;
-  map<int64, string> recipe_title = 3;
+  map<int32, string> recipe_url = 2;
+  map<int32, string> recipe_title = 3;
 }
 
 message Clique {

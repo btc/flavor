@@ -1,7 +1,7 @@
 import SwiftPriorityQueue
 import Foundation
 
-public typealias RID = Int64
+public typealias RID = Int32
 
 public struct Recipe: Hashable {
     public let url: URL?
