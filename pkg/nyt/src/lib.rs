@@ -38,4 +38,4 @@ pub mod images;
 // )]
 // #[from(forward)]
 // pub struct RecipeID(pub i64);
-pub type RecipeID = i64;
+pub type RecipeID = i32;

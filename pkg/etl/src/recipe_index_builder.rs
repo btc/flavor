@@ -12,8 +12,8 @@ pub(crate) struct RecipeIndexBuilder<G, R> {
 
 impl<G, R> RecipeIndexBuilder<G, R>
 where
-    G: Hash + Eq + Copy + Into<i64>,
-    R: From<i32> + Hash + Eq + Copy + Into<i64>,
+    G: Hash + Eq + Copy,
+    R: Into<i32> + From<i32> + Hash + Eq + Copy,
 {
     pub fn new(index: Index<G, R>) -> Self {
         Self {
@@ -22,7 +22,7 @@ where
         }
     }
 
-    pub fn build(&self) -> HashMap<i64, recipe_index::Postings> {
+    pub fn build(&self) -> HashMap<G, recipe_index::Postings> {
         let mut ingredients = HashMap::default();
 
         // iterate over all ingredients
@@ -47,7 +47,7 @@ where
                 recipe_index::Postings::default();
             ingredient_index.scores = doc_scores;
             ingredients
-                .entry(ingredient.into())
+                .entry(ingredient)
                 .or_insert(ingredient_index);
         }
 
