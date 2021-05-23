@@ -9,15 +9,15 @@ use std::cmp::{max, min};
 use std::collections::HashSet;
 use std::convert::{TryFrom, TryInto};
 use std::fs;
-use std::iter::FromIterator;
 use std::iter::repeat;
+use std::iter::FromIterator;
 use std::num::TryFromIntError;
 use std::path::Path;
 use std::path::PathBuf;
 
 use anyhow::anyhow;
 use anyhow::Result;
-use itertools::{Itertools, izip};
+use itertools::{izip, Itertools};
 use log::{error, info, warn};
 use nom::lib::std::collections::HashMap;
 use prost::Message;
@@ -25,7 +25,13 @@ use rayon::prelude::*;
 use scraper::{ElementRef, Html};
 use serde_json::json;
 
-use bible::{combinators::{parse_assoc_html, ParseResult}, DEBUG_UNUSED_FILES, file_paths_sorted, get_titles_verbatim, line_parsing::parse_lines, normalize_titles, book_path};
+use bible::{
+    book_path,
+    combinators::{parse_assoc_html, ParseResult},
+    file_paths_sorted, get_titles_verbatim,
+    line_parsing::parse_lines,
+    normalize_titles, DEBUG_UNUSED_FILES,
+};
 use flavor_common::{
     filter_oks, from_repo_root, graph, read_paths_to_strings,
     relative_to_repo_root, strip_tags, swap, zipcopy,
@@ -83,7 +89,10 @@ pub fn run() -> Result<()> {
             unused.len()
         );
         let unused = relativize_paths(unused)?;
-        flavor_common::debug_write_lines_sorted_legacy(DEBUG_UNUSED_FILES, &unused)?;
+        flavor_common::debug_write_lines_sorted_legacy(
+            DEBUG_UNUSED_FILES,
+            &unused,
+        )?;
     }
 
     let titles_raw: Vec<&str> =
@@ -124,8 +133,14 @@ pub fn run() -> Result<()> {
         DEBUG_TITLES_WO_ASSOCS_PATH,
         &titles_without_assocs,
     )?;
-    flavor_common::debug_write_lines_sorted_legacy(DEBUG_TITLES_PATH, &titles_verbatim)?;
-    flavor_common::debug_write_lines_sorted_legacy(DEBUG_TITLES_NORM_PATH, &titles_norm)?;
+    flavor_common::debug_write_lines_sorted_legacy(
+        DEBUG_TITLES_PATH,
+        &titles_verbatim,
+    )?;
+    flavor_common::debug_write_lines_sorted_legacy(
+        DEBUG_TITLES_NORM_PATH,
+        &titles_norm,
+    )?;
 
     elapsed("titles");
 
@@ -197,7 +212,10 @@ pub fn run() -> Result<()> {
         .map(|x| x.names().iter().sorted().join(" | "))
         .unique()
         .collect();
-    flavor_common::debug_write_lines_sorted_legacy(DEBUG_ASSOCS_PARSED_OK_PATH, &oks)?;
+    flavor_common::debug_write_lines_sorted_legacy(
+        DEBUG_ASSOCS_PARSED_OK_PATH,
+        &oks,
+    )?;
 
     let errs: Vec<String> = err
         .iter()
@@ -205,7 +223,10 @@ pub fn run() -> Result<()> {
         .map(|x| x.to_string())
         .unique()
         .collect();
-    flavor_common::debug_write_lines_sorted_legacy(DEBUG_ASSOCS_PARSED_ERR_PATH, &errs)?;
+    flavor_common::debug_write_lines_sorted_legacy(
+        DEBUG_ASSOCS_PARSED_ERR_PATH,
+        &errs,
+    )?;
 
     /*
      TODO za'atar appears twice in book. right now, we treat titles as unique. the implication is that when we perform matching,
@@ -478,8 +499,7 @@ mod tests {
 
     #[test]
     fn test_readfiles() -> anyhow::Result<()> {
-        let htmls =
-            file_paths_sorted(book_path()).unwrap();
+        let htmls = file_paths_sorted(book_path()).unwrap();
         let files = htmls.into_iter().map(|p| fs::read_to_string(&p));
         assert_num_files(files.len());
         Ok(())
