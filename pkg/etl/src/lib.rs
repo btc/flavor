@@ -31,7 +31,7 @@ use flavor_common::{
     relative_to_repo_root, strip_tags, swap, zipcopy,
 };
 use nyt::index::Index;
-use nyt::json;
+use nyt::{json, index};
 use nyt::searcher::Searcher;
 use recipe_index_builder::RecipeIndexBuilder;
 
@@ -261,10 +261,7 @@ pub fn run() -> Result<()> {
 
     let recipes = json::recipes()?;
     elapsed("json recipes deserialized into memory");
-    let identified =
-        Index::<bible::IngredientID, nyt::RecipeID>::identify_recipes(
-            &recipes,
-        );
+    let identified = index::identify_recipes(&recipes);
     let ingredient_aliases = bible::names::ingredient_names()?;
     let searcher = Searcher::from_recipes(&identified);
     let ingredients_recipes =
