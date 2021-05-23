@@ -34,8 +34,11 @@ fn run() -> anyhow::Result<()> {
     let images_dir = from_repo_root("data/nyt/images");
     fs::create_dir_all(&images_dir)?;
     let downloaded = downloaded(&images_dir)?;
-    let (_, to_download): (_, HashMap<RecipeID, &str>) =
+    let (dled, to_download): (_, HashMap<_, _>) =
         images.iter().partition(|(id, _)| downloaded.contains(id));
+
+    println!("{} of {} downloaded", dled.len(), recipes.len());
+
     let to_download: Vec<(RecipeID, &str)> =
         to_download.into_iter().collect();
     for (id, image) in to_download {
