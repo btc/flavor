@@ -2,7 +2,7 @@ use std::collections::HashMap;
 
 use nyt::index::Index;
 
-use crate::pb::{recipe_index, RecipeIndex};
+use crate::pb::recipe_index;
 use std::hash::Hash;
 
 pub(crate) struct RecipeIndexBuilder<G, R> {
@@ -46,9 +46,7 @@ where
             let mut ingredient_index =
                 recipe_index::Postings::default();
             ingredient_index.scores = doc_scores;
-            ingredients
-                .entry(ingredient)
-                .or_insert(ingredient_index);
+            ingredients.entry(ingredient).or_insert(ingredient_index);
         }
 
         ingredients
