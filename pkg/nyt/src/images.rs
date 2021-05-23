@@ -1,0 +1,50 @@
+use anyhow::anyhow;
+use std::collections::HashSet;
+use std::fs;
+use std::path::{Path, PathBuf};
+
+use flavor_common::from_repo_root;
+
+use crate::RecipeID;
+use std::ffi::OsStr;
+use std::fs::DirEntry;
+
+pub fn path() -> PathBuf {
+    from_repo_root("data/nyt/images")
+}
+
+pub fn downloaded() -> anyhow::Result<HashSet<RecipeID>> {
+    let dir = path();
+    let paths: Vec<PathBuf> = fs::read_dir(dir)?
+        .collect::<Result<Vec<_>, _>>()?
+        .iter()
+        .map(DirEntry::path)
+        .filter(is_not_ds_store)
+        .collect();
+    let stems = paths
+        .iter()
+        .map(PathBuf::as_path)
+        .map(Path::file_stem)
+        .collect::<Option<Vec<_>>>()
+        .ok_or(anyhow!("failed to stem"))?
+        .into_iter()
+        .map(OsStr::to_str)
+        .collect::<Option<Vec<_>>>()
+        .ok_or(anyhow!("failed to convert OsString"))?
+        .into_iter()
+        .map(str::parse)
+        .collect::<Result<HashSet<_>, _>>()?;
+    Ok(stems)
+}
+
+pub fn file_stem(id: RecipeID) -> String {
+    format!("{:0>6}", id)
+}
+
+pub fn file_name<S: AsRef<str>>(id: RecipeID, ext: S) -> String {
+    format!("{}.{}", file_stem(id), ext.as_ref())
+}
+
+fn is_not_ds_store(p: &PathBuf) -> bool {
+    p.file_name().unwrap_or_default() != ".DS_Store"
+}

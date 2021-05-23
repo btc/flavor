@@ -1,13 +1,15 @@
-use anyhow::anyhow;
-use flavor_common::from_repo_root;
-use nyt::index::Index;
-use nyt::RecipeID;
 use std::collections::{HashMap, HashSet};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::exit;
 
-use backoff::{retry, Error, ExponentialBackoff};
+use anyhow::anyhow;
+use backoff::{Error, ExponentialBackoff, retry};
+
+use flavor_common::from_repo_root;
+use nyt::{images, RecipeID};
+use nyt::index::Index;
+
 // TODO: https://stackoverflow.com/questions/51044467/how-can-i-perform-parallel-asynchronous-http-get-requests-with-reqwest
 
 fn main() {
@@ -27,9 +29,9 @@ fn run() -> anyhow::Result<()> {
             .iter()
             .map(|(&id, r)| (id, r.schema.image.as_str()))
             .collect();
-    let images_dir = from_repo_root("data/nyt/images");
+    let downloaded = images::downloaded()?;
+    let images_dir = images::path();
     fs::create_dir_all(&images_dir)?;
-    let downloaded = downloaded(&images_dir)?;
     let (dled, to_download): (_, HashMap<_, _>) =
         images.iter().partition(|(id, _)| downloaded.contains(id));
 
@@ -48,33 +50,8 @@ fn run() -> anyhow::Result<()> {
             .extensions_str()
             .first()
             .ok_or(anyhow!("couldn't identify an extension"))?;
-        let path = images_dir.join(format!("{:0>6}.{}", id, ext));
+        let path = images_dir.join(images::file_name(id, ext));
         fs::write(path, bytes)?;
     }
     Ok(())
-}
-
-fn downloaded<P: AsRef<Path>>(
-    dir: P,
-) -> anyhow::Result<HashSet<RecipeID>> {
-    let paths: Vec<PathBuf> = fs::read_dir(dir)?
-        .collect::<Result<Vec<_>, _>>()?
-        .into_iter()
-        .map(|e| e.path())
-        .filter(|p| p.file_name().unwrap_or_default() != ".DS_Store")
-        .collect();
-    let stems = paths
-        .iter()
-        .map(PathBuf::as_path)
-        .map(Path::file_stem)
-        .collect::<Option<Vec<_>>>()
-        .ok_or(anyhow!("failed to stem"))?
-        .into_iter()
-        .map(|s| s.to_str())
-        .collect::<Option<Vec<_>>>()
-        .ok_or(anyhow!("failed to convert OsString"))?
-        .into_iter()
-        .map(|s| s.parse::<RecipeID>())
-        .collect::<Result<HashSet<_>, _>>()?;
-    Ok(stems)
 }
