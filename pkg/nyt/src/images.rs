@@ -1,13 +1,14 @@
-use anyhow::anyhow;
 use std::collections::HashSet;
+use std::ffi::OsStr;
 use std::fs;
+use std::fs::DirEntry;
 use std::path::{Path, PathBuf};
+
+use anyhow::anyhow;
 
 use flavor_common::from_repo_root;
 
 use crate::RecipeID;
-use std::ffi::OsStr;
-use std::fs::DirEntry;
 
 pub fn path() -> PathBuf {
     from_repo_root("data/nyt/images")
@@ -47,4 +48,14 @@ pub fn file_name<S: AsRef<str>>(id: RecipeID, ext: S) -> String {
 
 fn is_not_ds_store(p: &PathBuf) -> bool {
     p.file_name().unwrap_or_default() != ".DS_Store"
+}
+
+pub fn write<C>(id: RecipeID, bytes: C) -> anyhow::Result<()> where C: AsRef<[u8]> {
+    let ext = image::guess_format(bytes.as_ref())?
+        .extensions_str()
+        .first()
+        .ok_or(anyhow!("couldn't identify an extension"))?;
+    let path = path().join(file_name(id, ext));
+    fs::write(path, &bytes)?;
+    Ok(())
 }
