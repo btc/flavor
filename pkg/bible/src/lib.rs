@@ -221,9 +221,6 @@ fn to_set<T: Eq + Hash>(s: T) -> HashSet<T> {
     return set;
 }
 
-// TODO: remove
-pub fn noop() {}
-
 pub fn book_path() -> PathBuf {
     flavor_common::from_repo_root(BOOK_PATH)
 }
