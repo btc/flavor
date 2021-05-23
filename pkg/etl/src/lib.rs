@@ -322,16 +322,7 @@ pub fn run() -> Result<()> {
     container.ingredients = ingredients;
     container.recipes = Some(recipe_index);
 
-    let mut buf: Vec<u8> = Vec::new();
-    container.encode(&mut buf)?;
-    let s = base64::encode(buf);
-    let js = json!({
-        "b64": s,
-    });
-    fs::write(
-        from_repo_root("build/generated/ingredients.protodata.json"),
-        js.to_string(),
-    )?;
+    write_protobuf(&container)?;
 
     elapsed("done");
     Ok(())
@@ -351,6 +342,20 @@ fn make_matrix(count: usize, cxns: &HashSet<(i64, i64)>) -> Result<Vec<f32>> {
         insert(b, a);
     }
     Ok(out)
+}
+
+fn write_protobuf(container: &pb::TransferContainer) -> Result<()> {
+    let mut buf: Vec<u8> = Vec::new();
+    container.encode(&mut buf)?;
+    let s = base64::encode(buf);
+    let js = json!({
+        "b64": s,
+    });
+    fs::write(
+        from_repo_root("build/generated/ingredients.protodata.json"),
+        js.to_string(),
+    )?;
+    Ok(())
 }
 
 fn connect(
