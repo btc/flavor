@@ -2,6 +2,9 @@ use std::collections::{HashMap, HashSet};
 use std::hash::Hash;
 
 use crate::json::Recipe;
+use bible::IngredientNames;
+use crate::RecipeID;
+use crate::index::MapOfSets;
 
 struct RecipeIngredient<T> {
     recipe_id: T,
@@ -57,15 +60,18 @@ impl<ID> RecipeIngredientsIndex<ID>
             .map(|(id)| id.clone())
             .collect();
     }
-}
 
-pub fn insert_many(
-    searcher: &mut RecipeIngredientsIndex<String>,
-    recipes: Vec<Vec<String>>,
-) {
-    for (i, lines) in recipes.iter().enumerate() {
-        for phrase in lines {
-            searcher.insert(phrase.to_lowercase(), i.to_string());
+    pub fn match_ingredients_to_recipes(&self,
+                                        ingredients: &Vec<IngredientNames>,
+    ) -> MapOfSets<bible::IngredientID, ID>
+    {
+        let mut ingredient_to_recipe: MapOfSets<bible::IngredientID, ID> = HashMap::new();
+        for ingredient in ingredients {
+            for alias in &ingredient.aliases {
+                let matches: HashSet<ID> = self.search(&alias);
+                ingredient_to_recipe.entry(ingredient.id).or_default().extend(matches);
+            }
         }
+        return ingredient_to_recipe;
     }
 }

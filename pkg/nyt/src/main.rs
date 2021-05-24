@@ -29,10 +29,7 @@ fn run() -> anyhow::Result<()> {
     let identified = identify_recipes(&recipes);
     let nyt_searcher = RecipeIngredientsIndex::from_recipes(&identified);
     let ingredient_aliases = bible::names::ingredient_names()?;
-    let ingredients_recipes = index::match_ingredients_to_recipes(
-        &nyt_searcher,
-        &ingredient_aliases,
-    );
+    let ingredients_recipes = nyt_searcher.match_ingredients_to_recipes(&ingredient_aliases);
     flavor_common::debug_write_json(
         &ingredients_recipes,
         "nyt.json",
@@ -83,5 +80,4 @@ mod tests {
         }
         Ok(())
     }
-
 }

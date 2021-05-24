@@ -10,7 +10,7 @@ use crate::{RecipeID, json};
 
 const DEBUG_ALIASES_PATH: &str = "nyt/not-in-any-recipe.txt";
 
-type MapOfSets<A, B> = HashMap<A, HashSet<B>>;
+pub type MapOfSets<A, B> = HashMap<A, HashSet<B>>;
 
 pub struct Index<G, R> {
     pub recipe_ingredients: MapOfSets<R, G>,
@@ -97,32 +97,8 @@ pub fn get_ingredients_recipes_map() -> anyhow::Result<MapOfSets<bible::Ingredie
     let recipes = json::recipes()?;
     let identified_recipes = identify_recipes(&recipes);
     let nyt_searcher = RecipeIngredientsIndex::from_recipes(&identified_recipes);
-    let ingredients_recipes = match_ingredients_to_recipes(
-        &nyt_searcher,
-        &ingredients,
-    );
+    let ingredients_recipes = nyt_searcher.match_ingredients_to_recipes(&ingredients);
     return Ok(ingredients_recipes);
-}
-
-pub fn match_ingredients_to_recipes<T>(
-    phrases: &RecipeIngredientsIndex<T>,
-    ingredients: &Vec<IngredientNames>,
-) -> MapOfSets<bible::IngredientID, T>
-    where
-        T: Eq + Hash + Clone,
-{
-    let mut ingredient_to_recipe = HashMap::new();
-    for ingredient in ingredients {
-        // let mut recipes = HashSet::new();
-        for alias in &ingredient.aliases {
-            // let recipes: HashSet<T> = phrases.search(&alias);
-            // phrases.new_search(alias, &mut recipes);
-            let matches: HashSet<T> = phrases.search(&alias);
-            ingredient_to_recipe.insert(ingredient.id, matches);
-        }
-        // ingredient_to_recipe.insert(ingredient.id, recipes);
-    }
-    return ingredient_to_recipe;
 }
 
 fn write_ingredient_to_recipe_debug_files<T>(
