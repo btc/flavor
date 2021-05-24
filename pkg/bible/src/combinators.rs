@@ -60,9 +60,7 @@ impl From<(Parse, Parse)> for Parse {
 }
 
 impl FromIterator<Parse> for Parse {
-    fn from_iter<I: IntoIterator<Item =Parse>>(
-        iter: I,
-    ) -> Self {
+    fn from_iter<I: IntoIterator<Item = Parse>>(iter: I) -> Self {
         let mut p = Parse::default();
         for other in iter {
             for elem in other.names {
