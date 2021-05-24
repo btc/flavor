@@ -28,7 +28,6 @@ pub mod combinators;
 mod food_data;
 pub mod ingredient_html;
 pub mod names;
-mod parse;
 
 const BOOK_PATH: &str = "data/vfb";
 pub const DEBUG_UNUSED_FILES: &str = "debug/etl/unused-files.txt";
