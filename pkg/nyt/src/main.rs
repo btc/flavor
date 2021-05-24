@@ -10,7 +10,7 @@ use flavor_common::{from_repo_root, ReadPathsToStrings};
 use index::identify_recipes;
 use nyt::index::Index;
 use nyt::json::{DeserializeRecipes, Recipe};
-use nyt::searcher::RecipeIngredientsIndex;
+use nyt::searcher::Matcher;
 use nyt::{index, json, RecipeID};
 use bible::IngredientNames;
 
@@ -27,7 +27,7 @@ fn main() {
 fn run() -> anyhow::Result<()> {
     let recipes: Vec<json::Recipe> = json::recipes()?;
     let identified = identify_recipes(&recipes);
-    let nyt_searcher = RecipeIngredientsIndex::from_recipes(&identified);
+    let nyt_searcher = Matcher::from_recipes(&identified);
     let ingredient_aliases = bible::names::ingredient_names()?;
     let ingredients_recipes = nyt_searcher.match_ingredients_to_recipes(&ingredient_aliases);
     flavor_common::debug_write_json(
@@ -68,7 +68,7 @@ mod tests {
         let urls =
             Index::<i64, RecipeID>::map_urls_to_ids(&identified);
 
-        let searcher = RecipeIngredientsIndex::from_recipes(&identified);
+        let searcher = Matcher::from_recipes(&identified);
 
         for (query, values) in test_cases {
             for value in values {
