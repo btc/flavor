@@ -30,6 +30,7 @@ message RecipeIndex {
   map<int64, Postings> ingredients = 1;
   map<int32, string> recipe_url = 2;
   map<int32, string> recipe_title = 3;
+  map<int32, string> recipe_image = 4;
 }
 
 message Clique {
