@@ -27,43 +27,43 @@ use nom::IResult;
 use crate::food_data::new_trie;
 
 #[derive(Default, Debug)]
-pub struct ParseResult {
+pub struct Parse {
     names: HashSet<String>,
 }
 
-impl fmt::Display for ParseResult {
+impl fmt::Display for Parse {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         self.names.fmt(f)
     }
 }
 
-impl From<&str> for ParseResult {
+impl From<&str> for Parse {
     fn from(s: &str) -> Self {
-        let mut p = ParseResult::default();
+        let mut p = Parse::default();
         p.insert_str(s);
         p
     }
 }
 
-impl From<String> for ParseResult {
+impl From<String> for Parse {
     fn from(s: String) -> Self {
-        let mut p = ParseResult::default();
+        let mut p = Parse::default();
         p.insert(s);
         p
     }
 }
 
-impl From<(ParseResult, ParseResult)> for ParseResult {
-    fn from((a, b): (ParseResult, ParseResult)) -> Self {
+impl From<(Parse, Parse)> for Parse {
+    fn from((a, b): (Parse, Parse)) -> Self {
         a + b
     }
 }
 
-impl FromIterator<ParseResult> for ParseResult {
-    fn from_iter<I: IntoIterator<Item = ParseResult>>(
+impl FromIterator<Parse> for Parse {
+    fn from_iter<I: IntoIterator<Item =Parse>>(
         iter: I,
     ) -> Self {
-        let mut p = ParseResult::default();
+        let mut p = Parse::default();
         for other in iter {
             for elem in other.names {
                 p.insert(elem);
@@ -73,11 +73,11 @@ impl FromIterator<ParseResult> for ParseResult {
     }
 }
 
-impl Add for ParseResult {
+impl Add for Parse {
     type Output = Self;
 
     fn add(self, other: Self) -> Self {
-        let mut ret = ParseResult::default();
+        let mut ret = Parse::default();
         for x in self.names {
             ret.insert(x);
         }
@@ -88,7 +88,7 @@ impl Add for ParseResult {
     }
 }
 
-impl ParseResult {
+impl Parse {
     fn insert_str(&mut self, s: &str) {
         self.insert(s.to_owned());
     }
@@ -106,7 +106,7 @@ impl ParseResult {
     }
 }
 
-pub fn parse_assoc_html(i: &str) -> anyhow::Result<ParseResult> {
+pub fn parse_assoc_html(i: &str) -> anyhow::Result<Parse> {
     let (_, result) = complete_title(i).finish().map_err(|e| {
         let prefix = i.strip_suffix(e.input).unwrap_or("NULL");
         if prefix.is_empty() {
@@ -119,7 +119,7 @@ pub fn parse_assoc_html(i: &str) -> anyhow::Result<ParseResult> {
     Ok(result)
 }
 
-fn complete_title(i: &str) -> IResult<&str, ParseResult> {
+fn complete_title(i: &str) -> IResult<&str, Parse> {
     let (remainder, output) = alt((
         all_consuming(fallback), // why need to be first?
         all_consuming(general_eg_specifics),
@@ -129,7 +129,7 @@ fn complete_title(i: &str) -> IResult<&str, ParseResult> {
                 multispace1,
                 delimited(tag("("), parenthesized, tag(")")),
             ),
-            ParseResult::from,
+            Parse::from,
         )),
         all_consuming(leftside),
     ))(i)?;
@@ -153,8 +153,8 @@ impl<I> ParseError<I> for CustomError<I> {
     }
 }
 
-fn fallback(i: &str) -> IResult<&str, ParseResult> {
-    let mut p = ParseResult::default();
+fn fallback(i: &str) -> IResult<&str, Parse> {
+    let mut p = Parse::default();
     if i == "adobo sauce and/or seasoning (see also chiles, chipotle)"
     {
         p.insert_str("adobo sauce");
@@ -172,24 +172,24 @@ fn fallback(i: &str) -> IResult<&str, ParseResult> {
     return Err(r);
 }
 
-fn leftside(i: &str) -> IResult<&str, ParseResult> {
+fn leftside(i: &str) -> IResult<&str, Parse> {
     alt((
         conjunction,
         map(
             separated_pair(ing_in_general, tag(", "), or_ing),
-            ParseResult::from,
+            Parse::from,
         ),
         ing_in_general,
         map(
             // TODO: this is duplicated in see also. consider refactoring
             separated_pair(ingredient_list, tag(", "), and_ing),
-            ParseResult::from,
+            Parse::from,
         ),
         ingredient,
     ))(i)
 }
 
-fn parenthesized(i: &str) -> IResult<&str, ParseResult> {
+fn parenthesized(i: &str) -> IResult<&str, Parse> {
     alt((
         map(
             separated_pair(
@@ -197,22 +197,22 @@ fn parenthesized(i: &str) -> IResult<&str, ParseResult> {
                 tag(", e.g., "),
                 ingredient_list,
             ),
-            ParseResult::from,
+            Parse::from,
         ),
         map(
             separated_pair(see_also, tag("; "), ingredient),
-            ParseResult::from,
+            Parse::from,
         ),
         map(
             separated_pair(alt((aka, and_ing)), tag("; "), see_also),
-            ParseResult::from,
+            Parse::from,
         ),
         see_also,
         aka,
     ))(i)
 }
 
-fn see_also(i: &str) -> IResult<&str, ParseResult> {
+fn see_also(i: &str) -> IResult<&str, Parse> {
     // NB: some of these can be combined into alts
     // but maybe it's clearer this way at the cost of a little more backtracking
     alt((
@@ -230,7 +230,7 @@ fn see_also(i: &str) -> IResult<&str, ParseResult> {
                         tag(", "),
                         and_ing,
                     ),
-                    ParseResult::from,
+                    Parse::from,
                 ),
                 ingredient_list,
                 ingredient,
@@ -240,32 +240,32 @@ fn see_also(i: &str) -> IResult<&str, ParseResult> {
     ))(i)
 }
 
-fn ingredient_list(i: &str) -> IResult<&str, ParseResult> {
+fn ingredient_list(i: &str) -> IResult<&str, Parse> {
     // "eggs, green; pepper, bell",
     let (i, vec) = alt((
         separated_list1(tag("; "), qualified),
         separated_list1(tag(", "), ingredient),
     ))(i)?;
     // we can unwrap because list1 matches at least one?
-    let r = ParseResult::from_iter(vec);
+    let r = Parse::from_iter(vec);
     Ok((i, r))
 }
 
-fn aka(i: &str) -> IResult<&str, ParseResult> {
+fn aka(i: &str) -> IResult<&str, Parse> {
     alt((
         preceded(tag("aka "), conjunction),
         preceded(tag("aka "), ingredient),
     ))(i)
 }
 
-fn general_eg_specifics(i: &str) -> IResult<&str, ParseResult> {
+fn general_eg_specifics(i: &str) -> IResult<&str, Parse> {
     let (i, (general, _, specifics)) = tuple((
         word,
         tag(", e.g., "),
         separated_list1(tag(", "), word),
     ))(i)?;
 
-    let mut result = ParseResult::default();
+    let mut result = Parse::default();
 
     specifics
         .iter()
@@ -281,7 +281,7 @@ fn general_eg_specifics(i: &str) -> IResult<&str, ParseResult> {
     Ok((i, result))
 }
 
-fn conjunction(i: &str) -> IResult<&str, ParseResult> {
+fn conjunction(i: &str) -> IResult<&str, Parse> {
     let (i, (fst, _, snd)) = alt((
         tuple((ingredient, multispace1, and_ing)),
         tuple((ingredient, multispace1, or_ing)),
@@ -290,33 +290,33 @@ fn conjunction(i: &str) -> IResult<&str, ParseResult> {
     Ok((i, combined))
 }
 
-fn and_ing(i: &str) -> IResult<&str, ParseResult> {
+fn and_ing(i: &str) -> IResult<&str, Parse> {
     preceded(tag("and "), ingredient)(i)
 }
 
-fn or_ing(i: &str) -> IResult<&str, ParseResult> {
+fn or_ing(i: &str) -> IResult<&str, Parse> {
     preceded(tag("or "), ingredient)(i)
 }
 
-fn ing_in_general(i: &str) -> IResult<&str, ParseResult> {
+fn ing_in_general(i: &str) -> IResult<&str, Parse> {
     terminated(
         ingredient,
         alt((tag("—in general"), tag(", in general"))),
     )(i)
 }
 
-fn ingredient(i: &str) -> IResult<&str, ParseResult> {
+fn ingredient(i: &str) -> IResult<&str, Parse> {
     let (i, out) = alt((
-        map(word3, ParseResult::from),
-        map(word2, ParseResult::from),
+        map(word3, Parse::from),
+        map(word2, Parse::from),
         qualified,
-        map(word, ParseResult::from),
+        map(word, Parse::from),
     ))(i)?;
     Ok((i, out))
 }
 
 // recognizes ingredients in format "pepper, bell" or "palm, hearts of"
-fn qualified(input: &str) -> IResult<&str, ParseResult> {
+fn qualified(input: &str) -> IResult<&str, Parse> {
     lazy_static! {
         static ref TRIE: trie_rs::Trie<u8> = new_trie();
     }
@@ -335,7 +335,7 @@ fn qualified(input: &str) -> IResult<&str, ParseResult> {
         return Err(r);
     }
 
-    let mut r = ParseResult::from(format!("{} {}", qualifier, base));
+    let mut r = Parse::from(format!("{} {}", qualifier, base));
     r.insert(qualified_form);
     Ok((input, r))
 }
@@ -431,7 +431,7 @@ mod tests {
     type TestCase = (&'static str, Expect<&'static str>);
     type TestCasePrev = (&'static str, HashSet<&'static str>);
     type TestCasePrimitive = (&'static str, &'static str);
-    type Combinator = fn(&str) -> IResult<&str, ParseResult>;
+    type Combinator = fn(&str) -> IResult<&str, Parse>;
     type CombinatorStr = fn(&str) -> IResult<&str, &str>;
 
     #[test]
