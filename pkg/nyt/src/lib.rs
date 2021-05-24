@@ -8,7 +8,7 @@ use itertools::Itertools;
 use flavor_common::from_repo_root;
 
 use crate::json::Recipe;
-use crate::searcher::RecipeIngredientsIndex;
+use crate::searcher::Matcher;
 
 pub mod index;
 pub mod json;

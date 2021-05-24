@@ -2,7 +2,7 @@ use std::collections::{HashMap, HashSet};
 use std::hash::Hash;
 
 use crate::json::Recipe;
-use crate::searcher::RecipeIngredientsIndex;
+use crate::searcher::Matcher;
 use bible::IngredientNames;
 use std::collections::hash_map::Keys;
 use flavor_common::debug_write_sorted;
@@ -96,13 +96,13 @@ pub fn get_ingredients_recipes_map() -> anyhow::Result<MapOfSets<bible::Ingredie
     let ingredients = bible::names::ingredient_names()?;
     let recipes = json::recipes()?;
     let identified_recipes = identify_recipes(&recipes);
-    let nyt_searcher = RecipeIngredientsIndex::from_recipes(&identified_recipes);
+    let nyt_searcher = Matcher::from_recipes(&identified_recipes);
     let ingredients_recipes = nyt_searcher.match_ingredients_to_recipes(&ingredients);
     return Ok(ingredients_recipes);
 }
 
 fn write_ingredient_to_recipe_debug_files<T>(
-    phrases: &RecipeIngredientsIndex,
+    phrases: &Matcher,
     ingredient_aliases: &Vec<IngredientNames>,
 ) -> anyhow::Result<()>
     where
