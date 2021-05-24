@@ -7,7 +7,7 @@ class MultiSearchViewController: UITableViewController {
 
     @ObservedObject private var query = HomeSearchResultsView.Query()
 
-    private var coordinator: Coordinator!
+    private var coordinator: Coordinator
 
     init(store: Store) {
         self.coordinator = Coordinator(store: store)
@@ -41,10 +41,9 @@ class MultiSearchViewController: UITableViewController {
                 searchController.searchBar.text = nil
             }
 
-        let resultsController = UIHostingController(rootView: swiftUI)
         // TODO show scopes in many mode
 
-
+        let resultsController = UIHostingController(rootView: swiftUI)
         let searchController = UISearchController(searchResultsController: resultsController)
         searchController.searchResultsUpdater = self
         searchController.searchBar.placeholder = "Veggies, Fruits, Spices, and More"
@@ -56,7 +55,7 @@ class MultiSearchViewController: UITableViewController {
         navigationController?.navigationBar.prefersLargeTitles = true
 
         coordinator.manage(tableView: tableView)
-        coordinator.subscribe(self)
+        coordinator.observer = self
     }
 }
 

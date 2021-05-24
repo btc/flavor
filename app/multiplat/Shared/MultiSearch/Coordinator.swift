@@ -31,7 +31,7 @@ class Coordinator {
 
     var dataSource: TableDataSource?
 
-    private var observers: [Observation] = [Observation]()
+    weak var observer: CoordinatorObserver?
 
     private var animatingDifferences: Bool { mode == .many }
 
@@ -86,10 +86,7 @@ class Coordinator {
         case let .ingredient(g):
             selection.insert(g.id)
         case let .recipe(r):
-            observers
-                .forEach {
-                    $0.value?.recipeSelected(r: r)
-                }
+            observer?.recipeSelected(r: r)
         }
     }
 
@@ -109,35 +106,11 @@ class Coordinator {
         update()
     }
 
-    // MARK: - Observers
-
-    // general notification must always be sent to observers
-    private func notify() {
-        // prunes released objects as it iterates
-        observers = observers.filter {
-            guard let value = $0.value else { return false }
-            value.coordinatorChanged()
-            return true
-        }
-    }
-
-    func subscribe(_ observer: CoordinatorObserver) {
-        observers.append(Observation(observer))
-        observer.coordinatorChanged()
-    }
-
-    func unsubscribe(_ observer: CoordinatorObserver) {
-        observers = observers.filter {
-            guard let value = $0.value else { return false } // prune released objects
-            return value !== observer
-        }
-    }
-
     // MARK: - Snapshotting
 
     private func update() {
         DispatchQueue.main.async {
-            let recipes = self.store.recipes.search(ingredients: self.selection.gids.makeIterator())
+            let recipes = self.store.recipes.search(ingredients: Array(self.selection.gids))
             let top = recipes.prefix(5)
             for r in top {
                 print(self.store.recipes.name(ofRecipe: r) ?? "has no name")
@@ -150,7 +123,7 @@ class Coordinator {
             let snapshot = self.strategy.snapshot()
             self.dataSource?.apply(snapshot,
                                    animatingDifferences: self.animatingDifferences)
-            self.notify()
+            self.observer?.coordinatorChanged()
         }
     }
 }

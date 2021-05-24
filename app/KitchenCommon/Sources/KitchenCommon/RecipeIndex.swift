@@ -20,7 +20,7 @@ public struct RecipeIndex {
     // for info about the algorithm, see:
     // https://nlp.stanford.edu/IR-book/html/htmledition/efficient-scoring-and-ranking-1.html
     //
-    public func search(ingredients query: AnyIterator<GID>, limit k: Int = 100000) -> [RID] {
+    public func search(ingredients query: [GID], limit k: Int = 100000) -> [RID] {
 
         let docScores: [Flavordb_RecipeIndex.Postings.DocumentScore] = query
             .map(getScores) // gets a list of scores for each id in query

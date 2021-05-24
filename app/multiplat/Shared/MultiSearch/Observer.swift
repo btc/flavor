@@ -12,12 +12,6 @@ protocol CoordinatorObserver: AnyObject {
     func recipeSelected(r: Recipe)
 }
 
-extension CoordinatorObserver {
-    func coordinatorChanged() {
-        // default impl
-    }
-}
-
 class Observation {
     private(set) weak var value: CoordinatorObserver?
 
