@@ -98,14 +98,6 @@ class Coordinator {
 
     private func update() {
         DispatchQueue.main.async {
-            let recipes = self.store.recipes.search(ingredients: Array(self.selection.gids))
-            let top = recipes.prefix(5)
-            for r in top {
-                print(self.store.recipes.name(ofRecipe: r) ?? "has no name")
-                print(self.store.recipes.url(ofRecipe: r) ?? "has no url")
-                print("\n")
-                print("\n")
-            }
             self.strategy.update(selection: self.selection)
             let snapshot = self.strategy.snapshot()
             self.dataSource?.apply(snapshot,
