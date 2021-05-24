@@ -15,7 +15,7 @@ class TableHeaderView: UITableViewHeaderFooterView {
 
     var section: TableSection? {
         didSet {
-            update()
+            setNeedsUpdateConfiguration()
         }
     }
 
@@ -38,20 +38,7 @@ class TableHeaderView: UITableViewHeaderFooterView {
 
     override init(reuseIdentifier: String?) {
         super.init(reuseIdentifier: Self.reuse)
-
         clear.translatesAutoresizingMaskIntoConstraints = false
-
-        contentView.addSubview(clear)
-
-        clear.sizeToFit()
-        clear.snp.makeConstraints { (make) -> Void in
-            make.height.equalTo(contentView)
-            make.width.equalTo(clear.intrinsicContentSize.width)
-            make.right.equalTo(contentView.readableContentGuide)
-            make.centerY.equalTo(contentView)
-        }
-
-        update()
     }
 
     required init?(coder aDecoder: NSCoder) {
@@ -72,12 +59,22 @@ class TableHeaderView: UITableViewHeaderFooterView {
         return header
     }
 
+    override func updateConfiguration(using state: UIViewConfigurationState) {
+        super.updateConfiguration(using: state)
+        contentView.addSubview(clear)
+
+        clear.sizeToFit()
+        clear.snp.makeConstraints { (make) -> Void in
+            make.height.equalTo(contentView)
+            make.width.equalTo(clear.intrinsicContentSize.width)
+            make.right.equalTo(contentView.readableContentGuide)
+            make.centerY.equalTo(contentView)
+        }
+        clear.isHidden = section != .pairingsSelection
+    }
+
     override func prepareForReuse() {
         super.prepareForReuse()
         section = nil
-    }
-
-    func update() {
-        clear.isHidden = section != .pairingsSelection
     }
 }
