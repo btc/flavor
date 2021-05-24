@@ -102,7 +102,7 @@ pub fn get_ingredients_recipes_map() -> anyhow::Result<MapOfSets<bible::Ingredie
 }
 
 fn write_ingredient_to_recipe_debug_files<T>(
-    phrases: &RecipeIngredientsIndex<T>,
+    phrases: &RecipeIngredientsIndex,
     ingredient_aliases: &Vec<IngredientNames>,
 ) -> anyhow::Result<()>
     where
@@ -112,7 +112,7 @@ fn write_ingredient_to_recipe_debug_files<T>(
     let mut ingredient_to_recipe = HashMap::new();
     for s in ingredient_aliases {
         for alias in &s.aliases {
-            let matches: HashSet<T> = phrases.search(&alias);
+            let matches: HashSet<RecipeID> = phrases.search(&alias);
             //TODO update to only put one per ingredient
             if matches.is_empty() {
                 // This alias matches no recipe lines
