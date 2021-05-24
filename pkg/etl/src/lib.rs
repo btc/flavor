@@ -304,7 +304,7 @@ pub fn run() -> Result<()> {
             .iter()
             .map(|(&id, recipe)| (id, recipe.schema.name.clone()))
             .collect(),
-        recipe_image: identified
+        recipe_image: identified_recipes
             .iter()
             .map(|(&id, recipe)| (id, recipe.schema.image.clone()))
             .collect(),
