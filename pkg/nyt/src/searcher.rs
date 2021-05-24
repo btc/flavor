@@ -5,7 +5,7 @@ use crate::json::Recipe;
 
 struct RecipeIngredient<T> {
     recipe_id: T,
-    original_wording: String,
+    phrase: String,
 }
 
 pub struct RecipeIngredientsIndex<T> {
@@ -33,17 +33,17 @@ impl<ID> RecipeIngredientsIndex<ID>
         RecipeIngredientsIndex { recipe_ingredients: Vec::new() }
     }
 
-    pub fn insert(&mut self, id: ID, original_wording: String) {
+    pub fn insert(&mut self, id: ID, phrase: String) {
         self.recipe_ingredients.push(RecipeIngredient {
             recipe_id: id,
-            original_wording,
+            phrase: phrase.to_lowercase(),
         });
     }
 
-    pub fn search_debug(&self, query: &str) -> HashSet<(ID)> {
+    pub fn search_debug(&self, query: &str) -> HashSet<ID> {
         let mut result = HashSet::new();
         for recipeIngredient in &self.recipe_ingredients {
-            if recipeIngredient.original_wording.contains(&query.to_lowercase()) {
+            if recipeIngredient.phrase.contains(&query.to_lowercase()) {
                 result.insert(recipeIngredient.recipe_id.clone());
             }
         }

@@ -6,7 +6,7 @@ use crate::searcher::RecipeIngredientsIndex;
 use bible::IngredientNames;
 use std::collections::hash_map::Keys;
 use flavor_common::debug_write_sorted;
-use crate::RecipeID;
+use crate::{RecipeID, json};
 
 const DEBUG_ALIASES_PATH: &str = "nyt/not-in-any-recipe.txt";
 
@@ -91,6 +91,19 @@ pub fn identify_recipes<'a, I>(
     (0..).map(RecipeID::from).zip(recipes).collect()
 }
 
+// Return some type NYTDatabase with all the needed data
+pub fn get_ingredients_recipes_map() -> anyhow::Result<MapOfSets<bible::IngredientID, RecipeID>> {
+    let ingredients = bible::names::ingredient_names()?;
+    let recipes = json::recipes()?;
+    let identified_recipes = identify_recipes(&recipes);
+    let nyt_searcher = RecipeIngredientsIndex::from_recipes(&identified_recipes);
+    let ingredients_recipes = match_ingredients_to_recipes(
+        &nyt_searcher,
+        &ingredients,
+    );
+    return Ok(ingredients_recipes);
+}
+
 pub fn match_ingredients_to_recipes<T>(
     phrases: &RecipeIngredientsIndex<T>,
     ingredients: &Vec<IngredientNames>,
@@ -112,7 +125,7 @@ pub fn match_ingredients_to_recipes<T>(
     return ingredient_to_recipe;
 }
 
-pub fn write_ingredient_to_recipe_debug_files<T>(
+fn write_ingredient_to_recipe_debug_files<T>(
     phrases: &RecipeIngredientsIndex<T>,
     ingredient_aliases: &Vec<IngredientNames>,
 ) -> anyhow::Result<()>

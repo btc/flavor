@@ -12,6 +12,7 @@ use nyt::index::Index;
 use nyt::json::{DeserializeRecipes, Recipe};
 use nyt::searcher::RecipeIngredientsIndex;
 use nyt::{index, json, RecipeID};
+use bible::IngredientNames;
 
 fn main() {
     match run() {
@@ -83,112 +84,4 @@ mod tests {
         Ok(())
     }
 
-    #[test]
-    fn test_match_ingredients_to_recipes() -> anyhow::Result<()> {
-        let mut phrases_to_recipes: RecipeIngredientsIndex<String> =
-            RecipeIngredientsIndex::new();
-        searcher::insert_many(
-            &mut phrases_to_recipes,
-            get_nyt_data(),
-        );
-
-        let ingredient_aliases = bible::names::ingredient_names()?;
-        assert_eq!(ingredient_aliases.len(), 824);
-
-        let ingredient_to_recipe =
-            index::match_ingredients_to_recipes(
-                &phrases_to_recipes,
-                &ingredient_aliases,
-            );
-        assert_eq!(ingredient_to_recipe.len(), 824);
-
-        assert!(phrases_to_recipes
-            .search("Lime wedges, for garnish")
-            .contains("3"));
-        assert_eq!(
-            1,
-            phrases_to_recipes
-                .search("Lime wedges, for garnish")
-                .len()
-        );
-        assert!(phrases_to_recipes
-            .search("red bell pepper")
-            .contains("3"));
-        assert_eq!(
-            1,
-            phrases_to_recipes.search("red bell pepper").len()
-        );
-        // beans, green ugh
-        assert!(phrases_to_recipes
-            .search("green beans")
-            .contains("3"));
-        assert_eq!(1, phrases_to_recipes.search("green beans").len());
-        assert!(phrases_to_recipes.search("snow peas").contains("3"));
-        assert_eq!(1, phrases_to_recipes.search("snow peas").len());
-
-        assert!(phrases_to_recipes
-            .search("fish sauce")
-            .contains("3"));
-        assert!(phrases_to_recipes
-            .search("fish sauce")
-            .contains("1"));
-        assert_eq!(
-            phrases_to_recipes.search("lime"),
-            phrases_to_recipes.search("Lime")
-        );
-        //no fish sauce in veg flavors
-        //TODO add aliases so lime appears too
-        // assert_eq!(ingredient_to_recipe.get("limes"), Some({});
-
-        debug_write_json(ingredient_to_recipe, "test.json")?;
-        Ok(())
-    }
-
-    fn get_nyt_data() -> Vec<Vec<String>> {
-        let recipe_1: Vec<&str> = vec![
-            "1/4 cup lightly packed cilantro leaves and stems (white roots, too, if available)",
-            "2 cloves garlic, roughly chopped",
-            "1 shallot, sliced",
-            "1 fresh hot red chile,seeded and roughly chopped",
-            "2 tablespoons prepared Thai red curry paste",
-        ];
-
-        let recipe_2: Vec<&str> = vec![
-            "1 tablespoon coconut oil",
-            "1 tablespoon grated fresh ginger",
-            "1 lemongrass stalk, tough outer leaves trimmed off, inner leaves finely chopped",
-            "Finely grated zest and juice of 1 lime",
-            "2 teaspoons Asian fish sauce",
-            "1 teaspoon curry powder",
-        ];
-
-        let recipe_3: Vec<&str> = vec![
-            "3/4 teaspoon cumin seeds",
-            "1/2 teaspoon ground coriander",
-            "3 tablespoons coconut oil",
-            "5 ounces sliced shiitake mushrooms (about 3 cups)",
-            "6 scallions, thinly sliced",
-            "3 cloves garlic, thinly sliced",
-            "1 fresh hot red chile, seeded and thinly sliced",
-            "Kosher salt",
-        ];
-
-        let recipe_4: Vec<&str> = vec!["4 ounces thin dried noodles, such as ramen, egg noodles, rice noodles, etc.",
-                                       "1 (14-ounce) can full-fat coconut milk",
-                                       "1 1/2 tablespoons Asian fish sauce, more to taste",
-                                       "Juice of 1/2 lime, plus more to taste",
-                                       "1 cup sliced red bell pepper",
-                                       "1 cup sliced snow peas or green beans",
-                                       "5 ounces baby bok choy, spinach or tatsoi torn into bite-size pieces",
-                                       "Lime wedges, for garnish",
-                                       "Optional garnishes (use all or any combination of the following): 1/2 cup thinly sliced radishes; torn basil, mint, or cilantro leaves; sesame seeds; halved hard-cooked eggs"
-        ];
-
-        vec![
-            flavor_common::strs_to_strings(recipe_1),
-            flavor_common::strs_to_strings(recipe_2),
-            flavor_common::strs_to_strings(recipe_3),
-            flavor_common::strs_to_strings(recipe_4),
-        ]
-    }
 }
