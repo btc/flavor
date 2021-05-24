@@ -60,16 +60,22 @@ class TableHeaderView: UITableViewHeaderFooterView {
     }
 
     override func updateConfiguration(using state: UIViewConfigurationState) {
-        super.updateConfiguration(using: state)
-        contentView.addSubview(clear)
 
-        clear.sizeToFit()
-        clear.snp.makeConstraints { (make) -> Void in
-            make.height.equalTo(contentView)
-            make.width.equalTo(clear.intrinsicContentSize.width)
-            make.right.equalTo(contentView.readableContentGuide)
-            make.centerY.equalTo(contentView)
+        // this is my first time using this new cell configuration pattern. i don't
+        // know whether it is necessary to call the super. in this case, it seems safer
+        // to do so.
+        super.updateConfiguration(using: state)
+
+        if !contentView.subviews.contains(clear) {
+            contentView.addSubview(clear)
+            clear.snp.makeConstraints { (make) -> Void in
+                make.height.equalTo(contentView)
+                make.width.equalTo(clear.intrinsicContentSize.width)
+                make.right.equalTo(contentView.layoutMarginsGuide)
+                make.centerY.equalTo(contentView)
+            }
         }
+
         clear.isHidden = section != .pairingsSelection
     }
 
