@@ -37,7 +37,7 @@ use flavor_common::{
 };
 use nyt::index::{Index, identify_recipes};
 use nyt::{json, index};
-use nyt::searcher::Matcher;
+use nyt::matcher::Matcher;
 use recipe_index_builder::RecipeIndexBuilder;
 use bible::ingredient_html::IngredientHtml;
 

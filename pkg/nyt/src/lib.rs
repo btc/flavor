@@ -8,11 +8,11 @@ use itertools::Itertools;
 use flavor_common::from_repo_root;
 
 use crate::json::Recipe;
-use crate::searcher::Matcher;
+use crate::matcher::Matcher;
 
 pub mod index;
 pub mod json;
-pub mod searcher;
+pub mod matcher;
 pub mod images;
 
 // TODO(btc): figure out issue with i64 newtype
