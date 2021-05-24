@@ -10,7 +10,7 @@ use flavor_common::{from_repo_root, ReadPathsToStrings};
 use index::identify_recipes;
 use nyt::index::Index;
 use nyt::json::{DeserializeRecipes, Recipe};
-use nyt::searcher::Matcher;
+use nyt::matcher::Matcher;
 use nyt::{index, json, RecipeID};
 use bible::IngredientNames;
 
@@ -44,7 +44,7 @@ mod tests {
 
     use flavor_common::{debug_write_json, TakeUpTo};
     use nyt::json::paths;
-    use nyt::searcher;
+    use nyt::matcher;
 
     use crate::*;
 

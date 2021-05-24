@@ -2,7 +2,7 @@ use std::collections::{HashMap, HashSet};
 use std::hash::Hash;
 
 use crate::json::Recipe;
-use crate::searcher::Matcher;
+use crate::matcher::Matcher;
 use bible::IngredientNames;
 use std::collections::hash_map::Keys;
 use flavor_common::debug_write_sorted;
