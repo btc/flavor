@@ -35,7 +35,7 @@ use flavor_common::{
     filter_oks, from_repo_root, graph, read_paths_to_strings,
     relative_to_repo_root, strip_tags, swap, zipcopy,
 };
-use nyt::index::Index;
+use nyt::index::{Index, identify_recipes};
 use nyt::{json, index};
 use nyt::searcher::RecipeIngredientsIndex;
 use recipe_index_builder::RecipeIndexBuilder;
@@ -280,36 +280,27 @@ pub fn run() -> Result<()> {
 
     // TODO https://github.com/danburkert/prost/pull/232/files
 
-    let recipes = json::recipes()?;
-    elapsed("json recipes deserialized into memory");
-    let identified = index::identify_recipes(&recipes);
-    let ingredient_aliases = bible::names::ingredient_names()?;
-    let searcher = RecipeIngredientsIndex::from_recipes(&identified);
-    let ingredients_recipes =
-        nyt::index::match_ingredients_to_recipes(
-            &searcher,
-            &ingredient_aliases,
-        );
 
-    // TODO Only for debugging
-    nyt::index::write_ingredient_to_recipe_debug_files(
-        &searcher,
-        &ingredient_aliases,
-    )?;
+    let ingredients_recipes_map = nyt::index::get_ingredients_recipes_map()?;
+
+    //TODO refactor out
+    let recipes = json::recipes()?;
+    let identified_recipes = identify_recipes(&recipes);
+
     println!("I RAN MOMMY!");
     elapsed("recipes matched to ingredients");
     let index = Index::<bible::IngredientID, nyt::RecipeID>::new(
-        ingredients_recipes,
+        ingredients_recipes_map,
     );
     let builder = RecipeIndexBuilder::new(index);
     let postings = builder.build();
     let recipe_index = pb::RecipeIndex {
         ingredients: postings,
-        recipe_url: identified
+        recipe_url: identified_recipes
             .iter()
             .map(|(&id, recipe)| (id, recipe.url.clone()))
             .collect(),
-        recipe_title: identified
+        recipe_title: identified_recipes
             .iter()
             .map(|(&id, recipe)| (id, recipe.schema.name.clone()))
             .collect(),
