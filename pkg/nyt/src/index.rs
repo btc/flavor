@@ -20,7 +20,7 @@ pub struct Index<G, R> {
 impl<G, R> Index<G, R>
     where
         G: Hash + Eq + Copy,
-        R: From<i32> + Hash + Eq + Copy,
+        R: Hash + Eq + Copy,
 {
     pub fn map_urls_to_ids<'a>(
         identified: &'a HashMap<R, &Recipe>,
@@ -31,7 +31,7 @@ impl<G, R> Index<G, R>
             .collect()
     }
 
-    pub fn invert(input: &MapOfSets<G, R>) -> MapOfSets<R, G> {
+    fn invert(input: &MapOfSets<G, R>) -> MapOfSets<R, G> {
         let mut output = MapOfSets::new();
         for (&g, set) in input {
             for &r in set {
