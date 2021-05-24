@@ -26,7 +26,7 @@ fn run() -> anyhow::Result<()> {
             .iter()
             .map(|(&id, r)| (id, r.schema.image.as_str()))
             .collect();
-    let downloaded = images::downloaded()?;
+    let downloaded = images::ids_of_downloaded_images()?;
     let images_dir = images::path();
     fs::create_dir_all(&images_dir)?;
     let (dled, to_download): (_, HashMap<_, _>) =
