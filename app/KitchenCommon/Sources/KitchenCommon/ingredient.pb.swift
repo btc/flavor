@@ -102,6 +102,8 @@ public struct Flavordb_RecipeIndex {
 
   public var recipeTitle: Dictionary<Int32,String> = [:]
 
+  public var recipeImage: Dictionary<Int32,String> = [:]
+
   public var unknownFields = SwiftProtobuf.UnknownStorage()
 
   public struct Postings {
@@ -304,6 +306,7 @@ extension Flavordb_RecipeIndex: SwiftProtobuf.Message, SwiftProtobuf._MessageImp
     1: .same(proto: "ingredients"),
     2: .standard(proto: "recipe_url"),
     3: .standard(proto: "recipe_title"),
+    4: .standard(proto: "recipe_image"),
   ]
 
   public mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
@@ -315,6 +318,7 @@ extension Flavordb_RecipeIndex: SwiftProtobuf.Message, SwiftProtobuf._MessageImp
       case 1: try { try decoder.decodeMapField(fieldType: SwiftProtobuf._ProtobufMessageMap<SwiftProtobuf.ProtobufInt64,Flavordb_RecipeIndex.Postings>.self, value: &self.ingredients) }()
       case 2: try { try decoder.decodeMapField(fieldType: SwiftProtobuf._ProtobufMap<SwiftProtobuf.ProtobufInt32,SwiftProtobuf.ProtobufString>.self, value: &self.recipeURL) }()
       case 3: try { try decoder.decodeMapField(fieldType: SwiftProtobuf._ProtobufMap<SwiftProtobuf.ProtobufInt32,SwiftProtobuf.ProtobufString>.self, value: &self.recipeTitle) }()
+      case 4: try { try decoder.decodeMapField(fieldType: SwiftProtobuf._ProtobufMap<SwiftProtobuf.ProtobufInt32,SwiftProtobuf.ProtobufString>.self, value: &self.recipeImage) }()
       default: break
       }
     }
@@ -330,6 +334,9 @@ extension Flavordb_RecipeIndex: SwiftProtobuf.Message, SwiftProtobuf._MessageImp
     if !self.recipeTitle.isEmpty {
       try visitor.visitMapField(fieldType: SwiftProtobuf._ProtobufMap<SwiftProtobuf.ProtobufInt32,SwiftProtobuf.ProtobufString>.self, value: self.recipeTitle, fieldNumber: 3)
     }
+    if !self.recipeImage.isEmpty {
+      try visitor.visitMapField(fieldType: SwiftProtobuf._ProtobufMap<SwiftProtobuf.ProtobufInt32,SwiftProtobuf.ProtobufString>.self, value: self.recipeImage, fieldNumber: 4)
+    }
     try unknownFields.traverse(visitor: &visitor)
   }
 
@@ -337,6 +344,7 @@ extension Flavordb_RecipeIndex: SwiftProtobuf.Message, SwiftProtobuf._MessageImp
     if lhs.ingredients != rhs.ingredients {return false}
     if lhs.recipeURL != rhs.recipeURL {return false}
     if lhs.recipeTitle != rhs.recipeTitle {return false}
+    if lhs.recipeImage != rhs.recipeImage {return false}
     if lhs.unknownFields != rhs.unknownFields {return false}
     return true
   }

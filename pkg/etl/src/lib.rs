@@ -304,6 +304,10 @@ pub fn run() -> Result<()> {
             .iter()
             .map(|(&id, recipe)| (id, recipe.schema.name.clone()))
             .collect(),
+        recipe_image: identified
+            .iter()
+            .map(|(&id, recipe)| (id, recipe.schema.image.clone()))
+            .collect(),
     };
     elapsed("index built");
     let mut container = pb::TransferContainer::default();
