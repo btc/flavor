@@ -27,7 +27,7 @@ use serde_json::json;
 
 use bible::{
     book_path,
-    combinators::{parse_assoc_html, ParseResult},
+    combinators::{parse_assoc_html, Parse},
     file_paths_sorted, get_titles_verbatim,
     normalize_titles, DEBUG_UNUSED_FILES,
 };
@@ -169,7 +169,7 @@ pub fn run() -> Result<()> {
         &first_raw,
     )?;
 
-    let assocs_results: Vec<Vec<Result<ParseResult>>> =
+    let assocs_results: Vec<Vec<Result<Parse>>> =
         assocs_raw_stripped
             .par_iter()
             .map(|g| g.iter().map(|s| parse_assoc_html(s)).collect())

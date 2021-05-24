@@ -28,6 +28,7 @@ pub mod combinators;
 mod food_data;
 pub mod ingredient_html;
 pub mod names;
+mod parse;
 
 const BOOK_PATH: &str = "data/vfb";
 pub const DEBUG_UNUSED_FILES: &str = "debug/etl/unused-files.txt";
@@ -165,7 +166,7 @@ fn assocs(ids: Vec<i64>, htmls: &[IngredientHtml]) {
         })
         .collect();
 
-    let assocs_results: Vec<Vec<Result<ParseResult>>> =
+    let assocs_results: Vec<Vec<Result<Parse>>> =
         assocs_raw_stripped
             .par_iter()
             .map(|g| g.iter().map(|s| parse_assoc_html(s)).collect())
