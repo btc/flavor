@@ -6,6 +6,7 @@ public typealias RID = Int32
 public struct Recipe: Hashable {
     public let url: URL?
     public let title: String
+    public let image: URL?
     public let id: RID
 }
 
@@ -49,6 +50,7 @@ public struct RecipeIndex {
         Recipe(
             url: NSURL(string: index.recipeURL[id] ?? "") as URL?,
             title: index.recipeTitle[id] ?? "",
+            image: NSURL(string: index.recipeImage[id] ?? "") as URL?,
             id: id
         )
     }
