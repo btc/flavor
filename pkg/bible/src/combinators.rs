@@ -137,22 +137,6 @@ fn complete_title(i: &str) -> IResult<&str, Parse> {
     Ok((remainder, output))
 }
 
-#[derive(Debug, PartialEq)]
-pub enum CustomError<I> {
-    MyError,
-    Nom(I, ErrorKind),
-}
-
-impl<I> ParseError<I> for CustomError<I> {
-    fn from_error_kind(input: I, kind: ErrorKind) -> Self {
-        CustomError::Nom(input, kind)
-    }
-
-    fn append(_: I, _: ErrorKind, other: Self) -> Self {
-        other
-    }
-}
-
 fn fallback(i: &str) -> IResult<&str, Parse> {
     let mut p = Parse::default();
     if i == "adobo sauce and/or seasoning (see also chiles, chipotle)"
