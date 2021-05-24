@@ -260,18 +260,18 @@
 			isa = PBXGroup;
 			children = (
 				6BE2AC32264E1EA60060062B /* Coordinator.swift */,
-				6B915B1C265203CE00F45CD9 /* TableHeaderView.swift */,
-				6B915B1A26509AC700F45CD9 /* Observer.swift */,
-				6BDC126E264F13B300175AA2 /* SelectionView.swift */,
-				6BE2AC34264E48930060062B /* SnapshotStrategy.swift */,
 				6BE2AC2E264DFBF40060062B /* InitialModel.swift */,
-				6BE2AC28264CD7F00060062B /* SingleModel.swift */,
 				6BE2AC2A264CD7FA0060062B /* ManyModel.swift */,
-				6BE2AC30264E06C70060062B /* TableDataSource.swift */,
-				6BE2AC36264E48FD0060062B /* TableSection.swift */,
 				6BE2AC22264C63E80060062B /* MultiSearchView.swift */,
 				6BE2AC24264C6AAB0060062B /* MultiSearchViewController.swift */,
+				6B915B1A26509AC700F45CD9 /* Observer.swift */,
+				6BDC126E264F13B300175AA2 /* SelectionView.swift */,
+				6BE2AC28264CD7F00060062B /* SingleModel.swift */,
+				6BE2AC34264E48930060062B /* SnapshotStrategy.swift */,
+				6BE2AC30264E06C70060062B /* TableDataSource.swift */,
+				6B915B1C265203CE00F45CD9 /* TableHeaderView.swift */,
 				6B449DB326560EDD00FC4329 /* TableItem.swift */,
+				6BE2AC36264E48FD0060062B /* TableSection.swift */,
 			);
 			path = MultiSearch;
 			sourceTree = "<group>";
