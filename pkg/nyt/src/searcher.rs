@@ -3,12 +3,16 @@ use std::hash::Hash;
 
 use crate::json::Recipe;
 
-pub struct Searcher<T> {
-    // (ingredient phrase, recipe ID)
-    tuples: Vec<(String, (T, usize))>,
+struct RecipeIngredient<T> {
+    recipe_id: T,
+    original_wording: String,
 }
 
-impl<ID> Searcher<ID>
+pub struct RecipeIngredientsIndex<T> {
+    recipe_ingredients: Vec<RecipeIngredient<T>>,
+}
+
+impl<ID> RecipeIngredientsIndex<ID>
     where
         ID: Eq + Hash + Clone,
 {
@@ -16,28 +20,31 @@ impl<ID> Searcher<ID>
         where
             ID: Hash + Eq + Clone,
     {
-        let mut searcher = Searcher::new();
+        let mut recipe_ingredient_index = RecipeIngredientsIndex::new();
         for (id, recipe) in recipes {
             for (i, ing) in &mut recipe.schema.ingredient_phrases.iter().enumerate() {
-                searcher.insert(ing.to_owned(), (id.clone(), i))
+                recipe_ingredient_index.insert(id.clone(), ing.to_owned());
             }
         }
-        return searcher;
+        return recipe_ingredient_index;
     }
 
     pub fn new() -> Self {
-        Searcher { tuples: Vec::new() }
+        RecipeIngredientsIndex { recipe_ingredients: Vec::new() }
     }
 
-    pub fn insert(&mut self, k: String, v: (ID, usize)) {
-        self.tuples.push((k.to_string().to_lowercase(), v))
+    pub fn insert(&mut self, id: ID, original_wording: String) {
+        self.recipe_ingredients.push(RecipeIngredient {
+            recipe_id: id,
+            original_wording,
+        });
     }
 
-    pub fn search_debug(&self, query: &str) -> HashSet<(ID, usize)> {
+    pub fn search_debug(&self, query: &str) -> HashSet<(ID)> {
         let mut result = HashSet::new();
-        for x in &self.tuples {
-            if x.0.contains(&query.to_lowercase()) {
-                result.insert(x.1.clone());
+        for recipeIngredient in &self.recipe_ingredients {
+            if recipeIngredient.original_wording.contains(&query.to_lowercase()) {
+                result.insert(recipeIngredient.recipe_id.clone());
             }
         }
         return result;
@@ -47,18 +54,18 @@ impl<ID> Searcher<ID>
         return self
             .search_debug(query)
             .iter()
-            .map(|(id, _)| id.clone())
+            .map(|(id)| id.clone())
             .collect();
     }
 }
 
 pub fn insert_many(
-    searcher: &mut Searcher<String>,
+    searcher: &mut RecipeIngredientsIndex<String>,
     recipes: Vec<Vec<String>>,
 ) {
     for (i, lines) in recipes.iter().enumerate() {
         for phrase in lines {
-            searcher.insert(phrase.to_lowercase(), (i.to_string(), i));
+            searcher.insert(phrase.to_lowercase(), i.to_string());
         }
     }
 }

@@ -10,7 +10,7 @@ use flavor_common::{from_repo_root, ReadPathsToStrings};
 use index::identify_recipes;
 use nyt::index::Index;
 use nyt::json::{DeserializeRecipes, Recipe};
-use nyt::searcher::Searcher;
+use nyt::searcher::RecipeIngredientsIndex;
 use nyt::{index, json, RecipeID};
 
 fn main() {
@@ -26,7 +26,7 @@ fn main() {
 fn run() -> anyhow::Result<()> {
     let recipes: Vec<json::Recipe> = json::recipes()?;
     let identified = identify_recipes(&recipes);
-    let nyt_searcher = Searcher::from_recipes(&identified);
+    let nyt_searcher = RecipeIngredientsIndex::from_recipes(&identified);
     let ingredient_aliases = bible::names::ingredient_names()?;
     let ingredients_recipes = index::match_ingredients_to_recipes(
         &nyt_searcher,
@@ -70,7 +70,7 @@ mod tests {
         let urls =
             Index::<i64, RecipeID>::map_urls_to_ids(&identified);
 
-        let searcher = Searcher::from_recipes(&identified);
+        let searcher = RecipeIngredientsIndex::from_recipes(&identified);
 
         for (query, values) in test_cases {
             for value in values {
@@ -85,8 +85,8 @@ mod tests {
 
     #[test]
     fn test_match_ingredients_to_recipes() -> anyhow::Result<()> {
-        let mut phrases_to_recipes: Searcher<String> =
-            Searcher::new();
+        let mut phrases_to_recipes: RecipeIngredientsIndex<String> =
+            RecipeIngredientsIndex::new();
         searcher::insert_many(
             &mut phrases_to_recipes,
             get_nyt_data(),
