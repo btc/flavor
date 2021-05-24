@@ -35,12 +35,6 @@ class Coordinator {
 
     private var animatingDifferences: Bool { mode == .many }
 
-    private var query: String? {
-        didSet {
-            self.update()
-        }
-    }
-
     private var selection: MatrixStore.Selection {
         didSet {
             self.update() // TODO async?
@@ -67,12 +61,6 @@ class Coordinator {
         self.initial = InitialModel(store: store)
         self.many = ManyModel(store: store)
         self.selection = MatrixStore.Selection()
-    }
-
-    // MARK: - Search
-
-    func updateSearchResults(with query: String?) {
-        self.query = query
     }
 
     // MARK: - DataSource
@@ -118,7 +106,6 @@ class Coordinator {
                 print("\n")
                 print("\n")
             }
-            self.strategy.update(searchQuery: self.query ?? "")
             self.strategy.update(selection: self.selection)
             let snapshot = self.strategy.snapshot()
             self.dataSource?.apply(snapshot,
