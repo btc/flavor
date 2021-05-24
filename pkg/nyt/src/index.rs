@@ -3,10 +3,10 @@ use std::hash::Hash;
 
 use crate::json::Recipe;
 use crate::matcher::Matcher;
+use crate::{json, RecipeID};
 use bible::IngredientNames;
-use std::collections::hash_map::Keys;
 use flavor_common::debug_write_sorted;
-use crate::{RecipeID, json};
+use std::collections::hash_map::Keys;
 
 const DEBUG_ALIASES_PATH: &str = "nyt/not-in-any-recipe.txt";
 
@@ -18,9 +18,9 @@ pub struct Index<G, R> {
 }
 
 impl<G, R> Index<G, R>
-    where
-        G: Hash + Eq + Copy,
-        R: Hash + Eq + Copy,
+where
+    G: Hash + Eq + Copy,
+    R: Hash + Eq + Copy,
 {
     pub fn map_urls_to_ids<'a>(
         identified: &'a HashMap<R, &Recipe>,
@@ -31,18 +31,8 @@ impl<G, R> Index<G, R>
             .collect()
     }
 
-    fn invert(input: &MapOfSets<G, R>) -> MapOfSets<R, G> {
-        let mut output = MapOfSets::new();
-        for (&g, set) in input {
-            for &r in set {
-                output.entry(r).or_default().insert(g);
-            }
-        }
-        output
-    }
-
     pub fn new(ingredient_memberships: MapOfSets<G, R>) -> Self {
-        let recipes = Self::invert(&ingredient_memberships);
+        let recipes = invert(&ingredient_memberships);
         Self {
             recipe_ingredients: recipes,
             ingredients_recipes: ingredient_memberships,
@@ -85,19 +75,21 @@ impl<G, R> Index<G, R>
 pub fn identify_recipes<'a, I>(
     recipes: I,
 ) -> HashMap<RecipeID, &'a Recipe>
-    where
-        I: IntoIterator<Item=&'a Recipe>,
+where
+    I: IntoIterator<Item = &'a Recipe>,
 {
     (0..).map(RecipeID::from).zip(recipes).collect()
 }
 
 // Return some type NYTDatabase with all the needed data
-pub fn get_ingredients_recipes_map() -> anyhow::Result<MapOfSets<bible::IngredientID, RecipeID>> {
+pub fn get_ingredients_recipes_map(
+) -> anyhow::Result<MapOfSets<bible::IngredientID, RecipeID>> {
     let ingredients = bible::names::ingredient_names()?;
     let recipes = json::recipes()?;
     let identified_recipes = identify_recipes(&recipes);
     let nyt_searcher = Matcher::from_recipes(&identified_recipes);
-    let ingredients_recipes = nyt_searcher.match_ingredients_to_recipes(&ingredients);
+    let ingredients_recipes =
+        nyt_searcher.match_ingredients_to_recipes(&ingredients);
     return Ok(ingredients_recipes);
 }
 
@@ -105,8 +97,8 @@ fn write_ingredient_to_recipe_debug_files<T>(
     phrases: &Matcher,
     ingredient_aliases: &Vec<IngredientNames>,
 ) -> anyhow::Result<()>
-    where
-        T: Eq + Hash + Clone,
+where
+    T: Eq + Hash + Clone,
 {
     let mut not_in_any_recipe: Vec<String> = Vec::new();
     let mut ingredient_to_recipe = HashMap::new();
@@ -122,4 +114,18 @@ fn write_ingredient_to_recipe_debug_files<T>(
         }
     }
     debug_write_sorted(&not_in_any_recipe, DEBUG_ALIASES_PATH)
+}
+
+fn invert<A, B>(input: &MapOfSets<A, B>) -> MapOfSets<B, A>
+where
+    A: Hash + Eq + Copy,
+    B: Hash + Eq + Copy,
+{
+    let mut output = MapOfSets::new();
+    for (&a, set) in input {
+        for &b in set {
+            output.entry(b).or_default().insert(a);
+        }
+    }
+    output
 }
