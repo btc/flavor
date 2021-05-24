@@ -3,13 +3,13 @@
 //  MVP1 (iOS)
 //
 //  Created by Brian Tiger Chow on 5/13/21.
-//
 
 import UIKit
 import KitchenCommon
 
 class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, UITableViewDelegate {
 
+    private var images: [TableItem: UIImage] = [:]
     private unowned var coordinator: Coordinator!
     private unowned var tableView: UITableView!
 
@@ -35,17 +35,31 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, U
 
             var config = cell.defaultContentConfiguration()
 
+            guard let dataSource = tableView.dataSource as? TableDataSource else {
+                fatalError()
+            }
+
             switch ingredient {
             case let .ingredient(g):
                 config.text = g.titleNormalized.uppercased()
             case let .recipe(r):
                 config.text = r.title
+
+                if let image = dataSource.images[.recipe(r)] {
+                    config.image = image
+                    config.imageProperties.maximumSize = CGSize(width: 80, height: 50)
+                } else {
+                    if let dataSource = tableView.dataSource as? TableDataSource {
+                        dataSource.fetch(identifier: ingredient, reload: true)
+                    }
+                }
             }
             cell.contentConfiguration = config
 
             return cell
         }
         TableHeaderView.registerForReuse(on: tableView)
+        tableView.prefetchDataSource = dataSource
         tableView.allowsMultipleSelection = true
         tableView.delegate = dataSource
         dataSource.tableView = tableView
@@ -68,6 +82,7 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, U
         tableView.reloadSectionIndexTitles()
 
         // TODO: this is a fix for the view appearing weird when scrolling to top
+        // FIXME: this is weird when recipes present
         if self.tableView.indexPathsForSelectedRows?.count ?? 0 == 1 {
             self.tableView.scrollToNearestSelectedRow(at: .top, animated: true)
         }
@@ -159,5 +174,46 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, U
         v.contentConfiguration = config
         v.coordinator = coordinator
         return v
+    }
+}
+
+extension TableDataSource: UITableViewDataSourcePrefetching {
+    func tableView(_ tableView: UITableView, prefetchRowsAt indexPaths: [IndexPath]) {
+        indexPaths
+            .map(itemIdentifier)
+            .compactMap({$0})
+            .forEach({
+                fetch(identifier: $0)
+            })
+    }
+
+    func fetch(identifier: TableItem, reload: Bool = false) {
+        guard case let .recipe(r) = identifier, let url = r.image else {
+            return
+        }
+        let task = URLSession.shared.dataTask(with: url) { (data, _, _) in
+            guard let data = data else {
+                return
+            }
+            guard let image = UIImage(data: data) else {
+                return
+            }
+            DispatchQueue.main.async {
+                self.images[identifier] = image
+
+                if !reload {
+                    return
+                }
+
+                var currentSnapshot = self.snapshot()
+                guard currentSnapshot.indexOfItem(identifier) != nil else {
+                    return
+                }
+                currentSnapshot.reloadItems([identifier])
+                self.apply(currentSnapshot, animatingDifferences: true)
+
+            }
+        }
+        task.resume()
     }
 }
