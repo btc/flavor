@@ -14,7 +14,7 @@ pub fn path() -> PathBuf {
     from_repo_root("data/nyt/images")
 }
 
-pub fn downloaded() -> anyhow::Result<HashSet<RecipeID>> {
+pub fn ids_of_downloaded_images() -> anyhow::Result<HashSet<RecipeID>> {
     let dir = path();
     let paths: Vec<PathBuf> = fs::read_dir(dir)?
         .collect::<Result<Vec<_>, _>>()?
