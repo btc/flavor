@@ -22,15 +22,6 @@ where
     G: Hash + Eq + Copy,
     R: Hash + Eq + Copy,
 {
-    pub fn map_urls_to_ids<'a>(
-        identified: &'a HashMap<R, Recipe>,
-    ) -> HashMap<&'a str, R> {
-        identified
-            .iter()
-            .map(|(&id, r)| (r.url.as_str(), id))
-            .collect()
-    }
-
     pub fn new(ingredient_memberships: MapOfSets<G, R>) -> Self {
         let recipes = invert(&ingredient_memberships);
         Self {

@@ -4,7 +4,7 @@ use std::process::exit;
 
 use backoff::{retry, Error, ExponentialBackoff};
 
-use nyt::{images, index, RecipeID};
+use nyt::{images, RecipeID};
 use reqwest::blocking::Response;
 
 // TODO: https://stackoverflow.com/questions/51044467/how-can-i-perform-parallel-asynchronous-http-get-requests-with-reqwest

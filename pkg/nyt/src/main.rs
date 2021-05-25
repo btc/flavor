@@ -1,17 +1,8 @@
-use std::collections::HashMap;
-use std::hash::Hash;
-use std::path::PathBuf;
 use std::process::exit;
-use std::{fs, io};
 
-use itertools::Itertools;
-
-use flavor_common::{from_repo_root, ReadPathsToStrings};
 use nyt::index::Index;
-use nyt::json::{DeserializeRecipes, Recipe};
+use nyt::json;
 use nyt::matcher::Matcher;
-use nyt::{index, json, RecipeID};
-use bible::IngredientNames;
 
 fn main() {
     match run() {
@@ -27,11 +18,9 @@ fn run() -> anyhow::Result<()> {
     let recipes = json::identified_recipes()?;
     let nyt_searcher = Matcher::from_recipes(&recipes);
     let ingredient_aliases = bible::names::ingredient_names()?;
-    let ingredients_recipes = nyt_searcher.match_ingredients_to_recipes(&ingredient_aliases);
-    flavor_common::debug_write_json(
-        &ingredients_recipes,
-        "nyt.json",
-    )?;
+    let ingredients_recipes =
+        nyt_searcher.match_ingredients_to_recipes(&ingredient_aliases);
+    flavor_common::debug_write_json(&ingredients_recipes, "nyt.json")?;
     let _index = Index::new(ingredients_recipes);
     Ok(())
 }
@@ -40,11 +29,23 @@ fn run() -> anyhow::Result<()> {
 mod tests {
     use anyhow::anyhow;
 
-    use flavor_common::{debug_write_json, TakeUpTo};
-    use nyt::json::{paths, identify_recipes};
-    use nyt::matcher;
+    use flavor_common::ReadPathsToStrings;
+    use flavor_common::TakeUpTo;
+    use nyt::json::{identify_recipes, paths};
+    use nyt::json::{DeserializeRecipes, Recipe};
+    use nyt::matcher::Matcher;
+    use nyt::RecipeID;
 
-    use crate::*;
+    use std::collections::HashMap;
+
+    fn map_urls_to_ids(
+        identified: &HashMap<RecipeID, Recipe>,
+    ) -> HashMap<&str, RecipeID> {
+        identified
+            .iter()
+            .map(|(&id, r)| (r.url.as_str(), id))
+            .collect()
+    }
 
     #[test]
     fn test_nyt_value() -> anyhow::Result<()> {
@@ -61,18 +62,15 @@ mod tests {
             .to_vec()
             .read_to_strings()?
             .deserialize_recipes()?;
-        let identified =
-            identify_recipes(recipes);
-        let urls =
-            Index::<i64, RecipeID>::map_urls_to_ids(&identified);
+        let identified = identify_recipes(recipes);
+        let urls = map_urls_to_ids(&identified);
 
         let searcher = Matcher::from_recipes(&identified);
 
         for (query, values) in test_cases {
             for value in values {
-                let expected = urls
-                    .get(value)
-                    .ok_or(anyhow!("url should be present"))?;
+                let expected =
+                    urls.get(value).ok_or(anyhow!("url should be present"))?;
                 assert!(searcher.search(query).contains(expected));
             }
         }
