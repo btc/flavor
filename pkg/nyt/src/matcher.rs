@@ -38,9 +38,9 @@ impl Matcher {
 
     pub fn search_debug(&self, query: &str) -> HashSet<RecipeID> {
         let mut result = HashSet::new();
-        for recipeIngredient in &self.recipe_ingredients {
-            if recipeIngredient.phrase.contains(&query.to_lowercase()) {
-                result.insert(recipeIngredient.recipe_id.clone());
+        for recipe_ingredient in &self.recipe_ingredients {
+            if recipe_ingredient.phrase.contains(&query.to_lowercase()) {
+                result.insert(recipe_ingredient.recipe_id.clone());
             }
         }
         return result;
