@@ -50,8 +50,7 @@ impl Matcher {
     pub fn search(&self, query: &str) -> HashSet<RecipeID> {
         return self
             .search_debug(query)
-            .iter()
-            .map(|(id)| id.clone())
+            .into_iter()
             .collect();
     }
 
