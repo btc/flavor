@@ -28,18 +28,18 @@ use serde_json::json;
 use bible::{
     book_path,
     combinators::{parse_assoc_html, Parse},
-    file_paths_sorted, get_titles_verbatim,
-    normalize_titles, DEBUG_UNUSED_FILES,
+    file_paths_sorted, get_titles_verbatim, normalize_titles,
+    DEBUG_UNUSED_FILES,
 };
 use flavor_common::{
     filter_oks, from_repo_root, graph, read_paths_to_strings,
     relative_to_repo_root, strip_tags, swap, zipcopy,
 };
-use nyt::index::{Index, identify_recipes};
-use nyt::{json, index};
-use nyt::matcher::Matcher;
-use recipe_index_builder::RecipeIndexBuilder;
+use nyt::index::Index;
+use nyt::{index, json};
+
 use bible::ingredient_html::IngredientHtml;
+use recipe_index_builder::RecipeIndexBuilder;
 
 mod pb;
 mod recipe_index_builder;
@@ -72,7 +72,8 @@ pub fn run() -> Result<()> {
     let assocs_per_title = 36;
     assert_eq!(assocs_per_title, num_assocs / num_titles);
 
-    let (parse_indices, htmls) = IngredientHtml::parse_lines(&strings);
+    let (parse_indices, htmls) =
+        IngredientHtml::parse_lines(&strings);
     elapsed("parsed");
     assert_eq!(num_titles, htmls.len());
 
@@ -169,11 +170,10 @@ pub fn run() -> Result<()> {
         &first_raw,
     )?;
 
-    let assocs_results: Vec<Vec<Result<Parse>>> =
-        assocs_raw_stripped
-            .par_iter()
-            .map(|g| g.iter().map(|s| parse_assoc_html(s)).collect())
-            .collect();
+    let assocs_results: Vec<Vec<Result<Parse>>> = assocs_raw_stripped
+        .par_iter()
+        .map(|g| g.iter().map(|s| parse_assoc_html(s)).collect())
+        .collect();
 
     elapsed("assocs parsed");
 
@@ -278,14 +278,11 @@ pub fn run() -> Result<()> {
         ingredients.push(g);
     }
 
-    // TODO https://github.com/danburkert/prost/pull/232/files
-
-
-    let ingredients_recipes_map = nyt::index::get_ingredients_recipes_map()?;
+    let ingredients_recipes_map =
+        nyt::index::get_ingredients_recipes_map()?;
 
     //TODO refactor out
-    let recipes = json::recipes()?;
-    let identified_recipes = identify_recipes(&recipes);
+    let identified_recipes = json::identified_recipes()?;
 
     println!("I RAN MOMMY!");
     elapsed("recipes matched to ingredients");
@@ -323,7 +320,10 @@ pub fn run() -> Result<()> {
     Ok(())
 }
 
-fn make_matrix(count: usize, cxns: &HashSet<(i64, i64)>) -> Result<Vec<f32>> {
+fn make_matrix(
+    count: usize,
+    cxns: &HashSet<(i64, i64)>,
+) -> Result<Vec<f32>> {
     let mut out: Vec<f32> = vec![0.0; count * count];
     let mut insert = |a: usize, b: usize| {
         let r: usize = a;

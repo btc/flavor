@@ -2,10 +2,13 @@ use std::path::PathBuf;
 use std::{fs, io};
 
 use anyhow::anyhow;
+use anyhow::Result;
 use itertools::Itertools;
 use serde::Deserialize;
 
+use crate::RecipeID;
 use flavor_common::{from_repo_root, ReadPathsToStrings};
+use std::collections::HashMap;
 
 #[derive(Deserialize)]
 pub struct Recipe {
@@ -21,7 +24,6 @@ also https://developers.google.com/search/docs/data-types/recipe#structured-data
  */
 #[derive(Deserialize)]
 pub struct RecipeSchemaMarkup {
-
     pub image: String,
 
     pub name: String,
@@ -84,4 +86,19 @@ pub fn paths() -> anyhow::Result<Vec<PathBuf>> {
 
     assert_eq!(21068, paths.len());
     return Ok(paths);
+}
+
+pub fn identified_recipes() -> Result<HashMap<RecipeID, Recipe>> {
+    let recipes = recipes()?;
+    let identified = (0..).map(RecipeID::from).zip(recipes).collect();
+    Ok(identified)
+}
+
+pub fn identify_recipes<I>(
+    recipes: I,
+) -> HashMap<RecipeID, Recipe>
+    where
+        I: IntoIterator<Item = Recipe>,
+{
+    (0..).map(RecipeID::from).zip(recipes).collect()
 }
