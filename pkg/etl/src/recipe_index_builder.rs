@@ -1,50 +1,63 @@
 use std::collections::HashMap;
 
-use nyt::index::Index;
+use nyt::DB;
 
+use crate::pb;
 use crate::pb::recipe_index;
-use std::hash::Hash;
 
-pub(crate) struct RecipeIndexBuilder<G, R> {
+pub(crate) struct RecipeIndexBuilder {
     use_idf: bool,
-    index: Index<G, R>,
+    db: DB,
 }
 
-impl<G, R> RecipeIndexBuilder<G, R>
-where
-    G: Hash + Eq + Copy,
-    R: Into<i32> + From<i32> + Hash + Eq + Copy,
-{
-    pub fn new(index: Index<G, R>) -> Self {
+impl RecipeIndexBuilder {
+    pub fn new(db: DB) -> Self {
         Self {
-            index,
+            db,
             use_idf: true,
         }
     }
 
-    pub fn build(&self) -> HashMap<G, recipe_index::Postings> {
+    pub fn build(&self) -> anyhow::Result<pb::RecipeIndex> {
+        let recipes = DB::identified_recipes()?;
+        Ok(pb::RecipeIndex {
+            ingredients: self.build_postings(),
+            recipe_url: recipes
+                .iter()
+                .map(|(&id, recipe)| (id, recipe.url.clone()))
+                .collect(),
+            recipe_title: recipes
+                .iter()
+                .map(|(&id, recipe)| (id, recipe.schema.name.clone()))
+                .collect(),
+            recipe_image: recipes
+                .iter()
+                .map(|(&id, recipe)| (id, recipe.schema.image.clone()))
+                .collect(),
+        })
+    }
+
+    fn build_postings(
+        &self,
+    ) -> HashMap<bible::IngredientID, recipe_index::Postings> {
         let mut ingredients = HashMap::default();
 
         // iterate over all ingredients
-        for &ingredient in self.index.all_ingredients() {
+        for &ingredient in self.db.ingredients() {
             /*
             for each ingredient, iterate over it's associated recipes, computing a score for each
              */
 
             let mut doc_scores = Vec::default();
 
-            for recipe in
-                self.index.recipes_containing_ingredient(ingredient)
-            {
-                let doc_score =
-                    recipe_index::postings::DocumentScore {
-                        document: recipe.into(),
-                        score: self.tfidf(ingredient, recipe),
-                    };
+            for recipe in self.db.recipes_containing_ingredient(ingredient) {
+                let doc_score = recipe_index::postings::DocumentScore {
+                    document: recipe.into(),
+                    score: self.tfidf(ingredient, recipe),
+                };
                 doc_scores.push(doc_score);
             }
-            let mut ingredient_index =
-                recipe_index::Postings::default();
+            let mut ingredient_index = recipe_index::Postings::default();
             ingredient_index.scores = doc_scores;
             ingredients.entry(ingredient).or_insert(ingredient_index);
         }
@@ -55,13 +68,13 @@ where
     // TF*IDF computed according to https://en.wikipedia.org/wiki/Tf–idf#Definition
     //
     // consider using crate https://docs.rs/rust-tfidf/1.1.0/tfidf/
-    fn tfidf(&self, g: G, _: R) -> f32 {
+    fn tfidf(&self, g: bible::IngredientID, _: nyt::RecipeID) -> f32 {
         // "term frequency adjusted for document length"
         let term_freq = 1f32;
 
         if self.use_idf {
             // num_recipes is equivalent to N (the total number of documents in the corpus)
-            let num_recipes = self.index.num_recipes() as f32;
+            let num_recipes = self.db.num_recipes() as f32;
 
             // this is the number of documents in which the term appears
             //
@@ -69,7 +82,7 @@ where
             // "If the term is not in the corpus, this will lead to a division-by-zero.
             // It is therefore common to adjust the denominator"
             let num_recipes_containing =
-                self.index.num_recipes_containing(g) as f32;
+                self.db.num_recipes_containing(g) as f32;
 
             return (1.0 + term_freq.log10())
                 * (num_recipes / num_recipes_containing).log10();

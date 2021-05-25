@@ -3,7 +3,7 @@ use std::collections::{HashMap, HashSet};
 use crate::json::Recipe;
 use bible::IngredientNames;
 use crate::RecipeID;
-use crate::index::MapOfSets;
+use crate::db::MapOfSets;
 
 struct RecipeIngredient {
     recipe_id: RecipeID,
