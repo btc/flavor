@@ -1,28 +1,30 @@
 use std::collections::{HashMap, HashSet};
 use std::hash::Hash;
 
-use crate::json::Recipe;
 use crate::matcher::Matcher;
 use crate::{json, RecipeID};
 use bible::IngredientNames;
 use flavor_common::debug_write_sorted;
 use std::collections::hash_map::Keys;
+use crate::json::Recipe;
 
 const DEBUG_ALIASES_PATH: &str = "nyt/not-in-any-recipe.txt";
 
 pub type MapOfSets<A, B> = HashMap<A, HashSet<B>>;
 
-pub struct Index<G, R> {
-    pub recipe_ingredients: MapOfSets<R, G>,
-    pub ingredients_recipes: MapOfSets<G, R>,
+pub struct DB {
+    pub recipe_ingredients: MapOfSets<RecipeID, bible::IngredientID>,
+    pub ingredients_recipes: MapOfSets<bible::IngredientID, RecipeID>,
 }
 
-impl<G, R> Index<G, R>
-where
-    G: Hash + Eq + Copy,
-    R: Hash + Eq + Copy,
-{
-    pub fn new(ingredient_memberships: MapOfSets<G, R>) -> Self {
+impl DB {
+    pub fn load() -> anyhow::Result<Self> {
+        Ok(Self::new(get_ingredients_recipes_map()?))
+    }
+
+    pub fn new(
+        ingredient_memberships: MapOfSets<bible::IngredientID, RecipeID>,
+    ) -> Self {
         let recipes = invert(&ingredient_memberships);
         Self {
             recipe_ingredients: recipes,
@@ -30,7 +32,10 @@ where
         }
     }
 
-    pub fn num_recipes_containing(&self, ingredient: G) -> usize {
+    pub fn num_recipes_containing(
+        &self,
+        ingredient: bible::IngredientID,
+    ) -> usize {
         self.recipes_containing_ingredient(ingredient).len()
     }
 
@@ -38,19 +43,17 @@ where
         self.ingredients_recipes.len()
     }
 
-    pub fn num_ingredients_in_recipe(&self, r: R) -> usize {
+    pub fn num_ingredients_in_recipe(&self, r: RecipeID) -> usize {
         self.recipe_ingredients.get(&r).map_or(0, HashSet::len)
     }
 
     pub fn recipes_containing_ingredient(
         &self,
-        ingredient: G,
-    ) -> Vec<R> {
+        ingredient: bible::IngredientID,
+    ) -> Vec<RecipeID> {
         self.ingredients_recipes
             .get(&ingredient)
-            .map_or_else(Default::default, |s| {
-                s.clone().into_iter().collect()
-            })
+            .map_or_else(Default::default, |s| s.clone().into_iter().collect())
     }
 
     pub fn num_recipes(&self) -> usize {
@@ -58,8 +61,14 @@ where
     }
 
     // TODO is this exposing too much information
-    pub fn all_ingredients(&self) -> Keys<'_, G, HashSet<R>> {
+    pub fn ingredients(
+        &self,
+    ) -> Keys<'_, bible::IngredientID, HashSet<RecipeID>> {
         self.ingredients_recipes.keys()
+    }
+
+    pub fn identified_recipes() -> anyhow::Result<HashMap<RecipeID, Recipe>> {
+        json::identified_recipes()
     }
 }
 

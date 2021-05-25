@@ -1,19 +1,9 @@
-use std::collections::HashMap;
-use std::hash::Hash;
-use std::path::PathBuf;
-use std::{fs, io};
+pub use db::DB;
 
-use itertools::Itertools;
-
-use flavor_common::from_repo_root;
-
-use crate::json::Recipe;
-use crate::matcher::Matcher;
-
-pub mod index;
+mod db;
+pub mod images;
 pub mod json;
 pub mod matcher;
-pub mod images;
 
 // TODO(btc): figure out issue with i64 newtype
 //
