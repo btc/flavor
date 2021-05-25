@@ -23,7 +23,7 @@ where
     R: Hash + Eq + Copy,
 {
     pub fn map_urls_to_ids<'a>(
-        identified: &'a HashMap<R, &Recipe>,
+        identified: &'a HashMap<R, Recipe>,
     ) -> HashMap<&'a str, R> {
         identified
             .iter()
@@ -72,21 +72,11 @@ where
     }
 }
 
-pub fn identify_recipes<'a, I>(
-    recipes: I,
-) -> HashMap<RecipeID, &'a Recipe>
-where
-    I: IntoIterator<Item = &'a Recipe>,
-{
-    (0..).map(RecipeID::from).zip(recipes).collect()
-}
-
 // Return some type NYTDatabase with all the needed data
 pub fn get_ingredients_recipes_map(
 ) -> anyhow::Result<MapOfSets<bible::IngredientID, RecipeID>> {
     let ingredients = bible::names::ingredient_names()?;
-    let recipes = json::recipes()?;
-    let identified_recipes = identify_recipes(&recipes);
+    let identified_recipes = json::identified_recipes()?;
     let nyt_searcher = Matcher::from_recipes(&identified_recipes);
     let ingredients_recipes =
         nyt_searcher.match_ingredients_to_recipes(&ingredients);

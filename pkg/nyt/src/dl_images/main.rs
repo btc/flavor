@@ -20,12 +20,11 @@ fn main() {
 }
 
 fn run() -> anyhow::Result<()> {
-    let recipes = nyt::json::recipes()?;
-    let images: HashMap<RecipeID, &str> =
-        index::identify_recipes(&recipes)
-            .iter()
-            .map(|(&id, r)| (id, r.schema.image.as_str()))
-            .collect();
+    let recipes = nyt::json::identified_recipes()?;
+    let images: HashMap<RecipeID, &str> = recipes
+        .iter()
+        .map(|(&id, r)| (id, r.schema.image.as_str()))
+        .collect();
     let downloaded = images::ids_of_downloaded_images()?;
     let images_dir = images::path();
     fs::create_dir_all(&images_dir)?;
