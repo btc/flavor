@@ -18,7 +18,7 @@ impl Matcher {
     pub fn from_recipes(recipes: &HashMap<RecipeID, Recipe>) -> Self {
         let mut recipe_ingredient_index = Matcher::new();
         for (id, recipe) in recipes {
-            for (i, ing) in &mut recipe.schema.ingredient_phrases.iter().enumerate() {
+            for (_, ing) in &mut recipe.schema.ingredient_phrases.iter().enumerate() {
                 recipe_ingredient_index.insert(id.clone(), ing.to_owned());
             }
         }
