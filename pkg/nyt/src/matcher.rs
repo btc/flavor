@@ -1,5 +1,4 @@
 use std::collections::{HashMap, HashSet};
-use std::hash::Hash;
 
 use crate::json::Recipe;
 use bible::IngredientNames;
