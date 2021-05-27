@@ -102,6 +102,13 @@ class Coordinator {
             let snapshot = self.strategy.snapshot()
             self.dataSource?.apply(snapshot,
                                    animatingDifferences: self.animatingDifferences)
+            if var next = self.dataSource?.snapshot() {
+                if next.sectionIdentifiers.contains(.recipes) {
+                    let items = next.itemIdentifiers(inSection: .recipes)
+                    next.reloadItems(items)
+                }
+                self.dataSource?.apply(next)
+            }
             self.observer?.coordinatorChanged()
         }
     }

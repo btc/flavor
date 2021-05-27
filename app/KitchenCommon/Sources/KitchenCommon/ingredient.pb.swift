@@ -104,7 +104,21 @@ public struct Flavordb_RecipeIndex {
 
   public var recipeImage: Dictionary<Int32,String> = [:]
 
+  public var recipeIngredients: Dictionary<Int32,Flavordb_RecipeIndex.Ingredients> = [:]
+
   public var unknownFields = SwiftProtobuf.UnknownStorage()
+
+  public struct Ingredients {
+    // SwiftProtobuf.Message conformance is added in an extension below. See the
+    // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
+    // methods supported on all messages.
+
+    public var gid: [Int64] = []
+
+    public var unknownFields = SwiftProtobuf.UnknownStorage()
+
+    public init() {}
+  }
 
   public struct Postings {
     // SwiftProtobuf.Message conformance is added in an extension below. See the
@@ -307,6 +321,7 @@ extension Flavordb_RecipeIndex: SwiftProtobuf.Message, SwiftProtobuf._MessageImp
     2: .standard(proto: "recipe_url"),
     3: .standard(proto: "recipe_title"),
     4: .standard(proto: "recipe_image"),
+    5: .standard(proto: "recipe_ingredients"),
   ]
 
   public mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
@@ -319,6 +334,7 @@ extension Flavordb_RecipeIndex: SwiftProtobuf.Message, SwiftProtobuf._MessageImp
       case 2: try { try decoder.decodeMapField(fieldType: SwiftProtobuf._ProtobufMap<SwiftProtobuf.ProtobufInt32,SwiftProtobuf.ProtobufString>.self, value: &self.recipeURL) }()
       case 3: try { try decoder.decodeMapField(fieldType: SwiftProtobuf._ProtobufMap<SwiftProtobuf.ProtobufInt32,SwiftProtobuf.ProtobufString>.self, value: &self.recipeTitle) }()
       case 4: try { try decoder.decodeMapField(fieldType: SwiftProtobuf._ProtobufMap<SwiftProtobuf.ProtobufInt32,SwiftProtobuf.ProtobufString>.self, value: &self.recipeImage) }()
+      case 5: try { try decoder.decodeMapField(fieldType: SwiftProtobuf._ProtobufMessageMap<SwiftProtobuf.ProtobufInt32,Flavordb_RecipeIndex.Ingredients>.self, value: &self.recipeIngredients) }()
       default: break
       }
     }
@@ -337,6 +353,9 @@ extension Flavordb_RecipeIndex: SwiftProtobuf.Message, SwiftProtobuf._MessageImp
     if !self.recipeImage.isEmpty {
       try visitor.visitMapField(fieldType: SwiftProtobuf._ProtobufMap<SwiftProtobuf.ProtobufInt32,SwiftProtobuf.ProtobufString>.self, value: self.recipeImage, fieldNumber: 4)
     }
+    if !self.recipeIngredients.isEmpty {
+      try visitor.visitMapField(fieldType: SwiftProtobuf._ProtobufMessageMap<SwiftProtobuf.ProtobufInt32,Flavordb_RecipeIndex.Ingredients>.self, value: self.recipeIngredients, fieldNumber: 5)
+    }
     try unknownFields.traverse(visitor: &visitor)
   }
 
@@ -345,6 +364,39 @@ extension Flavordb_RecipeIndex: SwiftProtobuf.Message, SwiftProtobuf._MessageImp
     if lhs.recipeURL != rhs.recipeURL {return false}
     if lhs.recipeTitle != rhs.recipeTitle {return false}
     if lhs.recipeImage != rhs.recipeImage {return false}
+    if lhs.recipeIngredients != rhs.recipeIngredients {return false}
+    if lhs.unknownFields != rhs.unknownFields {return false}
+    return true
+  }
+}
+
+extension Flavordb_RecipeIndex.Ingredients: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  public static let protoMessageName: String = Flavordb_RecipeIndex.protoMessageName + ".Ingredients"
+  public static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
+    1: .same(proto: "gid"),
+  ]
+
+  public mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
+    while let fieldNumber = try decoder.nextFieldNumber() {
+      // The use of inline closures is to circumvent an issue where the compiler
+      // allocates stack space for every case branch when no optimizations are
+      // enabled. https://github.com/apple/swift-protobuf/issues/1034
+      switch fieldNumber {
+      case 1: try { try decoder.decodeRepeatedInt64Field(value: &self.gid) }()
+      default: break
+      }
+    }
+  }
+
+  public func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
+    if !self.gid.isEmpty {
+      try visitor.visitPackedInt64Field(value: self.gid, fieldNumber: 1)
+    }
+    try unknownFields.traverse(visitor: &visitor)
+  }
+
+  public static func ==(lhs: Flavordb_RecipeIndex.Ingredients, rhs: Flavordb_RecipeIndex.Ingredients) -> Bool {
+    if lhs.gid != rhs.gid {return false}
     if lhs.unknownFields != rhs.unknownFields {return false}
     return true
   }
