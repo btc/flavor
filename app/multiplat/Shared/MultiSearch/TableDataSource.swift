@@ -43,7 +43,12 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, U
             case let .ingredient(g):
                 config.text = g.titleNormalized.uppercased()
             case let .recipe(r):
+                let (intersection, ingredients) = coordinator.selectionIntersection(withRecipe: r.id)
+                let desc = intersection.map {
+                    $0.titleNormalized
+                }.joined(separator: ", ")
                 config.text = r.title
+                config.secondaryText = "\(intersection.count) of \(ingredients.count) (\(desc))"
 
                 if let image = dataSource.images[.recipe(r)] {
                     config.image = image

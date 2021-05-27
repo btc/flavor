@@ -46,6 +46,12 @@ public struct RecipeIndex {
         index.recipeURL[rid]
     }
 
+    public func ingredients(inRecipe rid: RID) -> [GID] {
+        index.recipeIngredients[rid]?.gid.map {
+            GID($0)
+        } ?? []
+    }
+
     public func recipe(_ id: RID) -> Recipe {
         Recipe(
             url: NSURL(string: index.recipeURL[id] ?? "") as URL?,

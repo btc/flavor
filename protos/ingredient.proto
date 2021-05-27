@@ -20,6 +20,9 @@ message TransferContainer {
 }
 
 message RecipeIndex {
+  message Ingredients {
+    repeated int64 gid = 1;
+  }
   message Postings {
     message DocumentScore {
       int32 document = 1;
@@ -31,6 +34,7 @@ message RecipeIndex {
   map<int32, string> recipe_url = 2;
   map<int32, string> recipe_title = 3;
   map<int32, string> recipe_image = 4;
+  map<int32, Ingredients> recipe_ingredients = 5;
 }
 
 message Clique {

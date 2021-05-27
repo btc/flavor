@@ -4,6 +4,7 @@ use nyt::DB;
 
 use crate::pb;
 use crate::pb::recipe_index;
+use std::iter::FromIterator;
 
 pub(crate) struct RecipeIndexBuilder {
     use_idf: bool,
@@ -12,10 +13,7 @@ pub(crate) struct RecipeIndexBuilder {
 
 impl RecipeIndexBuilder {
     pub fn new(db: DB) -> Self {
-        Self {
-            db,
-            use_idf: true,
-        }
+        Self { db, use_idf: true }
     }
 
     pub fn build(&self) -> anyhow::Result<pb::RecipeIndex> {
@@ -34,7 +32,21 @@ impl RecipeIndexBuilder {
                 .iter()
                 .map(|(&id, recipe)| (id, recipe.schema.image.clone()))
                 .collect(),
+            recipe_ingredients: self.build_recipe_ingredients(),
         })
+    }
+
+    fn build_recipe_ingredients(
+        &self,
+    ) -> HashMap<i32, recipe_index::Ingredients> {
+        let mut out = HashMap::<i32, recipe_index::Ingredients>::default();
+        for (&r, ingredients) in &self.db.recipe_ingredients {
+            let mut set = recipe_index::Ingredients {
+                gid: Vec::from_iter(ingredients.clone().into_iter()),
+            };
+            out.insert(r, set);
+        }
+        out
     }
 
     fn build_postings(
