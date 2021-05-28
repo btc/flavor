@@ -33,7 +33,7 @@ class MultiSearchViewController: UITableViewController {
                 guard let this = self else {
                     fatalError("y u no self!")
                 }
-                this.coordinator.didSelect(item: .ingredient(g))
+                this.coordinator.didSelect(item: .ingredient(IngredientItem(g: g)))
                 guard let searchController = this.navigationItem.searchController else {
                     fatalError("y u no search controller!")
                 }
@@ -73,7 +73,7 @@ extension MultiSearchViewController: CoordinatorObserver {
         title = coordinator.navigationTitle
     }
 
-    func recipeSelected(r: Recipe) {
+    func recipeSelected(r: RecipeItem) {
         if let url = r.url {
             let vc = SFSafariViewController(url: url)
             present(vc, animated: true)

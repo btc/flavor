@@ -9,7 +9,7 @@ import KitchenCommon
 
 protocol CoordinatorObserver: AnyObject {
     func coordinatorChanged()
-    func recipeSelected(r: Recipe)
+    func recipeSelected(r: RecipeItem)
 }
 
 class Observation {

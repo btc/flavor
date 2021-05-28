@@ -69,17 +69,35 @@ extension ManyModel: SnapshotStrategy {
             guard let rank = rank(id: rankID) else {
                 return nil
             }
-            return store.matrix.ingredients(rank.ids).map {
+            return store.matrix.ingredients(rank.ids)
+                .map { g in
+                    IngredientItem(g: g)
+                }
+                .map {
                 .ingredient($0)
             }
         case .pairingsSelection:
-            return store.matrix.ingredients(results.selection).map  {
+            return store.matrix.ingredients(results.selection)
+                .map { g in 
+                    IngredientItem(g: g)
+                }
+                .map  {
                 .ingredient($0)
             }
         case .recipes:
             return store.recipes.search(ingredients: Array(results.selection.gids), limit: 5)
+                .map { id in
+                    let r = store.recipes.recipe(id)
+                    let (intersection, ingredients) = selectionIntersection(withRecipe: r.id)
+                    let desc = intersection.map {
+                        $0.titleNormalized
+                    }.joined(separator: ", ")
+                    var item = RecipeItem(r)
+                    item.secondaryText = "\(intersection.count) of \(ingredients.count) (\(desc))"
+                    return item
+                }
                 .map {
-                    .recipe(store.recipes.recipe($0))
+                    .recipe($0)
                 }
         default:
             return nil
@@ -138,5 +156,15 @@ extension ManyModel: SnapshotStrategy {
             return "perfect"
         }
         return "pairs with all but \(rank.id)"
+    }
+
+
+    // MARK: - MISC
+
+    private func selectionIntersection(withRecipe r: RID) -> ([Ingredient], [GID]) {
+        let gs = store.recipes.ingredients(inRecipe: r)
+        let isect = results.selection.gids.intersection(gs)
+        let igs = store.matrix.ingredients(Array(isect))
+        return (igs, gs)
     }
 }

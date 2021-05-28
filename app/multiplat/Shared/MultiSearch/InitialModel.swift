@@ -73,7 +73,7 @@ class InitialModel: SnapshotStrategy {
         switch s {
         case let .az(value):
             return ingredients(forSection: value)?.map { g in
-                TableItem.ingredient(g)
+                TableItem.ingredient(IngredientItem(g: g))
             }
         default:
             return nil
