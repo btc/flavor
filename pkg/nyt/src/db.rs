@@ -18,10 +18,6 @@ pub struct DB {
 }
 
 impl DB {
-    pub fn load() -> anyhow::Result<Self> {
-        Ok(Self::new(get_ingredients_recipes_map()?))
-    }
-
     pub fn new(
         ingredient_memberships: MapOfSets<bible::IngredientID, RecipeID>,
     ) -> Self {
@@ -32,7 +28,7 @@ impl DB {
         }
     }
 
-    pub fn new2(
+    pub fn load(
     ) -> anyhow::Result<Self> {
         let ingredients = bible::names::ingredient_names()?;
         let identified_recipes = json::identified_recipes()?;
@@ -84,17 +80,6 @@ impl DB {
     pub fn identified_recipes() -> anyhow::Result<HashMap<RecipeID, Recipe>> {
         json::identified_recipes()
     }
-}
-
-// Return some type NYTDatabase with all the needed data
-pub fn get_ingredients_recipes_map(
-) -> anyhow::Result<MapOfSets<bible::IngredientID, RecipeID>> {
-    let ingredients = bible::names::ingredient_names()?;
-    let identified_recipes = json::identified_recipes()?;
-    let nyt_searcher = Matcher::from_recipes(&identified_recipes);
-    let ingredients_recipes =
-        nyt_searcher.match_ingredients_to_recipes(&ingredients);
-    return Ok(ingredients_recipes);
 }
 
 fn write_ingredient_to_recipe_debug_files<T>(
