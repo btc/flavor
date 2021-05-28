@@ -34,6 +34,7 @@ use nyt::{DB, RecipeID};
 
 use bible::ingredient_html::IngredientHtml;
 use recipe_index_builder::RecipeIndexBuilder;
+use nyt::cache::get_or_insert_with;
 
 mod pb;
 mod recipe_index_builder;
@@ -164,23 +165,27 @@ pub fn run() -> Result<()> {
         &first_raw,
     )?;
 
-    let assocs_results: Vec<Vec<Result<Parse>>> = assocs_raw_stripped
-        .par_iter()
-        .map(|g| g.iter().map(|s| parse_assoc_html(s)).collect())
-        .collect();
+    let f = || {
+        let assocs_results: Vec<Vec<Result<Parse>>> = assocs_raw_stripped
+            .par_iter()
+            .map(|g| g.iter().map(|s| parse_assoc_html(s)).collect())
+            .collect();
 
-    elapsed("assocs parsed");
+        let ids_assocs: Vec<(i64, String)> = assocs_results
+            .iter()
+            .map(filter_oks)
+            .zip(ids.iter().cloned())
+            .map(swap)
+            .map(zipcopy)
+            .flatten()
+            .flat_map(|(id, r)| repeat(id).zip(r.names().into_iter()))
+            .collect();
+        elapsed("assocs zipped");
 
-    let ids_assocs: Vec<(i64, String)> = assocs_results
-        .iter()
-        .map(filter_oks)
-        .zip(ids.iter().cloned())
-        .map(swap)
-        .map(zipcopy)
-        .flatten()
-        .flat_map(|(id, r)| repeat(id).zip(r.names().into_iter()))
-        .collect();
-    elapsed("assocs zipped");
+        return ids_assocs;
+    };
+
+    let ids_assocs = get_or_insert_with("assocs.results", f)?;
 
     // assocs (NB: unique) mapped to the ingredients they're referenced by
     let assocs: HashMap<&str, HashSet<i64>> = ids_assocs.iter().fold(
@@ -192,36 +197,36 @@ pub fn run() -> Result<()> {
     );
     assert_eq!(3607, assocs.len());
 
-    let (ok, err) = assocs_results
-        .into_iter()
-        .flatten()
-        .partition::<Vec<_>, _>(Result::is_ok);
-    assert_eq!(25871, ok.len());
-    assert_eq!(4060, err.len());
-    assert_eq!(num_assocs, ok.len() + err.len());
-
-    let oks: Vec<String> = ok
-        .iter()
-        .map(|x| x.as_ref().unwrap())
-        .map(|x| x.names().iter().sorted().join(" | "))
-        .unique()
-        .collect();
-    flavor_common::debug_write_lines_sorted_legacy(
-        DEBUG_ASSOCS_PARSED_OK_PATH,
-        &oks,
-    )?;
-
-    let errs: Vec<String> = err
-        .iter()
-        .map(|x| x.as_ref().unwrap_err())
-        .map(|x| x.to_string())
-        .unique()
-        .collect();
-    flavor_common::debug_write_lines_sorted_legacy(
-        DEBUG_ASSOCS_PARSED_ERR_PATH,
-        &errs,
-    )?;
-
+    // let (ok, err) = assocs_results
+    //     .into_iter()
+    //     .flatten()
+    //     .partition::<Vec<_>, _>(Result::is_ok);
+    // assert_eq!(25871, ok.len());
+    // assert_eq!(4060, err.len());
+    // assert_eq!(num_assocs, ok.len() + err.len());
+    //
+    // let oks: Vec<String> = ok
+    //     .iter()
+    //     .map(|x| x.as_ref().unwrap())
+    //     .map(|x| x.names().iter().sorted().join(" | "))
+    //     .unique()
+    //     .collect();
+    // flavor_common::debug_write_lines_sorted_legacy(
+    //     DEBUG_ASSOCS_PARSED_OK_PATH,
+    //     &oks,
+    // )?;
+    //
+    // let errs: Vec<String> = err
+    //     .iter()
+    //     .map(|x| x.as_ref().unwrap_err())
+    //     .map(|x| x.to_string())
+    //     .unique()
+    //     .collect();
+    // flavor_common::debug_write_lines_sorted_legacy(
+    //     DEBUG_ASSOCS_PARSED_ERR_PATH,
+    //     &errs,
+    // )?;
+    //
     /*
      TODO za'atar appears twice in book. right now, we treat titles as unique. the implication is that when we perform matching,
      one of the za'atar entries will fail to be matched to any assocs. all of the assocs will be matched to one of the za'atar entries.
