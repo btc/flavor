@@ -1,6 +1,6 @@
 use std::process::exit;
 
-use nyt::index::Index;
+use nyt::DB;
 use nyt::json;
 use nyt::matcher::Matcher;
 
@@ -21,7 +21,8 @@ fn run() -> anyhow::Result<()> {
     let ingredients_recipes =
         nyt_searcher.match_ingredients_to_recipes(&ingredient_aliases);
     flavor_common::debug_write_json(&ingredients_recipes, "nyt.json")?;
-    let _index = Index::new(ingredients_recipes);
+    let _index = DB::new(ingredients_recipes);
+    let db = DB::load()?;
     Ok(())
 }
 
