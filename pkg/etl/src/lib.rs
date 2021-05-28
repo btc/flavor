@@ -251,11 +251,9 @@ pub fn run() -> Result<()> {
 
     let title_terms: HashMap<i64, String> = ids
         .iter()
-        .zip(titles_norm.iter())
-        .fold(Default::default(), |mut m, (&id, s)| {
-            m.insert(id, s.clone());
-            m
-        });
+        .cloned()
+        .zip(titles_norm.iter().cloned())
+        .collect();
 
     let cxns: HashSet<(i64, i64)> = connect(&title_terms, &assocs);
     assert_eq!(17040, cxns.len());
