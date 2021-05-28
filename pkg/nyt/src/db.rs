@@ -32,6 +32,20 @@ impl DB {
         }
     }
 
+    pub fn new2(
+    ) -> anyhow::Result<Self> {
+        let ingredients = bible::names::ingredient_names()?;
+        let identified_recipes = json::identified_recipes()?;
+        let nyt_searcher = Matcher::from_recipes(&identified_recipes);
+        let ingredients_recipes =
+            nyt_searcher.match_ingredients_to_recipes(&ingredients);
+        let recipes = invert(&ingredients_recipes);
+        Ok(Self {
+            recipe_ingredients: recipes,
+            ingredients_recipes: ingredients_recipes,
+        })
+    }
+
     pub fn num_recipes_containing(
         &self,
         ingredient: bible::IngredientID,
