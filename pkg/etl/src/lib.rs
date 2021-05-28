@@ -25,18 +25,12 @@ use rayon::prelude::*;
 use scraper::{ElementRef, Html};
 use serde_json::json;
 
-use bible::{
-    book_path,
-    combinators::{parse_assoc_html, Parse},
-    file_paths_sorted, get_titles_verbatim, normalize_titles,
-    DEBUG_UNUSED_FILES,
-};
+use bible::{book_path, combinators::{parse_assoc_html, Parse}, file_paths_sorted, get_titles_verbatim, normalize_titles, DEBUG_UNUSED_FILES, IngredientID};
 use flavor_common::{
     filter_oks, from_repo_root, graph, read_paths_to_strings,
     relative_to_repo_root, strip_tags, swap, zipcopy,
 };
-use nyt::index::Index;
-use nyt::{index, json};
+use nyt::{DB, RecipeID};
 
 use bible::ingredient_html::IngredientHtml;
 use recipe_index_builder::RecipeIndexBuilder;
@@ -278,41 +272,15 @@ pub fn run() -> Result<()> {
         ingredients.push(g);
     }
 
-    let ingredients_recipes_map =
-        nyt::index::get_ingredients_recipes_map()?;
+    let nyt_db = DB::load()?;
+    let builder = RecipeIndexBuilder::new(nyt_db);
 
-    //TODO refactor out
-    let identified_recipes = json::identified_recipes()?;
-
-    println!("I RAN MOMMY!");
-    elapsed("recipes matched to ingredients");
-    let index = Index::<bible::IngredientID, nyt::RecipeID>::new(
-        ingredients_recipes_map,
-    );
-    let builder = RecipeIndexBuilder::new(index);
-    let postings = builder.build();
-    let recipe_index = pb::RecipeIndex {
-        ingredients: postings,
-        recipe_url: identified_recipes
-            .iter()
-            .map(|(&id, recipe)| (id, recipe.url.clone()))
-            .collect(),
-        recipe_title: identified_recipes
-            .iter()
-            .map(|(&id, recipe)| (id, recipe.schema.name.clone()))
-            .collect(),
-        recipe_image: identified_recipes
-            .iter()
-            .map(|(&id, recipe)| (id, recipe.schema.image.clone()))
-            .collect(),
-    };
-    elapsed("index built");
     let mut container = pb::TransferContainer::default();
     container.matrix = matrix;
     container.count = i64::try_from(title_terms.len())?;
     container.titles = title_terms;
     container.ingredients = ingredients;
-    container.recipes = Some(recipe_index);
+    container.recipes = Some(builder.build()?);
 
     write_protobuf(&container)?;
 
