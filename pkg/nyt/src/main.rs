@@ -20,7 +20,26 @@ fn run() -> anyhow::Result<()> {
     Ok(())
 }
 
+fn write_ingredient_to_recipe_debug_files<T>(
+    phrases: &Matcher,
+    ingredient_aliases: &Vec<IngredientNames>,
+) -> anyhow::Result<()>
+where
+    T: Eq + Hash + Clone,
+{
+    let mut not_in_any_recipe: Vec<String> = Vec::new();
+    let mut ingredient_to_recipe = HashMap::new();
+    for s in ingredient_aliases {
+        for alias in &s.aliases {
+            let matches: HashSet<RecipeID> = phrases.search(&alias);
+            //TODO update to only put one per ingredient
+            if matches.is_empty() {
+                // This alias matches no recipe lines
+                not_in_any_recipe.push(alias.clone());
             }
+            ingredient_to_recipe.insert(s.id, matches);
         }
     }
+    const DEBUG_ALIASES_PATH: &str = "nyt/not-in-any-recipe.txt";
+    debug_write_sorted(&not_in_any_recipe, DEBUG_ALIASES_PATH)
 }
