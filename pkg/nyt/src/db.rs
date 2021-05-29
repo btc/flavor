@@ -4,6 +4,7 @@ use std::hash::Hash;
 use crate::json::Recipe;
 use crate::matcher::Matcher;
 use crate::{json, RecipeID};
+use bible::IngredientNames;
 
 pub type MapOfSets<A, B> = HashMap<A, HashSet<B>>;
 
@@ -62,6 +63,16 @@ impl DB {
 
     pub fn identified_recipes() -> anyhow::Result<HashMap<RecipeID, Recipe>> {
         json::identified_recipes()
+    }
+
+    pub fn ingredients_not_in_a_recipe(
+        &self,
+    ) -> anyhow::Result<HashSet<bible::IngredientID>> {
+        Ok(bible::names::ingredient_names()?
+            .iter()
+            .map(|n| n.id)
+            .filter(|id| !self.ingredients_recipes.contains_key(id))
+            .collect())
     }
 }
 

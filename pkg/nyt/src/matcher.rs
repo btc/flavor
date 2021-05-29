@@ -49,6 +49,7 @@ impl Matcher {
         return self.search_debug(query).into_iter().collect();
     }
 
+    // TODO(btc): maybe this method belongs on DB type
     pub fn match_ingredients_to_recipes(
         &self,
         ingredients: &Vec<IngredientNames>,
