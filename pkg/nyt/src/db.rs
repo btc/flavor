@@ -4,7 +4,6 @@ use std::hash::Hash;
 use crate::json::Recipe;
 use crate::matcher::Matcher;
 use crate::{json, RecipeID};
-use bible::IngredientNames;
 
 pub type MapOfSets<A, B> = HashMap<A, HashSet<B>>;
 
