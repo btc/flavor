@@ -1,12 +1,12 @@
 use std::collections::{HashMap, HashSet};
 use std::hash::Hash;
 
+use crate::json::Recipe;
 use crate::matcher::Matcher;
 use crate::{json, RecipeID};
 use bible::IngredientNames;
 use flavor_common::debug_write_sorted;
 use std::collections::hash_map::Keys;
-use crate::json::Recipe;
 
 const DEBUG_ALIASES_PATH: &str = "nyt/not-in-any-recipe.txt";
 
@@ -28,8 +28,7 @@ impl DB {
         }
     }
 
-    pub fn load(
-    ) -> anyhow::Result<Self> {
+    pub fn load() -> anyhow::Result<Self> {
         let ingredients = bible::names::ingredient_names()?;
         let identified_recipes = json::identified_recipes()?;
         let nyt_searcher = Matcher::from_recipes(&identified_recipes);
