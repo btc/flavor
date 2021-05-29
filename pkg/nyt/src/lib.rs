@@ -3,7 +3,7 @@ pub use db::DB;
 mod db;
 pub mod images;
 pub mod json;
-pub mod matcher;
+mod matcher;
 pub mod cache;
 
 // TODO(btc): figure out issue with i64 newtype

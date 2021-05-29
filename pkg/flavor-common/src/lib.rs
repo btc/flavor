@@ -1,11 +1,11 @@
-use std::{fs, io};
 use std::cmp::min;
 use std::path::{Path, PathBuf};
+use std::{fs, io};
 
-use anyhow::Result;
-use pathdiff::diff_paths;
-use itertools::Itertools;
 use anyhow::anyhow;
+use anyhow::Result;
+use itertools::Itertools;
+use pathdiff::diff_paths;
 
 pub mod graph;
 
@@ -18,9 +18,7 @@ pub fn from_repo_root<P: AsRef<Path>>(s: P) -> PathBuf {
     repo_root().join(s).to_owned()
 }
 
-pub fn relative_to_repo_root<T: AsRef<Path>>(
-    t: T,
-) -> Option<PathBuf> {
+pub fn relative_to_repo_root<T: AsRef<Path>>(t: T) -> Option<PathBuf> {
     diff_paths(t, repo_root())
 }
 
@@ -100,8 +98,7 @@ mod tests {
     #[test]
     fn test_relative_to_repo_root() -> anyhow::Result<()> {
         let repo_root = from_repo_root("foo");
-        let v = relative_to_repo_root(repo_root)
-            .ok_or(anyhow!("hmm..."))?;
+        let v = relative_to_repo_root(repo_root).ok_or(anyhow!("hmm..."))?;
         assert_eq!(Path::new("foo"), v);
         Ok(())
     }
@@ -155,13 +152,18 @@ where
     Ok(())
 }
 
-pub fn debug_write_sorted<P: AsRef<Path>>(
-    xs: &[String],
-    path: P,
-) -> anyhow::Result<()> {
+pub fn debug_write_sorted<S, P>(xs: &[S], path: P) -> anyhow::Result<()>
+where
+    P: AsRef<Path>,
+    S: AsRef<str>,
+{
     let path = repo_root().join("debug").join(path);
-    let sorted: Vec<String> =
-        xs.to_vec().into_iter().sorted().collect();
+    let sorted: Vec<String> = xs
+        .iter()
+        .map(|s| s.as_ref())
+        .sorted()
+        .map(String::from)
+        .collect();
     let out = sorted.join("\n");
     fs::create_dir_all(path.parent().ok_or(anyhow!("Path had no parent"))?)?;
     fs::write(path, out)?;
@@ -173,8 +175,7 @@ pub fn debug_write_lines_sorted_legacy<P: AsRef<Path>>(
     xs: &[String],
 ) -> anyhow::Result<()> {
     let path = from_repo_root(path);
-    let sorted: Vec<String> =
-        xs.to_vec().into_iter().sorted().collect();
+    let sorted: Vec<String> = xs.to_vec().into_iter().sorted().collect();
     let out = sorted.join("\n");
     fs::write(path, out)?;
     Ok(())
