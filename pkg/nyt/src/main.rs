@@ -5,12 +5,9 @@ use nyt::json;
 use nyt::matcher::Matcher;
 
 fn main() {
-    match run() {
-        Err(e) => {
-            eprintln!("Error: {:#?}", e);
-            exit(1);
-        }
-        _ => {}
+    if let Err(e)  = run() {
+        eprintln!("Error: {:#?}", e);
+        exit(1);
     }
 }
 
