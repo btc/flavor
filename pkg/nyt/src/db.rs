@@ -1,26 +1,28 @@
+use anyhow::Result;
+use itertools::Itertools;
 use std::collections::{HashMap, HashSet};
 use std::hash::Hash;
 
 use crate::json::Recipe;
 use crate::matcher::Matcher;
 use crate::{json, RecipeID};
+use bible::IngredientNames;
 
 pub type MapOfSets<A, B> = HashMap<A, HashSet<B>>;
 
 pub struct DB {
     pub recipe_ingredients: MapOfSets<RecipeID, bible::IngredientID>,
     pub ingredients_recipes: MapOfSets<bible::IngredientID, RecipeID>,
+    names: HashMap<bible::IngredientID, IngredientNames>,
 }
 
 impl DB {
-    pub fn load() -> anyhow::Result<Self> {
-        let ingredients = bible::names::ingredient_names()?;
-        let identified_recipes = json::identified_recipes()?;
-        let matcher = Matcher::from_recipes(&identified_recipes);
-        let ingredients_recipes =
-            matcher.match_ingredients_to_recipes(&ingredients);
+    pub fn load() -> Result<Self> {
+        let names = bible::names::ingredient_names()?;
+        let ingredients_recipes = Self::match_ingredients_to_recipes()?;
         let recipe_ingredients = invert(&ingredients_recipes);
         Ok(Self {
+            names: names.into_iter().map(|n| (n.id, n)).collect(),
             recipe_ingredients,
             ingredients_recipes,
         })
@@ -60,14 +62,38 @@ impl DB {
         json::identified_recipes()
     }
 
-    pub fn ingredients_not_in_a_recipe(
-        &self,
-    ) -> anyhow::Result<HashSet<bible::IngredientID>> {
-        Ok(bible::names::ingredient_names()?
+    pub fn ingredient_name<'a>(&'a self, id: bible::IngredientID) -> &'a str {
+        self.names
+            .get(&id)
+            .unwrap()
+            .aliases
             .iter()
-            .map(|n| n.id)
-            .filter(|id| !self.ingredients_recipes.contains_key(id))
-            .collect())
+            .take(1)
+            .collect_vec()
+            .first()
+            .unwrap()
+    }
+
+    pub fn ingredients_not_in_a_recipe(&self) -> HashSet<bible::IngredientID> {
+        self.ingredients_recipes
+            .iter()
+            .filter(|(_, v)| v.is_empty())
+            .map(|(&k, _)| k)
+            .collect()
+    }
+
+    fn match_ingredients_to_recipes(
+    ) -> Result<MapOfSets<bible::IngredientID, RecipeID>> {
+        let mut out = MapOfSets::new();
+        let matcher = Matcher::from_recipes(&json::identified_recipes()?);
+        let names = bible::names::ingredient_names()?;
+        for name in names {
+            for alias in &name.aliases {
+                let matches = matcher.search(&alias);
+                out.entry(name.id).or_default().extend(matches);
+            }
+        }
+        Ok(out)
     }
 }
 

@@ -48,25 +48,6 @@ impl Matcher {
     pub fn search(&self, query: &str) -> HashSet<RecipeID> {
         return self.search_debug(query).into_iter().collect();
     }
-
-    // TODO(btc): maybe this method belongs on DB type
-    pub fn match_ingredients_to_recipes(
-        &self,
-        ingredients: &Vec<IngredientNames>,
-    ) -> MapOfSets<bible::IngredientID, RecipeID> {
-        let mut ingredient_to_recipe: MapOfSets<bible::IngredientID, RecipeID> =
-            HashMap::new();
-        for ingredient in ingredients {
-            for alias in &ingredient.aliases {
-                let matches: HashSet<RecipeID> = self.search(&alias);
-                ingredient_to_recipe
-                    .entry(ingredient.id)
-                    .or_default()
-                    .extend(matches);
-            }
-        }
-        return ingredient_to_recipe;
-    }
 }
 
 #[cfg(test)]
