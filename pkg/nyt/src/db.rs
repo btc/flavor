@@ -70,10 +70,7 @@ impl DB {
         self.recipe_ingredients.len()
     }
 
-    // TODO is this exposing too much information
-    pub fn ingredients(
-        &self,
-    ) -> Keys<'_, bible::IngredientID, HashSet<RecipeID>> {
+    pub fn ingredients(&self) -> impl Iterator<Item = &bible::IngredientID> {
         self.ingredients_recipes.keys()
     }
 
