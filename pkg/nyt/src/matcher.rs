@@ -67,3 +67,56 @@ impl Matcher {
         return ingredient_to_recipe;
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use std::collections::HashMap;
+
+    use anyhow::anyhow;
+
+    use flavor_common::ReadPathsToStrings;
+    use flavor_common::TakeUpTo;
+    use crate::json::{identify_recipes, paths};
+    use crate::json::{DeserializeRecipes, Recipe};
+    use crate::RecipeID;
+    use super::Matcher;
+
+    fn map_urls_to_ids(
+        identified: &HashMap<RecipeID, Recipe>,
+    ) -> HashMap<&str, RecipeID> {
+        identified
+            .iter()
+            .map(|(&id, r)| (r.url.as_str(), id))
+            .collect()
+    }
+
+    #[test]
+    fn test_nyt_value() -> anyhow::Result<()> {
+        let test_cases = vec![(
+            "flour",
+            vec![
+                "https://cooking.nytimes.com/recipes/1019593-baked-apple-cider-doughnuts",
+                "https://cooking.nytimes.com/recipes/11289-multicolored-tomato-tartlets",
+            ],
+        )];
+        let limit = 10;
+        let recipes = paths()?
+            .take_up_to(limit)
+            .to_vec()
+            .read_to_strings()?
+            .deserialize_recipes()?;
+        let identified = identify_recipes(recipes);
+        let urls = map_urls_to_ids(&identified);
+
+        let searcher = Matcher::from_recipes(&identified);
+
+        for (query, values) in test_cases {
+            for value in values {
+                let expected =
+                    urls.get(value).ok_or(anyhow!("url should be present"))?;
+                assert!(searcher.search(query).contains(expected));
+            }
+        }
+        Ok(())
+    }
+}
