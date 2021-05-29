@@ -1,67 +1,67 @@
 use std::collections::{HashMap, HashSet};
 
-use crate::json::Recipe;
-use bible::IngredientNames;
-use crate::RecipeID;
 use crate::db::MapOfSets;
-
-struct RecipeIngredient {
-    recipe_id: RecipeID,
-    phrase: String,
-}
+use crate::json::Recipe;
+use crate::RecipeID;
+use bible::IngredientNames;
 
 pub struct Matcher {
-    recipe_ingredients: Vec<RecipeIngredient>,
+    /// ingredient phrases and the recipes that contain them
+    phrase_to_ids: HashMap<String, HashSet<RecipeID>>,
 }
 
 impl Matcher {
     pub fn from_recipes(recipes: &HashMap<RecipeID, Recipe>) -> Self {
         let mut recipe_ingredient_index = Matcher::new();
-        for (id, recipe) in recipes {
-            for (_, ing) in &mut recipe.schema.ingredient_phrases.iter().enumerate() {
-                recipe_ingredient_index.insert(id.clone(), ing.to_owned());
+        for (&id, recipe) in recipes {
+            for (_, ing) in recipe.schema.ingredient_phrases.iter().enumerate()
+            {
+                recipe_ingredient_index.insert(id, ing.to_owned());
             }
         }
         return recipe_ingredient_index;
     }
 
     pub fn new() -> Self {
-        Matcher { recipe_ingredients: Vec::new() }
+        Matcher {
+            phrase_to_ids: Default::default(),
+        }
     }
 
     pub fn insert(&mut self, id: RecipeID, phrase: String) {
-        self.recipe_ingredients.push(RecipeIngredient {
-            recipe_id: id,
-            phrase: phrase.to_lowercase(),
-        });
+        self.phrase_to_ids
+            .entry(phrase.to_lowercase())
+            .or_default()
+            .insert(id);
     }
 
     pub fn search_debug(&self, query: &str) -> HashSet<RecipeID> {
         let mut result = HashSet::new();
-        for recipe_ingredient in &self.recipe_ingredients {
-            if recipe_ingredient.phrase.contains(&query.to_lowercase()) {
-                result.insert(recipe_ingredient.recipe_id.clone());
+        for (phrase, recipes) in &self.phrase_to_ids {
+            if phrase.contains(&query.to_lowercase()) {
+                result.extend(recipes);
             }
         }
         return result;
     }
 
     pub fn search(&self, query: &str) -> HashSet<RecipeID> {
-        return self
-            .search_debug(query)
-            .into_iter()
-            .collect();
+        return self.search_debug(query).into_iter().collect();
     }
 
-    pub fn match_ingredients_to_recipes(&self,
-                                        ingredients: &Vec<IngredientNames>,
-    ) -> MapOfSets<bible::IngredientID, RecipeID>
-    {
-        let mut ingredient_to_recipe: MapOfSets<bible::IngredientID, RecipeID> = HashMap::new();
+    pub fn match_ingredients_to_recipes(
+        &self,
+        ingredients: &Vec<IngredientNames>,
+    ) -> MapOfSets<bible::IngredientID, RecipeID> {
+        let mut ingredient_to_recipe: MapOfSets<bible::IngredientID, RecipeID> =
+            HashMap::new();
         for ingredient in ingredients {
             for alias in &ingredient.aliases {
                 let matches: HashSet<RecipeID> = self.search(&alias);
-                ingredient_to_recipe.entry(ingredient.id).or_default().extend(matches);
+                ingredient_to_recipe
+                    .entry(ingredient.id)
+                    .or_default()
+                    .extend(matches);
             }
         }
         return ingredient_to_recipe;
@@ -74,12 +74,12 @@ mod tests {
 
     use anyhow::anyhow;
 
-    use flavor_common::ReadPathsToStrings;
-    use flavor_common::TakeUpTo;
+    use super::Matcher;
     use crate::json::{identify_recipes, paths};
     use crate::json::{DeserializeRecipes, Recipe};
     use crate::RecipeID;
-    use super::Matcher;
+    use flavor_common::ReadPathsToStrings;
+    use flavor_common::TakeUpTo;
 
     fn map_urls_to_ids(
         identified: &HashMap<RecipeID, Recipe>,
