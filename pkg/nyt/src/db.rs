@@ -33,10 +33,6 @@ impl DB {
         self.recipes_containing_ingredient(ingredient).len()
     }
 
-    pub fn ingredient_count(&self) -> usize {
-        self.ingredients_recipes.len()
-    }
-
     pub fn num_ingredients_in_recipe(&self, r: RecipeID) -> usize {
         self.recipe_ingredients.get(&r).map_or(0, HashSet::len)
     }
@@ -54,13 +50,13 @@ impl DB {
         self.recipe_ingredients.len()
     }
 
-    pub fn ingredients_in_a_recipe(
+    pub fn ingredients(
         &self,
     ) -> impl Iterator<Item = &bible::IngredientID> {
         self.ingredients_recipes.keys()
     }
 
-    pub fn identified_recipes() -> anyhow::Result<HashMap<RecipeID, Recipe>> {
+    pub fn identified_recipes() -> Result<HashMap<RecipeID, Recipe>> {
         json::identified_recipes()
     }
 
