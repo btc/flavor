@@ -1,7 +1,10 @@
+use std::collections::{HashMap, HashSet};
+use std::hash::Hash;
 use std::process::exit;
 
-use nyt::DB;
-use nyt::json;
+use bible::IngredientNames;
+use flavor_common::debug_write_sorted;
+use nyt::{DB, RecipeID};
 use nyt::matcher::Matcher;
 
 fn main() {
@@ -12,14 +15,8 @@ fn main() {
 }
 
 fn run() -> anyhow::Result<()> {
-    let recipes = json::identified_recipes()?;
-    let nyt_searcher = Matcher::from_recipes(&recipes);
-    let ingredient_aliases = bible::names::ingredient_names()?;
-    let ingredients_recipes =
-        nyt_searcher.match_ingredients_to_recipes(&ingredient_aliases);
-    flavor_common::debug_write_json(&ingredients_recipes, "nyt.json")?;
-    let _index = DB::new(ingredients_recipes);
     let db = DB::load()?;
+    flavor_common::debug_write_json(&db.ingredients_recipes, "nyt.json")?;
     Ok(())
 }
 
