@@ -20,9 +20,9 @@ impl DB {
         let nyt_searcher = Matcher::from_recipes(&identified_recipes);
         let ingredients_recipes =
             nyt_searcher.match_ingredients_to_recipes(&ingredients);
-        let recipes = invert(&ingredients_recipes);
+        let recipe_ingredients = invert(&ingredients_recipes);
         Ok(Self {
-            recipe_ingredients: recipes,
+            recipe_ingredients,
             ingredients_recipes,
         })
     }
