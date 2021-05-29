@@ -4,11 +4,6 @@ use std::hash::Hash;
 use crate::json::Recipe;
 use crate::matcher::Matcher;
 use crate::{json, RecipeID};
-use bible::IngredientNames;
-use flavor_common::debug_write_sorted;
-use std::collections::hash_map::Keys;
-
-const DEBUG_ALIASES_PATH: &str = "nyt/not-in-any-recipe.txt";
 
 pub type MapOfSets<A, B> = HashMap<A, HashSet<B>>;
 
@@ -18,16 +13,6 @@ pub struct DB {
 }
 
 impl DB {
-    pub fn new(
-        ingredient_memberships: MapOfSets<bible::IngredientID, RecipeID>,
-    ) -> Self {
-        let recipes = invert(&ingredient_memberships);
-        Self {
-            recipe_ingredients: recipes,
-            ingredients_recipes: ingredient_memberships,
-        }
-    }
-
     pub fn load() -> anyhow::Result<Self> {
         let ingredients = bible::names::ingredient_names()?;
         let identified_recipes = json::identified_recipes()?;
