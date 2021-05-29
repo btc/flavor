@@ -54,7 +54,9 @@ impl DB {
         self.recipe_ingredients.len()
     }
 
-    pub fn ingredients(&self) -> impl Iterator<Item = &bible::IngredientID> {
+    pub fn ingredients_in_a_recipe(
+        &self,
+    ) -> impl Iterator<Item = &bible::IngredientID> {
         self.ingredients_recipes.keys()
     }
 
