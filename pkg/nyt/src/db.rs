@@ -37,7 +37,7 @@ impl DB {
         let recipes = invert(&ingredients_recipes);
         Ok(Self {
             recipe_ingredients: recipes,
-            ingredients_recipes: ingredients_recipes,
+            ingredients_recipes,
         })
     }
 
