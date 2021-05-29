@@ -17,9 +17,9 @@ impl DB {
     pub fn load() -> anyhow::Result<Self> {
         let ingredients = bible::names::ingredient_names()?;
         let identified_recipes = json::identified_recipes()?;
-        let nyt_searcher = Matcher::from_recipes(&identified_recipes);
+        let matcher = Matcher::from_recipes(&identified_recipes);
         let ingredients_recipes =
-            nyt_searcher.match_ingredients_to_recipes(&ingredients);
+            matcher.match_ingredients_to_recipes(&ingredients);
         let recipe_ingredients = invert(&ingredients_recipes);
         Ok(Self {
             recipe_ingredients,
