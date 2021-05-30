@@ -76,7 +76,7 @@ impl DB {
         self.ingredients_recipes
             .iter()
             .filter(|(_, v)| v.is_empty())
-            .map(|(&k,)| k)
+            .map(|(&k, _)| k)
             .map(|id| self.ingredient_name(id))
             .collect()
     }
