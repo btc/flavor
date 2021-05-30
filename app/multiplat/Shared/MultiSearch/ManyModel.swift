@@ -112,8 +112,10 @@ extension ManyModel: SnapshotStrategy {
             guard let h = tableView.headerView(forSection: idx) else {
                 return
             }
-            h.textLabel?.text = titleForHeader(inSection: s)
-            h.textLabel?.sizeToFit()
+
+            var config = h.defaultContentConfiguration()
+            config.text = titleForHeader(inSection: s)
+            h.contentConfiguration = config
         }
     }
 
