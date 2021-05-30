@@ -101,6 +101,19 @@ impl DB {
         Ok(out)
     }
 
+    pub fn pairings_sorted_by_frequency(
+        &self,
+    ) -> Vec<(&str, &str, usize)> {
+        self.pairing_frequencies()
+            .into_iter()
+            .sorted_by_key(|(_, value)| *value)
+            .rev()
+            .map(|((a,b),v)| {
+                (self.ingredient_name(a), self.ingredient_name(b), v)
+            })
+            .collect()
+    }
+
     pub fn pairing_frequencies(
         &self,
     ) -> HashMap<(bible::IngredientID, bible::IngredientID), usize> {
