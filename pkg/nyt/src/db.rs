@@ -75,8 +75,8 @@ impl DB {
     pub fn ingredients_not_in_a_recipe(&self) -> Vec<&str> {
         self.ingredients_recipes
             .iter()
-            .filter(|(_, v)| v.is_empty())
-            .map(|(&k, _)| k)
+            .filter(|(_, recipes)| recipes.is_empty())
+            .map(|(&ingredient, _)| ingredient)
             .map(|id| self.ingredient_name(id))
             .collect()
     }
