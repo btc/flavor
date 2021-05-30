@@ -152,12 +152,23 @@ where
 
 mod tests {
     use crate::DB;
+    use itertools::Itertools;
 
     #[test]
     fn test_pairings() -> anyhow::Result<()> {
         let db = DB::load()?;
+        assert_eq!(20560, db.num_recipes());
         let pairings = db.pairings();
         assert_eq!(18696, pairings.len());
+        let freqs = db.pairing_frequencies();
+        let max = freqs.values().max().unwrap_or(&0);
+        assert_eq!(10540, *max);
+        for ((i, j), v) in freqs.iter().filter(|(_, &v)| v > 19000) {
+            assert_eq!("oil", db.ingredient_name(*i));
+            assert_eq!("salt", db.ingredient_name(*j));
+            assert_eq!(221, *i);
+            assert_eq!(385, *j);
+        }
         Ok(())
     }
 }

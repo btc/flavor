@@ -18,6 +18,7 @@ reqwest = { version = "*", features = ["blocking"] }
 image = "*"
 rayon = "*"
 backoff = "0.3.0"
+plotters = "*"
 
 [[bin]]
 name = "dl_images"
