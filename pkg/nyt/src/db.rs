@@ -131,3 +131,15 @@ where
     }
     output
 }
+
+mod tests {
+    use crate::DB;
+
+    #[test]
+    fn test_pairings() -> anyhow::Result<()> {
+        let db = DB::load()?;
+        let pairings = db.pairings();
+        assert_eq!(18696, pairings.len());
+        Ok(())
+    }
+}
