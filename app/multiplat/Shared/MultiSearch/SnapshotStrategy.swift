@@ -19,7 +19,7 @@ protocol SnapshotStrategy {
     
     func update(searchQuery: String)
 
-    func onCompletion(snapshot: Snapshot, tableView: UITableView)
+    func onCompletion(snapshot: Snapshot, tableView: UITableView) // TODO: remove concrete TableView reference
 
 }
 
