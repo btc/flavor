@@ -52,9 +52,7 @@ impl DB {
         self.recipe_ingredients.len()
     }
 
-    pub fn ingredients(
-        &self,
-    ) -> impl Iterator<Item = &bible::IngredientID> {
+    pub fn ingredients(&self) -> impl Iterator<Item = &bible::IngredientID> {
         self.ingredients_recipes.keys()
     }
 
@@ -74,11 +72,12 @@ impl DB {
             .unwrap()
     }
 
-    pub fn ingredients_not_in_a_recipe(&self) -> HashSet<bible::IngredientID> {
+    pub fn ingredients_not_in_a_recipe(&self) -> Vec<&str> {
         self.ingredients_recipes
             .iter()
             .filter(|(_, v)| v.is_empty())
-            .map(|(&k, _)| k)
+            .map(|(&k,)| k)
+            .map(|id| self.ingredient_name(id))
             .collect()
     }
 

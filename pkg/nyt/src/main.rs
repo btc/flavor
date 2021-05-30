@@ -1,7 +1,7 @@
 use std::process::exit;
 
-use flavor_common::debug_write_sorted;
-use nyt::{DB};
+use flavor_common::{debug_write_json, debug_write_sorted};
+use nyt::DB;
 
 fn main() {
     if let Err(e) = run() {
@@ -12,17 +12,10 @@ fn main() {
 
 fn run() -> anyhow::Result<()> {
     let db = DB::load()?;
-    flavor_common::debug_write_json(&db.ingredients_recipes, "nyt.json")?;
-    write_ingredient_to_recipe_debug_files(&db)?;
+    debug_write_json(&db.ingredients_recipes, "nyt.json")?;
+    debug_write_sorted(
+        &db.ingredients_not_in_a_recipe(),
+        "nyt/not-in-any-recipe.txt",
+    )?;
     Ok(())
-}
-
-fn write_ingredient_to_recipe_debug_files(db: &DB) -> anyhow::Result<()> {
-    let not_in_any_recipe = db
-        .ingredients_not_in_a_recipe()
-        .iter()
-        .map(|&id| db.ingredient_name(id))
-        .collect::<Vec<&str>>();
-    const DEBUG_ALIASES_PATH: &str = "nyt/not-in-any-recipe.txt";
-    debug_write_sorted(&not_in_any_recipe, DEBUG_ALIASES_PATH)
 }
