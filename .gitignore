@@ -82,3 +82,5 @@ Cargo.lock
 node_modules
 nyt.json
 debug/test.json
+most-frequent-pairings.txt
+pairings-histogram.png
