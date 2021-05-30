@@ -3,6 +3,7 @@ use itertools::Itertools;
 use std::collections::{HashMap, HashSet};
 use std::hash::Hash;
 
+use crate::cache::maybe_get_or_insert_with;
 use crate::json::Recipe;
 use crate::matcher::Matcher;
 use crate::{json, RecipeID};
@@ -20,7 +21,11 @@ pub struct DB {
 impl DB {
     pub fn load() -> Result<Self> {
         let names = bible::names::ingredient_names()?;
-        let ingredients_recipes = Self::match_ingredients_to_recipes()?;
+        // TODO(btc): provide intuitive way to invalidate the cache
+        let ingredients_recipes = maybe_get_or_insert_with(
+            "match",
+            Self::match_ingredients_to_recipes,
+        )?;
         let recipe_ingredients = invert(&ingredients_recipes);
         Ok(Self {
             names: names.into_iter().map(|n| (n.id, n)).collect(),
