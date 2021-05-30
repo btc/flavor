@@ -7,6 +7,7 @@ use crate::json::Recipe;
 use crate::matcher::Matcher;
 use crate::{json, RecipeID};
 use bible::IngredientNames;
+use std::cmp::{max, min};
 
 pub type MapOfSets<A, B> = HashMap<A, HashSet<B>>;
 
@@ -93,6 +94,22 @@ impl DB {
             }
         }
         Ok(out)
+    }
+
+    pub fn pairings(&self) -> Vec<(bible::IngredientID, bible::IngredientID)> {
+        let mut out = HashSet::new();
+        for set in self.recipe_ingredients.values() {
+            for &i in set {
+                for &j in set {
+                    if i == j {
+                        continue;
+                    }
+                    let pair = (min(i, j), max(i, j));
+                    out.insert(pair);
+                }
+            }
+        }
+        out.into_iter().collect()
     }
 }
 
