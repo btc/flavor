@@ -108,11 +108,10 @@ impl DB {
         for set in self.recipe_ingredients.values() {
             for &i in set {
                 for &j in set {
-                    if i == j {
-                        continue;
+                    if i < j { // otherwise either identical or in "descending" order
+                        let pair = (min(i, j), max(i, j));
+                        *out.entry(pair).or_default() += 1;
                     }
-                    let pair = (min(i, j), max(i, j));
-                    *out.entry(pair).or_default() += 1;
                 }
             }
         }
