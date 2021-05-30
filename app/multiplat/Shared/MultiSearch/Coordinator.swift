@@ -63,6 +63,15 @@ class Coordinator {
         self.selection = MatrixStore.Selection()
     }
 
+    // MARK: - MISC
+    
+    func selectionIntersection(withRecipe r: RID) -> ([Ingredient], [GID]) {
+        let gs = store.recipes.ingredients(inRecipe: r)
+        let isect = selection.gids.intersection(gs)
+        let igs = store.matrix.ingredients(Array(isect))
+        return (igs, gs)
+    }
+
     // MARK: - DataSource
 
     func clearSelection() {
