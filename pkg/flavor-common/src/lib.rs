@@ -6,6 +6,7 @@ use anyhow::anyhow;
 use anyhow::Result;
 use itertools::Itertools;
 use pathdiff::diff_paths;
+use std::fmt::Display;
 
 pub mod graph;
 
@@ -149,6 +150,18 @@ where
     let s = serde_json::to_string(&data)?;
     let p = repo_root().join("debug").join(path);
     fs::write(p, s)?;
+    Ok(())
+}
+
+pub fn debug_write<S, P>(xs: &[S], path: P) -> anyhow::Result<()>
+    where
+        P: AsRef<Path>,
+        S: AsRef<str> + Display,
+{
+    let path = repo_root().join("debug").join(path);
+    let out = xs.iter().join("\n");
+    fs::create_dir_all(path.parent().ok_or(anyhow!("Path had no parent"))?)?;
+    fs::write(path, out)?;
     Ok(())
 }
 
