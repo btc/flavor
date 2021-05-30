@@ -101,8 +101,10 @@ impl DB {
         Ok(out)
     }
 
-    pub fn pairings(&self) -> Vec<(bible::IngredientID, bible::IngredientID)> {
-        let mut out = HashSet::new();
+    pub fn pairing_frequencies(
+        &self,
+    ) -> HashMap<(bible::IngredientID, bible::IngredientID), usize> {
+        let mut out = HashMap::new();
         for set in self.recipe_ingredients.values() {
             for &i in set {
                 for &j in set {
@@ -110,11 +112,15 @@ impl DB {
                         continue;
                     }
                     let pair = (min(i, j), max(i, j));
-                    out.insert(pair);
+                    *out.entry(pair).or_default() += 1;
                 }
             }
         }
         out.into_iter().collect()
+    }
+
+    pub fn pairings(&self) -> Vec<(bible::IngredientID, bible::IngredientID)> {
+        self.pairing_frequencies().keys().cloned().collect()
     }
 }
 
