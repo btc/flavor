@@ -21,43 +21,8 @@ class CollectionDataSource: UICollectionViewDiffableDataSource<TableSection, Tab
 
         let cellRegistration = UICollectionView.CellRegistration<UICollectionViewListCell, TableItem> { cell, indexPath, item in
 
-            var config = cell.defaultContentConfiguration()
-
-            guard let dataSource = collectionView.dataSource as? CollectionDataSource else {
-                fatalError()
-            }
-
-
-
-            switch item {
-            case let .ingredient(g):
-                config.text = g.titleNormalized.uppercased()
-            case let .recipe(r):
-                let (intersection, ingredients) = coordinator.selectionIntersection(withRecipe: r.id)
-                let desc = intersection.map {
-                    $0.titleNormalized
-                }.joined(separator: ", ")
-                config.text = r.title
-                config.secondaryText = "\(intersection.count) of \(ingredients.count) (\(desc))"
-
-                if let image = dataSource.coordinator.images[.recipe(r)] {
-                    config.image = image
-                    config.imageProperties.maximumSize = CGSize(width: 80, height: 50)
-                } else {
-                    dataSource.coordinator.fetch(identifier: item) {
-                        var currentSnapshot = dataSource.snapshot()
-                        guard currentSnapshot.indexOfItem(item) != nil else {
-                            return
-                        }
-                        currentSnapshot.reloadItems([item])
-                        dataSource.apply(currentSnapshot, animatingDifferences: true)
-                    }
-                }
-            }
-
-
-
-
+            let config = coordinator.update(contentConfiguration: cell.defaultContentConfiguration(),
+                                            forItem: item)
 
             cell.contentConfiguration = config
             cell.backgroundConfiguration = UIBackgroundConfiguration.clear() // TODO systemgray6?
