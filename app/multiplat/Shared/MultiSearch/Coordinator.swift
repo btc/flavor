@@ -100,8 +100,8 @@ class Coordinator {
 
     // MARK: - manage
 
-    func manage(tableView: UITableView) {
-        dataSource = TableDataSource.manage(tableView: tableView, coordinator: self)
+    func manage(view: UITableView) {
+        dataSource = TableDataSource.manage(tableView: view, coordinator: self)
         update()
     }
 
