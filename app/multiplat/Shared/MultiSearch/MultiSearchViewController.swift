@@ -9,7 +9,6 @@ class MultiSearchViewController: UIViewController {
 
     private var coordinator: Coordinator
 
-    
     private var contentView: UITableView = {
         let v = UITableView()
         return v
@@ -63,7 +62,7 @@ class MultiSearchViewController: UIViewController {
         navigationItem.largeTitleDisplayMode = .always
         navigationController?.navigationBar.prefersLargeTitles = true
 
-        coordinator.manage(tableView: contentView)
+        coordinator.manage(view: contentView)
         coordinator.observer = self
     }
     
@@ -93,7 +92,7 @@ extension MultiSearchViewController: CoordinatorObserver {
             let vc = SFSafariViewController(url: url)
             present(vc, animated: true) {
                 if let indexPath = self.coordinator.dataSource?.indexPath(for: .recipe(r)) {
-                    self.collectionView.deselectItem(at: indexPath, animated: true)
+                    self.contentView.deselectRow(at: indexPath, animated: true)
                 }
             }
         }
