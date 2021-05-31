@@ -18,7 +18,7 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, U
 
     static func manage(tableView: UITableView, coordinator: Coordinator) -> TableDataSource {
         let dataSource = TableDataSource(tableView: tableView) {
-            tableView, _, ingredient in
+            tableView, _, item in
 
             let ident = "UITableViewCell" // TODO: extract
             let cell = tableView
@@ -32,39 +32,8 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, U
                     return c
                 }()
 
-            var config = cell.defaultContentConfiguration()
-
-            guard let dataSource = tableView.dataSource as? TableDataSource else {
-                fatalError()
-            }
-
-            switch ingredient {
-            case let .ingredient(g):
-                config.text = g.titleNormalized.uppercased()
-            case let .recipe(r):
-                let (intersection, ingredients) = coordinator.selectionIntersection(withRecipe: r.id)
-                let desc = intersection.map {
-                    $0.titleNormalized
-                }.joined(separator: ", ")
-                config.text = r.title
-                config.secondaryText = "\(intersection.count) of \(ingredients.count) (\(desc))"
-
-                if let image = dataSource.coordinator.images[.recipe(r)] {
-                    config.image = image
-                    config.imageProperties.maximumSize = CGSize(width: 80, height: 50)
-                } else {
-                    if let dataSource = tableView.dataSource as? TableDataSource {
-                        dataSource.coordinator.fetch(identifier: ingredient) {
-                            var currentSnapshot = dataSource.snapshot()
-                            guard currentSnapshot.indexOfItem(ingredient) != nil else {
-                                return
-                            }
-                            currentSnapshot.reloadItems([ingredient])
-                            dataSource.apply(currentSnapshot, animatingDifferences: true)
-                        }
-                    }
-                }
-            }
+            let config = coordinator.update(contentConfiguration: cell.defaultContentConfiguration(),
+                                            forItem: item)
             cell.contentConfiguration = config
 
             return cell

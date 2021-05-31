@@ -10,7 +10,7 @@ class MultiSearchViewController: UIViewController {
     private var coordinator: Coordinator
 
     
-    private var tableView: UITableView = {
+    private var contentView: UITableView = {
         let v = UITableView()
         return v
     }()
@@ -35,7 +35,7 @@ class MultiSearchViewController: UIViewController {
         super.viewDidLoad()
 
         
-        view.addSubview(tableView)
+        view.addSubview(contentView)
         
         let swiftUI = HomeSearchResultsView(query: query)
             .onIngredientSelected { [weak self] g in
@@ -63,16 +63,13 @@ class MultiSearchViewController: UIViewController {
         navigationItem.largeTitleDisplayMode = .always
         navigationController?.navigationBar.prefersLargeTitles = true
 
-        coordinator.manage(tableView: tableView)
+        coordinator.manage(tableView: contentView)
         coordinator.observer = self
     }
     
     override func viewDidLayoutSubviews() {
-        tableView.snp.makeConstraints { (make) -> Void in
-            make.top.equalTo(view)
-            make.bottom.equalTo(view)
-            make.left.equalTo(view)
-            make.right.equalTo(view)
+        contentView.snp.makeConstraints { (make) -> Void in
+            make.edges.equalTo(view)
         }
     }
 }
@@ -94,10 +91,11 @@ extension MultiSearchViewController: CoordinatorObserver {
     func recipeSelected(r: Recipe) {
         if let url = r.url {
             let vc = SFSafariViewController(url: url)
-            present(vc, animated: true)
-        }
-        if let indexPath = coordinator.dataSource?.indexPath(for: .recipe(r)) {
-            tableView.deselectRow(at: indexPath, animated: false)
+            present(vc, animated: true) {
+                if let indexPath = self.coordinator.dataSource?.indexPath(for: .recipe(r)) {
+                    self.collectionView.deselectItem(at: indexPath, animated: true)
+                }
+            }
         }
     }
 }

@@ -124,6 +124,48 @@ class Coordinator {
         }
     }
 
+    func update(contentConfiguration config: UIListContentConfiguration, forItem item: TableItem) -> UIListContentConfiguration {
+
+        var config = config
+
+        switch item {
+        case let .ingredient(g):
+            config.text = g.titleNormalized.uppercased()
+
+        case let .recipe(r):
+
+            let (intersection, ingredients) = selectionIntersection(withRecipe: r.id)
+            let desc = intersection
+                .map {
+                    $0.titleNormalized
+                }
+                .joined(separator: ", ")
+
+            config.text = r.title
+            config.secondaryText = "\(intersection.count) of \(ingredients.count) (\(desc))"
+
+            if let image = images[.recipe(r)] {
+                config.image = image
+                config.imageProperties.maximumSize = CGSize(width: 80, height: 50)
+            } else {
+                fetch(identifier: item) { [weak self] in
+
+                    guard let dataSource = self?.dataSource,
+                          var snapshot = self?.dataSource?.snapshot() else {
+                        fatalError("coordinator must remain in scope and possess a dataSource")
+                    }
+                    let containsItem = snapshot.indexOfItem(item) != nil
+                    if containsItem {
+                        snapshot.reloadItems([item])
+                        dataSource.apply(snapshot, animatingDifferences: true)
+                    }
+                }
+            }
+        }
+        return config
+    }
+
+
     // MARK: - Fetch
     func fetch(identifier: TableItem, reload: Bool = false, completion: (() -> Void)? = nil) {
         guard case let .recipe(r) = identifier, let url = r.image else {
