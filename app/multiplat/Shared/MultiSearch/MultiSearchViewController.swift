@@ -89,7 +89,9 @@ extension MultiSearchViewController: CoordinatorObserver {
 
     func recipeSelected(r: Recipe) {
         if let url = r.url {
-            let vc = SFSafariViewController(url: url)
+            let config = SFSafariViewController.Configuration()
+            config.barCollapsingEnabled = true
+            let vc = SFSafariViewController(url: url, configuration: config)
             present(vc, animated: true) {
                 if let indexPath = self.coordinator.dataSource?.indexPath(for: .recipe(r)) {
                     self.contentView.deselectRow(at: indexPath, animated: true)
