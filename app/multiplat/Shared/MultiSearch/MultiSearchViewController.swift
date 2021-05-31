@@ -9,7 +9,6 @@ class MultiSearchViewController: UIViewController {
 
     private var coordinator: Coordinator
 
-    
     private var contentView: UITableView = {
         let v = UITableView()
         return v
