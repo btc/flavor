@@ -33,6 +33,7 @@
 		6B9B28E025F4A07600B1E611 /* SwiftUIX in Frameworks */ = {isa = PBXBuildFile; productRef = 6B9B28DF25F4A07600B1E611 /* SwiftUIX */; };
 		6BBB91E826488AE100D8856E /* HomeTableHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BBB91E726488AE100D8856E /* HomeTableHeaderView.swift */; };
 		6BBB91E926488AE100D8856E /* HomeTableHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BBB91E726488AE100D8856E /* HomeTableHeaderView.swift */; };
+		6BDA20EC266555BB00951C2A /* CollectionDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BDA20EB266555BB00951C2A /* CollectionDataSource.swift */; };
 		6BDC126F264F13B300175AA2 /* SelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BDC126E264F13B300175AA2 /* SelectionView.swift */; };
 		6BE0ADD026435F650000FAF8 /* HomeSearchResultsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE0ADCF26435F650000FAF8 /* HomeSearchResultsView.swift */; };
 		6BE0ADD126435F650000FAF8 /* HomeSearchResultsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE0ADCF26435F650000FAF8 /* HomeSearchResultsView.swift */; };
@@ -97,6 +98,7 @@
 		6B915B1A26509AC700F45CD9 /* Observer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Observer.swift; sourceTree = "<group>"; };
 		6B915B1C265203CE00F45CD9 /* TableHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableHeaderView.swift; sourceTree = "<group>"; };
 		6BBB91E726488AE100D8856E /* HomeTableHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeTableHeaderView.swift; sourceTree = "<group>"; };
+		6BDA20EB266555BB00951C2A /* CollectionDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectionDataSource.swift; sourceTree = "<group>"; };
 		6BDC126E264F13B300175AA2 /* SelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectionView.swift; sourceTree = "<group>"; };
 		6BE0ADCF26435F650000FAF8 /* HomeSearchResultsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeSearchResultsView.swift; sourceTree = "<group>"; };
 		6BE0ADE4264424EF0000FAF8 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
@@ -269,6 +271,7 @@
 				6BE2AC28264CD7F00060062B /* SingleModel.swift */,
 				6BE2AC34264E48930060062B /* SnapshotStrategy.swift */,
 				6BE2AC30264E06C70060062B /* TableDataSource.swift */,
+				6BDA20EB266555BB00951C2A /* CollectionDataSource.swift */,
 				6B915B1C265203CE00F45CD9 /* TableHeaderView.swift */,
 				6B449DB326560EDD00FC4329 /* TableItem.swift */,
 				6BE2AC36264E48FD0060062B /* TableSection.swift */,
@@ -468,6 +471,7 @@
 				6BE2AC23264C63E80060062B /* MultiSearchView.swift in Sources */,
 				6BE0ADE5264424EF0000FAF8 /* HomeView.swift in Sources */,
 				6B7C387225EF62CF00AF497F /* TabbedContentView.swift in Sources */,
+				6BDA20EC266555BB00951C2A /* CollectionDataSource.swift in Sources */,
 				6B43AE062639E50300F8C07E /* IngredientListDetailView.swift in Sources */,
 				6BFE19C12645A25500D2A98C /* IngredientView.swift in Sources */,
 				6B915B1D265203CE00F45CD9 /* TableHeaderView.swift in Sources */,

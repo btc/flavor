@@ -9,8 +9,14 @@ class MultiSearchViewController: UIViewController {
 
     private var coordinator: Coordinator
 
-    private var contentView: UITableView = {
-        let v = UITableView()
+    private var contentView: UICollectionView = {
+
+        let listConfiguration = UICollectionLayoutListConfiguration(appearance: .plain)
+        let layout = UICollectionViewCompositionalLayout.list(using: listConfiguration)
+
+        let v = UICollectionView(frame: .zero, collectionViewLayout: layout)
+        v.autoresizingMask = [.flexibleHeight, .flexibleWidth]
+        v.backgroundColor = .systemPink
         return v
     }()
     
@@ -94,7 +100,7 @@ extension MultiSearchViewController: CoordinatorObserver {
             let vc = SFSafariViewController(url: url, configuration: config)
             present(vc, animated: true) {
                 if let indexPath = self.coordinator.dataSource?.indexPath(for: .recipe(r)) {
-                    self.contentView.deselectRow(at: indexPath, animated: true)
+                    self.contentView.deselectItem(at: indexPath, animated: true)
                 }
             }
         }

@@ -31,7 +31,7 @@ class Coordinator {
 
     private var many: ManyModel
 
-    var dataSource: TableDataSource?
+    var dataSource: CollectionDataSource?
 
     weak var observer: CoordinatorObserver?
 
@@ -100,8 +100,8 @@ class Coordinator {
 
     // MARK: - manage
 
-    func manage(view: UITableView) {
-        dataSource = TableDataSource.manage(tableView: view, coordinator: self)
+    func manage(view: UICollectionView) {
+        dataSource = CollectionDataSource.manage(collectionView: view, coordinator: self)
         update()
     }
 
