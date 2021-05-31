@@ -3,12 +3,18 @@ import KitchenCommon
 import SwiftUI
 import SafariServices
 
-class MultiSearchViewController: UITableViewController {
-
+class MultiSearchViewController: UIViewController {
+    
     @ObservedObject private var query = HomeSearchResultsView.Query()
 
     private var coordinator: Coordinator
 
+    
+    private var tableView: UITableView = {
+        let v = UITableView()
+        return v
+    }()
+    
     init(store: Store) {
         self.coordinator = Coordinator(store: store)
 
@@ -28,6 +34,9 @@ class MultiSearchViewController: UITableViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
+        
+        view.addSubview(tableView)
+        
         let swiftUI = HomeSearchResultsView(query: query)
             .onIngredientSelected { [weak self] g in
                 guard let this = self else {
@@ -56,6 +65,15 @@ class MultiSearchViewController: UITableViewController {
 
         coordinator.manage(tableView: tableView)
         coordinator.observer = self
+    }
+    
+    override func viewDidLayoutSubviews() {
+        tableView.snp.makeConstraints { (make) -> Void in
+            make.top.equalTo(view)
+            make.bottom.equalTo(view)
+            make.left.equalTo(view)
+            make.right.equalTo(view)
+        }
     }
 }
 
