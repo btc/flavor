@@ -167,6 +167,17 @@ class Coordinator {
 
 
     // MARK: - Fetch
+
+    func prefetchItemsAt(indexPaths: [IndexPath]) {
+        guard let dataSource = dataSource else { return }
+        indexPaths
+            .map(dataSource.itemIdentifier)
+            .compactMap({$0})
+            .forEach({
+                fetch(identifier: $0)
+            })
+    }
+
     func fetch(identifier: TableItem, reload: Bool = false, completion: (() -> Void)? = nil) {
         guard case let .recipe(r) = identifier, let url = r.image else {
             return

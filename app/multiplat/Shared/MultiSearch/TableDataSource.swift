@@ -159,11 +159,6 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, U
 
 extension TableDataSource: UITableViewDataSourcePrefetching {
     func tableView(_ tableView: UITableView, prefetchRowsAt indexPaths: [IndexPath]) {
-        indexPaths
-            .map(itemIdentifier)
-            .compactMap({$0})
-            .forEach({
-                coordinator.fetch(identifier: $0)
-            })
+        coordinator.prefetchItemsAt(indexPaths: indexPaths)
     }
 }
