@@ -9,7 +9,6 @@ import KitchenCommon
 
 class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, UITableViewDelegate {
 
-    private var images: [TableItem: UIImage] = [:]
     private unowned var coordinator: Coordinator!
     private unowned var tableView: UITableView!
 
@@ -50,12 +49,19 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, U
                 config.text = r.title
                 config.secondaryText = "\(intersection.count) of \(ingredients.count) (\(desc))"
 
-                if let image = dataSource.images[.recipe(r)] {
+                if let image = dataSource.coordinator.images[.recipe(r)] {
                     config.image = image
                     config.imageProperties.maximumSize = CGSize(width: 80, height: 50)
                 } else {
                     if let dataSource = tableView.dataSource as? TableDataSource {
-                        dataSource.fetch(identifier: ingredient, reload: true)
+                        dataSource.coordinator.fetch(identifier: ingredient) {
+                            var currentSnapshot = dataSource.snapshot()
+                            guard currentSnapshot.indexOfItem(ingredient) != nil else {
+                                return
+                            }
+                            currentSnapshot.reloadItems([ingredient])
+                            dataSource.apply(currentSnapshot, animatingDifferences: true)
+                        }
                     }
                 }
             }
@@ -188,37 +194,7 @@ extension TableDataSource: UITableViewDataSourcePrefetching {
             .map(itemIdentifier)
             .compactMap({$0})
             .forEach({
-                fetch(identifier: $0)
+                coordinator.fetch(identifier: $0)
             })
-    }
-
-    func fetch(identifier: TableItem, reload: Bool = false) {
-        guard case let .recipe(r) = identifier, let url = r.image else {
-            return
-        }
-        let task = URLSession.shared.dataTask(with: url) { (data, _, _) in
-            guard let data = data else {
-                return
-            }
-            guard let image = UIImage(data: data) else {
-                return
-            }
-            DispatchQueue.main.async {
-                self.images[identifier] = image
-
-                if !reload {
-                    return
-                }
-
-                var currentSnapshot = self.snapshot()
-                guard currentSnapshot.indexOfItem(identifier) != nil else {
-                    return
-                }
-                currentSnapshot.reloadItems([identifier])
-                self.apply(currentSnapshot, animatingDifferences: true)
-
-            }
-        }
-        task.resume()
     }
 }

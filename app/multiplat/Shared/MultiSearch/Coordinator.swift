@@ -23,6 +23,8 @@ class Coordinator {
 
     var mode: Mode { selection.isEmpty ? .initial : .many }
 
+    var images: [TableItem: UIImage] = [:] // TODO impl
+
     private let store: Store
 
     private var initial: InitialModel
@@ -96,7 +98,7 @@ class Coordinator {
         }
     }
 
-    // MARK: - TableView
+    // MARK: - manage
 
     func manage(tableView: UITableView) {
         dataSource = TableDataSource.manage(tableView: tableView, coordinator: self)
@@ -120,5 +122,25 @@ class Coordinator {
             }
             self.observer?.coordinatorChanged()
         }
+    }
+
+    // MARK: - Fetch
+    func fetch(identifier: TableItem, reload: Bool = false, completion: (() -> Void)? = nil) {
+        guard case let .recipe(r) = identifier, let url = r.image else {
+            return
+        }
+        let task = URLSession.shared.dataTask(with: url) { (data, _, _) in
+            guard let data = data else {
+                return
+            }
+            guard let image = UIImage(data: data) else {
+                return
+            }
+            DispatchQueue.main.async {
+                self.images[identifier] = image
+                completion?()
+            }
+        }
+        task.resume()
     }
 }
