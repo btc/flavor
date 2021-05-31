@@ -8,6 +8,9 @@
 import Foundation
 import UIKit
 
+// TODO headers
+// TODO selection appearance
+
 class CollectionDataSource: UICollectionViewDiffableDataSource<TableSection, TableItem> {
 
     private unowned var coordinator: Coordinator!
@@ -52,5 +55,13 @@ extension CollectionDataSource: UICollectionViewDataSourcePrefetching {
 }
 
 extension CollectionDataSource: UICollectionViewDelegate {
+    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        guard let item = itemIdentifier(for: indexPath) else { return }
+        coordinator.didSelect(item: item)
+    }
 
+    func collectionView(_ collectionView: UICollectionView, didDeselectItemAt indexPath: IndexPath) {
+        guard let item = itemIdentifier(for: indexPath) else { return }
+        coordinator.didDeselect(item: item)
+    }
 }
