@@ -118,7 +118,8 @@ pub fn parse_assoc_html(i: &str) -> anyhow::Result<Parse> {
 }
 
 pub fn parse_title_html(i: &str) -> anyhow::Result<Parse> {
-    let (_, result) = complete_title(i).finish().map_err(|e| {
+    let i = i.to_lowercase();
+    let (_, result) = complete_title(&i).finish().map_err(|e| {
         let prefix = i.strip_suffix(e.input).unwrap_or("NULL");
         if prefix.is_empty() {
             return anyhow!("~> {}", e.input);
@@ -133,7 +134,7 @@ pub fn parse_title_html(i: &str) -> anyhow::Result<Parse> {
 fn complete_title(i: &str) -> IResult<&str, Parse> {
     let (remainder, output) = alt((
         all_consuming(qualified),
-        all_consuming(qualified),
+        all_consuming(ingredient),
     ))(i)?;
 
     Ok((remainder, output))
