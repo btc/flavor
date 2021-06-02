@@ -36,6 +36,12 @@ class TableHeaderView: UITableViewHeaderFooterView {
         return v
     }()
 
+    lazy var seeRecipes: UIButton = {
+        return UIButton(type: .system, primaryAction: UIAction(title: "See All") { _ in
+            self.coordinator?.showRecipes()
+        })
+    }()
+
     override init(reuseIdentifier: String?) {
         super.init(reuseIdentifier: Self.reuse)
         clear.translatesAutoresizingMaskIntoConstraints = false
@@ -66,17 +72,20 @@ class TableHeaderView: UITableViewHeaderFooterView {
         // to do so.
         super.updateConfiguration(using: state)
 
-        if !contentView.subviews.contains(clear) {
-            contentView.addSubview(clear)
-            clear.snp.makeConstraints { (make) -> Void in
-                make.height.equalTo(contentView)
-                make.width.equalTo(clear.intrinsicContentSize.width)
-                make.right.equalTo(contentView.layoutMarginsGuide)
-                make.centerY.equalTo(contentView)
+        for button in [clear, seeRecipes] {
+            if !contentView.subviews.contains(button) {
+                contentView.addSubview(button)
+                button.snp.makeConstraints { (make) -> Void in
+                    make.height.equalTo(contentView)
+                    make.width.equalTo(button.intrinsicContentSize.width)
+                    make.right.equalTo(contentView.layoutMarginsGuide)
+                    make.centerY.equalTo(contentView)
+                }
             }
         }
 
-        clear.isHidden = section != .pairingsSelection
+        clear.isHidden = !(section == .pairingsSelection)
+        seeRecipes.isHidden = !(section == .recipes)
     }
 
     override func prepareForReuse() {
