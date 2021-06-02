@@ -157,7 +157,7 @@ mod tests {
     fn test_pairings() -> anyhow::Result<()> {
         let db = DB::load()?;
         let pairings = db.pairings();
-        assert_eq!(18696, pairings.len());
+        assert_eq!(71223, pairings.len());
         Ok(())
     }
 }
