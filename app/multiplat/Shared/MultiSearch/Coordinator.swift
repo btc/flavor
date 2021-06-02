@@ -144,11 +144,15 @@ class Coordinator {
             config.text = r.title
             config.secondaryText = "\(intersection.count) of \(ingredients.count) (\(desc))"
 
+            config.imageProperties.maximumSize = CGSize(width: 80, height: 50)
+            config.imageProperties.reservedLayoutSize = CGSize(width: 80, height: 0)
+
             if let image = images[.recipe(r)] {
                 config.image = image
-                config.imageProperties.maximumSize = CGSize(width: 80, height: 50)
-                config.imageProperties.reservedLayoutSize = CGSize(width: 80, height: 0)
+
             } else {
+                config.image = #imageLiteral(resourceName: "RecipePlaceholder")
+                
                 fetch(identifier: item) { [weak self] in
 
                     guard let dataSource = self?.dataSource,
