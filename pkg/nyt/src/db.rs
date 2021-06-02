@@ -7,8 +7,7 @@ use crate::cache::maybe_get_or_insert_with;
 use crate::json::Recipe;
 use crate::matcher::Matcher;
 use crate::{json, RecipeID};
-use bible::{IngredientID, IngredientNames};
-use rayon::prelude::*;
+use bible::IngredientNames;
 use std::cmp::{max, min};
 
 pub type MapOfSets<A, B> = HashMap<A, HashSet<B>>;
@@ -90,27 +89,26 @@ impl DB {
 
     fn match_ingredients_to_recipes(
     ) -> Result<MapOfSets<bible::IngredientID, RecipeID>> {
+        let mut out = MapOfSets::new();
         let matcher = Matcher::from_recipes(&json::identified_recipes()?);
         let names = bible::names::ingredient_names()?;
-        return Ok(names
-            .par_iter()
-            .map(|name| {
-                let mut set = HashSet::new();
-                for alias in &name.aliases {
-                    let matches = matcher.search(&alias);
-                    set.extend(matches);
-                }
-                (name.id, set)
-            })
-            .collect());
+        for name in names {
+            for alias in &name.aliases {
+                let matches = matcher.search(&alias);
+                out.entry(name.id).or_default().extend(matches);
+            }
+        }
+        Ok(out)
     }
 
-    pub fn pairings_sorted_by_frequency(&self) -> Vec<(&str, &str, usize)> {
+    pub fn pairings_sorted_by_frequency(
+        &self,
+    ) -> Vec<(&str, &str, usize)> {
         self.pairing_frequencies()
             .into_iter()
             .sorted_by_key(|(_, value)| *value)
             .rev()
-            .map(|((a, b), v)| {
+            .map(|((a,b),v)| {
                 (self.ingredient_name(a), self.ingredient_name(b), v)
             })
             .collect()
@@ -123,8 +121,7 @@ impl DB {
         for set in self.recipe_ingredients.values() {
             for &i in set {
                 for &j in set {
-                    if i < j {
-                        // otherwise either identical or in "descending" order
+                    if i < j { // otherwise either identical or in "descending" order
                         let pair = (min(i, j), max(i, j));
                         *out.entry(pair).or_default() += 1;
                     }
