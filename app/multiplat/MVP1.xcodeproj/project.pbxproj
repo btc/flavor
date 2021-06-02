@@ -34,6 +34,8 @@
 		6BBB91E826488AE100D8856E /* HomeTableHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BBB91E726488AE100D8856E /* HomeTableHeaderView.swift */; };
 		6BBB91E926488AE100D8856E /* HomeTableHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BBB91E726488AE100D8856E /* HomeTableHeaderView.swift */; };
 		6BDA20EC266555BB00951C2A /* CollectionDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BDA20EB266555BB00951C2A /* CollectionDataSource.swift */; };
+		6BDA20EE2665D49900951C2A /* CollectionViewPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BDA20ED2665D49900951C2A /* CollectionViewPresentation.swift */; };
+		6BDA20F12666C1EB00951C2A /* SkeletonView in Frameworks */ = {isa = PBXBuildFile; productRef = 6BDA20F02666C1EB00951C2A /* SkeletonView */; };
 		6BDC126F264F13B300175AA2 /* SelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BDC126E264F13B300175AA2 /* SelectionView.swift */; };
 		6BE0ADD026435F650000FAF8 /* HomeSearchResultsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE0ADCF26435F650000FAF8 /* HomeSearchResultsView.swift */; };
 		6BE0ADD126435F650000FAF8 /* HomeSearchResultsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE0ADCF26435F650000FAF8 /* HomeSearchResultsView.swift */; };
@@ -99,6 +101,7 @@
 		6B915B1C265203CE00F45CD9 /* TableHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableHeaderView.swift; sourceTree = "<group>"; };
 		6BBB91E726488AE100D8856E /* HomeTableHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeTableHeaderView.swift; sourceTree = "<group>"; };
 		6BDA20EB266555BB00951C2A /* CollectionDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectionDataSource.swift; sourceTree = "<group>"; };
+		6BDA20ED2665D49900951C2A /* CollectionViewPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectionViewPresentation.swift; sourceTree = "<group>"; };
 		6BDC126E264F13B300175AA2 /* SelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectionView.swift; sourceTree = "<group>"; };
 		6BE0ADCF26435F650000FAF8 /* HomeSearchResultsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeSearchResultsView.swift; sourceTree = "<group>"; };
 		6BE0ADE4264424EF0000FAF8 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
@@ -122,6 +125,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				6BDA20F12666C1EB00951C2A /* SkeletonView in Frameworks */,
 				6B416F4D2652E32900099DF7 /* SnapKit in Frameworks */,
 				6B7C388A25EF62E900AF497F /* KitchenCommon in Frameworks */,
 				6B9B28E025F4A07600B1E611 /* SwiftUIX in Frameworks */,
@@ -272,6 +276,7 @@
 				6BE2AC34264E48930060062B /* SnapshotStrategy.swift */,
 				6BE2AC30264E06C70060062B /* TableDataSource.swift */,
 				6BDA20EB266555BB00951C2A /* CollectionDataSource.swift */,
+				6BDA20ED2665D49900951C2A /* CollectionViewPresentation.swift */,
 				6B915B1C265203CE00F45CD9 /* TableHeaderView.swift */,
 				6B449DB326560EDD00FC4329 /* TableItem.swift */,
 				6BE2AC36264E48FD0060062B /* TableSection.swift */,
@@ -307,6 +312,7 @@
 				6B7C388925EF62E900AF497F /* KitchenCommon */,
 				6B9B28DF25F4A07600B1E611 /* SwiftUIX */,
 				6B416F4C2652E32900099DF7 /* SnapKit */,
+				6BDA20F02666C1EB00951C2A /* SkeletonView */,
 			);
 			productName = "multiplat (iOS)";
 			productReference = 6B7C384E25EF62CF00AF497F /* MVP1.app */;
@@ -406,6 +412,7 @@
 			packageReferences = (
 				6B9B28DE25F4A07600B1E611 /* XCRemoteSwiftPackageReference "SwiftUIX" */,
 				6B416F4B2652E32900099DF7 /* XCRemoteSwiftPackageReference "SnapKit" */,
+				6BDA20EF2666C1EB00951C2A /* XCRemoteSwiftPackageReference "SkeletonView" */,
 			);
 			productRefGroup = 6B7C384F25EF62CF00AF497F /* Products */;
 			projectDirPath = "";
@@ -478,6 +485,7 @@
 				6BE2AC37264E48FD0060062B /* TableSection.swift in Sources */,
 				6BE2AC31264E06C70060062B /* TableDataSource.swift in Sources */,
 				6B513DC1264B110C008D3DA8 /* Util.swift in Sources */,
+				6BDA20EE2665D49900951C2A /* CollectionViewPresentation.swift in Sources */,
 				6BE2AC2B264CD7FA0060062B /* ManyModel.swift in Sources */,
 				6B0E97C025F480E500198DDC /* SearchQueryTokensView.swift in Sources */,
 				6B449DB426560EDD00FC4329 /* TableItem.swift in Sources */,
@@ -906,6 +914,14 @@
 				kind = branch;
 			};
 		};
+		6BDA20EF2666C1EB00951C2A /* XCRemoteSwiftPackageReference "SkeletonView" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Juanpe/SkeletonView.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.16.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -931,6 +947,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 6B9B28DE25F4A07600B1E611 /* XCRemoteSwiftPackageReference "SwiftUIX" */;
 			productName = SwiftUIX;
+		};
+		6BDA20F02666C1EB00951C2A /* SkeletonView */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6BDA20EF2666C1EB00951C2A /* XCRemoteSwiftPackageReference "SkeletonView" */;
+			productName = SkeletonView;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

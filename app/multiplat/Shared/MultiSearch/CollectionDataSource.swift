@@ -7,9 +7,11 @@
 
 import Foundation
 import UIKit
+import SkeletonView
 
-// TODO headers
-// TODO selection appearance
+// TODO headers: how to replicate UITableView
+// TODO section indexes seem get called before the snapshot is populated. or at least, the ds.snapshot and strategy.snapshot are out of sync.
+// TODO shimmer for images: doesn't seem lik eit works out of the box with https://github.com/Juanpe/SkeletonView/issues/396
 
 class CollectionDataSource: UICollectionViewDiffableDataSource<TableSection, TableItem> {
 
@@ -22,29 +24,62 @@ class CollectionDataSource: UICollectionViewDiffableDataSource<TableSection, Tab
 
     static func manage(collectionView: UICollectionView, coordinator: Coordinator) -> CollectionDataSource {
 
+
+//        let headerRegistration = UICollectionView.CellRegistration<UICollectionViewListCell> { (cell, indexPath, section) in
+//            var content = cell.defaultContentConfiguration()
+//            content.text = "foo"
+//            cell.contentConfiguration = content
+//
+//            cell.accessories = [.outlineDisclosure()]
+//        }
+
         let cellRegistration = UICollectionView.CellRegistration<UICollectionViewListCell, TableItem> { cell, indexPath, item in
 
             let config = coordinator.update(contentConfiguration: cell.defaultContentConfiguration(),
                                             forItem: item)
-
             cell.contentConfiguration = config
-            cell.backgroundConfiguration = UIBackgroundConfiguration.clear() // TODO systemgray6?
         }
 
         let dataSource = CollectionDataSource(collectionView: collectionView) {
             // TODO selected background view color  UIColor.systemGray6
-            // TODO get content configuration
             (collectionView: UICollectionView, indexPath: IndexPath, item: TableItem) -> UICollectionViewCell? in
             collectionView.dequeueConfiguredReusableCell(using: cellRegistration, for: indexPath, item: item)
         }
+//
+//        dataSource.supplementaryViewProvider = { (view, kind, index) in
+//            return view.dequeueConfiguredReusableSupplementary(using: headerRegistration, for: index)
+//        }
 
-        // TODO header view TableHeaderView.registerForReuse(on: tableView)
         collectionView.prefetchDataSource = dataSource
         collectionView.allowsMultipleSelection = true
         collectionView.delegate = dataSource
+
         dataSource.collectionView = collectionView
         dataSource.coordinator = coordinator
         return dataSource
+    }
+
+    override func indexTitles(for collectionView: UICollectionView) -> [String]? {
+
+        return nil // TODO what the hell?
+
+        if coordinator.selectedIngredients.count == 1 {
+            return nil
+        }
+        return snapshot().sectionIdentifiers.map {
+            $0.indexTitle
+        }
+    }
+
+    override func collectionView(_ collectionView: UICollectionView, indexPathForIndexTitle title: String, at index: Int) -> IndexPath {
+        let section = snapshot().sectionIdentifiers[index]
+        guard let item = snapshot().itemIdentifiers(inSection: section).first else {
+            fatalError()
+        }
+        guard let indexPath = indexPath(for: item) else {
+            fatalError()
+        }
+        return indexPath
     }
 }
 

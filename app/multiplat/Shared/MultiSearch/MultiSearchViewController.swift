@@ -11,12 +11,17 @@ class MultiSearchViewController: UIViewController {
 
     private var contentView: UICollectionView = {
 
-        let listConfiguration = UICollectionLayoutListConfiguration(appearance: .plain)
-        let layout = UICollectionViewCompositionalLayout.list(using: listConfiguration)
+        var listConfiguration = UICollectionLayoutListConfiguration(appearance: .plain)
+//        listConfiguration.headerMode = .supplementary
+        let layout = UICollectionViewCompositionalLayout {
+            section, env in
+            return NSCollectionLayoutSection.list(using: listConfiguration,
+                                                  layoutEnvironment: env)
+        }
+
 
         let v = UICollectionView(frame: .zero, collectionViewLayout: layout)
         v.autoresizingMask = [.flexibleHeight, .flexibleWidth]
-        v.backgroundColor = .systemPink
         return v
     }()
     

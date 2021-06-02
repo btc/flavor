@@ -139,13 +139,18 @@ public class MatrixStore: NSObject {
 
     public struct Result {
 
-        public struct Rank: Identifiable {
+        public struct Rank: Identifiable, Hashable {
 
             public var id: Int { score }
             public let matched: Int
             public let queryCount: Int
             public let ids: [GID]
 
+
+            public func hash(into hasher: inout Hasher) {
+                hasher.combine(id)
+            }
+            
             var score: Int {
                 queryCount - matched
             }

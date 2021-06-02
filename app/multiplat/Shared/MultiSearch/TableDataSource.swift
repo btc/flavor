@@ -35,7 +35,9 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, U
             let config = coordinator.update(contentConfiguration: cell.defaultContentConfiguration(),
                                             forItem: item)
             cell.contentConfiguration = config
-
+            if config.image == nil {
+                cell.imageView?.isSkeletonable = true
+            }
             return cell
         }
         TableHeaderView.registerForReuse(on: tableView)
