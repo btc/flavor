@@ -142,7 +142,8 @@ class Coordinator {
                 .joined(separator: ", ")
 
             config.text = r.title
-            config.secondaryText = "\(intersection.count) of \(ingredients.count) (\(desc))"
+            config.secondaryText = "\(intersection.count) of the \(ingredients.count) in recipe \n(\(desc))"
+            config.secondaryTextProperties.color = .secondaryLabel
 
             config.imageProperties.maximumSize = CGSize(width: 80, height: 50)
             config.imageProperties.reservedLayoutSize = CGSize(width: 80, height: 0)
