@@ -7,8 +7,6 @@ protocol SnapshotStrategy {
 
     var navigationTitle: String { get }
 
-    var sectionIndexTitles: [String]? { get }
-
     var sections: [TableSection] { get }
 
     func items(forSection s: TableSection) -> [TableItem]?
@@ -20,10 +18,16 @@ protocol SnapshotStrategy {
     func update(searchQuery: String)
 
     func onCompletion(snapshot: Snapshot, tableView: UITableView)
-
 }
 
 extension SnapshotStrategy {
+
+    var sectionIndexTitles: [String]? {
+        snapshot().sectionIdentifiers.map {
+            $0.indexTitle
+        }
+    }
+
     func snapshot() -> Snapshot {
         var snapshot = Snapshot()
         snapshot.appendSections(sections)

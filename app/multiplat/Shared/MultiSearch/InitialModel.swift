@@ -45,10 +45,6 @@ class InitialModel: SnapshotStrategy {
         alphas.count
     }
 
-    var sectionIndexTitles: [String]? {
-        alphas.map { $0.uppercased() }
-    }
-
     var sections: [TableSection] {
         (0..<numberOfSections).map {
             let s = alpha(forSection: $0)

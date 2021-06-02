@@ -35,20 +35,9 @@ extension ManyModel: SnapshotStrategy {
         return "\(count) \(noun)".uppercased()
     }
 
-    var sectionIndexTitles: [String]? {
-        if aSingleIngredientIsSelected {
-            return nil
-        }
-        return ["$", "R"] // for selected and recipes
-            + results.ranks.map { r in
-                r.isPerfect ? "P" : String(r.matched)
-            }
-            + ["E"] // is for End
-    }
-
     var sections: [TableSection] {
         var ret = [TableSection.pairingsSelection, TableSection.recipes]
-            + results.ranks.map { TableSection.pairings($0.id) }
+            + results.ranks.map { TableSection.pairings($0) }
 
         if !aSingleIngredientIsSelected {
             ret.append(.footer)
@@ -65,10 +54,7 @@ extension ManyModel: SnapshotStrategy {
     func items(forSection s: TableSection) -> [TableItem]? {
 
         switch s {
-        case let .pairings(rankID):
-            guard let rank = rank(id: rankID) else {
-                return nil
-            }
+        case let .pairings(rank):
             return store.matrix.ingredients(rank.ids).map {
                 .ingredient($0)
             }
@@ -94,10 +80,7 @@ extension ManyModel: SnapshotStrategy {
             return "END"
         case .pairingsSelection:
             return "SELECTED FLAVOR$"
-        case let .pairings(id):
-            guard let rank = rank(id: id) else {
-                return "BUG1"
-            }
+        case let .pairings(rank):
             return dynamicHeaderText(for: rank)
         default:
             return "BUG"
