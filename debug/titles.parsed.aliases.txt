@@ -1,5 +1,6 @@
 achiote seeds | annato seeds
 achiote | annatto
+acorn squash | squash, acorn | squash, winter | winter squash
 adobo sauce | adobo seasoning | chiles, chipotle
 aduki | adzuki beans | azuki beans | beans, adzuki
 affectionately as nooch | nutritional yeast
@@ -22,6 +23,8 @@ anasazi beans | beans, anasazi
 ancho chiles | chiles, ancho
 anise hyssop | licorice mint
 anise seeds
+anise, star | star anise
+apple cider vinegar | cider vinegar | vinegar, apple cider | vinegar, cider
 apple cider | cider vinegar | vinegar | vinegar, cider
 apricots | apricots, dried | dried apricots
 apricots | apricots, dried | dried apricots
@@ -29,11 +32,14 @@ arame | dulse | hiziki | kelp | nori | sea vegetables | seaweed | wakame
 arame | dulse | hiziki | kombu | nori | sea vegetables | wakame
 arame | kelp | kelp granules | kelp powder | kombu | sea vegetables | wakame
 arame | sea vegetables
+arborio rice | rice, arborio | risotto
+arborio | carnaroli rice | recommendations for rice | rice, carnaroli | risotto
 arborio | recommendations for rice | risotto
 argan oil | oil, argan
 artichoke hearts | artichokes
 artichoke hearts | artichokes
 artichokes | jerusalem | sunchokes
+artichokes, jerusalem | jerusalem artichokes | sunchokes
 arugula | rocket
 asafoetida powder | hing
 asiago cheese | cheese, asiago
@@ -49,6 +55,7 @@ autumn | seasonality | spring | summer | winter
 avocado
 avocado oil | oil, avocado
 açai
+baby garlic | garlic, green | green garlic | spring garlic
 balsamic vinegar | vinegar, balsamic
 bamboo shoots
 bananas
@@ -58,13 +65,25 @@ basil
 basil, thai | thai basil
 basmati | brown basmati rice | rice
 bay leaf
+bean sprouts | mung bean | sprouts | sprouts, bean
+bean thread noodles | cellophane | noodles | noodles, bean thread
 beans | beans, kidney | kidney beans | red
 beans | beans, navy | beans, white | cannellini | navy beans | white beans
+beans | beans, string | green | string beans
 beans | cannellini | cannellini beans
 beans, black | black beans | turtle beans
+beans, borlotti | beans, cranberry | borlotti beans | cranberry beans
+beans, broad | beans, fava | broad beans | fava beans
+beans, cannellini | beans, white | cannellini beans | white beans
 beans, fava | broad beans | fava beans
 beans, flageolet | flageolet beans
+beans, french green | french green beans | haricots verts
+beans, garbanzo | chickpeas | garbanzo beans
+beans, gigante | giant beans | gigande beans | gigante beans
 beans, great northern | beans, white | great northern beans | white beans
+beans, kidney | beans, red | kidney beans | red beans
+beans, lima | butter beans | lima beans
+beans, long | long beans | yard-long beans
 beans, mung | mung beans
 beans, mung | mung beans
 beans, navy | navy beans | yankee beans
@@ -75,24 +94,34 @@ beets
 beets | carrots | parsnips | root vegetables | rutabagas | sweet potatoes | turnips
 belgian endive | endive
 bell peppers
+bell peppers | peppers, bell
+beluga | black lentils | lentils, black
 berries | blackberries
 berries | blackberries | blueberries | mixed berries | raspberries | specific berries | strawberries
+bibb lettuce | butter lettuce | lettuce, bibb | lettuce, butter
 bibb | boston lettuce | butter lettuce | lettuce, butter
 bitter melon | melon, bitter
 bitterness
 black garlic | garlic, black
 black pepper | pepper, black
 black radishes | radishes, black
+black rice | forbidden rice | rice, black
 black salt | salt, black
 black truffles | truffles, black
 black trumpet mushrooms | mushrooms, black trumpet
 black | cavolo nero | kale
 blackberries | boysenberries
+blood oranges | oranges | oranges, blood
+blue cheese | cheese, blue | cheese, gorgonzola | gorgonzola cheese
 blue cheese | cheese, blue | cheese, roquefort | roquefort cheese
+blue cheese | cheese, blue | cheese, stilton | stilton cheese
 blueberries
 bok choy | cabbage, chinese | chinese cabbage | napa cabbage
 bok choy | chinese cabbage | pak choi
+boletes | cèpes | mushrooms | mushrooms, porcini | porcini mushrooms | wild
+bomba rice | rice, bomba | spanish cuisine
 borage
+boston lettuce | butter lettuce | lettuce, boston | lettuce, butter
 bragg liquid aminos
 brazil nuts | nuts, brazil
 brazil nuts | nuts, brazil
@@ -107,9 +136,12 @@ broccolini
 brown lentils | lentils, brown
 brown miso | miso, brown
 brown rice syrup | rice malt syrup
+brown rice syrup | rice syrup | syrup, rice
+brown rice vinegar | chinese black vinegar | vinegar, brown rice
 brown rice | rice, brown
 brown rice | rice, brown
 brussels sprouts
+buckwheat noodles | noodles | noodles, buckwheat | soba
 buckwheat sprouts | sprouts, buckwheat
 buckwheat | kasha | toasted buckwheat groats
 bulgur | wheat berries
@@ -117,7 +149,11 @@ burdock | burdock root | gobo root
 burmese cuisine
 burrata cheese | cheese, burrata
 butter
+butter, clarified | clarified butter | ghee
+buttercup squash | squash, buttercup | squash, winter | winter squash
 buttermilk, low-fat | low-fat buttermilk
+butternut squash | squash, butternut | squash, winter | winter squash
+button mushrooms | mushrooms, button | white mushrooms
 button | mushrooms | mushrooms, white | white mushrooms
 cabbage | mixed cabbages
 cabbage, chinese | cabbage, napa | chinese cabbage | napa cabbage
@@ -130,12 +166,14 @@ cacao | chocolate, dark | cocoa powder | dark chocolate
 cajun cuisine
 camelina seed oil | oil, camelina seed
 canola oil | oil, canola
+canola oil | oil, canola | oil, rapeseed | rapeseed oil
 cantaloupe melon | melon, cantaloupe
 cantaloupe | melon
 capers
 carambola | star fruit
 caramel
 caraway seeds
+caraway seeds | seeds, caraway
 cardamom
 caribbean cuisines | jamaican cuisine
 caribbean cuisines | jamaican cuisine
@@ -151,12 +189,16 @@ celeriac | celery root
 celery
 celery salt
 celery seeds
+cellophane | glass noodles | noodles | noodles, glass
+cellophane | mung bean noodles | noodles | noodles, mung bean
 champagne vinegar | vinegar, champagne
 chanterelle mushrooms | mushrooms, chanterelle
 chard | chard, swiss | swiss chard
 chayote | chayote squash | mirliton | squash, summer | summer squash
 cheddar cheese | cheese, cheddar
+cheese | cheese, cotija | cotija cheese | queso añejo
 cheese | macaroni
+cheese, chèvre | cheese, goat | chèvre cheese | fresh goat cheese | goat cheese
 cheese, cottage | cottage cheese
 cheese, cottage | cottage cheese
 cheese, cream | cream cheese
@@ -168,6 +210,7 @@ cheese, gouda | gouda cheese
 cheese, gruyère | gruyère cheese
 cheese, halloumi | halloumi cheese
 cheese, havarti | havarti cheese
+cheese, jack | jack cheese | monterey jack
 cheese, manchego | manchego cheese
 cheese, mozzarella | mozzarella cheese
 cheese, parmesan | parmesan cheese
@@ -193,6 +236,7 @@ chickpeas | garbanzo beans
 chickpeas | garbanzo beans
 chickpeas | legumes | lentils | peanuts | peas | soybeans | specific beans
 chickpeas | peas, split | pulses | specific beans | specific lentils | split peas
+chile peppers | chiles | peppers, chile
 chiles
 chiles, chipotle | chipotle chiles
 chiles, guajillo | guajillo chiles
@@ -206,6 +250,7 @@ chili garlic sauce | sriracha
 chili oil | oil, chili
 chili pepper flakes
 chili powder
+chinese chives | chives, garlic | garlic chives
 chinese cuisine
 chinese egg noodles | noodles, chinese egg
 chinese five-spice powder | five-spice powder
@@ -225,6 +270,7 @@ coconut water
 collard greens | greens, collard
 coriander
 corn
+corn salad | lamb’s lettuce | lettuce, lamb’s | mâche
 cornmeal | grits | polenta
 cornstarch
 couscous, israeli | israeli couscous
@@ -232,21 +278,29 @@ couscous, whole-wheat | whole-wheat couscous
 cranberries
 cranberries, dried | dried cranberries
 cream, heavy | heavy cream
+cremini mushrooms | crimini | italian brown mushrooms | mushrooms, cremini
+crookneck squash | squash, crookneck | squash, summer | summer squash
 crème fraîche | fromage blanc
 cuban cuisine
 cucumbers
 cumin
+curly endive | endive, curly | frisée
 curly endive | frisée
 curry leaf | curry leaves
 curry powder | turmeric | which contains turmeric
 daikon
+daikon sprouts | radish | sprouts | sprouts, daikon
+daikon | daikon radishes | radishes, daikon
+daikon | radish sprouts | sprouts | sprouts, radish
 daikon | radishes
 dandelion greens | greens, dandelion
 dandelion | dandelion greens | greens
 dark miso | miso, dark
+dashi | stock, vegetable | vegetable stock
 date sugar | sugar, date
 dates
 dehydrating
+delicata squash | squash, delicata | squash, winter | winter squash
 desserts
 dill | dill seeds | dill weed
 dill | dill seeds | dill weed
@@ -277,6 +331,7 @@ fiddlehead ferns
 filberts | hazelnuts
 fingerling potatoes | potatoes, fingerling
 five-spice powder
+flat-leaf parsley | generally italian parsley | parsley, generally italian
 flax seeds | flaxseeds | seeds, flax
 flaxseed oil | oil, flaxseed
 flaxseed oil | oil, flaxseed
@@ -311,6 +366,8 @@ grapefruit
 grapeseed oil | oil, grapeseed
 greek cuisine | mediterranean cuisines
 green lentils | lentils, green
+green mangoes | mangoes | mangoes, green
+green onions | onions, green | scallions
 green onions | scallions | spring onions
 green plantains | plantains, green
 green tomatoes | tomatoes, green
@@ -333,8 +390,10 @@ himalayan salt | salt, himalayan
 hominy
 hominy | posole
 honey
+honey | honey, vegan | vegan honey
 honeydew melon | melon, honeydew
 hot pepper sauce | pepper sauce
+hubbard squash | squash, hubbard | squash, winter | winter squash
 huckleberries
 huitlacoche
 indian cuisine
@@ -346,11 +405,13 @@ jaggery
 japanese basil | perilla | shiso leaf
 japanese cuisine
 japanese tofu | tofu, japanese
+jasmine rice | rice, jasmine | thai cuisine
 jowar | milo | sorghum
 juices | smoothies
 juices | smoothies
 juniper berries
 jícama
+kabocha squash | squash, kabocha | squash, winter | winter squash
 kaffir lime | kaffir lime leaves
 kalamata olives | olives, kalamata
 kale
@@ -384,6 +445,9 @@ lentils, red | red lentils
 lentils, yellow | yellow lentils
 lettuce | romaine
 lettuce, romaine | romaine lettuce
+light miso | miso, light | sweet miso
+light | miso | miso, white | white miso
+light | miso | miso, yellow | yellow miso
 liquid smoke
 lobster mushrooms | mushrooms, lobster
 lotus root
@@ -396,6 +460,7 @@ mandarin oranges | oranges, mandarin
 mandarin | mandarins | oranges
 mandarin | oranges | tangerines
 mangoes
+manzanilla olives | olives, manzanilla | spanish olives
 maple sugar | sugar, maple
 maple syrup
 marjoram
@@ -427,6 +492,7 @@ nama-fu | recommendations for seitan
 native american cuisine
 nectarines | tips for peaches
 nettles | stinging nettles
+new potatoes | potatoes, new | red potatoes
 new | potatoes | potatoes, red | red potatoes
 nigella seeds
 niçoise olives | olives, niçoise
@@ -434,6 +500,7 @@ noodles, ramen | ramen noodles
 noodles, somen | somen noodles
 noodles, udon | udon noodles
 nutmeg
+nutritional yeast | yeast, nutritional
 oatmeal | oats
 oil
 oil substitutes
@@ -453,6 +520,7 @@ okra
 olives
 olives, picholine | picholine olives
 onions
+onions | onions, red | red onions
 onions, pearl | pearl onions
 onions, spring | scallions | spring onions
 onions, vidalia | vidalia onions
@@ -462,18 +530,23 @@ organic produce
 orzo | pasta
 palm shortening
 palm sugar | sugar, palm
+paprika | paprika, spanish | smoked | spanish paprika
 paprika | pimenton | smoked
 paprika | smoked
 parsley root
 parsnips
 passion fruit
+pattypan squash | squash, pattypan | squash, summer | summer squash
 pea shoots | shoots, pea
 pea sprouts | sprouts, pea
 pea | pea shoots | shoots
 peaches
 peanut butter | peanuts
 pears
+peas, snap | snap peas | sugar snap peas
+peas, snow | snow peas
 peas, split | split peas
+peas, sugar snap | sugar snap peas
 pecans
 pepitas | pumpkin seeds | seeds, pumpkin
 pepper | szechuan | szechuan pepper
@@ -494,6 +567,7 @@ pomelo | recommendations for grapefruit
 poppy seeds | seeds, poppy
 poppy | poppy seeds | seeds
 potatoes, russet | russet potatoes
+potatoes, sweet | sweet potatoes
 potatoes, white | white potatoes
 pressure-cooking
 pumpkin seeds | seeds, pumpkin
@@ -514,6 +588,7 @@ rice | wild | wild rice
 rice, sticky | sticky rice
 rice, sushi | sushi rice
 rice, wild | wild rice
+root vegetables | vegetables, root
 rosemary
 rutabagas
 rye berries | whole rye
@@ -559,6 +634,7 @@ spinach
 spring
 sprouts
 sprouts, sunflower seed | sunflower seed sprouts
+squash, summer | squash, yellow | summer squash | yellow squash
 squash, summer | summer squash | zucchini
 star anise
 strawberries
