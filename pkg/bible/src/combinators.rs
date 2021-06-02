@@ -105,6 +105,19 @@ impl Parse {
 }
 
 pub fn parse_assoc_html(i: &str) -> anyhow::Result<Parse> {
+    let (_, result) = complete_assoc(i).finish().map_err(|e| {
+        let prefix = i.strip_suffix(e.input).unwrap_or("NULL");
+        if prefix.is_empty() {
+            return anyhow!("~> {}", e.input);
+        } else {
+            return anyhow!("{1}~~X~~>{0}", e.input, prefix,);
+        }
+    })?;
+
+    Ok(result)
+}
+
+pub fn parse_title_html(i: &str) -> anyhow::Result<Parse> {
     let (_, result) = complete_title(i).finish().map_err(|e| {
         let prefix = i.strip_suffix(e.input).unwrap_or("NULL");
         if prefix.is_empty() {
@@ -118,6 +131,15 @@ pub fn parse_assoc_html(i: &str) -> anyhow::Result<Parse> {
 }
 
 fn complete_title(i: &str) -> IResult<&str, Parse> {
+    let (remainder, output) = alt((
+        all_consuming(qualified),
+        all_consuming(qualified),
+    ))(i)?;
+
+    Ok((remainder, output))
+}
+
+fn complete_assoc(i: &str) -> IResult<&str, Parse> {
     let (remainder, output) = alt((
         all_consuming(fallback), // why need to be first?
         all_consuming(general_eg_specifics),
@@ -422,7 +444,7 @@ mod tests {
         let titles = get_some_titles()?;
         for input in titles {
             let lower = input.to_lowercase();
-            match complete_title(&lower) {
+            match complete_assoc(&lower) {
                 Err(e) => {
                     return Err(anyhow!("error: {}", e));
                 }
@@ -442,7 +464,7 @@ mod tests {
         let titles = get_some_titles()?;
         for input in titles {
             let lower = input.to_lowercase();
-            match complete_title(&lower) {
+            match complete_assoc(&lower) {
                 Err(e) => {
                     return Err(anyhow!("error: {}", e));
                 }
@@ -485,7 +507,7 @@ mod tests {
             // TODO add valid qualifiers ("beans, black", set! {"beans, black", "black, beans"}),
         ];
         return run_test_cases_on_combinator(
-            complete_title,
+            complete_assoc,
             cases.as_slice(),
         );
     }
