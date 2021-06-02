@@ -95,6 +95,10 @@ impl Parse {
         self.names.insert(s);
     }
 
+    fn remove<S: AsRef<str>>(&mut self, s: S) {
+        self.names.remove(s.as_ref());
+    }
+
     pub fn names_as_refs(&self) -> HashSet<&str> {
         self.names.iter().map(|s| s.as_ref()).collect()
     }
@@ -105,34 +109,50 @@ impl Parse {
 }
 
 pub fn parse_assoc_html(i: &str) -> anyhow::Result<Parse> {
-    let (_, result) = complete_assoc(i).finish().map_err(|e| {
-        let prefix = i.strip_suffix(e.input).unwrap_or("NULL");
-        if prefix.is_empty() {
-            return anyhow!("~> {}", e.input);
-        } else {
-            return anyhow!("{1}~~X~~>{0}", e.input, prefix,);
-        }
-    })?;
-
+    let (_, result) = complete_assoc(i)
+        .finish()
+        .map_err(nom_error_to_anyhow_debuggable(i))?;
     Ok(result)
 }
 
 pub fn parse_title_html(i: &str) -> anyhow::Result<Parse> {
     let i = i.to_lowercase();
-    let (_, result) = complete_title(&i).finish().map_err(|e| {
+    let result = complete_title(&i)
+        .finish()
+        .map(|(_, p)| p)
+        .map(filter_restricted)
+        .map_err(nom_error_to_anyhow_debuggable(&i))?;
+    Ok(result)
+}
+
+pub fn filter_restricted(mut p: Parse) -> Parse {
+    lazy_static! {
+        static ref restricted: Vec<&'static str> = { vec![
+        "mixed",
+        ]};
+    }
+    for elem in restricted.iter() {
+        p.remove(elem);
+    }
+    return p;
+}
+
+pub fn nom_error_to_anyhow_debuggable(
+    i: &str,
+) -> impl '_ + Fn(nom::error::Error<&str>) -> anyhow::Error {
+    return move |e: nom::error::Error<&str>| {
         let prefix = i.strip_suffix(e.input).unwrap_or("NULL");
         if prefix.is_empty() {
             return anyhow!("~> {}", e.input);
         } else {
             return anyhow!("{1}~~X~~>{0}", e.input, prefix,);
         }
-    })?;
-
-    Ok(result)
+    };
 }
 
 fn complete_title(i: &str) -> IResult<&str, Parse> {
     let (remainder, output) = alt((
+        all_consuming(complete_assoc),
         all_consuming(qualified_scary),
         all_consuming(ingredient),
         all_consuming(map(

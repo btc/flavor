@@ -1,10 +1,12 @@
 achiote seeds | annato seeds
 achiote | annatto
+adobo sauce | adobo seasoning | chiles, chipotle
 aduki | adzuki beans | azuki beans | beans, adzuki
 affectionately as nooch | nutritional yeast
 african cuisines | ethiopian cuisine | moroccan cuisine
 agar | agar-agar | kanten
 agave nectar
+air-popped popcorn | popcorn, air-popped
 aka red chicory | chicory | radicchio
 alfalfa sprouts | sprouts, alfalfa
 allspice
@@ -52,6 +54,7 @@ banyuls vinegar | vinegar, banyuls
 barley malt
 basil
 basil, thai | thai basil
+basmati | brown basmati rice | rice
 bay leaf
 beans | beans, kidney | kidney beans | red
 beans | beans, navy | beans, white | cannellini | navy beans | white beans
@@ -67,8 +70,9 @@ beans, pinto | pinto beans
 beer vinegar | vinegar, beer
 beet greens | greens, beet
 beets
-beets | carrots | mixed | parsnips | root vegetables | rutabagas | sweet potatoes | turnips
+beets | carrots | parsnips | root vegetables | rutabagas | sweet potatoes | turnips
 belgian endive | endive
+bell peppers
 berries | blackberries
 berries | blackberries | blueberries | mixed berries | raspberries | specific berries | strawberries
 bibb | boston lettuce | butter lettuce | lettuce, butter
@@ -91,6 +95,7 @@ bragg liquid aminos
 brazil nuts | nuts, brazil
 brazil nuts | nuts, brazil
 brazilian cuisine
+breakfast | brunch
 brie cheese | cheese, brie
 broccoli
 broccoli raab | broccoli rabe | rapini
@@ -100,6 +105,7 @@ broccolini
 brown lentils | lentils, brown
 brown miso | miso, brown
 brown rice syrup | rice malt syrup
+brown rice | rice, brown
 brown rice | rice, brown
 brussels sprouts
 buckwheat sprouts | sprouts, buckwheat
@@ -111,6 +117,7 @@ burrata cheese | cheese, burrata
 butter
 buttermilk, low-fat | low-fat buttermilk
 button | mushrooms | mushrooms, white | white mushrooms
+cabbage | mixed cabbages
 cabbage, chinese | cabbage, napa | chinese cabbage | napa cabbage
 cabbage, green | green cabbage
 cabbage, red | red cabbage
@@ -132,6 +139,7 @@ caribbean cuisines | jamaican cuisine
 caribbean cuisines | jamaican cuisine
 carrots
 cascabel chiles | chiles, cascabel
+cashew nut butter | cashews
 cashew | cashew cream | cream
 cassava | yuca
 cauliflower
@@ -146,6 +154,7 @@ chanterelle mushrooms | mushrooms, chanterelle
 chard | chard, swiss | swiss chard
 chayote | chayote squash | mirliton | squash, summer | summer squash
 cheddar cheese | cheese, cheddar
+cheese | macaroni
 cheese, cottage | cottage cheese
 cheese, cottage | cottage cheese
 cheese, cream | cream cheese
@@ -171,6 +180,7 @@ cheese, romano | romano cheese
 cheese, smoked mozzarella | smoked mozzarella cheese
 cheese, swiss | swiss cheese
 cheese, taleggio | taleggio cheese
+cherries, sour | sour cherries | sweet
 chervil
 chestnuts
 chia seeds
@@ -181,6 +191,7 @@ chickpeas | garbanzo beans
 chickpeas | garbanzo beans
 chickpeas | legumes | lentils | peanuts | peas | soybeans | specific beans
 chickpeas | peas, split | pulses | specific beans | specific lentils | split peas
+chiles
 chiles, chipotle | chipotle chiles
 chiles, guajillo | guajillo chiles
 chiles, habanero | habanero chiles
@@ -238,6 +249,7 @@ desserts
 dill | dill seeds | dill weed
 dill | dill seeds | dill weed
 dill | dill seeds | dill weed
+dinner | lunch
 dried figs | figs | figs, dried
 dried figs | figs, dried
 dried herbs | herbs, dried
@@ -254,6 +266,7 @@ epazote
 escarole
 espelette pepper | pepper, espelette
 ethiopian cuisine
+extra-firm | firm tofu | tofu, firm
 fennel
 fennel pollen
 fennel seeds
@@ -282,6 +295,7 @@ garden cress | land cress | watercress
 garlic
 garlic scapes
 ghee
+ginger
 glasswort | samphire | sea beans
 gluten
 gluten-free
@@ -316,6 +330,7 @@ hijiki | hiziki
 himalayan salt | salt, himalayan
 hominy
 hominy | posole
+honey
 honeydew melon | melon, honeydew
 hot pepper sauce | pepper sauce
 huckleberries
@@ -334,6 +349,7 @@ juices | smoothies
 juices | smoothies
 juniper berries
 jícama
+kaffir lime | kaffir lime leaves
 kalamata olives | olives, kalamata
 kale
 kamut
@@ -400,6 +416,7 @@ moroccan cuisine
 mung bean sprouts | sprouts, mung bean
 muscovado sugar | sugar, muscovado
 mushroom stock | stock, mushroom
+mushrooms
 mushrooms, oyster | oyster mushrooms
 mushrooms, pom pom | pom pom mushrooms
 mushrooms, portobello | portobello mushrooms
@@ -415,6 +432,8 @@ noodles, ramen | ramen noodles
 noodles, somen | somen noodles
 noodles, udon | udon noodles
 nutmeg
+oatmeal | oats
+oil
 oil substitutes
 oil, olive | olive oil
 oil, peanut | peanut oil
@@ -429,7 +448,9 @@ oil, sunflower seed | sunflower seed oil
 oil, vegetable | vegetable oil
 oil, walnut | walnut oil
 okra
+olives
 olives, picholine | picholine olives
+onions
 onions, pearl | pearl onions
 onions, spring | scallions | spring onions
 onions, vidalia | vidalia onions
@@ -448,6 +469,8 @@ pea shoots | shoots, pea
 pea sprouts | sprouts, pea
 pea | pea shoots | shoots
 peaches
+peanut butter | peanuts
+pears
 peas, split | split peas
 pecans
 pepitas | pumpkin seeds | seeds, pumpkin
@@ -462,6 +485,7 @@ piecrusts, vegan | vegan piecrusts
 pignoli | pine nuts
 pineapple
 pistachios
+plantains
 plums
 pomegranate molasses
 pomelo | recommendations for grapefruit
@@ -483,6 +507,7 @@ raisins
 ramps
 raspberries
 rhubarb
+rice
 rice | wild | wild rice
 rice, sticky | sticky rice
 rice, sushi | sushi rice
@@ -494,6 +519,7 @@ saffron
 sage
 salad dressings
 salsify
+salt
 salt, sea | sea salt
 salt, smoked | smoked salt
 salt, truffle | truffle salt
@@ -529,6 +555,7 @@ specific vinegars | vinegar
 spelt berries
 spinach
 spring
+sprouts
 sprouts, sunflower seed | sunflower seed sprouts
 squash, summer | summer squash | zucchini
 star anise
@@ -540,6 +567,7 @@ super-firm tofu | tofu, super-firm
 sweet potatoes
 tahini
 tamari
+tamarind | tamarind paste
 taro | taro root
 tarragon
 tat soi | tatsoi
@@ -549,9 +577,12 @@ thai cuisine
 thanksgiving
 thickening agents
 thyme
+tofu
 tofu skin | yuba
 tofu skin | yuba
 tomatillos
+tomato juice | tomato paste | tomato sauce | tomatoes
+trail bars | trail mix
 triticale
 truffles, white | white truffles
 turkish cuisine

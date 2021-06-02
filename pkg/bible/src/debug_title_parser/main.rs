@@ -6,6 +6,12 @@ use itertools::Itertools;
 use scraper::{ElementRef, Html};
 use std::convert::TryInto;
 
+// https://unix.stackexchange.com/questions/45626/output-file-contents-while-they-change
+
+// TODO rm aliases like:
+// mixed
+// button
+//
 fn main() -> anyhow::Result<()> {
     let book_path = book_path();
     let paths = file_paths_sorted(book_path)?;
