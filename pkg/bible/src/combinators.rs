@@ -135,6 +135,14 @@ fn complete_title(i: &str) -> IResult<&str, Parse> {
     let (remainder, output) = alt((
         all_consuming(qualified_scary),
         all_consuming(ingredient),
+        all_consuming(map(
+            separated_pair(
+                leftside,
+                multispace1,
+                delimited(tag("("), parenthesized, tag(")")),
+            ),
+            Parse::from,
+        )),
     ))(i)?;
 
     Ok((remainder, output))

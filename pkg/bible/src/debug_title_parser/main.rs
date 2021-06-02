@@ -33,6 +33,7 @@ fn main() -> anyhow::Result<()> {
         titles_htmls.iter().map(|doc| doc.root_element()).collect();
     let titles_verbatim = get_titles_verbatim(&titles_elems)?;
 
+    let mut aliases = Vec::new();
     let mut failed = Vec::new();
     let mut succeeded = Vec::new();
     for title in titles_verbatim {
@@ -41,9 +42,12 @@ fn main() -> anyhow::Result<()> {
             failed.push(maybe.err().unwrap().to_string());
         } else {
             succeeded.push(title);
+            let alias_list = maybe.unwrap().names().iter().sorted().join(" | ");
+            aliases.push(alias_list);
         }
     }
     debug_write_sorted(&failed, "titles.parsed.err.txt")?;
     debug_write_sorted(&succeeded, "titles.parsed.ok.txt")?;
+    debug_write_sorted(&aliases, "titles.parsed.aliases.txt")?;
     Ok(())
 }
