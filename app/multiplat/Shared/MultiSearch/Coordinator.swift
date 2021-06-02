@@ -197,4 +197,8 @@ class Coordinator {
         }
         task.resume()
     }
+
+    func showRecipes() {
+        observer?.showRecipes()
+    }
 }

@@ -87,6 +87,13 @@ extension MultiSearchViewController: CoordinatorObserver {
         title = coordinator.navigationTitle
     }
 
+    func showRecipes() {
+        let vc = UIViewController()
+        vc.view.backgroundColor = .braunBackground
+        present(vc, animated: true) {
+        }
+    }
+
     func recipeSelected(r: Recipe) {
         if let url = r.url {
             let config = SFSafariViewController.Configuration()
