@@ -163,6 +163,14 @@ fn complete_title(i: &str) -> IResult<&str, Parse> {
             ),
             Parse::from,
         )),
+        all_consuming(map(
+            separated_pair(
+                qualified_scary,
+                multispace1,
+                delimited(tag("("), parenthesized, tag(")")),
+            ),
+            Parse::from,
+        )),
     ))(i)?;
 
     Ok((remainder, output))
