@@ -6,8 +6,10 @@ use scraper::{ElementRef, Html};
 
 use flavor_common::ReadPathsToStrings;
 
-use crate::{Error, IngredientNames};
+use crate::combinators::parse_title_html;
 use crate::ingredient_html::IngredientHtml;
+use crate::{Error, IngredientNames};
+use itertools::Itertools;
 
 pub fn ingredient_names() -> anyhow::Result<Vec<IngredientNames>, Error> {
     let p = crate::book_path();
@@ -23,8 +25,7 @@ pub fn ingredient_names() -> anyhow::Result<Vec<IngredientNames>, Error> {
         .context("failed to cast usize into i64")?;
     let ids: Vec<i64> = (0..count).into_iter().collect();
 
-    let titles_raw: Vec<&str> =
-        htmls.iter().map(|x| x.title).collect();
+    let titles_raw: Vec<&str> = htmls.iter().map(|x| x.title).collect();
     let titles_htmls: Vec<Html> =
         titles_raw.iter().map(|t| Html::parse_document(t)).collect();
     let titles_elems: Vec<ElementRef> =
@@ -33,11 +34,23 @@ pub fn ingredient_names() -> anyhow::Result<Vec<IngredientNames>, Error> {
     let titles_norm = crate::normalize_titles(&titles_verbatim)?;
 
     let sets: Vec<HashSet<String>> =
-        titles_norm.into_iter().map(crate::to_set).collect();
+        titles_norm.clone().into_iter().map(crate::to_set).collect();
+
+    let titles_aliases = titles_verbatim
+        .iter()
+        .map(|s| s.to_lowercase())
+        .map(|s| parse_title_html(&s))
+        .map_ok(|p| p.names())
+        .zip(sets)
+        .map(|(maybe, mut set)| {
+            set.extend(maybe.unwrap_or(Default::default()));
+            set
+        })
+        .collect_vec();
 
     let ret = ids
         .into_iter()
-        .zip(sets)
+        .zip(titles_aliases)
         .map(IngredientNames::from)
         .collect();
 
