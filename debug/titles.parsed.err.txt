@@ -8,15 +8,12 @@ beans, cranberry (~~X~~>and borlotti beans, a popular type of cranberry bean)
 beans, fermented black (~~X~~>and sauce)
 beans, green (aka snap beans~~X~~>, string beans or wax beans; see also beans, french green)
 beans, shell (see beans, cranberry; beans, fava; beans~~X~~>, lima)
-beans, soy (see edamame~~X~~> and soy beans)
 beans~~X~~>—in general (or mixed)
 black-eyed~~X~~> peas [aka cowpeas]
 bread~~X~~> crumbs, panko
 bread~~X~~> crumbs, whole-grain
-brunch~~X~~> (see breakfast and brunch)
 buckwheat~~X~~> (aka buckwheat groats; see also kasha and noodles, soba)
 bulgur, whole wheat (see also wheat, cracked~~X~~> and wheat berries)
-butter, peanut (see peanuts~~X~~> and peanut butter)
 chard, red ~~X~~>/ ruby (see chard)
 chard, ~~X~~>e.g., rainbow, red/ruby, swiss, or mixed
 cheese, blue (~~X~~>e.g., gorgonzola, roquefort, stilton)
@@ -30,7 +27,6 @@ coconut, coconut cream~~X~~>, and coconut milk (see also coconut butter, coconut
 coconut~~X~~> milk (see coconut and milk, coconut)
 coffee~~X~~> / espresso
 cream, whipped~~X~~>—vegan
-cress~~X~~> (see land cress and watercress)
 cruciferous~~X~~> vegetables (see arugula; bok choy; broccoli; broccolini; broccoli rabe; brussels sprouts; cabbage; cauliflower; greens—e.g., collard, mustard, turnip; kale; kohlrabi; radishes; turnips; watercress)
 curry~~X~~> paste, thai (e.g., green or red)
 dashi~~X~~> (aka kombu dashi) (see also stock, vegetable)
@@ -40,7 +36,6 @@ fennel~~X~~> fronds (or leaves)
 fruits, dried (see apricots, dried; cherries~~X~~>, dried; cranberries, dried; currants, dried; plums, dried; raisins, etc.)
 fruits~~X~~> and vegetables, frozen
 ginger, powdered (~~X~~>i.e., dried, ground)
-grains, fast-cooking (see couscous~~X~~> and quinoa)
 grapes~~X~~> (and
 greens, amaranth (~~X~~>leaves/stems, aka callaloo; see also lamb’s-quarter and spinach)
 greens, asian (see bok choy; broccoli, chinese~~X~~>; cabbage, napa; mizuna, and tatsoi)
@@ -110,7 +105,6 @@ southwestern~~X~~> (u.s.) cuisine
 soybeans~~X~~> (see also edamame, which are green soybeans)
 soy~~X~~> sauce, naturally fermented (see also tamari)
 soy~~X~~> sauce, thai (aka light, thin, or white soy sauce)
-sprouts, leafy (see alfalfa sprouts~~X~~> and clover sprouts)
 squash, summer (see also chayote; squash~~X~~>, crookneck; squash, patty pan; and zucchini)
 squash, winter~~X~~>—in general, or mixed squashes (see also pumpkin; squash, acorn; squash, buttercup; squash, butternut; squash, delicata; squash, hubbard; squash, kabocha)
 squash~~X~~> (see squash, summer; squash, winter; zucchini, and other specific varieties of squash)
@@ -118,7 +112,6 @@ stock, ~~X~~>“beef”
 stock, ~~X~~>“chicken”
 sugar, brown~~X~~>—dark
 sugar, brown~~X~~>—light
-sushi, vegetarian (see nori~~X~~> and nori rolls)
 sweetness~~X~~> / sweeteners
 thai~~X~~> chili paste, vegetarian
 tomatoes, sun-dried (~~X~~>or oven-dried tomatoes)

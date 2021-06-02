@@ -280,6 +280,10 @@ fn see_also(i: &str) -> IResult<&str, Parse> {
         preceded(
             tag("see "),
             alt((
+                map(
+                    separated_pair(ingredient, tag(" and "), ingredient),
+                    Parse::from,
+                ),
                 terminated(alt((ingredient_list, ingredient)), tag(", etc.")),
                 alt((ingredient_list, ingredient)),
             )),

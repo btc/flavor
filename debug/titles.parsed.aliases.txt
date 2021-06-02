@@ -9,6 +9,7 @@ agar | agar-agar | kanten
 agave nectar
 air-popped popcorn | popcorn, air-popped
 aka red chicory | chicory | radicchio
+alfalfa sprouts | clover sprouts | leafy sprouts | sprouts, leafy
 alfalfa sprouts | sprouts, alfalfa
 alliums | garlic | leeks | onions
 allspice
@@ -88,6 +89,7 @@ beans, mung | mung beans
 beans, mung | mung beans
 beans, navy | navy beans | yankee beans
 beans, pinto | pinto beans
+beans, soy | edamame | soy beans
 beer vinegar | vinegar, beer
 beet greens | greens, beet
 beets
@@ -127,6 +129,7 @@ brazil nuts | nuts, brazil
 brazil nuts | nuts, brazil
 brazilian cuisine
 breakfast | brunch
+breakfast | brunch
 brie cheese | cheese, brie
 broccoli
 broccoli raab | broccoli rabe | rapini
@@ -150,6 +153,7 @@ burmese cuisine
 burrata cheese | cheese, burrata
 butter
 butter, clarified | clarified butter | ghee
+butter, peanut | peanut butter | peanuts
 buttercup squash | squash, buttercup | squash, winter | winter squash
 buttermilk, low-fat | low-fat buttermilk
 butternut squash | squash, butternut | squash, winter | winter squash
@@ -273,12 +277,14 @@ corn
 corn salad | lamb’s lettuce | lettuce, lamb’s | mâche
 cornmeal | grits | polenta
 cornstarch
+couscous | fast-cooking grains | grains, fast-cooking | quinoa
 couscous, israeli | israeli couscous
 couscous, whole-wheat | whole-wheat couscous
 cranberries
 cranberries, dried | dried cranberries
 cream, heavy | heavy cream
 cremini mushrooms | crimini | italian brown mushrooms | mushrooms, cremini
+cress | land cress | watercress
 crookneck squash | squash, crookneck | squash, summer | summer squash
 crème fraîche | fromage blanc
 cuban cuisine
@@ -499,6 +505,7 @@ niçoise olives | olives, niçoise
 noodles, ramen | ramen noodles
 noodles, somen | somen noodles
 noodles, udon | udon noodles
+nori | nori rolls | sushi, vegetarian | vegetarian sushi
 nutmeg
 nutritional yeast | yeast, nutritional
 oatmeal | oats
