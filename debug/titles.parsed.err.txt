@@ -20,10 +20,8 @@ artichokes~~X~~>, jerusalem (aka sunchokes)
 arugula~~X~~> (aka rocket)
 asafoetida powder~~X~~> (aka hing)
 asian cuisines~~X~~> (see chinese cuisine, japanese cuisine, thai cuisine, vietnamese cuisine, etc.)
-asparagus~~X~~>, white
 barley, pearl~~X~~> (or pearled)
 barley~~X~~> (e.g., hulled)
-basil~~X~~>, thai
 beans, adzuki~~X~~> (aka aduki or azuki beans)
 beans, black~~X~~> (aka turtle beans)
 beans, cranberry~~X~~> (and borlotti beans, a popular type of cranberry bean)
@@ -33,12 +31,10 @@ beans, kidney~~X~~> (see also beans, red)
 beans, navy~~X~~> (aka yankee beans)
 beans, shell~~X~~> (see beans, cranberry; beans, fava; beans, lima)
 beans, white~~X~~> (see also beans, cannellini; beans, navy)
-beans~~X~~>, anasazi
 beans~~X~~>, borlotti (see beans, cranberry)
 beans~~X~~>, broad (see beans, fava)
 beans~~X~~>, cannellini (see also beans, white)
 beans~~X~~>, fermented black (and sauce)
-beans~~X~~>, flageolet
 beans~~X~~>, french green (aka haricots verts)
 beans~~X~~>, garbanzo (see chickpeas)
 beans~~X~~>, gigante (aka gigande beans or giant beans)
@@ -67,12 +63,10 @@ brunch~~X~~> (see breakfast and brunch)
 buckwheat~~X~~> (aka buckwheat groats; see also kasha and noodles, soba)
 bulgur~~X~~>, whole wheat (see also wheat, cracked and wheat berries)
 burdock~~X~~> (aka burdock root or gobo root)
-buttermilk~~X~~>, low-fat
 butter~~X~~>, clarified (see also ghee)
 butter~~X~~>, peanut (see peanuts and peanut butter)
 cabbage, chinese~~X~~> (aka napa cabbage; see also bok choy)
 cabbage, napa~~X~~> (see cabbage, chinese)
-cabbage~~X~~>, green
 cabbage~~X~~>, in general, or mixed cabbages
 cacao~~X~~> or cacao nibs (see also chocolate, dark)
 callaloo~~X~~> (see greens, amaranth)
@@ -81,7 +75,6 @@ cantaloupe~~X~~> (see melon, cantaloupe)
 caribbean cuisines~~X~~> (see also jamaican cuisine)
 cashew cream~~X~~> (see cream, cashew)
 cashews~~X~~> and cashew nut butter
-caviar~~X~~>, vegan
 cavolo nero~~X~~> (see kale, black)
 cayenne~~X~~> (aka red pepper)
 celery root~~X~~> (aka celeriac)
@@ -92,46 +85,22 @@ chayote~~X~~> (aka chayote squash and mirliton; see also squash, summer)
 cheese, blue~~X~~> (e.g., gorgonzola, roquefort, stilton)
 cheese, cream~~X~~> (see also fromage blanc)
 cheese, roquefort~~X~~> (see cheese, blue)
-cheese~~X~~>, asiago
-cheese~~X~~>, burrata
 cheese~~X~~>, chèvre (aka fresh goat cheese; see cheese, goat)
 cheese~~X~~>, cotija (see cheese, queso añejo)
 cheese~~X~~>, emmental (french) or emmentaler (swiss)
 cheese~~X~~>, gorgonzola (see cheese, blue)
-cheese~~X~~>, gruyère
-cheese~~X~~>, halloumi
-cheese~~X~~>, havarti
 cheese~~X~~>, jack (aka monterey jack)
-cheese~~X~~>, manchego
-cheese~~X~~>, pecorino
-cheese~~X~~>, queso añejo
-cheese~~X~~>, queso fresco
-cheese~~X~~>, ricotta salata
-cheese~~X~~>, smoked mozzarella
 cheese~~X~~>, stilton (see cheese, blue)
-cheese~~X~~>, taleggio
 cherries, sour~~X~~> and sweet
 cherries~~X~~>, dried, esp. sour
 chickpeas~~X~~> (aka garbanzo beans)
 chicories~~X~~> (see endive, escarole, and radicchio)
 chicory~~X~~> (see also radicchio, aka red chicory)
-chiles~~X~~>, anaheim
-chiles~~X~~>, ancho
-chiles~~X~~>, cascabel
-chiles~~X~~>, chipotle
 chiles~~X~~>, green (see chiles, jalapeño and chiles, serrano)
-chiles~~X~~>, guajillo
-chiles~~X~~>, habanero
-chiles~~X~~>, jalapeño
-chiles~~X~~>, pasilla
-chiles~~X~~>, poblano
-chiles~~X~~>, serrano
-chiles~~X~~>, thai
 chiles~~X~~>—in general, or mixed
 chinese five-spice powder~~X~~> (see five-spice powder)
 chives~~X~~>, garlic (aka chinese chives)
 chocolate, dark~~X~~> (see also cacao and cocoa powder)
-chocolate~~X~~>, white
 cilantro~~X~~> (aka chinese parsley or fresh coriander leaf)
 citrus~~X~~>—in general (see grapefruit, lemon, lime, orange, and tangerine)
 clementines~~X~~> (see mandarins, oranges, and tangerines)
@@ -141,11 +110,8 @@ coconut~~X~~>, coconut cream, and coconut milk (see also coconut butter, coconut
 coffee~~X~~> / espresso
 cornmeal~~X~~> and polenta (see also grits)
 cottage cheese~~X~~> (see cheese, cottage)
-couscous~~X~~>, israeli
-couscous~~X~~>, whole-wheat
 cream cheese~~X~~> (see cheese, cream)
 cream, whipped~~X~~>—vegan
-cream~~X~~>, heavy
 cress~~X~~> (see land cress and watercress)
 cruciferous vegetables~~X~~> (see arugula; bok choy; broccoli; broccolini; broccoli rabe; brussels sprouts; cabbage; cauliflower; greens—e.g., collard, mustard, turnip; kale; kohlrabi; radishes; turnips; watercress)
 crème fraîche~~X~~> (see also fromage blanc)
@@ -158,9 +124,7 @@ dill weed~~X~~> (see also dill and dill seeds)
 dill~~X~~> (see also dill seeds and dill weed)
 dulse~~X~~> (flakes)
 eggplant~~X~~> (aka aubergine)
-eggplant~~X~~>, japanese
 eggs~~X~~> (e.g., fresh)
-eggs~~X~~>, hard-boiled
 endive~~X~~> (aka belgian endive)
 endive~~X~~>, curly (see frisée)
 fall~~X~~> (see autumn)
@@ -168,10 +132,6 @@ farro~~X~~> (aka emmer wheat)
 fennel fronds~~X~~> (or leaves)
 figs~~X~~> (see also figs, dried)
 flaxseed oil~~X~~> (see oil, flaxseed)
-flour~~X~~>, rice
-flour~~X~~>, spelt
-flour~~X~~>, sprouted
-flowers~~X~~>, edible
 freekeh~~X~~> (aka frikeh)
 frisée~~X~~> (aka curly endive)
 fruits~~X~~> and vegetables, frozen
@@ -179,7 +139,6 @@ fruits~~X~~>, dried (see apricots, dried; cherries, dried; cranberries, dried; c
 galangal~~X~~> (see also ginger)
 garbanzo beans~~X~~> (see chickpeas)
 garden cress~~X~~> (see land cress)
-garlic~~X~~>, black
 garlic~~X~~>, green (aka baby garlic or spring garlic)
 ginger~~X~~>, powdered (i.e., dried, ground)
 ginger~~X~~>—in general
@@ -188,19 +147,12 @@ grapes~~X~~> (and
 greek cuisine~~X~~> (see also mediterranean cuisines)
 greens~~X~~>, amaranth (leaves/stems, aka callaloo; see also lamb’s-quarter and spinach)
 greens~~X~~>, asian (see bok choy; broccoli, chinese; cabbage, napa; mizuna, and tatsoi)
-greens~~X~~>, beet
 greens~~X~~>, bitter (see greens, beet; greens, collard; greens, dandelion; greens, mustard; kale, etc.)
-greens~~X~~>, collard
-greens~~X~~>, dandelion
 greens~~X~~>, leafy (see greens, bitter; and greens, salad)
-greens~~X~~>, mizuna
-greens~~X~~>, mustard
 greens~~X~~>, salad—in general and mixed (e.g., mesclun) (see also arugula, endive, escarole, frisée, lettuce, mâche, mizuna, radicchio, salad dressings, spinach, watercress, etc.)
-greens~~X~~>, turnip
 greens~~X~~>—in general or mixed (see also arugula; bok choy; cabbage; chard, swiss; greens, beet; greens, bitter; greens, collard; greens, dandelion; greens, salad; greens, turnip; kale; lettuce; and spinach)
 guava~~X~~>, guava juice (or
 hazelnuts~~X~~> (aka filberts)
-herbs~~X~~>, dried
 hiziki~~X~~> (aka hijiki)
 honey~~X~~>, vegan (see also honey)
 honey~~X~~>—in general
@@ -208,7 +160,6 @@ horseradish~~X~~>—
 israeli cuisine~~X~~> (see also mediterranean cuisines)
 italian cuisine~~X~~>, northern
 italian cuisine~~X~~>, southern
-jackfruit~~X~~>, unripe green
 jamaican cuisine~~X~~> (see also caribbean cuisines)
 juices~~X~~> (see also smoothies)
 kaffir lime~~X~~> and kaffir lime leaves
@@ -221,22 +172,13 @@ lamb’s lettuce~~X~~> (see lettuce, lamb’s)
 lamb’s-quarter~~X~~> (aka quelite or wild spinach; see also tips for greens, amaranth; and spinach)
 land cress~~X~~> (aka garden cress; see also watercress)
 legumes~~X~~> (see also specific beans, chickpeas, lentils, peanuts, peas, and soybeans)
-lemons~~X~~>, meyer
-lemons~~X~~>, preserved
 lentils~~X~~>, black (aka beluga)
-lentils~~X~~>, brown
-lentils~~X~~>, chickpea
-lentils~~X~~>, french
-lentils~~X~~>, green
-lentils~~X~~>, red
-lentils~~X~~>, yellow
 lentils~~X~~>—in general (see also specific lentils)
 lettuce, butter~~X~~> (aka bibb or boston lettuce)
 lettuces~~X~~>—in general or mixed (see also specific lettuces, e.g., lettuce, butter; lettuce, romaine)
 lettuce~~X~~>, bibb (aka lettuce, butter; see lettuce, butter)
 lettuce~~X~~>, boston (aka lettuce, butter; see lettuce, butter)
 lettuce~~X~~>, lamb’s (aka corn salad or mâche)
-lettuce~~X~~>, romaine
 limes~~X~~> (e.g., juice, zest)
 lunch~~X~~> and dinner
 macaroni~~X~~> and cheese
@@ -245,23 +187,11 @@ mamey~~X~~> (aka mamey apple or mamey sapote)
 mandarins~~X~~> (see oranges, mandarin)
 mangoes~~X~~>, green (see also mangoes)
 mediterranean cuisines~~X~~> (see greek cuisine, italian cuisine—southern, etc.)
-melon~~X~~>, bitter
-melon~~X~~>, cantaloupe
-melon~~X~~>, honeydew
-melon~~X~~>, winter
 melon~~X~~>—in general, or mixed (see also melon, cantaloupe; melon, honeydew; watermelon; etc.)
 mesclun~~X~~> (see greens, mesclun)
-milk~~X~~>, almond
-milk~~X~~>, coconut
 milk~~X~~>, e.g.,
-milk~~X~~>, hemp
-milk~~X~~>, rice
-milk~~X~~>, soy
 mint~~X~~> (typically spearmint)
-miso~~X~~>, brown
-miso~~X~~>, dark
 miso~~X~~>, light (aka sweet miso)
-miso~~X~~>, red
 miso~~X~~>, white (see also miso, light)
 miso~~X~~>, yellow (see also miso, light)
 miso~~X~~>—in general (or mixed misos), organic
@@ -271,17 +201,11 @@ mushrooms, enoki~~X~~> (aka enokitake)
 mushrooms, maitake~~X~~> (see mushrooms, hen of the woods)
 mushrooms, shiitake~~X~~>—dried and fresh
 mushrooms, white~~X~~> (see mushrooms, button)
-mushrooms~~X~~>, black trumpet
 mushrooms~~X~~>, button (aka white mushrooms)
 mushrooms~~X~~>, chicken of the woods
 mushrooms~~X~~>, cremini (aka crimini or italian brown mushrooms)
-mushrooms~~X~~>, hedgehog
 mushrooms~~X~~>, hen of the woods (aka maitake mushrooms)
-mushrooms~~X~~>, lobster
-mushrooms~~X~~>, matsutake
-mushrooms~~X~~>, pom pom
 mushrooms~~X~~>, porcini (aka boletes or cèpes; see also mushrooms, wild)
-mushrooms~~X~~>, portobello
 mushrooms~~X~~>, wild—in general, or mixed (see also chanterelle, hen of the woods, morel, porcini, etc.)
 mushrooms~~X~~>—in general
 mustard powder~~X~~> (aka dry mustard)
@@ -294,55 +218,32 @@ noodles~~X~~>, asian (see noodles, cellophane; noodles, kelp; noodles, ramen; no
 noodles~~X~~>, bean thread (see noodles, cellophane)
 noodles~~X~~>, buckwheat (see noodles, soba)
 noodles~~X~~>, cellophane (aka bean thread noodles, glass noodles, mung bean noodles)
-noodles~~X~~>, chinese egg
 noodles~~X~~>, glass (see noodles, cellophane)
 noodles~~X~~>, green tea soba
-noodles~~X~~>, kelp
 noodles~~X~~>, mung bean (see noodles, cellophane)
-noodles~~X~~>, ramen
 noodles~~X~~>, rice (aka rice sticks—or rice vermicelli, which are thinner strands)
 noodles~~X~~>, shirataki and tofu shirataki
 noodles~~X~~>, soba—whole-grain
-noodles~~X~~>, somen
-noodles~~X~~>, udon
 nori~~X~~> (aka laver)
 nutritional yeast~~X~~> (aka affectionately as nooch)
 nuts~~X~~> (see also almonds, cashews, peanuts, walnuts, etc.)
 oatmeal~~X~~> and oats
 oil, nut~~X~~> (see oil, almond; oil, hazelnut; oil, pistachio; oil, walnut)
 oil~~X~~>, acorn squash seed
-oil~~X~~>, argan
-oil~~X~~>, camelina seed
-oil~~X~~>, chili
-oil~~X~~>, hemp
-oil~~X~~>, lemon
-oil~~X~~>, pine nut
-oil~~X~~>, pistachio
-oil~~X~~>, pumpkin seed
 oil~~X~~>, rapeseed (see oil, canola)
-oil~~X~~>, red palm
-oil~~X~~>, sunflower seed
 oil~~X~~>, truffle—black
 oil~~X~~>, truffle—in general (i.e., black or white)
 oil~~X~~>, truffle—oregon
 oil~~X~~>, truffle—white
 oil~~X~~>—in general
-olives~~X~~>, kalamata
 olives~~X~~>, manzanilla (aka spanish olives)
-olives~~X~~>, niçoise
-olives~~X~~>, picholine
 olives~~X~~>—in general, or mixed
 onions, spring~~X~~> (see also scallions)
-onions~~X~~>, cipollini
 onions~~X~~>, green (see scallions)
-onions~~X~~>, pearl
 onions~~X~~>, red (see also onions)
-onions~~X~~>, vidalia
 onions~~X~~>—in general, or mixed
 oranges~~X~~>,
 oranges~~X~~>, blood (see also oranges)
-oranges~~X~~>, mandarin
-oregano~~X~~>, mexican
 orzo~~X~~> (see pasta, orzo)
 palm, hearts of~~X~~> (aka hearts of palm)
 papaya~~X~~> (i.e., red)
@@ -364,13 +265,6 @@ pepper sauce~~X~~> (see hot pepper sauce)
 peppers, sweet~~X~~> (see bell peppers—red and yellow)
 peppers~~X~~>, bell (see bell peppers)
 peppers~~X~~>, chile (see chiles)
-peppers~~X~~>, piquillo
-pepper~~X~~>, black
-pepper~~X~~>, espelette
-pepper~~X~~>, szechuan
-pepper~~X~~>, white
-phyllo~~X~~>, whole-wheat
-piecrusts~~X~~>, vegan
 pimenton~~X~~> (see also paprika, smoked)
 pine nuts~~X~~> (aka pignoli)
 plantains~~X~~>, sweet (e.g., brown or yellow)
@@ -386,7 +280,6 @@ posole~~X~~> (see hominy)
 potatoes, red~~X~~> (see potatoes, new)
 potatoes, yellow~~X~~> (e.g., yukon gold)
 potatoes~~X~~>, blue (or purple)
-potatoes~~X~~>, fingerling
 potatoes~~X~~>, high-starch (e.g., idaho, russet)
 potatoes~~X~~>, low-starch (e.g., new)
 potatoes~~X~~>, new (aka red potatoes)
@@ -400,9 +293,7 @@ pumpkin seeds~~X~~> (see seeds, pumpkin)
 pumpkin~~X~~> (see also squash, winter)
 purslane~~X~~> (aka verdolaga)
 quelites~~X~~> (see lamb’s-quarter)
-radishes~~X~~>, black
 radishes~~X~~>, daikon (see daikon)
-radishes~~X~~>, watermelon
 radishes~~X~~>—in general (see also daikon)
 rice, brown~~X~~>—basmati (see rice, basmati)
 rice, brown~~X~~>—in general
@@ -417,21 +308,12 @@ rice~~X~~>, carnaroli (aka risotto; see recommendations for rice, arborio)
 rice~~X~~>, jasmine (see also thai cuisine)
 rice~~X~~>, long-grain (see also rice, basmati and rice, jasmine)
 rice~~X~~>, short-grain (see also rice, arborio and rice, sushi)
-rice~~X~~>, sticky
-rice~~X~~>, sushi
-rice~~X~~>, wild
 rice~~X~~>—in general
 ricotta~~X~~> (see cheese, ricotta)
 risotto~~X~~> (see recommendations for rice, arborio)
 romaine~~X~~> (see lettuce, romaine)
 root vegetables~~X~~>—in general, or mixed (see also beets, carrots, parsnips, rutabagas, sweet potatoes, turnips, etc.)
 rye berries~~X~~> (aka whole rye)
-salt~~X~~>, black
-salt~~X~~>, himalayan
-salt~~X~~>, kosher
-salt~~X~~>, sea
-salt~~X~~>, smoked
-salt~~X~~>, truffle
 salt~~X~~>—in general
 scallions~~X~~> (aka green onions or spring onions)
 scrambles~~X~~> (see tofu, scrambled)
@@ -443,13 +325,10 @@ seeds, chia~~X~~> (see chia seeds)
 seeds, flax~~X~~> (see flaxseeds)
 seeds, sesame~~X~~> (see sesame seeds)
 seeds~~X~~>, caraway (see caraway seeds)
-seeds~~X~~>, poppy
 seitan~~X~~> (see also tips for nama-fu)
 sesame oil~~X~~> (see oil, sesame)
 sesame seeds~~X~~>—in general (aka goma)
 shiso leaf~~X~~> (aka japanese basil or perilla)
-shoots~~X~~>, pea
-shoots~~X~~>, sunflower
 smoothies~~X~~> (see also juices)
 snap peas~~X~~> (see sugar snap peas)
 snow peas~~X~~> (aka chinese pea pods) (see also sugar snap peas)
@@ -458,19 +337,10 @@ southwestern~~X~~> (u.s.) cuisine
 soy sauce~~X~~>, naturally fermented (see also tamari)
 soy sauce~~X~~>, thai (aka light, thin, or white soy sauce)
 soybeans~~X~~> (see also edamame, which are green soybeans)
-sprouts~~X~~>, alfalfa
 sprouts~~X~~>, bean (see sprouts, mung bean)
-sprouts~~X~~>, broccoli
-sprouts~~X~~>, buckwheat
-sprouts~~X~~>, chickpea
-sprouts~~X~~>, clover
 sprouts~~X~~>, daikon (see also sprouts, radish)
 sprouts~~X~~>, leafy (see alfalfa sprouts and clover sprouts)
-sprouts~~X~~>, lentil
-sprouts~~X~~>, mung bean
-sprouts~~X~~>, pea
 sprouts~~X~~>, radish (see also sprouts, daikon)
-sprouts~~X~~>, sunflower seed
 sprouts~~X~~>—in general, or mixed
 squash, summer~~X~~> (see also chayote; squash, crookneck; squash, patty pan; and zucchini)
 squash, winter~~X~~>—in general, or mixed squashes (see also pumpkin; squash, acorn; squash, buttercup; squash, butternut; squash, delicata; squash, hubbard; squash, kabocha)
@@ -483,22 +353,15 @@ squash~~X~~>, delicata (see also squash, winter)
 squash~~X~~>, hubbard (see also squash, winter)
 squash~~X~~>, kabocha (see also squash, winter)
 squash~~X~~>, pattypan (see also squash, summer)
-squash~~X~~>, spaghetti
 squash~~X~~>, yellow (see squash, summer)
 sriracha~~X~~> (aka chili garlic sauce)
 star fruit~~X~~> (aka carambola)
-stock~~X~~>, mushroom
 stock~~X~~>, vegetable (see also dashi)
 stock~~X~~>, “beef”
 stock~~X~~>, “chicken”
 sugar snap peas~~X~~> (aka snap peas)
 sugar~~X~~>, brown—dark
 sugar~~X~~>, brown—light
-sugar~~X~~>, date
-sugar~~X~~>, maple
-sugar~~X~~>, muscovado
-sugar~~X~~>, organic cane
-sugar~~X~~>, palm
 sunchokes~~X~~> (see artichokes, jerusalem)
 sunflower seeds~~X~~> (see seeds, sunflower)
 sunflower shoots~~X~~> (see shoots, sunflower)
@@ -514,20 +377,11 @@ tatsoi~~X~~> (aka tat soi)
 thai chili paste~~X~~>, vegetarian
 tofu skin~~X~~> (aka yuba)
 tofu, firm~~X~~> or extra-firm
-tofu~~X~~>, frozen
-tofu~~X~~>, japanese
-tofu~~X~~>, scrambled
-tofu~~X~~>, silken
-tofu~~X~~>, smoked
-tofu~~X~~>, super-firm
 tofu~~X~~>—in general
 tomatoes, sun-dried~~X~~> (or oven-dried tomatoes)
 tomatoes~~X~~>, tomato juice, tomato paste, and tomato sauce
 trail mix~~X~~> and trail bars
-truffles~~X~~>, australian
-truffles~~X~~>, black
 truffles~~X~~>, pacific northwest (esp. oregon)
-truffles~~X~~>, white
 turmeric~~X~~> (see also curry powder, which contains turmeric)
 turnips~~X~~> (see also greens, turnip)
 umeboshi~~X~~>, umeboshi paste (aka pickled plum puree), and umeboshi plums (see also vinegar, umeboshi plum)
@@ -535,16 +389,9 @@ vegetables~~X~~>, root (see root vegetables)
 vinegar, cider~~X~~> (see vinegar, apple cider)
 vinegar, red wine~~X~~> (see also vinegar, wine–in general)
 vinegar~~X~~>, apple cider (aka vinegar, cider)
-vinegar~~X~~>, banyuls
-vinegar~~X~~>, beer
 vinegar~~X~~>, brown rice (aka chinese black vinegar)
-vinegar~~X~~>, champagne
-vinegar~~X~~>, coconut
-vinegar~~X~~>, quince
 vinegar~~X~~>, rice (wine)
-vinegar~~X~~>, sherry
 vinegar~~X~~>, umeboshi plum (or ume plum)
-vinegar~~X~~>, white wine
 vinegar~~X~~>, wine—in general
 vinegar~~X~~>—in general (see also specific vinegars)
 wakame~~X~~> (fresh and dried)

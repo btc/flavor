@@ -133,7 +133,7 @@ pub fn parse_title_html(i: &str) -> anyhow::Result<Parse> {
 
 fn complete_title(i: &str) -> IResult<&str, Parse> {
     let (remainder, output) = alt((
-        all_consuming(qualified),
+        all_consuming(qualified_scary),
         all_consuming(ingredient),
     ))(i)?;
 
@@ -339,6 +339,21 @@ fn qualified(input: &str) -> IResult<&str, Parse> {
         let r = nom::Err::Error(e);
         return Err(r);
     }
+
+    let mut r = Parse::from(format!("{} {}", qualifier, base));
+    r.insert(qualified_form);
+    Ok((input, r))
+}
+
+fn qualified_scary(input: &str) -> IResult<&str, Parse> {
+    lazy_static! {
+        static ref TRIE: trie_rs::Trie<u8> = new_trie();
+    }
+    let (input, (base, _, _, qualifier)) = alt((
+        tuple((word, tag(","), multispace1, word2)),
+        tuple((word, tag(","), multispace1, word)),
+    ))(input)?;
+    let qualified_form = format!("{}, {}", base, qualifier);
 
     let mut r = Parse::from(format!("{} {}", qualifier, base));
     r.insert(qualified_form);
