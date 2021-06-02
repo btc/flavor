@@ -188,6 +188,9 @@ class Coordinator {
         guard case let .recipe(r) = identifier, let url = r.image else {
             return
         }
+        if url.absoluteString.hasSuffix(".png?1") {
+            return
+        }
         let task = URLSession.shared.dataTask(with: url) { (data, _, _) in
             guard let data = data else {
                 return
