@@ -88,10 +88,8 @@ extension MultiSearchViewController: CoordinatorObserver {
     }
 
     func showRecipes() {
-        let vc = UIViewController()
-        vc.view.backgroundColor = .braunBackground
-        present(vc, animated: true) {
-        }
+        let vc = UIHostingController(rootView: RecipeList())
+        present(vc, animated: true)
     }
 
     func recipeSelected(r: Recipe) {
