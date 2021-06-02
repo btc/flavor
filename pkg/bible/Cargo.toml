@@ -19,3 +19,7 @@ walkdir = "2"
 trie-rs = "*"
 literal = "*"
 regex = "1"
+
+[[bin]]
+name = "debug_title_parser"
+path = "src/debug_title_parser/main.rs"
