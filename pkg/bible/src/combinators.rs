@@ -269,7 +269,13 @@ fn see_also(i: &str) -> IResult<&str, Parse> {
                 ingredient,
             )),
         ),
-        preceded(tag("see "), alt((ingredient_list, ingredient))),
+        preceded(
+            tag("see "),
+            alt((
+                terminated(alt((ingredient_list, ingredient)), tag(", etc.")),
+                alt((ingredient_list, ingredient)),
+            )),
+        ),
     ))(i)
 }
 

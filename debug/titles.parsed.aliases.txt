@@ -9,6 +9,7 @@ agave nectar
 air-popped popcorn | popcorn, air-popped
 aka red chicory | chicory | radicchio
 alfalfa sprouts | sprouts, alfalfa
+alliums | garlic | leeks | onions
 allspice
 almond milk | milk, almond
 almond oil | oil, almond
@@ -36,6 +37,7 @@ artichokes | jerusalem | sunchokes
 arugula | rocket
 asafoetida powder | hing
 asiago cheese | cheese, asiago
+asian cuisines | chinese cuisine | japanese cuisine | thai cuisine | vietnamese cuisine
 asparagus
 asparagus, white | white asparagus
 aubergine | eggplant
