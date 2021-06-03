@@ -115,6 +115,9 @@ fileprivate struct DocScore: Comparable {
     let id: RID
     let score: Float
     static func <(lhs: Self, rhs: Self) -> Bool {
+        if lhs.score == rhs.score {
+            return RecipeIndex.name(ofRecipe: lhs.id)! < RecipeIndex.name(ofRecipe: rhs.id)!
+        }
         return lhs.score < rhs.score
     }
 }
