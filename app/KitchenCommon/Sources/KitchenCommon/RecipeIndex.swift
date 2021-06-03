@@ -12,7 +12,7 @@ public struct Recipe: Hashable {
 
 public struct RecipeIndex {
 
-    private var index: Flavordb_RecipeIndex {
+    static private var index: Flavordb_RecipeIndex {
         Protos.recipes
     }
 
@@ -21,7 +21,7 @@ public struct RecipeIndex {
     // for info about the algorithm, see:
     // https://nlp.stanford.edu/IR-book/html/htmledition/efficient-scoring-and-ranking-1.html
     //
-    public func search(ingredients query: [GID], limit k: Int = 100000) -> [RID] {
+    static public func search(ingredients query: [GID], limit k: Int = 100000, pinned: Set<GID>? = nil) -> [RID] {
 
         let docScores: [Flavordb_RecipeIndex.Postings.DocumentScore] = query
             .map(getScores) // gets a list of scores for each id in query
@@ -33,26 +33,45 @@ public struct RecipeIndex {
             cumulativeScores[p.document, default: 0] += p.score
         }
 
+        if let pinned = pinned, !pinned.isEmpty {
+
+            let memberships = pinned.map {
+                getScores(for: $0)
+                    .map { $0.document }
+            }
+
+            let union = memberships.reduce(into: Set<RID>()) { result, curr in
+                result.formUnion(curr)
+            }
+
+            let intersection = memberships.reduce(into: union) { result, curr in
+                result.formIntersection(curr)
+            }
+
+            cumulativeScores = cumulativeScores
+                .filter { (recipe, _) in intersection.contains(recipe) }
+        }
+
         // TODO return docScores.count
 
         return Self.top(k: k, of: cumulativeScores)
     }
 
-    public func name(ofRecipe rid: RID) -> String? {
+    static public func name(ofRecipe rid: RID) -> String? {
         index.recipeTitle[rid]
     }
 
-    public func url(ofRecipe rid: RID) -> String? {
+    static public func url(ofRecipe rid: RID) -> String? {
         index.recipeURL[rid]
     }
 
-    public func ingredients(inRecipe rid: RID) -> [GID] {
+    static public func ingredients(inRecipe rid: RID) -> [GID] {
         index.recipeIngredients[rid]?.gid.map {
             GID($0)
         } ?? []
     }
 
-    public func recipe(_ id: RID) -> Recipe {
+    static public func recipe(_ id: RID) -> Recipe {
         Recipe(
             url: NSURL(string: index.recipeURL[id] ?? "") as URL?,
             title: index.recipeTitle[id] ?? "",
@@ -61,7 +80,7 @@ public struct RecipeIndex {
         )
     }
 
-    private func getScores(for g: GID) -> [Flavordb_RecipeIndex.Postings.DocumentScore] {
+    static private func getScores(for g: GID) -> [Flavordb_RecipeIndex.Postings.DocumentScore] {
         index.ingredients[g]?.scores ?? []
     }
 
@@ -69,19 +88,21 @@ public struct RecipeIndex {
 
         var pq = PriorityQueue<DocScore>(ascending: true)
 
-        for (candidate, candidate_score) in candidates {
+        for (id, score) in candidates {
+
+            let candidate = DocScore(id: id, score: score)
 
             let queueIsFull = pq.count >= k
 
             guard queueIsFull, let min = pq.peek() else {
-                pq.push(DocScore(id: candidate, score: candidate_score))
+                pq.push(candidate)
                 continue
             }
 
             // NB: there is a subtle optimization here: if scores equal, we prefer to elide the mutations.
-            if candidate_score > min.score {
+            if candidate > min {
                 _ = pq.pop()
-                pq.push(DocScore(id: candidate, score: candidate_score))
+                pq.push(candidate)
             }
         }
 
