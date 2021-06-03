@@ -13,6 +13,8 @@
 		6B0E97D225F4836A00198DDC /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B0E97D125F4836A00198DDC /* SearchView.swift */; };
 		6B0E97D325F4836A00198DDC /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B0E97D125F4836A00198DDC /* SearchView.swift */; };
 		6B1ABFA925F74DE500D66230 /* SwiftUIX in Frameworks */ = {isa = PBXBuildFile; productRef = 6B1ABFA825F74DE500D66230 /* SwiftUIX */; };
+		6B33C5E32668926500C73197 /* URLImage in Frameworks */ = {isa = PBXBuildFile; productRef = 6B33C5E22668926500C73197 /* URLImage */; };
+		6B33C5E626689F7E00C73197 /* BetterSafariView in Frameworks */ = {isa = PBXBuildFile; productRef = 6B33C5E526689F7E00C73197 /* BetterSafariView */; };
 		6B416F4D2652E32900099DF7 /* SnapKit in Frameworks */ = {isa = PBXBuildFile; productRef = 6B416F4C2652E32900099DF7 /* SnapKit */; };
 		6B43AE062639E50300F8C07E /* IngredientListDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B43AE052639E50300F8C07E /* IngredientListDetailView.swift */; };
 		6B43AE072639E50300F8C07E /* IngredientListDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B43AE052639E50300F8C07E /* IngredientListDetailView.swift */; };
@@ -124,7 +126,9 @@
 			files = (
 				6B416F4D2652E32900099DF7 /* SnapKit in Frameworks */,
 				6B7C388A25EF62E900AF497F /* KitchenCommon in Frameworks */,
+				6B33C5E32668926500C73197 /* URLImage in Frameworks */,
 				6B9B28E025F4A07600B1E611 /* SwiftUIX in Frameworks */,
+				6B33C5E626689F7E00C73197 /* BetterSafariView in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -307,6 +311,8 @@
 				6B7C388925EF62E900AF497F /* KitchenCommon */,
 				6B9B28DF25F4A07600B1E611 /* SwiftUIX */,
 				6B416F4C2652E32900099DF7 /* SnapKit */,
+				6B33C5E22668926500C73197 /* URLImage */,
+				6B33C5E526689F7E00C73197 /* BetterSafariView */,
 			);
 			productName = "multiplat (iOS)";
 			productReference = 6B7C384E25EF62CF00AF497F /* MVP1.app */;
@@ -406,6 +412,8 @@
 			packageReferences = (
 				6B9B28DE25F4A07600B1E611 /* XCRemoteSwiftPackageReference "SwiftUIX" */,
 				6B416F4B2652E32900099DF7 /* XCRemoteSwiftPackageReference "SnapKit" */,
+				6B33C5E12668926500C73197 /* XCRemoteSwiftPackageReference "url-image" */,
+				6B33C5E426689F7E00C73197 /* XCRemoteSwiftPackageReference "BetterSafariView" */,
 			);
 			productRefGroup = 6B7C384F25EF62CF00AF497F /* Products */;
 			projectDirPath = "";
@@ -890,6 +898,22 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		6B33C5E12668926500C73197 /* XCRemoteSwiftPackageReference "url-image" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/dmytro-anokhin/url-image";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 3.1.0;
+			};
+		};
+		6B33C5E426689F7E00C73197 /* XCRemoteSwiftPackageReference "BetterSafariView" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/stleamist/BetterSafariView.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.3.1;
+			};
+		};
 		6B416F4B2652E32900099DF7 /* XCRemoteSwiftPackageReference "SnapKit" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/SnapKit/SnapKit.git";
@@ -913,6 +937,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 6B9B28DE25F4A07600B1E611 /* XCRemoteSwiftPackageReference "SwiftUIX" */;
 			productName = SwiftUIX;
+		};
+		6B33C5E22668926500C73197 /* URLImage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6B33C5E12668926500C73197 /* XCRemoteSwiftPackageReference "url-image" */;
+			productName = URLImage;
+		};
+		6B33C5E526689F7E00C73197 /* BetterSafariView */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6B33C5E426689F7E00C73197 /* XCRemoteSwiftPackageReference "BetterSafariView" */;
+			productName = BetterSafariView;
 		};
 		6B416F4C2652E32900099DF7 /* SnapKit */ = {
 			isa = XCSwiftPackageProductDependency;
