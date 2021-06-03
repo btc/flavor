@@ -37,7 +37,7 @@ class Coordinator {
 
     private var animatingDifferences: Bool { mode == .many }
 
-    private var selection: MatrixStore.Selection {
+    private(set) var selection: MatrixStore.Selection { // TODO expose?
         didSet {
             self.update() // TODO async?
         }
@@ -63,15 +63,6 @@ class Coordinator {
         self.initial = InitialModel(store: store)
         self.many = ManyModel(store: store)
         self.selection = MatrixStore.Selection()
-    }
-
-    // MARK: - MISC
-    
-    func selectionIntersection(withRecipe r: RID) -> ([Ingredient], [GID]) {
-        let gs = RecipeIndex.ingredients(inRecipe: r)
-        let isect = selection.gids.intersection(gs)
-        let igs = MatrixStore.ingredients(Array(isect))
-        return (igs, gs)
     }
 
     // MARK: - DataSource
@@ -134,19 +125,13 @@ class Coordinator {
 
         case let .recipe(r):
 
-            let (intersection, ingredients) = selectionIntersection(withRecipe: r.id)
-            let desc = intersection
-                .map {
-                    $0.titleNormalized
-                }
-                .joined(separator: ", ")
-
             config.text = r.title
-            config.secondaryText = "\(intersection.count) of the \(ingredients.count) in recipe \n(\(desc))"
-            config.secondaryTextProperties.color = .secondaryLabel
+            config.secondaryText = r.intersectionStatement(forSelection: selection.gidset)
 
-            config.imageProperties.maximumSize = CGSize(width: 80, height: 50)
-            config.imageProperties.reservedLayoutSize = CGSize(width: 80, height: 0)
+            config.secondaryTextProperties.color = Config.secondaryTextUIColor
+
+            config.imageProperties.maximumSize = Config.recipeImageMaxSize
+            config.imageProperties.reservedLayoutSize = CGSize(width: Config.recipeImageMaxWidth, height: 0)
 
             if let image = images[.recipe(r)] {
                 config.image = image
