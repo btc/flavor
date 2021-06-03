@@ -102,8 +102,6 @@ class InitialModel: SnapshotStrategy {
     }
 
     func update(searchQuery: String) {
-        // TODO maybe better to deal with optional closer to the source, depending
-        // on how other strategy intends to deal with it
         let gs = store.search(searchQuery)
         let grouped = Self.groupIngredients(gs)
         self.alphas = Self.computeAlphas(grouped)

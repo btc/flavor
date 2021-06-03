@@ -16,8 +16,6 @@ protocol SnapshotStrategy {
     func titleForHeader(inSection s: TableSection) -> String
 
     func update(selection: MatrixStore.Selection)
-    
-    func update(searchQuery: String)
 
     func onCompletion(snapshot: Snapshot, tableView: UITableView)
 
