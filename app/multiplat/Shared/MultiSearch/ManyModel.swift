@@ -75,9 +75,9 @@ extension ManyModel: SnapshotStrategy {
                 .ingredient($0)
             }
         case .recipes:
-            return store.recipes.search(ingredients: Array(results.selection.gids), limit: 3)
+            return RecipeIndex.search(ingredients: Array(results.selection.gids), limit: 3)
                 .map {
-                    .recipe(store.recipes.recipe($0))
+                    .recipe(RecipeIndex.recipe($0))
                 }
         default:
             return nil

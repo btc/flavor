@@ -68,7 +68,7 @@ class Coordinator {
     // MARK: - MISC
     
     func selectionIntersection(withRecipe r: RID) -> ([Ingredient], [GID]) {
-        let gs = store.recipes.ingredients(inRecipe: r)
+        let gs = RecipeIndex.ingredients(inRecipe: r)
         let isect = selection.gids.intersection(gs)
         let igs = MatrixStore.ingredients(Array(isect))
         return (igs, gs)
