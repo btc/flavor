@@ -8,6 +8,30 @@ public struct Recipe: Hashable {
     public let title: String
     public let image: URL?
     public let id: RID
+
+    public func intersectionStatement(forSelection selection: Set<GID>) -> String? {
+        let (intersection, _) = RecipeIndex.intersection(
+            ofRecipe: self.id,
+            andSelection: selection
+        )
+        let desc = intersection
+            .map {
+                $0.titleNormalized
+            }
+            .joined(separator: ", ")
+
+        if selection.count == 1 {
+            // pass
+        } else if intersection.count == selection.count {
+            if selection.count == 2 {
+                return "has both"
+            }
+            return "has all \(intersection.count)"
+        } else {
+            return "has \(intersection.count) (\(desc))"
+        }
+        return nil
+    }
 }
 
 public struct RecipeIndex {
@@ -16,12 +40,19 @@ public struct RecipeIndex {
         Protos.recipes
     }
 
+    static public func intersection(ofRecipe r: RID, andSelection s: Set<GID>) -> ([Ingredient], [GID]) {
+        let gs = ingredients(inRecipe: r)
+        let isect = s.intersection(gs)
+        let igs = MatrixStore.ingredients(Array(isect))
+        return (igs, gs)
+    }
+
     // search returns the top K recipes for the given ingredie
     //
     // for info about the algorithm, see:
     // https://nlp.stanford.edu/IR-book/html/htmledition/efficient-scoring-and-ranking-1.html
     //
-    static public func search(ingredients query: [GID], limit k: Int = 100000, pinned: Set<GID>? = nil) -> [RID] {
+    static public func search(ingredients query: Set<GID>, limit k: Int = 100000, pinned: Set<GID>? = nil) -> [RID] {
 
         let docScores: [Flavordb_RecipeIndex.Postings.DocumentScore] = query
             .map(getScores) // gets a list of scores for each id in query

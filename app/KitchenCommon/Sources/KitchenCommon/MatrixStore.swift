@@ -34,7 +34,7 @@ public class MatrixStore: NSObject {
     }
 
     static public func ingredients(_ s: Selection) -> [Ingredient] {
-        return s.gids.map(ingredient).sorted { a, b in
+        return s.gidset.map(ingredient).sorted { a, b in
             a.titleNormalized < b.titleNormalized
         }
     }
@@ -95,14 +95,18 @@ public class MatrixStore: NSObject {
     public struct Selection {
 
         fileprivate var vec: [Float]
-        // TODO maybe public isnt the best for this
-        // TODO are we making unnecessary conversions?
-        public var gids: Set<GID> = []
+
+        public var gids: [GID] {
+            Array(gidset)
+        }
+
+        public var gidset: Set<GID> = []
+
         public var count: Int {
-            gids.count
+            gidset.count
         }
         public var isEmpty: Bool {
-            gids.isEmpty
+            gidset.isEmpty
         }
 
         public init() {
@@ -110,23 +114,23 @@ public class MatrixStore: NSObject {
         }
 
         public mutating func insert(_ gid: GID) {
-            gids.insert(gid)
+            gidset.insert(gid)
             vec[indexOf(gid)] = 1.0
         }
 
         public mutating func remove(_ gid: GID) {
-            gids.remove(gid)
+            gidset.remove(gid)
             vec[indexOf(gid)] = 0.0
         }
 
         public mutating func clear() {
-            for gid in gids {
+            for gid in gidset {
                 remove(gid)
             }
         }
 
         func contains(_ gid: GID) -> Bool {
-            gids.contains(gid)
+            gidset.contains(gid)
         }
 
         func indexOf(_ gid: GID) -> Int {
@@ -134,7 +138,7 @@ public class MatrixStore: NSObject {
         }
 
         func ids() -> [GID] {
-            gids.sorted()
+            gidset.sorted()
         }
     }
 
