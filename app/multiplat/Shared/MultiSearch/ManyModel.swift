@@ -60,8 +60,6 @@ extension ManyModel: SnapshotStrategy {
         results = store.matrix.pairings(s)
     }
 
-    func update(searchQuery: String) {} // noop
-
     func items(forSection s: TableSection) -> [TableItem]? {
 
         switch s {
