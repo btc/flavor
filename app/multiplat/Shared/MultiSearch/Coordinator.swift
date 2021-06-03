@@ -52,7 +52,7 @@ class Coordinator {
 
     var selectedIngredients: [Ingredient] {
         selection.gids.map { gid in
-            store.matrix.ingredient(withGID: gid)
+            MatrixStore.ingredient(withGID: gid)
         }
     }
 
@@ -70,7 +70,7 @@ class Coordinator {
     func selectionIntersection(withRecipe r: RID) -> ([Ingredient], [GID]) {
         let gs = store.recipes.ingredients(inRecipe: r)
         let isect = selection.gids.intersection(gs)
-        let igs = store.matrix.ingredients(Array(isect))
+        let igs = MatrixStore.ingredients(Array(isect))
         return (igs, gs)
     }
 

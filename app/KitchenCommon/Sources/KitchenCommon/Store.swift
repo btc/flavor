@@ -30,8 +30,6 @@ public class Store: NSObject, ObservableObject {
     public let legacy: LegacyStore
     #endif
 
-    public let matrix: MatrixStore
-
     public let recipes: RecipeIndex
 
     static public let protos: TransferContainer = Protos
@@ -51,7 +49,7 @@ public class Store: NSObject, ObservableObject {
                     $0.value.0 != .removed ||
                     $0.value.1.timeIntervalSinceNow > -5 // (seconds)
             }
-            .keys.compactMap { matrix.ingredient(withGID: $0) }
+            .keys.compactMap { MatrixStore.ingredient(withGID: $0) }
                 .sorted(by: { $0.titleNormalized < $1.titleNormalized })
         }
     }
@@ -85,7 +83,7 @@ public class Store: NSObject, ObservableObject {
         #if os(macOS)
         self.legacy = LegacyStore()
         #endif
-        self.matrix = MatrixStore()
+    
         self.recipes = RecipeIndex()
 
         super.init()
@@ -98,7 +96,7 @@ public class Store: NSObject, ObservableObject {
     }
 
     public func findIngredient(withID gid: GID) -> Ingredient? {
-        return matrix.ingredient(withGID: gid)
+        return MatrixStore.ingredient(withGID: gid)
     }
 
     public func publisher(
@@ -122,7 +120,7 @@ public class Store: NSObject, ObservableObject {
             return Store.protos.ingredients
         }
         let r = try! searcher.search(query: query)
-        return r.compactMap { matrix.ingredient(withGID: $0) }
+        return r.compactMap { MatrixStore.ingredient(withGID: $0) }
     }
 
     func loadViewModel(forListWithID id: Int64) throws -> ListViewModel {
@@ -149,7 +147,7 @@ public class Store: NSObject, ObservableObject {
 
 extension Store: IngredientActionDelegate {
     public func updateEntry(list id: Int64, ingredient g: Int64, state: SQL.Entries.State) throws {
-        selected = matrix.ingredient(withGID: g)
+        selected = MatrixStore.ingredient(withGID: g)
         try sql.updateEntry(list: id, ingredient: g, state: state)
         listUpdates = try loadViewModel(forListWithID: id)
     }

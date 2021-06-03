@@ -29,7 +29,7 @@ extension ManyModel: SnapshotStrategy {
 
     var navigationTitle: String {
         if aSingleIngredientIsSelected, let gid = results.selection.gids.first {
-            return store.matrix.normalizedTitle(of: gid).uppercased()
+            return MatrixStore.normalizedTitle(of: gid).uppercased()
         }
         let noun = count > 1 ? "flavors" : "flavor"
         return "\(count) \(noun)".uppercased()
@@ -57,7 +57,7 @@ extension ManyModel: SnapshotStrategy {
     }
 
     func update(selection s: MatrixStore.Selection) {
-        results = store.matrix.pairings(s)
+        results = MatrixStore.pairings(s)
     }
 
     func items(forSection s: TableSection) -> [TableItem]? {
@@ -67,11 +67,11 @@ extension ManyModel: SnapshotStrategy {
             guard let rank = rank(id: rankID) else {
                 return nil
             }
-            return store.matrix.ingredients(rank.ids).map {
+            return MatrixStore.ingredients(rank.ids).map {
                 .ingredient($0)
             }
         case .pairingsSelection:
-            return store.matrix.ingredients(results.selection).map  {
+            return MatrixStore.ingredients(results.selection).map  {
                 .ingredient($0)
             }
         case .recipes:

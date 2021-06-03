@@ -23,11 +23,11 @@ struct IngredientView: View {
 
                 }
                 
-                let pairings = store.matrix.pairings(ingredient.id)
+                let pairings = MatrixStore.pairings(ingredient.id)
 
                 Section(header: Text("\(pairings.count) pairings")) {
                     ForEach(pairings, id: \.self) { gid in
-                        Text(store.matrix.normalizedTitle(of: gid))
+                        Text(MatrixStore.normalizedTitle(of: gid))
                     }
                 }
             }
