@@ -45,7 +45,6 @@ class MultiSearchViewController: UIViewController {
                 guard let searchController = this.navigationItem.searchController else {
                     fatalError("y u no search controller!")
                 }
-                searchController.dismiss(animated: true)
                 searchController.searchBar.text = nil
             }
 
