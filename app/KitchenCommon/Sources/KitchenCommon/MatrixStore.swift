@@ -12,34 +12,34 @@ public class MatrixStore: NSObject {
 
     static public let protos: TransferContainer = Protos
 
-    let count = {
+    static let count = {
         Int(Protos.count)
     }()
 
-    let count32 = {
+    static let count32 = {
         Int32(Protos.count)
     }()
 
-    public func ingredient(withGID gid: GID) -> Ingredient {
+    static public func ingredient(withGID gid: GID) -> Ingredient {
         var g = Ingredient()
         g.id = gid
         g.titleNormalized = normalizedTitle(of: gid)
         return g
     }
 
-    public func ingredients(_ gids: [GID]) -> [Ingredient] {
+    static public func ingredients(_ gids: [GID]) -> [Ingredient] {
         return gids.map(ingredient).sorted { a, b in
             a.titleNormalized < b.titleNormalized
         }
     }
 
-    public func ingredients(_ s: Selection) -> [Ingredient] {
+    static public func ingredients(_ s: Selection) -> [Ingredient] {
         return s.gids.map(ingredient).sorted { a, b in
             a.titleNormalized < b.titleNormalized
         }
     }
 
-    public func pairings(_ gids: [GID]) -> Result {
+    static public func pairings(_ gids: [GID]) -> Result {
         var s = Selection()
         gids.forEach { s.insert($0) }
         let threshold = max(1, s.count / 2)
@@ -47,18 +47,18 @@ public class MatrixStore: NSObject {
         return results
     }
 
-    public func pairings(_ s: Selection) -> Result {
+    static public func pairings(_ s: Selection) -> Result {
         let threshold = max(1, s.count / 2)
         let results = cliques(forSelection: s, withAnLeastNMatches: threshold)
         return results
     }
 
-    public func pairings(_ gid: GID) -> [GID] {
+    static public func pairings(_ gid: GID) -> [GID] {
         pairings([gid]).first?.ids.sorted(by: titleComparator) ?? []
     }
 
 
-    func cliques(forSelection s: Selection, withAnLeastNMatches threshold: Int) -> Result {
+    static func cliques(forSelection s: Selection, withAnLeastNMatches threshold: Int) -> Result {
 
         let m: Int32 = count32
         let n: Int32 = count32
@@ -87,7 +87,8 @@ public class MatrixStore: NSObject {
         return Result(raw: y, threshold: threshold, selection: s)
     }
 
-    public func normalizedTitle(of gid: GID) -> String {
+    // TODO maybe a duplicate of free function in Protos
+    static public func normalizedTitle(of gid: GID) -> String {
         Protos.titles[gid]!
     }
 

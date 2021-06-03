@@ -104,7 +104,7 @@ struct SearchView: View {
                     results = MatrixStore.Result()
                     return
                 }
-                results = store.matrix.pairings(value.map { $0.id })
+                results = MatrixStore.pairings(value.map { $0.id })
             }
         }
     }
@@ -125,7 +125,7 @@ struct SearchView: View {
                     } else {
                         ForEach(results.ranks) { rank in
                             Section(header: headerText(for: rank)) {
-                                ForEach(store.matrix.ingredients(rank.ids), id: \.id) { g in
+                                ForEach(MatrixStore.ingredients(rank.ids), id: \.id) { g in
                                     ingredientRow(g)
                                 }
                             }
