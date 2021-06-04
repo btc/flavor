@@ -111,6 +111,10 @@ public struct RecipeIndex {
         )
     }
 
+    static fileprivate func hasFullImage(recipe id: RID) -> Bool {
+        index.recipeImage[id]?.hasSuffix("jpg") ?? false
+    }
+
     static private func getScores(for g: GID) -> [Flavordb_RecipeIndex.Postings.DocumentScore] {
         index.ingredients[g]?.scores ?? []
     }
@@ -147,6 +151,11 @@ fileprivate struct DocScore: Comparable {
     let score: Float
     static func <(lhs: Self, rhs: Self) -> Bool {
         if lhs.score == rhs.score {
+            let l_i = RecipeIndex.hasFullImage(recipe: lhs.id) ? 1 : 0
+            let r_i = RecipeIndex.hasFullImage(recipe: rhs.id) ? 1 : 0
+            if l_i != r_i {
+                return l_i < r_i
+            }
             return RecipeIndex.name(ofRecipe: lhs.id)! < RecipeIndex.name(ofRecipe: rhs.id)!
         }
         return lhs.score < rhs.score
