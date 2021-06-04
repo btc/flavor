@@ -30,6 +30,8 @@ class MultiSearchViewController: UIViewController {
         coordinator.mode
     }
 
+    // MARK: - SUPER
+
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -48,8 +50,6 @@ class MultiSearchViewController: UIViewController {
                 searchController.searchBar.text = nil
             }
 
-        // TODO show scopes in many mode
-
         let resultsController = UIHostingController(rootView: swiftUI)
         let searchController = UISearchController(searchResultsController: resultsController)
         searchController.searchResultsUpdater = self
@@ -59,6 +59,7 @@ class MultiSearchViewController: UIViewController {
         navigationItem.searchController = searchController
         navigationItem.hidesSearchBarWhenScrolling = false
         navigationItem.largeTitleDisplayMode = .always
+        navigationItem.rightBarButtonItem = inventoryBarButtonItem()
         navigationController?.navigationBar.prefersLargeTitles = true
 
         coordinator.manage(view: contentView)
@@ -70,8 +71,34 @@ class MultiSearchViewController: UIViewController {
             make.edges.equalTo(view)
         }
     }
+
+    // MARK: - GENERAL
+
+    private func pushViewController(_ vc: UIViewController, withBackButtonTitle t: String? = nil) {
+        navigationItem.backButtonTitle = t ?? "Search"
+        navigationController?.pushViewController(vc, animated: true)
+    }
+
+    // MARK: - INVENTORY
+
+    private func inventoryBarButtonItem() -> UIBarButtonItem {
+        let image = UIImage(systemName: "archivebox")
+        return UIBarButtonItem(image: image,
+                        style: .plain,
+                        target: self,
+                        action: #selector(inventoryButtonTapped))
+    }
+
+    @objc private func inventoryButtonTapped() {
+        pushViewController(makeInventoryVC())
+    }
+    
+    private func makeInventoryVC() -> UIViewController {
+        return InventoryViewController()
+    }
 }
 
+// MARK: - EXTENSIONS
 
 extension MultiSearchViewController: UISearchResultsUpdating {
     func updateSearchResults(for searchController: UISearchController) {
@@ -93,7 +120,7 @@ extension MultiSearchViewController: CoordinatorObserver {
                 self.recipeSelected(r: r)
             }
         let vc = UIHostingController(rootView: swiftUI)
-        navigationController?.pushViewController(vc, animated: true)
+        pushViewController(vc, withBackButtonTitle: title)
     }
 
     func recipeSelected(r: Recipe) {
