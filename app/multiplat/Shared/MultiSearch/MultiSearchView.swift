@@ -8,15 +8,6 @@
 import SwiftUI
 import KitchenCommon
 
-// TODO use UIHostingController for HomeSearchResultsView
-// TODO navigationController?.pushViewController(vc, animated: true)
-// TODO context for datasources etc
-// TODO environment for SwiftUI for color scheme etc
-// TODO transaction for animation in SwiftUI
-// TODO composing views https://www.hackingwithswift.com/articles/89/how-to-move-view-code-out-of-your-view-controllers
-// see search scope scroll tweaking: https://github.com/powerje/SearchController
-// TODO user can swipe right toggle in inventory
-
 struct MultiSearchView: View {
     var body: some View {
         Container()
