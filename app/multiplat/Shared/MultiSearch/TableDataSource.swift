@@ -91,6 +91,9 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, U
     }
 
     func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
+        if coordinator.selection.isEmpty {
+            return UITableView.automaticDimension
+        }
         let s = snapshot().sectionIdentifiers[section]
         switch s {
         case .recipes, .pairingsSelection:
