@@ -96,7 +96,7 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, U
         case .recipes, .pairingsSelection:
             return Config.Multi.actionHeaderHeight
         default:
-            return UITableView.automaticDimension
+            return Config.Multi.standardHeaderHeight
         }
     }
     // MARK: - DataSource Index Titles

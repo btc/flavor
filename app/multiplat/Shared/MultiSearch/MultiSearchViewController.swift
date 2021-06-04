@@ -9,7 +9,8 @@ struct Config {
     struct Multi {
         static let selectionRowColor: UIColor = .systemGray6
         static let tableStyle: UITableView.Style = .plain
-        static let actionHeaderHeight: CGFloat = UITableView.automaticDimension
+        static let actionHeaderHeight: CGFloat = 40
+        static let standardHeaderHeight: CGFloat = 40
         static let numRecipesOnHome = 2
     }
     static let numRecipesInRecipeList = 100
