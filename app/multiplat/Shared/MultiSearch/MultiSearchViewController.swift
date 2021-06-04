@@ -6,7 +6,12 @@ import SafariServices
 struct Config {
     static let secondaryTextColor: Color = .secondaryLabel
     static let secondaryTextUIColor: UIColor = .secondaryLabel
-    static let numRecipesOnHome = 2
+    struct Multi {
+        static let selectionRowColor: UIColor = .systemGray6
+        static let tableStyle: UITableView.Style = .plain
+        static let actionHeaderHeight: CGFloat = UITableView.automaticDimension
+        static let numRecipesOnHome = 2
+    }
     static let numRecipesInRecipeList = 100
     static let recipeImageMaxWidth: CGFloat = 80
     static let recipeImageMaxHeight: CGFloat = 50
@@ -22,7 +27,7 @@ class MultiSearchViewController: UIViewController {
     private var coordinator: Coordinator
 
     private var contentView: UITableView = {
-        let v = UITableView()
+        let v = UITableView(frame: .null, style: Config.Multi.tableStyle)
         return v
     }()
     
