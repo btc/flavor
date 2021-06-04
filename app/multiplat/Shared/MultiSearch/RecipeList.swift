@@ -8,11 +8,12 @@
 import SwiftUI
 import KitchenCommon
 import URLImage
+import UIKit
 
 // TODO remove better Safari dependency. it's unused.
 
 struct RecipeList: View {
-    
+
     let ingredients: [GID]
     
     @State private var pinned: Set<GID> = []
@@ -120,6 +121,8 @@ fileprivate struct Flavor: View {
 }
 
 fileprivate struct Filters: View {
+
+    private let haptics = UINotificationFeedbackGenerator()
     
     let ingredients: [GID]
     
@@ -169,6 +172,16 @@ fileprivate struct Filters: View {
                 }
             }
             .listStyle(InsetGroupedListStyle())
+        }
+        .onAppear {
+            haptics.prepare()
+        }
+        .onChange(of: recipes) { [recipes] newValue in
+            if newValue.isEmpty {
+                haptics.notificationOccurred(.error)
+            } else if !newValue.isEmpty && recipes.isEmpty {
+                haptics.notificationOccurred(.success)
+            }
         }
     }
     
