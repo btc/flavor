@@ -9,6 +9,7 @@ import SwiftUI
 import KitchenCommon
 import URLImage
 import UIKit
+import URLImageStore
 
 // TODO remove better Safari dependency. it's unused.
 
