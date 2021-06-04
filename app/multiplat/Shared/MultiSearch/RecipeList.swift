@@ -194,7 +194,7 @@ fileprivate struct Filters: View {
     }
 
     var header: some View {
-        Text("Must Include")
+        Text("Recipes Must Include")
     }
 
     var footer: some View {
