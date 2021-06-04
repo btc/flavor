@@ -99,8 +99,13 @@ extension MultiSearchViewController: CoordinatorObserver {
     }
 
     func showRecipes() {
-        let vc = UIHostingController(rootView: RecipeList())
-        present(vc, animated: true)
+        let swiftUI = RecipeList(ingredients: coordinator.selection.gids)
+            .onRecipeSelected {
+                let r = RecipeIndex.recipe($0)
+                self.recipeSelected(r: r)
+            }
+        let vc = UIHostingController(rootView: swiftUI)
+        navigationController?.pushViewController(vc, animated: true)
     }
 
     func recipeSelected(r: Recipe) {
