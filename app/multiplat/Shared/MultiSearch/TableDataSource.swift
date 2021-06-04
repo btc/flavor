@@ -26,7 +26,7 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, U
                     let c = UITableViewCell()
                     c.selectedBackgroundView = {
                         let v = UIView()
-                        v.backgroundColor = UIColor.systemGray6
+                        v.backgroundColor = Config.Multi.selectionRowColor
                         return v
                     }()
                     return c
@@ -90,25 +90,15 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, U
         return viewModel.titleForHeader(inSection: s)
     }
 
-    /*
-
-     TODO add UIButtonTypeSystem to $selected ingredients header entitled "clear"
-
-     func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
-
-     let frame = tableView.frame
-     let button = UIButton(frame: CGRect(x: 5, y: 10, width: 15, height: 15))
-     button.tag = section
-     button.setImage(UIImage(named: "remove_button"), for: UIControl.State.normal)
-     button.addTarget(self,action:#selector(buttonClicked),for:.touchUpInside)
-
-     let headerView = UIView(frame: CGRect(x: 0, y: 0, width: frame.size.width, height: frame.size.height))
-     headerView.addSubview(button)
-
-     return headerView
-     }
-     */
-
+    func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
+        let s = snapshot().sectionIdentifiers[section]
+        switch s {
+        case .recipes, .pairingsSelection:
+            return Config.Multi.actionHeaderHeight
+        default:
+            return UITableView.automaticDimension
+        }
+    }
     // MARK: - DataSource Index Titles
 
     override func sectionIndexTitles(for tableView: UITableView) -> [String]? {
