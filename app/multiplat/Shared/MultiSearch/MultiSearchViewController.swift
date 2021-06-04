@@ -3,24 +3,6 @@ import KitchenCommon
 import SwiftUI
 import SafariServices
 
-struct Config {
-    static let secondaryTextColor: Color = .secondaryLabel
-    static let secondaryTextUIColor: UIColor = .secondaryLabel
-    struct Multi {
-        static let selectionRowColor: UIColor = .systemGray6
-        static let tableStyle: UITableView.Style = .plain
-        static let actionHeaderHeight: CGFloat = 40
-        static let standardHeaderHeight: CGFloat = 40
-        static let numRecipesOnHome = 2
-    }
-    static let numRecipesInRecipeList = 100
-    static let recipeImageMaxWidth: CGFloat = 80
-    static let recipeImageMaxHeight: CGFloat = 50
-    static var recipeImageMaxSize: CGSize {
-        CGSize(width: recipeImageMaxWidth, height: recipeImageMaxHeight)
-    }
-}
-
 class MultiSearchViewController: UIViewController {
     
     @ObservedObject private var query = HomeSearchResultsView.Query()
