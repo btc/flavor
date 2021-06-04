@@ -11,6 +11,7 @@ import KitchenCommon
 class ManyModel {
     let store: Store
     var results: MatrixStore.Result = MatrixStore.Result()
+    var recipes: [RID] = []
 
     var count: Int {
         results.selection.count
@@ -47,7 +48,8 @@ extension ManyModel: SnapshotStrategy {
     }
 
     var sections: [TableSection] {
-        var ret = [TableSection.pairingsSelection, TableSection.recipes]
+        var ret = [TableSection.pairingsSelection]
+            + (recipes.isEmpty ? [] : [TableSection.recipes])
             + results.ranks.map { TableSection.pairings($0.id) }
 
         if !aSingleIngredientIsSelected {
@@ -58,6 +60,7 @@ extension ManyModel: SnapshotStrategy {
 
     func update(selection s: MatrixStore.Selection) {
         results = MatrixStore.pairings(s)
+        recipes = RecipeIndex.search(ingredients: results.selection.gidset, limit: Config.numRecipesOnHome)
     }
 
     func items(forSection s: TableSection) -> [TableItem]? {
@@ -71,11 +74,11 @@ extension ManyModel: SnapshotStrategy {
                 .ingredient($0)
             }
         case .pairingsSelection:
-            return MatrixStore.ingredients(results.selection).map  {
+            return MatrixStore.ingredients(results.selection).map {
                 .ingredient($0)
             }
         case .recipes:
-            return RecipeIndex.search(ingredients: results.selection.gidset, limit: Config.numRecipesOnHome)
+            return recipes
                 .map {
                     .recipe(RecipeIndex.recipe($0))
                 }
