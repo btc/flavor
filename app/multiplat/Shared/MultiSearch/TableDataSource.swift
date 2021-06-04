@@ -57,14 +57,20 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, U
     }
 
     private func onCompletion(_ snapshot: NSDiffableDataSourceSnapshot<TableSection, TableItem>) {
-        self.viewModel.onCompletion(snapshot: snapshot, tableView: self.tableView)
+
+        self.viewModel.onCompletion(snapshot: snapshot, tableView: tableView)
+
         reconcileRowSelection()
+
         tableView.reloadSectionIndexTitles()
 
         // TODO: this is a fix for the view appearing weird when scrolling to top
         // FIXME: this is weird when recipes present
-        if self.tableView.indexPathsForSelectedRows?.count ?? 0 == 1 {
-            self.tableView.scrollToNearestSelectedRow(at: .top, animated: true)
+
+        if snapshot.sectionIdentifiers.contains(.pairingsSelection)
+            && snapshot.numberOfItems(inSection: .pairingsSelection) == 1 {
+            let indexPath = IndexPath(row: NSNotFound, section: 0)
+            tableView.scrollToRow(at: indexPath, at: .top, animated: true)
         }
     }
 
