@@ -37,8 +37,11 @@ class Coordinator {
 
     private var animatingDifferences: Bool { mode == .many }
 
+    private let haptics: UISelectionFeedbackGenerator = UISelectionFeedbackGenerator()
+
     private(set) var selection: MatrixStore.Selection { // TODO expose?
         didSet {
+            haptics.selectionChanged()
             self.update() // TODO async?
         }
     }
@@ -63,6 +66,7 @@ class Coordinator {
         self.initial = InitialModel(store: store)
         self.many = ManyModel(store: store)
         self.selection = MatrixStore.Selection()
+        haptics.prepare()
     }
 
     // MARK: - DataSource
