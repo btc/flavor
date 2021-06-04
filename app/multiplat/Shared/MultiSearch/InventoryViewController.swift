@@ -10,7 +10,6 @@ import UIKit
 class InventoryViewController: UITableViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .white
         navigationItem.title = "Inventory"
     }
 }
