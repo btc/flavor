@@ -125,7 +125,7 @@ class Coordinator {
 
         switch item {
         case let .ingredient(g):
-            config.text = g.titleNormalized.uppercased()
+            config.text = Config.Multi.rowTextTransform(g.titleNormalized)
 
         case let .recipe(r):
 
