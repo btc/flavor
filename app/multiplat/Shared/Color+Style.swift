@@ -32,6 +32,16 @@ extension Font {
     }
 }
 
+extension UIFont {
+    static func appCustomTitle(size: CGFloat) -> Self {
+        Self.init(name: "Helvetica-Bold", size: size)!
+    }
+
+    static func appCustomDetail(size: CGFloat) -> Self {
+        Self.init(name: "Bookish-Off-White-Regular", size: size)!
+    }
+}
+
 func configureGlobalStyles() {
     guard featureEnabledOffWhiteStyle else {
         return

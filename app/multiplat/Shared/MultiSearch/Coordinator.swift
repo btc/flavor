@@ -125,14 +125,16 @@ class Coordinator {
 
         switch item {
         case let .ingredient(g):
-            config.text = g.titleNormalized.uppercased()
-
+            config.text = Config.Multi.rowTextTransform(g.titleNormalized)
         case let .recipe(r):
 
             config.text = r.title
             config.secondaryText = r.intersectionStatement(forSelection: selection.gidset)
 
+            config.textProperties.font = UIFont.appCustomDetail(size: config.textProperties.font.pointSize)
+
             config.secondaryTextProperties.color = Config.secondaryTextUIColor
+            config.secondaryTextProperties.font = UIFont.appCustomDetail(size: config.secondaryTextProperties.font.pointSize)
 
             config.imageProperties.maximumSize = Config.recipeImageMaxSize
             config.imageProperties.reservedLayoutSize = CGSize(width: Config.recipeImageMaxWidth, height: 0)

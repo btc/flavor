@@ -27,6 +27,7 @@
 	<key>UIAppFonts</key>
 	<array>
 		<string>bookish-regular.ttf</string>
+		<string>Helvectica-Bold.ttf</string>
 	</array>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
