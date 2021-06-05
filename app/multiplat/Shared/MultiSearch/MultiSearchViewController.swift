@@ -53,6 +53,7 @@ class MultiSearchViewController: UIViewController {
         let resultsController = UIHostingController(rootView: swiftUI)
         let searchController = UISearchController(searchResultsController: resultsController)
         searchController.searchResultsUpdater = self
+        searchController.searchBar.showsCancelButton = false
         searchController.searchBar.placeholder = "Veggies, Fruits, Spices, and More"
         searchController.obscuresBackgroundDuringPresentation = true
         searchController.definesPresentationContext = true // why?
