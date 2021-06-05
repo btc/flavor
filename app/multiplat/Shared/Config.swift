@@ -13,6 +13,7 @@ struct Config {
     static let secondaryTextColor: Color = .secondaryLabel
     static let secondaryTextUIColor: UIColor = .secondaryLabel
     struct Multi {
+        static let rowTextTransform: (String) -> String = { $0.lowercased() }
         static let selectionRowColor: UIColor = .systemGray6
         static let tableStyle: UITableView.Style = .plain
         static let actionHeaderHeight: CGFloat = 40
