@@ -124,48 +124,6 @@ class Coordinator: SwipyCellDelegate {
         }
     }
 
-    func update(contentConfiguration config: UIListContentConfiguration, forItem item: TableItem) -> UIListContentConfiguration {
-
-        var config = config
-
-        switch item {
-        case let .ingredient(g):
-            config.text = Config.Multi.rowTextTransform(g.titleNormalized)
-
-        case let .recipe(r):
-
-            config.text = r.title
-            config.secondaryText = r.intersectionStatement(forSelection: selection.gidset)
-
-            config.secondaryTextProperties.color = Config.secondaryTextUIColor
-
-            config.imageProperties.maximumSize = Config.recipeImageMaxSize
-            config.imageProperties.reservedLayoutSize = CGSize(width: Config.recipeImageMaxWidth, height: 0)
-
-            if let image = images[.recipe(r)] {
-                config.image = image
-
-            } else {
-                config.image = #imageLiteral(resourceName: "RecipePlaceholder")
-                
-                fetch(identifier: item) { [weak self] in
-
-                    guard let dataSource = self?.dataSource,
-                          var snapshot = self?.dataSource?.snapshot() else {
-                        fatalError("coordinator must remain in scope and possess a dataSource")
-                    }
-                    let containsItem = snapshot.indexOfItem(item) != nil
-                    if containsItem {
-                        snapshot.reloadItems([item])
-                        dataSource.apply(snapshot, animatingDifferences: true)
-                    }
-                }
-            }
-        }
-        return config
-    }
-
-
     // MARK: - Fetch
 
     func prefetchItemsAt(indexPaths: [IndexPath]) {
@@ -228,6 +186,47 @@ class Coordinator: SwipyCellDelegate {
         configureSwipes(on: cell, forItem: item)
 
         return cell
+    }
+
+    private func update(contentConfiguration config: UIListContentConfiguration, forItem item: TableItem) -> UIListContentConfiguration {
+
+        var config = config
+
+        switch item {
+        case let .ingredient(g):
+            config.text = Config.Multi.rowTextTransform(g.titleNormalized)
+
+        case let .recipe(r):
+
+            config.text = r.title
+            config.secondaryText = r.intersectionStatement(forSelection: selection.gidset)
+
+            config.secondaryTextProperties.color = Config.secondaryTextUIColor
+
+            config.imageProperties.maximumSize = Config.recipeImageMaxSize
+            config.imageProperties.reservedLayoutSize = CGSize(width: Config.recipeImageMaxWidth, height: 0)
+
+            if let image = images[.recipe(r)] {
+                config.image = image
+
+            } else {
+                config.image = #imageLiteral(resourceName: "RecipePlaceholder")
+
+                fetch(identifier: item) { [weak self] in
+
+                    guard let dataSource = self?.dataSource,
+                          var snapshot = self?.dataSource?.snapshot() else {
+                        fatalError("coordinator must remain in scope and possess a dataSource")
+                    }
+                    let containsItem = snapshot.indexOfItem(item) != nil
+                    if containsItem {
+                        snapshot.reloadItems([item])
+                        dataSource.apply(snapshot, animatingDifferences: true)
+                    }
+                }
+            }
+        }
+        return config
     }
 
     func swipyCell(_ cell: SwipyCell, didSwipeWithPercentage percentage: CGFloat, currentState state: SwipyCellState, triggerActivated activated: Bool) {
