@@ -37,7 +37,7 @@ func iOSApplicationDirectory(identifier: String, create: Bool = false) -> URL? {
     return dir
 }
 
-public class CollectionStore {
+public class InventoryStore {
 
     public let db: SQL
 
