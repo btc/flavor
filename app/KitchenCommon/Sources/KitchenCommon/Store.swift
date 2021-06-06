@@ -26,6 +26,8 @@ public class Store: NSObject, ObservableObject {
 
     private let sql: SQL
 
+    public let collections: CollectionStore
+
     #if os(macOS)
     public let legacy: LegacyStore
     #endif
@@ -81,7 +83,9 @@ public class Store: NSObject, ObservableObject {
         #if os(macOS)
         self.legacy = LegacyStore()
         #endif
-    
+
+        self.collections = try CollectionStore()
+
         super.init()
         try! self.searcher.index(ingredients: Protos.ingredients)
         listUpdates = try loadViewModel(forListWithID: SQL.idOfInventoryList)
