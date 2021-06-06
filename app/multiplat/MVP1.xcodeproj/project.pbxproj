@@ -37,6 +37,7 @@
 		6BB8DAF7266A0EF5006C7659 /* Config.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BB8DAF6266A0EF5006C7659 /* Config.swift */; };
 		6BB8DAF9266AAB22006C7659 /* InventoryViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BB8DAF8266AAB22006C7659 /* InventoryViewController.swift */; };
 		6BB8DAFE266C2933006C7659 /* SwipyCell in Frameworks */ = {isa = PBXBuildFile; productRef = 6BB8DAFD266C2933006C7659 /* SwipyCell */; };
+		6BB8DB00266C68DD006C7659 /* TableItemCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BB8DAFF266C68DD006C7659 /* TableItemCell.swift */; };
 		6BB8DB02266D16AB006C7659 /* InventoryButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BB8DB01266D16AB006C7659 /* InventoryButton.swift */; };
 		6BBB91E826488AE100D8856E /* HomeTableHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BBB91E726488AE100D8856E /* HomeTableHeaderView.swift */; };
 		6BBB91E926488AE100D8856E /* HomeTableHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BBB91E726488AE100D8856E /* HomeTableHeaderView.swift */; };
@@ -106,6 +107,7 @@
 		6B915B1C265203CE00F45CD9 /* TableHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableHeaderView.swift; sourceTree = "<group>"; };
 		6BB8DAF6266A0EF5006C7659 /* Config.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Config.swift; sourceTree = "<group>"; };
 		6BB8DAF8266AAB22006C7659 /* InventoryViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InventoryViewController.swift; sourceTree = "<group>"; };
+		6BB8DAFF266C68DD006C7659 /* TableItemCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableItemCell.swift; sourceTree = "<group>"; };
 		6BB8DB01266D16AB006C7659 /* InventoryButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InventoryButton.swift; sourceTree = "<group>"; };
 		6BBB91E726488AE100D8856E /* HomeTableHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeTableHeaderView.swift; sourceTree = "<group>"; };
 		6BDC126E264F13B300175AA2 /* SelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectionView.swift; sourceTree = "<group>"; };
@@ -276,6 +278,7 @@
 			children = (
 				6BB8DB01266D16AB006C7659 /* InventoryButton.swift */,
 				6BE2AC32264E1EA60060062B /* Coordinator.swift */,
+				6BB8DAFF266C68DD006C7659 /* TableItemCell.swift */,
 				6BE2AC2E264DFBF40060062B /* InitialModel.swift */,
 				6BE2AC2A264CD7FA0060062B /* ManyModel.swift */,
 				6BE2AC22264C63E80060062B /* MultiSearchView.swift */,
@@ -494,6 +497,7 @@
 				6B7C387225EF62CF00AF497F /* TabbedContentView.swift in Sources */,
 				6B43AE062639E50300F8C07E /* IngredientListDetailView.swift in Sources */,
 				6BFE19C12645A25500D2A98C /* IngredientView.swift in Sources */,
+				6BB8DB00266C68DD006C7659 /* TableItemCell.swift in Sources */,
 				6B915B1D265203CE00F45CD9 /* TableHeaderView.swift in Sources */,
 				6BE2AC37264E48FD0060062B /* TableSection.swift in Sources */,
 				6BE2AC31264E06C70060062B /* TableDataSource.swift in Sources */,
