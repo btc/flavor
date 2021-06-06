@@ -23,10 +23,11 @@ class TableHeaderView: UITableViewHeaderFooterView {
 
     lazy var clear: UIButton = {
         let v = UIButton(type: .system)
-        v.setTitle("Clear", for: .normal)
+//        v.setTitle("Clear", for: .normal)
+        v.setImage(UIImage(systemName: "ellipsis.circle"), for: .normal)
         v.showsMenuAsPrimaryAction = true
         v.menu = UIMenu(options: .displayInline, children: [
-            UIAction(title: "Confirm",
+            UIAction(title: "Clear Selection",
                      image: UIImage(systemName: "trash"),
                      attributes: .destructive) {
                 (_) in
