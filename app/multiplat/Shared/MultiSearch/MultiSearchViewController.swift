@@ -106,7 +106,7 @@ class MultiSearchViewController: UIViewController {
         return UIBarButtonItem(customView: inventoryButton)
     }
 
-    @objc private func inventoryButtonTapped() {
+    private func inventoryButtonTapped() {
         pushViewController(makeInventoryVC())
     }
     
