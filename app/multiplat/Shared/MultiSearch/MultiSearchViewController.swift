@@ -13,6 +13,15 @@ class MultiSearchViewController: UIViewController {
         let v = UITableView(frame: .null, style: Config.Multi.tableStyle)
         return v
     }()
+
+    private lazy var inventoryButton: UIButton = {
+        let image = UIImage(systemName: Config.inventorySymbol)!
+        let v = UIButton(primaryAction: UIAction(title: "", image: image) {
+            [weak self] _ in
+            self?.inventoryButtonTapped()
+        })
+        return v
+    }()
     
     init(store: Store) {
         self.coordinator = Coordinator(store: store)
@@ -83,11 +92,7 @@ class MultiSearchViewController: UIViewController {
     // MARK: - INVENTORY
 
     private func inventoryBarButtonItem() -> UIBarButtonItem {
-        let image = UIImage(systemName: "archivebox")
-        return UIBarButtonItem(image: image,
-                        style: .plain,
-                        target: self,
-                        action: #selector(inventoryButtonTapped))
+        return UIBarButtonItem(customView: inventoryButton)
     }
 
     @objc private func inventoryButtonTapped() {
@@ -96,6 +101,15 @@ class MultiSearchViewController: UIViewController {
     
     private func makeInventoryVC() -> UIViewController {
         return InventoryViewController()
+    }
+
+    private func animateInventoryButton() {
+        UIView.transition(with: inventoryButton, duration: 0.2, options: .transitionFlipFromLeft, animations: nil) { _ in
+            UIView.transition(with: self.inventoryButton, duration: 0.1, options: .transitionFlipFromLeft, animations: nil) { _ in
+                UIView.transition(with: self.inventoryButton, duration: 0.3, options: .transitionFlipFromLeft, animations: nil) { _ in
+                }
+            }
+        }
     }
 }
 
@@ -112,6 +126,10 @@ extension MultiSearchViewController: CoordinatorObserver {
     func coordinatorChanged() {
         // TODO use combine for this?
         title = coordinator.navigationTitle
+    }
+
+    func itemAddedToInventory() {
+        animateInventoryButton()
     }
 
     func showRecipes() {

@@ -56,6 +56,15 @@
         }
       },
       {
+        "package": "SwipyCell",
+        "repositoryURL": "https://github.com/moritzsternemann/SwipyCell",
+        "state": {
+          "branch": null,
+          "revision": "a63835ea7d507ca0f0564cd2530e60e89bc775ae",
+          "version": "4.1.0"
+        }
+      },
+      {
         "package": "URLImage",
         "repositoryURL": "https://github.com/dmytro-anokhin/url-image",
         "state": {
