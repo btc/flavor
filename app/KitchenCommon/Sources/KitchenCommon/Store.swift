@@ -27,7 +27,7 @@ public class Store: NSObject, ObservableObject {
 
     private let sql: SQL
 
-    public let collections: CollectionStore
+    public let collections: InventoryStore
 
     #if os(macOS)
     public let legacy: LegacyStore
@@ -91,7 +91,7 @@ public class Store: NSObject, ObservableObject {
         self.legacy = LegacyStore()
         #endif
 
-        self.collections = try CollectionStore()
+        self.collections = try InventoryStore()
 
         super.init()
         try self.searcher.index(ingredients: Protos.ingredients)
