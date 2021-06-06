@@ -25,9 +25,9 @@ class MultiSearchViewController: UIViewController {
         return v
     }()
 
-    private lazy var inventoryButton: UIButton = {
+    private lazy var inventoryButton: InventoryButton = {
         let image = UIImage(systemName: Config.inventorySymbol)!
-        let v = UIButton(primaryAction: UIAction(title: "", image: image) {
+        let v = InventoryButton(primaryAction: UIAction(title: "", image: image) {
             [weak self] _ in
             self?.inventoryButtonTapped()
         })
@@ -115,12 +115,7 @@ class MultiSearchViewController: UIViewController {
     }
 
     private func animateInventoryButton() {
-        UIView.transition(with: inventoryButton, duration: 0.2, options: .transitionFlipFromLeft, animations: nil) { _ in
-            UIView.transition(with: self.inventoryButton, duration: 0.1, options: .transitionFlipFromLeft, animations: nil) { _ in
-                UIView.transition(with: self.inventoryButton, duration: 0.3, options: .transitionFlipFromLeft, animations: nil) { _ in
-                }
-            }
-        }
+
     }
 }
 
@@ -140,7 +135,7 @@ extension MultiSearchViewController: CoordinatorObserver {
     }
 
     func itemAddedToInventory() {
-        animateInventoryButton()
+        inventoryButton.animate()
     }
 
     func showRecipes() {
