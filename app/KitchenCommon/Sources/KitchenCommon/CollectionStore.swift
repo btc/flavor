@@ -7,24 +7,61 @@
 
 import Foundation
 
+// TODO(btc): move to common place
+//
+// based on guidance from:
+//  https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/FileSystemProgrammingGuide/FileSystemOverview/FileSystemOverview.html#//apple_ref/doc/uid/TP40010672-CH2-SW1
+//
+// see: "All content in this directory should be placed in a custom subdirectory
+//  whose name is that of your app’s bundle identifier or your company."
+func iOSApplicationDirectory(identifier: String, create: Bool = false) -> URL? {
+    guard let dir = try? FileManager.default.url(
+        for: .applicationSupportDirectory,
+        in: .userDomainMask,
+        appropriateFor: .none,
+        create: false
+    ).appendingPathComponent(identifier) else {
+        print("failed to construct URL representation of application support subdirectory")
+        return nil
+    }
+
+    if !create {
+        return dir
+    }
+    do {
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true, attributes: nil)
+    } catch {
+        print("failed to CREATE application support subdirectory")
+        return nil
+    }
+    return dir
+}
+
 public class CollectionStore {
 
     public let db: SQL
 
-    // in-memory cache for quick lookups
-    public private(set) var inventory: Set<GID> = []
+    private var inventory: [GID : SQL.Entries.State]
 
     init() throws {
-        self.db = try SQL.open()
 
-        inventory = Set(
-            try db.allEntries(forList: SQL.idOfInventoryList)
-                .map { row in try row.get(SQL.Entries.ingredientID) }
-        )
+        guard let id = Bundle.main.bundleIdentifier else {
+            fatalError("no bundle identifier")
+        }
+        guard let dir = iOSApplicationDirectory(identifier: id) else {
+            fatalError("failed to open application directory")
+        }
+        let dbPath = dir.appendingPathComponent("throwaway-db-2.sqlite")
+
+
+            let db = try SQL.open(path: .uri(dbPath.absoluteString))
+        self.db = db
+
+        self.inventory = try Self.loadInventory(db)
     }
 
     public func inventory(toggle ingredient: GID) -> Bool {
-        if inventory.contains(ingredient) {
+        if inventory(contains: ingredient) {
             return inventory(remove: ingredient)
         } else {
             return inventory(add: ingredient)
@@ -34,20 +71,36 @@ public class CollectionStore {
     public func inventory(add ingredient: GID) -> Bool {
         do {
             try db.addEntry(list: SQL.idOfInventoryList, ingredient: ingredient)
-            inventory.insert(ingredient)
+            inventory[ingredient] = .available
             return true
         } catch {
             return false
         }
     }
 
-    public func inventory(remove ingredient: GID) -> Bool {
+    public func inventory(remove ingredient: GID, outOfStock: Bool = true) -> Bool {
         do {
-            try db.updateEntry(list: SQL.idOfInventoryList, ingredient: ingredient, state: .outOfStock)
-            inventory.remove(ingredient)
+            try db.updateEntry(list: SQL.idOfInventoryList, ingredient: ingredient, state: outOfStock ? .outOfStock : .removed)
+            inventory[ingredient] = .outOfStock
             return true
         } catch {
             return false
         }
+    }
+
+    public func inventory(contains ingredient: GID, state: SQL.Entries.State = .available) -> Bool {
+        inventory[ingredient] == state
+    }
+
+    private static func loadInventory(_ sql: SQL) throws -> Dictionary<GID, SQL.Entries.State> {
+        return Dictionary(
+            uniqueKeysWithValues: try sql.allEntries(forList: SQL.idOfInventoryList)
+                .map { row in
+                    (
+                        try row.get(SQL.Entries.ingredientID),
+                        try SQL.Entries.State(rawValue: row.get(SQL.Entries.state))!
+                    )
+            }
+        )
     }
 }
