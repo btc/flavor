@@ -9,7 +9,7 @@ import Foundation
 import UIKit
 
 class InventoryButton: UIButton {
-    
+
     override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
 
         let pf = layer.presentation()!.frame
@@ -22,6 +22,7 @@ class InventoryButton: UIButton {
     }
 
     func animate() {
+
         /*
          this nested transition spins the icon
 
@@ -29,8 +30,16 @@ class InventoryButton: UIButton {
          https://developer.apple.com/videos/play/wwdc2017/230/
 
          */
-        UIView.transition(with: self, duration: 1.0, options: .transitionFlipFromLeft, animations: nil) { _ in
-            UIView.transition(with: self, duration: 2.0, options: .transitionFlipFromLeft, animations: nil)
+
+        let direction: UIView.AnimationOptions = .transitionFlipFromLeft
+
+        UIView.transition(with: self, duration: 0.1, options: direction, animations: nil) { _ in
+            UIView.transition(with: self, duration: 0.1, options: direction, animations: nil) { _ in
+                UIView.transition(with: self, duration: 0.1, options: direction, animations: nil) { _ in
+                    UIView.transition(with: self, duration: 0.3, options: direction, animations: nil) { _ in
+                    }
+                }
+            }
         }
     }
 }
