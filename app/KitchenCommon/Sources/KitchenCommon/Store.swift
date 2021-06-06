@@ -76,7 +76,7 @@ public class Store: NSObject, ObservableObject {
 
 
     public init(db: URL? = nil, searcher: Indexer? = nil) throws {
-        let db = try SQL.open(path: db?.absoluteString)
+        let db = try? SQL.open(path: db == nil ? nil : .uri(db!.absoluteString))
         self.sql = db
         self.searcher = searcher ?? db
 

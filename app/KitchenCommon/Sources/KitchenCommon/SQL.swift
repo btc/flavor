@@ -53,8 +53,8 @@ public class SQL: Indexer {
 
     private var db: Connection!
 
-    static func open(path: String? = nil, ingredients: [Ingredient] = [Ingredient]()) throws -> SQL  {
-        let location: Connection.Location = path != nil ? .uri(path!) : .inMemory
+    static func open(path location: Connection.Location? = nil, ingredients: [Ingredient] = [Ingredient]()) throws -> SQL  {
+        let location = location ?? .inMemory
         let conn = try Connection(location, readonly: false)
         try conn.execute("PRAGMA foreign_keys = ON;")
 
