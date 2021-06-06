@@ -113,10 +113,6 @@ class MultiSearchViewController: UIViewController {
     private func makeInventoryVC() -> UIViewController {
         return InventoryViewController()
     }
-
-    private func animateInventoryButton() {
-
-    }
 }
 
 // MARK: - EXTENSIONS
