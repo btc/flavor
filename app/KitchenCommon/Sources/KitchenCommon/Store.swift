@@ -8,6 +8,7 @@
 
 import Foundation
 import Combine
+import SQLite
 import SwiftUI
 
 public protocol Indexer {
@@ -75,8 +76,14 @@ public class Store: NSObject, ObservableObject {
     }
 
 
-    public init(db: URL? = nil, searcher: Indexer? = nil) throws {
-        let db = try? SQL.open(path: db == nil ? nil : .uri(db!.absoluteString))
+    public init(url: URL? = nil, searcher: Indexer? = nil) throws {
+        let location: Connection.Location? = {
+            guard let url = url else {
+                return nil
+            }
+            return .uri(url.absoluteString)
+        }()
+        let db = try SQL.open(path: location)
         self.sql = db
         self.searcher = searcher ?? db
 
@@ -87,7 +94,7 @@ public class Store: NSObject, ObservableObject {
         self.collections = try CollectionStore()
 
         super.init()
-        try! self.searcher.index(ingredients: Protos.ingredients)
+        try self.searcher.index(ingredients: Protos.ingredients)
         listUpdates = try loadViewModel(forListWithID: SQL.idOfInventoryList)
     }
 

@@ -17,7 +17,7 @@ public func makeTempDB(ingredients: [Ingredient] = [Ingredient]()) throws -> (SQ
 
 public func makeTempStore() throws -> (Store, () -> ()) {
     let url = try temporaryFilepath()
-    let s = try Store(db: url)
+    let s = try Store(url: url)
     let closer = {
         s.close()
         try! FileManager.default.removeItem(at: url)
