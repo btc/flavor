@@ -7,8 +7,9 @@
 
 import UIKit
 import KitchenCommon
+import SwipyCell
 
-class Coordinator {
+class Coordinator: SwipyCellDelegate {
 
     // MARK: - Types
 
@@ -37,11 +38,13 @@ class Coordinator {
 
     private var animatingDifferences: Bool { mode == .many }
 
-    private let haptics: UISelectionFeedbackGenerator = UISelectionFeedbackGenerator()
+    private let selectionFeedback: UISelectionFeedbackGenerator = UISelectionFeedbackGenerator()
+
+    private let notificationFeedback: UINotificationFeedbackGenerator = UINotificationFeedbackGenerator()
 
     private(set) var selection: MatrixStore.Selection { // TODO expose?
         didSet {
-            haptics.selectionChanged()
+            selectionFeedback.selectionChanged()
             self.update() // TODO async?
         }
     }
@@ -59,6 +62,8 @@ class Coordinator {
         }
     }
 
+    private var didRecognizeIngredientSwipe = false
+
     // MARK: - Init
 
     init(store: Store) {
@@ -66,7 +71,7 @@ class Coordinator {
         self.initial = InitialModel(store: store)
         self.many = ManyModel(store: store)
         self.selection = MatrixStore.Selection()
-        haptics.prepare()
+        selectionFeedback.prepare()
     }
 
     // MARK: - DataSource
@@ -197,5 +202,72 @@ class Coordinator {
 
     func showRecipes() {
         observer?.showRecipes()
+    }
+
+    // MARK: - Cells
+
+    func cell(for item: TableItem, in tableView: UITableView) -> UITableViewCell {
+
+        let ident = "UITableViewCell" // TODO: extract
+        let cell = tableView
+            .dequeueReusableCell(withIdentifier: ident) as? SwipyCell ?? {
+                let c = SwipyCell()
+                c.selectedBackgroundView = {
+                    let v = UIView()
+                    v.backgroundColor = Config.Multi.selectionRowColor
+                    return v
+                }()
+
+                return c
+            }()
+
+        cell.contentConfiguration = update(
+            contentConfiguration: cell.defaultContentConfiguration(),
+            forItem: item)
+
+        configureSwipes(on: cell, forItem: item)
+
+        return cell
+    }
+
+    func swipyCell(_ cell: SwipyCell, didSwipeWithPercentage percentage: CGFloat, currentState state: SwipyCellState, triggerActivated activated: Bool) {
+        if !activated || didRecognizeIngredientSwipe {
+            return
+        }
+        didRecognizeIngredientSwipe = true
+        notificationFeedback.notificationOccurred(.success)
+        observer?.itemAddedToInventory()
+    }
+
+    func swipyCellDidStartSwiping(_ cell: SwipyCell) {
+        notificationFeedback.prepare()
+    }
+
+    func swipyCellDidFinishSwiping(_ cell: SwipyCell, atState state: SwipyCellState, triggerActivated activated: Bool) {
+        didRecognizeIngredientSwipe = false
+    }
+
+    func configureSwipes(on cell: SwipyCell, forItem item: TableItem) {
+
+        guard case .ingredient(_) = item else {
+            return
+        }
+
+        cell.delegate = self
+
+        let imageView: UIView = {
+            let image = UIImage(systemName: Config.inventorySymbol)
+            let v = UIImageView(image: image)
+            v.tintColor = .white
+            v.contentMode = .center
+            return v
+        }()
+        cell.setTriggerPoints(points: [0.25])
+        cell.addSwipeTrigger(forState: .state(0, .left),
+                             withMode: .none,
+                             swipeView: imageView,
+                             swipeColor: .systemBlue) {
+            _, _, _, _ in
+        }
     }
 }

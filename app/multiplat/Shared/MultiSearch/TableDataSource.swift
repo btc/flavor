@@ -19,25 +19,9 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, U
     static func manage(tableView: UITableView, coordinator: Coordinator) -> TableDataSource {
         let dataSource = TableDataSource(tableView: tableView) {
             tableView, _, item in
-
-            let ident = "UITableViewCell" // TODO: extract
-            let cell = tableView
-                .dequeueReusableCell(withIdentifier: ident) ?? {
-                    let c = UITableViewCell()
-                    c.selectedBackgroundView = {
-                        let v = UIView()
-                        v.backgroundColor = Config.Multi.selectionRowColor
-                        return v
-                    }()
-                    return c
-                }()
-
-            let config = coordinator.update(contentConfiguration: cell.defaultContentConfiguration(),
-                                            forItem: item)
-            cell.contentConfiguration = config
-
-            return cell
+            return coordinator.cell(for: item, in: tableView)
         }
+
         TableHeaderView.registerForReuse(on: tableView)
         tableView.prefetchDataSource = dataSource
         tableView.allowsMultipleSelection = true
