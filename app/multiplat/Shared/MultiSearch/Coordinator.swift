@@ -196,6 +196,10 @@ class Coordinator: SwipyCellDelegate {
         case let .ingredient(g):
             config.text = Config.Multi.rowTextTransform(g.titleNormalized)
 
+            config.image = UIImage(systemName: Config.inventorySymbol)
+            config.imageProperties.tintColor = .systemGray6
+            config.imageProperties.reservedLayoutSize = CGSize(width: 5, height: 0)
+
         case let .recipe(r):
 
             config.text = r.title
