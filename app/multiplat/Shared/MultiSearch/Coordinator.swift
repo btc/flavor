@@ -188,8 +188,26 @@ class Coordinator: SwipyCellDelegate {
             return
         }
         didRecognizeIngredientSwipe = true
-        notificationFeedback.notificationOccurred(.success)
-        observer?.itemAddedToInventory()
+
+        guard let cell = cell as? TableItemCell else {
+            return
+        }
+        guard case let .ingredient(g) = cell.item else {
+            return
+        }
+        DispatchQueue.main.async {
+            self.didSwipe(ingredient: g, in: cell)
+            cell.setNeedsUpdateConfiguration()
+        }
+    }
+
+    func didSwipe(ingredient g: Ingredient, in cell: TableItemCell) {
+        guard self.store.collections.inventory(toggle: g.id) else {
+            self.notificationFeedback.notificationOccurred(.error)
+            return
+        }
+        self.notificationFeedback.notificationOccurred(.success)
+        self.observer?.itemAddedToInventory()
     }
 
     func swipyCellDidStartSwiping(_ cell: SwipyCell) {
