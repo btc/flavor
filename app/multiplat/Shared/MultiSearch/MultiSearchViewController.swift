@@ -3,6 +3,17 @@ import KitchenCommon
 import SwiftUI
 import SafariServices
 
+/*
+ TODO
+
+ pull to see additional info:
+    self.tableView.tableHeaderView = header;
+    self.tableView.contentOffset = CGPointMake(0, CGRectGetHeight(header.frame.height));
+
+ for demos:
+    https://github.com/KaneCheshire/ShowTime
+ */
+
 class MultiSearchViewController: UIViewController {
     
     @ObservedObject private var query = HomeSearchResultsView.Query()
