@@ -106,7 +106,7 @@
 		6B915B1C265203CE00F45CD9 /* TableHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableHeaderView.swift; sourceTree = "<group>"; };
 		6BB8DAF6266A0EF5006C7659 /* Config.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Config.swift; sourceTree = "<group>"; };
 		6BB8DAF8266AAB22006C7659 /* InventoryViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InventoryViewController.swift; sourceTree = "<group>"; };
-		6BB8DB01266D16AB006C7659 /* InventoryButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = InventoryButton.swift; path = Shared/MultiSearch/InventoryButton.swift; sourceTree = "<group>"; };
+		6BB8DB01266D16AB006C7659 /* InventoryButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InventoryButton.swift; sourceTree = "<group>"; };
 		6BBB91E726488AE100D8856E /* HomeTableHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeTableHeaderView.swift; sourceTree = "<group>"; };
 		6BDC126E264F13B300175AA2 /* SelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectionView.swift; sourceTree = "<group>"; };
 		6BE0ADCF26435F650000FAF8 /* HomeSearchResultsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeSearchResultsView.swift; sourceTree = "<group>"; };
@@ -191,7 +191,6 @@
 		6B7C384125EF62CE00AF497F = {
 			isa = PBXGroup;
 			children = (
-				6BB8DB01266D16AB006C7659 /* InventoryButton.swift */,
 				6B7C384625EF62CE00AF497F /* Shared */,
 				6B7C385025EF62CF00AF497F /* iOS */,
 				6B7C385725EF62CF00AF497F /* macOS */,
@@ -275,6 +274,7 @@
 		6BE2AC21264C635D0060062B /* MultiSearch */ = {
 			isa = PBXGroup;
 			children = (
+				6BB8DB01266D16AB006C7659 /* InventoryButton.swift */,
 				6BE2AC32264E1EA60060062B /* Coordinator.swift */,
 				6BE2AC2E264DFBF40060062B /* InitialModel.swift */,
 				6BE2AC2A264CD7FA0060062B /* ManyModel.swift */,
