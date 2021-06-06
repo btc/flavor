@@ -138,6 +138,44 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, U
         v.coordinator = coordinator
         return v
     }
+
+    func tableView(_ tableView: UITableView,
+                   contextMenuConfigurationForRowAt indexPath: IndexPath,
+                   point: CGPoint) -> UIContextMenuConfiguration? {
+
+        // TODO: do something else for recipes
+
+        guard let item = self.itemIdentifier(for: indexPath) else {
+            return nil
+        }
+
+        guard case let .ingredient(g) = item else {
+            return nil
+        }
+
+        return UIContextMenuConfiguration(identifier: nil, previewProvider: nil) { _ in
+
+            return UIMenu(title: "", children: [
+                UIAction(
+                    title: NSLocalizedString(
+                        self.coordinator.store.collections
+                            .inventory(contains: g.id) ? "Remove from Inventory" : "Add to Inventory", comment: ""),
+                    image: UIImage(systemName: Config.inventorySymbol)
+                ) { _ in
+                    self.coordinator.toggleInventory(g)
+                },
+                UIAction(
+                    title: NSLocalizedString("Add to Selection", comment: ""),
+                    image: UIImage(systemName: "plus")
+                ) { _ in
+                    guard let item = self.itemIdentifier(for: indexPath) else {
+                        return
+                    }
+                    self.coordinator.didSelect(item: item)
+                }
+            ])
+        }
+    }
 }
 
 extension TableDataSource: UITableViewDataSourcePrefetching {

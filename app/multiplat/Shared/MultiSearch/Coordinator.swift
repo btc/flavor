@@ -98,6 +98,15 @@ class Coordinator: SwipyCellDelegate {
         }
     }
 
+    func toggleInventory(_ g: Ingredient) {
+        guard self.store.collections.inventory(toggle: g.id) else {
+            self.notificationFeedback.notificationOccurred(.error)
+            return
+        }
+        self.notificationFeedback.notificationOccurred(.success)
+        self.observer?.itemAddedToInventory()
+    }
+
     // MARK: - manage
 
     func manage(view: UITableView) {
@@ -202,12 +211,7 @@ class Coordinator: SwipyCellDelegate {
     }
 
     func didSwipe(ingredient g: Ingredient, in cell: TableItemCell) {
-        guard self.store.collections.inventory(toggle: g.id) else {
-            self.notificationFeedback.notificationOccurred(.error)
-            return
-        }
-        self.notificationFeedback.notificationOccurred(.success)
-        self.observer?.itemAddedToInventory()
+        toggleInventory(g)
     }
 
     func swipyCellDidStartSwiping(_ cell: SwipyCell) {
