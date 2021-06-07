@@ -15,7 +15,7 @@ class InitialModel: SnapshotStrategy {
     private var ingredients: [String: [Ingredient]]
 
     init(store: Store) {
-        let gs = Self.groupIngredients(store.ingredients)
+        let gs = Self.groupIngredients(MatrixStore.allIngredients)
         self.alphas = Self.computeAlphas(gs)
         self.ingredients = gs
         self.store = store

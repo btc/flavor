@@ -20,6 +20,12 @@ public class MatrixStore: NSObject {
         Int32(Protos.count)
     }()
 
+    static public let allIngredients: [Ingredient] = {
+        Protos.ingredients
+            .map { $0.id }
+            .map { MatrixStore.ingredient(withGID: $0) }
+    }()
+
     static public func ingredient(withGID gid: GID) -> Ingredient {
         var g = Ingredient()
         g.id = gid
