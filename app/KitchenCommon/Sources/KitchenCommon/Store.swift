@@ -35,10 +35,6 @@ public class Store: NSObject, ObservableObject {
 
     static public let protos: TransferContainer = Protos
 
-    public var ingredients: [Ingredient] {
-        Self.protos.ingredients
-    }
-
     @Published
     private var listUpdates: ListViewModel? {
         didSet {
@@ -74,7 +70,6 @@ public class Store: NSObject, ObservableObject {
             history.insert(s, at: 0)
         }
     }
-
 
     public init(url: URL? = nil, searcher: Indexer? = nil) throws {
         let location: Connection.Location? = {
