@@ -130,7 +130,7 @@ extension MultiSearchViewController: CoordinatorObserver {
         title = coordinator.navigationTitle
     }
 
-    func itemAddedToInventory() {
+    func inventoryChanged() {
         inventoryButton.animate()
     }
 
