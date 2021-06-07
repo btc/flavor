@@ -98,13 +98,33 @@ class Coordinator: SwipyCellDelegate {
         }
     }
 
+    // MARK: - Inventory
+
     func toggleInventory(_ g: Ingredient) {
-        guard self.store.collections.inventory(toggle: g.id) else {
-            self.notificationFeedback.notificationOccurred(.error)
-            return
+        DispatchQueue.main.async {
+            guard self.store.collections.inventory(toggle: g.id) else {
+                self.notificationFeedback.notificationOccurred(.error)
+                return
+            }
+            self.didUpdateInventory(ingredients: [g.id])
         }
+    }
+
+    func addSelectionToInventory() {
+        DispatchQueue.main.async {
+            for s in self.selection.gids {
+                _ = self.store.collections.inventory(add: s)
+            }
+            self.didUpdateInventory(ingredients: self.selection.gids)
+        }
+    }
+
+    private func didUpdateInventory(ingredients: [GID]) {
+        let items: [TableItem] = MatrixStore.ingredients(ingredients)
+            .map { .ingredient($0) }
         self.notificationFeedback.notificationOccurred(.success)
-        self.observer?.itemAddedToInventory()
+        self.dataSource?.setNeedsConfiguration(items: items)
+        self.observer?.inventoryChanged()
     }
 
     // MARK: - manage
@@ -204,14 +224,7 @@ class Coordinator: SwipyCellDelegate {
         guard case let .ingredient(g) = cell.item else {
             return
         }
-        DispatchQueue.main.async {
-            self.didSwipe(ingredient: g, in: cell)
-            cell.setNeedsUpdateConfiguration()
-        }
-    }
-
-    func didSwipe(ingredient g: Ingredient, in cell: TableItemCell) {
-        toggleInventory(g)
+        self.toggleInventory(g)
     }
 
     func swipyCellDidStartSwiping(_ cell: SwipyCell) {

@@ -10,7 +10,7 @@ import KitchenCommon
 protocol CoordinatorObserver: AnyObject {
     func coordinatorChanged()
     func recipeSelected(r: Recipe)
-    func itemAddedToInventory()
+    func inventoryChanged()
     func showRecipes()
 }
 

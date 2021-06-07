@@ -176,6 +176,21 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, U
             ])
         }
     }
+
+    // MARK: - Coordinator
+
+    func setNeedsConfiguration(items: [TableItem]) {
+        items
+            .compactMap {
+                indexPath(for: $0)
+            }
+            .compactMap { indexPath in
+                tableView.cellForRow(at: indexPath)
+            }
+            .forEach { (cell: UITableViewCell) in
+                cell.setNeedsUpdateConfiguration()
+            }
+    }
 }
 
 extension TableDataSource: UITableViewDataSourcePrefetching {
