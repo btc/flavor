@@ -21,6 +21,17 @@ class TableItemCell: SwipyCell {
         }
     }
 
+    static let image: UIImage = {
+        UIImage(systemName: Config.inventorySymbol)!
+    }()
+
+    static let indicatorView: UIView = {
+        let v = UIImageView(image: image)
+        v.tintColor = .white
+        v.contentMode = .center
+        return v
+    }()
+
     init(coordinator: Coordinator) {
         self.coordinator = coordinator
         
@@ -60,7 +71,7 @@ class TableItemCell: SwipyCell {
         
         config.text = Config.Multi.rowTextTransform(g.titleNormalized)
 
-        config.image = UIImage(systemName: Config.inventorySymbol)
+        config.image = Self.image
         config.imageProperties.tintColor = coordinator.store.collections.inventory(contains: g.id) ? .systemGray2 : .systemGray6
 
         // TODO(btc): unclear whether this is the right size.
@@ -96,17 +107,10 @@ class TableItemCell: SwipyCell {
 
         cell.delegate = coordinator
 
-        let imageView: UIView = {
-            let image = UIImage(systemName: Config.inventorySymbol)
-            let v = UIImageView(image: image)
-            v.tintColor = .white
-            v.contentMode = .center
-            return v
-        }()
         cell.setTriggerPoints(points: [0.25])
         cell.addSwipeTrigger(forState: .state(0, .left),
                              withMode: .none,
-                             swipeView: imageView,
+                             swipeView: Self.indicatorView,
                              swipeColor: .systemBlue) {
             _, _, _, _ in
         }
