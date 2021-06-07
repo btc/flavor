@@ -5,6 +5,7 @@
 //  Created by Brian Tiger Chow on 5/13/21.
 
 import UIKit
+import LinkPresentation
 import KitchenCommon
 
 class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, UITableViewDelegate {
@@ -153,7 +154,11 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, U
             return nil
         }
 
-        return UIContextMenuConfiguration(identifier: nil, previewProvider: nil) { _ in
+        let previewProvider = {
+            LinkPreview(ingredient: g)
+        }
+
+        return UIContextMenuConfiguration(identifier: nil, previewProvider: previewProvider) { _ in
 
             return UIMenu(title: "", children: [
                 UIAction(
@@ -181,5 +186,43 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, U
 extension TableDataSource: UITableViewDataSourcePrefetching {
     func tableView(_ tableView: UITableView, prefetchRowsAt indexPaths: [IndexPath]) {
         coordinator.prefetchItemsAt(indexPaths: indexPaths)
+    }
+}
+
+class LinkPreview: UIViewController {
+    lazy var link: LPLinkView = {
+        let v = LPLinkView(url: url)
+        return v
+    }()
+
+    var url: URL {
+        let params = ingredient.titleNormalized
+            .replacingOccurrences(of: " ", with: "+")
+        let s = "https://google.com/search?q=\(params)"
+        return URL(string: s)!
+    }
+
+    let ingredient: Ingredient
+
+    init(ingredient: Ingredient) {
+        self.ingredient = ingredient
+        super.init(nibName: nil, bundle: nil)
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError()
+    }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.addSubview(link)
+    }
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        link.snp.makeConstraints { make in
+            make.edges.equalTo(view)
+        }
+        view.sizeToFit()
     }
 }
