@@ -111,7 +111,7 @@ class MultiSearchViewController: UIViewController {
     }
     
     private func makeInventoryVC() -> UIViewController {
-        return InventoryViewController()
+        return InventoryViewController(store: coordinator.store)
     }
 }
 
