@@ -221,7 +221,7 @@ public class SQL: Indexer {
         }
     }
 
-    internal func insertAssocs(ingredients: [Ingredient]) throws {
+    internal func insertAssocs(ingredients: [Flavordb_Ingredient]) throws {
         var seen = Dictionary<Int64, Set<Int64>>()
         try db.transaction {
             try ingredients.forEach { g in

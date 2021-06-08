@@ -89,7 +89,7 @@ public class Store: NSObject, ObservableObject {
         self.collections = try InventoryStore()
 
         super.init()
-        try self.searcher.index(ingredients: Protos.ingredients)
+        try self.searcher.index(ingredients: MatrixStore.allIngredients)
         listUpdates = try loadViewModel(forListWithID: SQL.idOfInventoryList)
     }
 
@@ -119,7 +119,7 @@ public class Store: NSObject, ObservableObject {
 
     public func search(_ query: String) -> [Ingredient] {
         if query.isEmpty {
-            return Store.protos.ingredients
+            return MatrixStore.allIngredients
         }
         let r = try! searcher.search(query: query)
         return r.compactMap { MatrixStore.ingredient(withGID: $0) }

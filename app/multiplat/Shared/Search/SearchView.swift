@@ -118,7 +118,7 @@ struct SearchView: View {
                 List {
                     if searchSelection.isEmpty {
                         Section(header: "all \(Store.protos.ingredients.count) ingredients") {
-                            ForEach(Store.protos.ingredients, id: \.id) { g in
+                            ForEach(MatrixStore.allIngredients, id: \.id) { g in
                                 ingredientRow(g)
                             }
                         }

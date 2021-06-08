@@ -9,13 +9,8 @@ import KitchenCommon
 import UIKit
 
 func testIngredients() -> [Ingredient] {
-    var a = Ingredient()
-    a.titleNormalized = "banana"
-    a.id = 0
-
-    var b = Ingredient()
-    b.titleNormalized = "honey"
-    b.id = 1
+    let a = Ingredient(id: 0, titleNormalized: "banana")
+    let b = Ingredient(id: 1, titleNormalized: "honey")
     return [a, b]
 }
 
@@ -23,9 +18,7 @@ var i: Int64 = 0
 
 func ing(_ s: String) -> Ingredient {
     i += 1
-    var g = Ingredient()
-    g.titleNormalized = s
-    g.id = i
+    let g = Ingredient(id: i, titleNormalized: s)
     return g
 }
 

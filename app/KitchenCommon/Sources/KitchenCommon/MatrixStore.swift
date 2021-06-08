@@ -27,10 +27,7 @@ public class MatrixStore: NSObject {
     }()
 
     static public func ingredient(withGID gid: GID) -> Ingredient {
-        var g = Ingredient()
-        g.id = gid
-        g.titleNormalized = normalizedTitle(of: gid)
-        return g
+        Ingredient(id: gid, titleNormalized: normalizedTitle(of: gid), titleOriginal: title)
     }
 
     static public func ingredients(_ gids: [GID]) -> [Ingredient] {

@@ -6,9 +6,9 @@ public class LegacyStore: NSObject {
 
     static private let protos: TransferContainer = Protos
 
-    private var idToIng = Dictionary<GID, Ingredient>()
+    private var idToIng = Dictionary<GID, Flavordb_Ingredient>()
 
-    private var titleNormToIng = Dictionary<String, Ingredient>()
+    private var titleNormToIng = Dictionary<String, Flavordb_Ingredient>()
 
     // maps from ingredient to the indices of cliques to which it belongs
     // (i.e. indices in Protos.cliques)
@@ -31,7 +31,7 @@ public class LegacyStore: NSObject {
         }
     }
 
-    func getIntersection(forIngredients gids: [GID]) -> [Ingredient] {
+    func getIntersection(forIngredients gids: [GID]) -> [Flavordb_Ingredient] {
 
         // a list of all clique indices for which these gids are members
         let memberships = gids.compactMap { cliqueMemberships[$0] }
@@ -100,11 +100,11 @@ public class LegacyStore: NSObject {
         }
     }
 
-    func findIngredient(withID gid: GID) -> Ingredient? {
+    func findIngredient(withID gid: GID) -> Flavordb_Ingredient? {
         return idToIng[gid]
     }
     
-    public func findIngredient(withTitleNorm title: String) -> Ingredient? {
+    public func findIngredient(withTitleNorm title: String) -> Flavordb_Ingredient? {
         return titleNormToIng[title]
     }
 
