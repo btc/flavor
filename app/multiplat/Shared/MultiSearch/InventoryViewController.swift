@@ -6,10 +6,132 @@
 //
 
 import UIKit
+import KitchenCommon
 
-class InventoryViewController: UITableViewController {
+class InventoryViewController: UIViewController {
+
+    private let store: Store
+
+    private lazy var table: UITableView = {
+        let v = InventoryTableView(store: store)
+        return v
+    }()
+
+    init(store: Store) {
+        self.store = store
+
+        super.init(nibName: nil, bundle: nil)
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError()
+    }
+    
+    // MARK: - super
+
     override func viewDidLoad() {
         super.viewDidLoad()
         navigationItem.title = "Inventory"
+
+        view.addSubview(table)
     }
+
+    override func viewDidLayoutSubviews() {
+        table.snp.makeConstraints { (make) -> Void in
+            make.edges.equalTo(view)
+        }
+    }
+}
+
+fileprivate class InventoryTableView: UITableView {
+
+    // TODO add header view for "add more" button
+
+    private var diffableDataSource: InventoryDataSource!
+
+    init(store: Store) {
+        super.init(frame: .null, style: Config.Multi.tableStyle)
+
+        let dataSource = InventoryDataSource(tableView: self) {
+            tableView, _, item in
+
+            let cell = tableView.dequeueReusableCell(
+                withIdentifier: InventoryItemCell.reuseIdentifier) as? InventoryItemCell ?? {
+                    let c = InventoryItemCell()
+                    return c
+                }()
+            cell.item = item
+            return cell
+        }
+
+        self.delegate = self
+
+        self.diffableDataSource = dataSource
+
+        DispatchQueue.main.async {
+            let gs = store.collections.availableInventory()
+            let items = gs.map { g in InventoryItem.ingredient(g) }
+            var snapshot = InventorySnapshot()
+            snapshot.appendSections([.main])
+            snapshot.appendItems(items, toSection: .main)
+            dataSource.apply(snapshot) {
+                print("applied", items.count)
+            }
+        }
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError()
+    }
+}
+
+extension InventoryTableView: UITableViewDelegate {
+}
+
+fileprivate class InventoryDataSource: UITableViewDiffableDataSource<InventorySection, InventoryItem>, UITableViewDelegate {
+}
+
+fileprivate class InventoryItemCell: UITableViewCell {
+
+    static let reuseIdentifier = "InventoryItemCell"
+
+    var item: InventoryItem? {
+        didSet {
+            setNeedsUpdateConfiguration()
+        }
+    }
+
+    init() {
+        super.init(style: .default, reuseIdentifier: Self.reuseIdentifier)
+    }
+
+    required init?(coder aDecoder: NSCoder) {
+        fatalError()
+    }
+
+    override func updateConfiguration(using state: UICellConfigurationState) {
+
+        var config = defaultContentConfiguration().updated(for: state)
+
+        guard case let .ingredient(g) = item else {
+            return
+        }
+        update(configuration: &config, for: g)
+
+        contentConfiguration = config
+    }
+
+    private func update(configuration config: inout UIListContentConfiguration, for g: Ingredient) {
+        config.text = Config.Multi.rowTextTransform(g.titleNormalized)
+    }
+}
+
+fileprivate typealias InventorySnapshot = NSDiffableDataSourceSnapshot<InventorySection, InventoryItem>
+
+fileprivate enum InventorySection: Hashable {
+    case main
+}
+
+fileprivate enum InventoryItem: Hashable {
+    case ingredient(Ingredient)
 }
