@@ -60,6 +60,13 @@ public class InventoryStore {
         self.inventory = try Self.loadInventory(db)
     }
 
+    public func availableInventory() -> [Ingredient] {
+        let ids = inventory
+            .filter { (_, v) in v == SQL.Entries.State.available }
+            .map { (k, _) in k }
+        return MatrixStore.ingredients(ids)
+    }
+
     public func inventory(toggle ingredient: GID) -> Bool {
         if inventory(contains: ingredient) {
             return inventory(remove: ingredient)
