@@ -76,6 +76,7 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, U
     // MARK: - DataSource
 
     override func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
+        // TODO: set title in the TableHeaderView?
         let s = snapshot().sectionIdentifiers[section]
         return viewModel.titleForHeader(inSection: s)
     }
