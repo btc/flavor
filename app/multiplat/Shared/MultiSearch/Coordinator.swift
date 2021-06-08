@@ -141,13 +141,11 @@ class Coordinator: SwipyCellDelegate {
             self.strategy.update(selection: self.selection)
             let snapshot = self.strategy.snapshot()
             self.dataSource?.apply(snapshot,
-                                   animatingDifferences: self.animatingDifferences)
-            if var next = self.dataSource?.snapshot() {
-                if next.sectionIdentifiers.contains(.recipes) {
-                    let items = next.itemIdentifiers(inSection: .recipes)
-                    next.reloadItems(items)
+                                   animatingDifferences: self.animatingDifferences) {
+                if snapshot.sectionIdentifiers.contains(.recipes) {
+                    let items = snapshot.itemIdentifiers(inSection: .recipes)
+                    self.dataSource?.setNeedsConfiguration(items: items)
                 }
-                self.dataSource?.apply(next)
             }
             self.observer?.coordinatorChanged()
         }
