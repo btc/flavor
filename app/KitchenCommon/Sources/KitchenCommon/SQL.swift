@@ -139,10 +139,15 @@ public class SQL: Indexer {
         return try db.pluck(q)
     }
 
-    func allEntries(forList id: Int64, includingRemoved: Bool = false) throws -> AnySequence<Row> {
+    public func allEntries(forList id: Int64,
+                           includingRemoved: Bool = false,
+                           includingOutOfStock: Bool = true) throws -> AnySequence<Row> {
         var q = Entries.table.filter(Entries.listID == id)
         if !includingRemoved {
             q = q.filter(Entries.state != Entries.State.removed.rawValue)
+        }
+        if !includingOutOfStock {
+            q = q.filter(Entries.state != Entries.State.outOfStock.rawValue)
         }
         return try db.prepare(q)
     }
