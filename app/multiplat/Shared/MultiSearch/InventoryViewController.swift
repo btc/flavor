@@ -55,13 +55,24 @@ fileprivate class InventoryTableView: UITableView {
         let dataSource = InventoryDataSource(tableView: self) {
             tableView, _, item in
 
-            let cell = tableView.dequeueReusableCell(
-                withIdentifier: InventoryIngredientCell.reuseIdentifier) as? InventoryIngredientCell ?? {
-                    let c = InventoryIngredientCell()
-                    return c
-                }()
-            cell.item = item
-            return cell
+            switch item {
+            case .ingredient(_):
+                let cell = tableView.dequeueReusableCell(
+                    withIdentifier: InventoryIngredientCell.reuseIdentifier) as? InventoryIngredientCell ?? {
+                        let c = InventoryIngredientCell()
+                        return c
+                    }()
+                cell.item = item
+                return cell
+            case .cliques, .pairings, .recipes:
+                let cell = tableView.dequeueReusableCell(
+                    withIdentifier: InventoryActionCell.reuseIdentifier) as? InventoryActionCell ?? {
+                        let c = InventoryActionCell()
+                        return c
+                    }()
+                cell.item = item
+                return cell
+            }
         }
 
         self.delegate = self
@@ -91,6 +102,44 @@ extension InventoryTableView: UITableViewDelegate {
 }
 
 fileprivate class InventoryDataSource: UITableViewDiffableDataSource<InventorySection, InventoryItem>, UITableViewDelegate {
+}
+
+fileprivate class InventoryActionCell: UITableViewCell {
+    static let reuseIdentifier = String(describing: InventoryIngredientCell.self)
+
+    var item: InventoryItem? {
+        didSet {
+            setNeedsUpdateConfiguration()
+        }
+    }
+
+    var text: String? {
+        switch item {
+        case .pairings:
+            return "Pairings"
+        case .cliques:
+            return "Cliques"
+        case .recipes:
+            return "Recipes"
+        default:
+            return nil
+        }
+    }
+
+    init() {
+        super.init(style: .default, reuseIdentifier: Self.reuseIdentifier)
+        self.accessoryType = .disclosureIndicator
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError()
+    }
+
+    override func updateConfiguration(using state: UICellConfigurationState) {
+        var config = defaultContentConfiguration().updated(for: state)
+        config.text = text
+        contentConfiguration = config
+    }
 }
 
 fileprivate class InventoryIngredientCell: UITableViewCell {
