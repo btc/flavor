@@ -56,8 +56,8 @@ fileprivate class InventoryTableView: UITableView {
             tableView, _, item in
 
             let cell = tableView.dequeueReusableCell(
-                withIdentifier: InventoryItemCell.reuseIdentifier) as? InventoryItemCell ?? {
-                    let c = InventoryItemCell()
+                withIdentifier: InventoryIngredientCell.reuseIdentifier) as? InventoryIngredientCell ?? {
+                    let c = InventoryIngredientCell()
                     return c
                 }()
             cell.item = item
@@ -91,9 +91,9 @@ extension InventoryTableView: UITableViewDelegate {
 fileprivate class InventoryDataSource: UITableViewDiffableDataSource<InventorySection, InventoryItem>, UITableViewDelegate {
 }
 
-fileprivate class InventoryItemCell: UITableViewCell {
+fileprivate class InventoryIngredientCell: UITableViewCell {
 
-    static let reuseIdentifier = "InventoryItemCell"
+    static let reuseIdentifier = String(describing: InventoryIngredientCell.self)
 
     var item: InventoryItem? {
         didSet {
