@@ -50,7 +50,7 @@ fileprivate class InventoryTableView: UITableView {
     private var diffableDataSource: InventoryDataSource!
 
     init(store: Store) {
-        super.init(frame: .null, style: Config.Multi.tableStyle)
+        super.init(frame: .null, style: .grouped)
 
         let dataSource = InventoryDataSource(tableView: self) {
             tableView, _, item in
