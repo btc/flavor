@@ -109,6 +109,11 @@ fileprivate class InventoryIngredientCell: UITableViewCell {
         fatalError()
     }
 
+    override func prepareForReuse() {
+        super.prepareForReuse()
+        item = nil
+    }
+
     override func updateConfiguration(using state: UICellConfigurationState) {
 
         var config = defaultContentConfiguration().updated(for: state)
