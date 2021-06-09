@@ -72,8 +72,12 @@ fileprivate class InventoryTableView: UITableView {
             let gs = store.collections.availableInventory()
             let items = gs.map { g in InventoryItem.ingredient(g) }
             var snapshot = InventorySnapshot()
-            snapshot.appendSections([.main])
-            snapshot.appendItems(items, toSection: .main)
+            snapshot.appendSections([
+                .actions,
+                .ingredients
+            ])
+            snapshot.appendItems([.recipes, .pairings, .cliques], toSection: .actions)
+            snapshot.appendItems(items, toSection: .ingredients)
             dataSource.apply(snapshot) {
                 print("applied", items.count)
             }
@@ -134,9 +138,13 @@ fileprivate class InventoryIngredientCell: UITableViewCell {
 fileprivate typealias InventorySnapshot = NSDiffableDataSourceSnapshot<InventorySection, InventoryItem>
 
 fileprivate enum InventorySection: Hashable {
-    case main
+    case actions
+    case ingredients
 }
 
 fileprivate enum InventoryItem: Hashable {
+    case recipes
+    case pairings
+    case cliques
     case ingredient(Ingredient)
 }
