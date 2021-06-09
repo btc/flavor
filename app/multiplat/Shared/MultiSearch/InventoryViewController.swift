@@ -78,9 +78,7 @@ fileprivate class InventoryTableView: UITableView {
             ])
             snapshot.appendItems([.recipes, .pairings, .cliques], toSection: .actions)
             snapshot.appendItems(items, toSection: .ingredients)
-            dataSource.apply(snapshot) {
-                print("applied", items.count)
-            }
+            dataSource.apply(snapshot)
         }
     }
 
