@@ -101,7 +101,24 @@ fileprivate class InventoryTableView: UITableView {
 extension InventoryTableView: UITableViewDelegate {
 }
 
-fileprivate class InventoryDataSource: UITableViewDiffableDataSource<InventorySection, InventoryItem>, UITableViewDelegate {
+fileprivate class InventoryDataSource: UITableViewDiffableDataSource<InventorySection, InventoryItem> {
+
+    var ingredientsHeaderText: String {
+        let n = snapshot().numberOfItems(inSection: .ingredients)
+        if n == 1 {
+            return "1 Flavor"
+        }
+        return "\(n) Flavors"
+    }
+
+    override func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
+        switch snapshot().sectionIdentifiers[section] {
+        case .actions:
+            return "Explore"
+        case .ingredients:
+            return ingredientsHeaderText
+        }
+    }
 }
 
 fileprivate class InventoryActionCell: UITableViewCell {
