@@ -126,6 +126,19 @@ fileprivate class InventoryActionCell: UITableViewCell {
         }
     }
 
+    var imageName: String {
+        switch item {
+        case .recipes:
+            return ["flame"].randomElement()!
+        case .pairings:
+            return ["music.quarternote.3"].randomElement()!
+        case .cliques:
+            return ["music.note.list"].randomElement()!
+        default:
+            return ""
+        }
+    }
+
     init() {
         super.init(style: .default, reuseIdentifier: Self.reuseIdentifier)
         self.accessoryType = .disclosureIndicator
@@ -138,6 +151,7 @@ fileprivate class InventoryActionCell: UITableViewCell {
     override func updateConfiguration(using state: UICellConfigurationState) {
         var config = defaultContentConfiguration().updated(for: state)
         config.text = text
+        config.image = UIImage(systemName: imageName)
         contentConfiguration = config
     }
 }
