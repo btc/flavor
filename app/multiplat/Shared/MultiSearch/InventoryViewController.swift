@@ -11,6 +11,41 @@ import KitchenCommon
 import SafariServices
 import Toast
 
+struct InventoryView: View {
+    var body: some View {
+        Container()
+            .edgesIgnoringSafeArea(.all)
+            .background(.white)
+
+    }
+}
+
+fileprivate struct Container: UIViewControllerRepresentable {
+
+    @EnvironmentObject private var store: Store
+
+    typealias UIViewControllerType = UIViewController
+
+    private func makeNav() -> UINavigationController {
+        UINavigationController(rootViewController: InventoryViewController(store: store))
+    }
+
+    func makeUIViewController(context: Context) ->  UIViewController {
+        makeNav()
+    }
+
+    func updateUIViewController(_ uiViewController:  UIViewController, context: Context) {
+        // TODO anything needed here?
+    }
+}
+
+struct InventoryView_Previews: PreviewProvider {
+    static var previews: some View {
+        InventoryView()
+            .environmentObject(try! Store())
+    }
+}
+
 class InventoryViewController: UIViewController {
 
     private let store: Store
