@@ -33,7 +33,7 @@ class TableHeaderView: UITableViewHeaderFooterView {
             },
             UIMenu(options: .displayInline, children: [
                 UIAction(title: "Clear Selection",
-                         image: UIImage(systemName: "trash"),
+                         image: UIImage(systemName: "minus.circle"),
                          attributes: .destructive) {
                     (_) in
                     // TODO: prompt for confirmation or place a separator here
