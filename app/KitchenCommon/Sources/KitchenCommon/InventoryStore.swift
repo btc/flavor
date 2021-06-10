@@ -48,7 +48,7 @@ public class InventoryStore {
         guard let id = Bundle.main.bundleIdentifier else {
             fatalError("no bundle identifier")
         }
-        guard let dir = iOSApplicationDirectory(identifier: id) else {
+        guard let dir = iOSApplicationDirectory(identifier: id, create: true) else {
             fatalError("failed to open application directory")
         }
         let dbPath = dir.appendingPathComponent("throwaway-db-2.sqlite")
