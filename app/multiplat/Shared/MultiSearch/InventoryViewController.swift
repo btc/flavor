@@ -6,7 +6,9 @@
 //
 
 import UIKit
+import SwiftUI
 import KitchenCommon
+import SafariServices
 import Toast
 
 class InventoryViewController: UIViewController {
@@ -112,6 +114,7 @@ extension InventoryTableView: UITableViewDelegate {
         switch item {
         case .recipes:
             hideAllAllToasts() // a convenience measure for better ux
+            didSelectRecipes()
         case .pairings:
             toast("Inventory Pairings Coming Soon")
         case .cliques:
@@ -120,6 +123,29 @@ extension InventoryTableView: UITableViewDelegate {
             toast("Haven't Decided What This Action Should Do. Ideas?")
         }
         deselectRow(at: indexPath, animated: true)
+    }
+
+    private func didSelectRecipes() {
+        let ingredients: [GID] = diffableDataSource.snapshot().itemIdentifiers(inSection: .ingredients)
+            .compactMap {
+                guard case let .ingredient(g) = $0 else {
+                    return nil
+                }
+                return g.id
+            }
+        let swiftUI = RecipeList(ingredients: ingredients)
+            .onRecipeSelected {
+                let r = RecipeIndex.recipe($0)
+                if let url = r.url {
+                    let config = SFSafariViewController.Configuration()
+                    config.barCollapsingEnabled = true
+                    let vc = SFSafariViewController(url: url, configuration: config)
+                    self.nearestViewController?
+                        .present(vc, animated: true)
+                }
+            }
+        let vc = UIHostingController(rootView: swiftUI)
+        pushViewController(vc, withBackButtonTitle: "Inventory")
     }
 
     func scrollViewDidScroll(_ scrollView: UIScrollView) {

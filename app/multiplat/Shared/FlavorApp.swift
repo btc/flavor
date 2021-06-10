@@ -16,7 +16,7 @@ import Toast
 @main
 struct FlavorApp: App {
     @StateObject private var store = try! Store()
-
+    
     let urlImageService = URLImageService(fileStore: URLImageFileStore(),
                                           inMemoryStore: URLImageInMemoryStore())
     
@@ -30,6 +30,12 @@ struct FlavorApp: App {
 }
 
 extension UIView {
+    func pushViewController(_ vc: UIViewController, withBackButtonTitle t: String? = nil) {
+        nearestNavigationController?
+            .navigationItem.backButtonTitle = t ?? "Search"
+        nearestNavigationController?.pushViewController(vc, animated: true)
+    }
+    
     func toast(_ message: String) {
         hideAllAllToasts()
         var style = ToastStyle()
