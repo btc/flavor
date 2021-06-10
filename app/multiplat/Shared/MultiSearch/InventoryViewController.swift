@@ -52,6 +52,8 @@ fileprivate class InventoryTableView: UITableView {
     init(store: Store) {
         super.init(frame: .null, style: .grouped)
 
+        sectionIndexMinimumDisplayRowCount = 40
+
         let dataSource = InventoryDataSource(tableView: self) {
             tableView, _, item in
 
@@ -99,9 +101,23 @@ fileprivate class InventoryTableView: UITableView {
 }
 
 extension InventoryTableView: UITableViewDelegate {
+    func scrollViewDidScroll(_ scrollView: UIScrollView) {
+        guard let firstVisibleSection = indexPathsForVisibleRows?.first?.section,
+              let ingredientSection = diffableDataSource.snapshot().indexOfSection(.ingredients) else {
+            return
+        }
+        let prev = diffableDataSource.sectionIndexTitlesVisible
+        let curr = ingredientSection <= firstVisibleSection
+        diffableDataSource.sectionIndexTitlesVisible = curr
+        if prev != curr {
+            reloadSectionIndexTitles()
+        }
+    }
 }
 
 fileprivate class InventoryDataSource: UITableViewDiffableDataSource<InventorySection, InventoryItem> {
+
+    var sectionIndexTitlesVisible: Bool = false
 
     var ingredientsHeaderText: String {
         let n = snapshot().numberOfItems(inSection: .ingredients)
@@ -111,6 +127,23 @@ fileprivate class InventoryDataSource: UITableViewDiffableDataSource<InventorySe
         return "\(n) Flavors"
     }
 
+    var sectionIndexTitles: [String]? {
+        let s = snapshot()
+        guard s.sectionIdentifiers.contains(.ingredients) else {
+            return nil
+        }
+        let items: [Ingredient] = s.itemIdentifiers(inSection: .ingredients)
+            .compactMap { item in
+                guard case let .ingredient(g) = item else {
+                    return nil
+                }
+                return g
+            }
+        let groups = InitialModel.groupIngredients(items)
+        let alphas = InitialModel.computeAlphas(groups)
+        return alphas.map { $0.uppercased() }
+    }
+
     override func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
         switch snapshot().sectionIdentifiers[section] {
         case .actions:
@@ -118,6 +151,19 @@ fileprivate class InventoryDataSource: UITableViewDiffableDataSource<InventorySe
         case .ingredients:
             return ingredientsHeaderText
         }
+    }
+
+    override func sectionIndexTitles(for tableView: UITableView) -> [String]? {
+        if !sectionIndexTitlesVisible {
+            return nil
+        }
+        return nil
+        // TODO(btc): implement sections to enable this: return sectionIndexTitles
+    }
+
+    override func tableView(_ tableView: UITableView, sectionForSectionIndexTitle title: String, at index: Int) -> Int {
+        // TODO
+        0
     }
 }
 

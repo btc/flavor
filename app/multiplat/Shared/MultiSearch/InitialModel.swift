@@ -23,14 +23,14 @@ class InitialModel: SnapshotStrategy {
 
     // MARK: - STATIC
 
-    private static func computeAlphas(_ gs: [String: [Ingredient]]) -> String {
+    static func computeAlphas(_ gs: [String: [Ingredient]]) -> String {
         "abcdefghijklmnopqrstuvwxyz"
             .map { $0.lowercased() }
             .filter { gs[$0] != nil }
             .joined()
     }
 
-    private static func groupIngredients(_ gs: [Ingredient]) -> [String: [Ingredient]] {
+    static func groupIngredients(_ gs: [Ingredient]) -> [String: [Ingredient]] {
         Dictionary(grouping: gs) {
             $0.titleNormalized.first!.lowercased()
         }
