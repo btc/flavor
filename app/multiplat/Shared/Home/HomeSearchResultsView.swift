@@ -36,7 +36,15 @@ struct HomeSearchResultsView: View {
         }
         .onChange(of: query.text) { text in
             DispatchQueue.global(qos: .userInteractive).async {
-                completions = store.search(text)
+                let curr = store.search(text)
+                DispatchQueue.main.async {
+                    if curr.isEmpty {
+                        return
+                    }
+                    withAnimation {
+                        completions = curr
+                    }
+                }
             }
         }
     }
