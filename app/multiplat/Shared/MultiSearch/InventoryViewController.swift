@@ -52,6 +52,9 @@ fileprivate class InventoryTableView: UITableView {
     init(store: Store) {
         super.init(frame: .null, style: .grouped)
 
+        register(InventoryIngredientCell.self, forCellReuseIdentifier: InventoryIngredientCell.reuseIdentifier)
+        register(InventoryActionCell.self, forCellReuseIdentifier: InventoryActionCell.reuseIdentifier)
+
         sectionIndexMinimumDisplayRowCount = 40
 
         let dataSource = InventoryDataSource(tableView: self) {
@@ -59,19 +62,18 @@ fileprivate class InventoryTableView: UITableView {
 
             switch item {
             case .ingredient(_):
-                let cell = tableView.dequeueReusableCell(
-                    withIdentifier: InventoryIngredientCell.reuseIdentifier) as? InventoryIngredientCell ?? {
-                        let c = InventoryIngredientCell()
-                        return c
-                    }()
+                guard let cell = tableView
+                        .dequeueReusableCell(
+                            withIdentifier: InventoryIngredientCell.reuseIdentifier) as? InventoryIngredientCell else {
+                    fatalError()
+                }
                 cell.item = item
                 return cell
             case .cliques, .pairings, .recipes:
-                let cell = tableView.dequeueReusableCell(
-                    withIdentifier: InventoryActionCell.reuseIdentifier) as? InventoryActionCell ?? {
-                        let c = InventoryActionCell()
-                        return c
-                    }()
+                guard let cell = tableView.dequeueReusableCell(
+                        withIdentifier: InventoryActionCell.reuseIdentifier) as? InventoryActionCell else {
+                    fatalError()
+                }
                 cell.item = item
                 return cell
             }
@@ -168,7 +170,8 @@ fileprivate class InventoryDataSource: UITableViewDiffableDataSource<InventorySe
 }
 
 fileprivate class InventoryActionCell: UITableViewCell {
-    static let reuseIdentifier = String(describing: InventoryIngredientCell.self)
+
+    static var reuseIdentifier: String { String(describing: self) }
 
     var item: InventoryItem? {
         didSet {
@@ -202,8 +205,8 @@ fileprivate class InventoryActionCell: UITableViewCell {
         }
     }
 
-    init() {
-        super.init(style: .default, reuseIdentifier: Self.reuseIdentifier)
+    override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
+        super.init(style: style, reuseIdentifier: reuseIdentifier)
         self.accessoryType = .disclosureIndicator
     }
 
@@ -221,20 +224,12 @@ fileprivate class InventoryActionCell: UITableViewCell {
 
 fileprivate class InventoryIngredientCell: UITableViewCell {
 
-    static let reuseIdentifier = String(describing: InventoryIngredientCell.self)
+    static var reuseIdentifier: String { String(describing: self) }
 
     var item: InventoryItem? {
         didSet {
             setNeedsUpdateConfiguration()
         }
-    }
-
-    init() {
-        super.init(style: .default, reuseIdentifier: Self.reuseIdentifier)
-    }
-
-    required init?(coder aDecoder: NSCoder) {
-        fatalError()
     }
 
     override func prepareForReuse() {
