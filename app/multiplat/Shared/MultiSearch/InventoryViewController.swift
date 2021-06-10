@@ -52,6 +52,9 @@ fileprivate class InventoryTableView: UITableView {
 
     private var diffableDataSource: InventoryDataSource!
 
+    let actions: [InventoryItem] = InventoryAction.allCases
+        .map { .action($0) }
+
     init(store: Store) {
         super.init(frame: .null, style: .grouped)
 
@@ -72,13 +75,14 @@ fileprivate class InventoryTableView: UITableView {
                 }
                 cell.item = item
                 return cell
-            case .cliques, .pairings, .recipes:
+            case let .action(action):
                 guard let cell = tableView.dequeueReusableCell(
                         withIdentifier: InventoryActionCell.reuseIdentifier) as? InventoryActionCell else {
                     fatalError()
                 }
-                cell.item = item
+                cell.item = action
                 return cell
+
             }
         }
 
@@ -94,7 +98,7 @@ fileprivate class InventoryTableView: UITableView {
                 .actions,
                 .ingredients
             ])
-            snapshot.appendItems([.recipes, .pairings, .cliques], toSection: .actions)
+            snapshot.appendItems(self.actions, toSection: .actions)
             snapshot.appendItems(items, toSection: .ingredients)
             dataSource.apply(snapshot)
         }
@@ -112,13 +116,15 @@ extension InventoryTableView: UITableViewDelegate {
             return
         }
         switch item {
-        case .recipes:
-            hideAllAllToasts() // a convenience measure for better ux
-            didSelectRecipes()
-        case .pairings:
-            toast("Inventory Pairings Coming Soon")
-        case .cliques:
-            toast("Inventory Cliques Coming Soon")
+        case let .action(action):
+            switch action {
+            case .recipes:
+                hideAllAllToasts() // a convenience measure for better ux
+                didSelectRecipes()
+            default:
+                toast("\(action.toastName) Coming Soon")
+            }
+
         case .ingredient(_):
             toast("Haven't Decided What This Action Should Do. Ideas?")
         }
@@ -218,7 +224,7 @@ fileprivate class InventoryActionCell: UITableViewCell {
 
     static var reuseIdentifier: String { String(describing: self) }
 
-    var item: InventoryItem? {
+    var item: InventoryAction? {
         didSet {
             setNeedsUpdateConfiguration()
         }
@@ -228,37 +234,11 @@ fileprivate class InventoryActionCell: UITableViewCell {
         item == .recipes
     }
 
-    var text: String? {
-        switch item {
-        case .pairings:
-            return "Pairings"
-        case .cliques:
-            return "Cliques"
-        case .recipes:
-            return "Recipes"
-        default:
-            return nil
-        }
-    }
-
     var secondaryText: String? {
         if isImplemented {
             return nil
         }
         return "Coming Soon"
-    }
-
-    var imageName: String {
-        switch item {
-        case .recipes:
-            return ["flame"].randomElement()!
-        case .pairings:
-            return ["music.quarternote.3"].randomElement()!
-        case .cliques:
-            return ["music.note.list"].randomElement()!
-        default:
-            return ""
-        }
     }
 
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
@@ -275,9 +255,13 @@ fileprivate class InventoryActionCell: UITableViewCell {
 
         var config = UIListContentConfiguration.valueCell().updated(for: state)
 
-        config.text = text
+        guard let item = item else {
+            return
+        }
+
+        config.text = item.text
         config.secondaryText = secondaryText
-        config.image = UIImage(systemName: imageName)
+        config.image = UIImage(systemName: item.imageName)
 
         contentConfiguration = config
     }
@@ -323,8 +307,44 @@ fileprivate enum InventorySection: Hashable {
 }
 
 fileprivate enum InventoryItem: Hashable {
-    case recipes
-    case pairings
-    case cliques
+    case action(InventoryAction)
     case ingredient(Ingredient)
 }
+
+fileprivate enum InventoryAction: Hashable, CaseIterable {
+    case pairings
+    case cliques
+    case tips
+    case recipes
+
+    var text: String {
+        switch self {
+        case .pairings:
+            return "Pairings"
+        case .cliques:
+            return "Cliques"
+        case .recipes:
+            return "Recipes"
+        case .tips:
+            return "Tips"
+        }
+    }
+
+    var toastName: String {
+        "Inventory \(text)"
+    }
+
+    var imageName: String {
+        switch self {
+        case .recipes:
+            return ["flame"].randomElement()!
+        case .pairings:
+            return ["music.quarternote.3"].randomElement()!
+        case .cliques:
+            return ["music.note.list"].randomElement()!
+        case .tips:
+            return ["info.circle", "lightbulb"].randomElement()!
+        }
+    }
+}
+
