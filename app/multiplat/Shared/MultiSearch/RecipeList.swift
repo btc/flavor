@@ -123,7 +123,8 @@ fileprivate struct Flavor: View {
 
 fileprivate struct Filters: View {
 
-    private let haptics = UINotificationFeedbackGenerator()
+    private let feedback = UINotificationFeedbackGenerator()
+    private let selectionFeedback = UISelectionFeedbackGenerator()
     
     let ingredients: [GID]
     
@@ -175,13 +176,16 @@ fileprivate struct Filters: View {
             .listStyle(InsetGroupedListStyle())
         }
         .onAppear {
-            haptics.prepare()
+            feedback.prepare()
+            selectionFeedback.prepare()
         }
         .onChange(of: recipes) { [recipes] newValue in
             if newValue.isEmpty {
-                haptics.notificationOccurred(.error)
+                feedback.notificationOccurred(.error)
             } else if !newValue.isEmpty && recipes.isEmpty {
-                haptics.notificationOccurred(.success)
+                feedback.notificationOccurred(.success)
+            } else {
+                selectionFeedback.selectionChanged()
             }
         }
     }
