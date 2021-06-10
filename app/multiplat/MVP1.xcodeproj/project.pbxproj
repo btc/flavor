@@ -33,6 +33,7 @@
 		6B915B1B26509AC700F45CD9 /* Observer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B915B1A26509AC700F45CD9 /* Observer.swift */; };
 		6B915B1D265203CE00F45CD9 /* TableHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B915B1C265203CE00F45CD9 /* TableHeaderView.swift */; };
 		6B9B28E025F4A07600B1E611 /* SwiftUIX in Frameworks */ = {isa = PBXBuildFile; productRef = 6B9B28DF25F4A07600B1E611 /* SwiftUIX */; };
+		6BABBE2D2671B60A00413F37 /* Toast in Frameworks */ = {isa = PBXBuildFile; productRef = 6BABBE2C2671B60A00413F37 /* Toast */; };
 		6BAEB2F52669F3C900945689 /* URLImageStore in Frameworks */ = {isa = PBXBuildFile; productRef = 6BAEB2F42669F3C900945689 /* URLImageStore */; };
 		6BB8DAF7266A0EF5006C7659 /* Config.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BB8DAF6266A0EF5006C7659 /* Config.swift */; };
 		6BB8DAF9266AAB22006C7659 /* InventoryViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BB8DAF8266AAB22006C7659 /* InventoryViewController.swift */; };
@@ -138,6 +139,7 @@
 				6B33C5E32668926500C73197 /* URLImage in Frameworks */,
 				6B9B28E025F4A07600B1E611 /* SwiftUIX in Frameworks */,
 				6BAEB2F52669F3C900945689 /* URLImageStore in Frameworks */,
+				6BABBE2D2671B60A00413F37 /* Toast in Frameworks */,
 				6BB8DAFE266C2933006C7659 /* SwipyCell in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -328,6 +330,7 @@
 				6B33C5E22668926500C73197 /* URLImage */,
 				6BAEB2F42669F3C900945689 /* URLImageStore */,
 				6BB8DAFD266C2933006C7659 /* SwipyCell */,
+				6BABBE2C2671B60A00413F37 /* Toast */,
 			);
 			productName = "multiplat (iOS)";
 			productReference = 6B7C384E25EF62CF00AF497F /* MVP1.app */;
@@ -429,6 +432,7 @@
 				6B416F4B2652E32900099DF7 /* XCRemoteSwiftPackageReference "SnapKit" */,
 				6B33C5E12668926500C73197 /* XCRemoteSwiftPackageReference "url-image" */,
 				6BB8DAFC266C2933006C7659 /* XCRemoteSwiftPackageReference "SwipyCell" */,
+				6BABBE2B2671B60A00413F37 /* XCRemoteSwiftPackageReference "Toast-Swift" */,
 			);
 			productRefGroup = 6B7C384F25EF62CF00AF497F /* Products */;
 			projectDirPath = "";
@@ -945,6 +949,14 @@
 				kind = branch;
 			};
 		};
+		6BABBE2B2671B60A00413F37 /* XCRemoteSwiftPackageReference "Toast-Swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/scalessec/Toast-Swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.0.1;
+			};
+		};
 		6BB8DAFC266C2933006C7659 /* XCRemoteSwiftPackageReference "SwipyCell" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/moritzsternemann/SwipyCell";
@@ -983,6 +995,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 6B9B28DE25F4A07600B1E611 /* XCRemoteSwiftPackageReference "SwiftUIX" */;
 			productName = SwiftUIX;
+		};
+		6BABBE2C2671B60A00413F37 /* Toast */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6BABBE2B2671B60A00413F37 /* XCRemoteSwiftPackageReference "Toast-Swift" */;
+			productName = Toast;
 		};
 		6BAEB2F42669F3C900945689 /* URLImageStore */ = {
 			isa = XCSwiftPackageProductDependency;
