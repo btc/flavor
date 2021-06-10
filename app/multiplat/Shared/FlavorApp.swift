@@ -29,21 +29,20 @@ struct FlavorApp: App {
     }
 }
 
-extension UIView {
+extension UIViewController {
     func pushViewController(_ vc: UIViewController, withBackButtonTitle t: String? = nil) {
-        nearestNavigationController?
-            .navigationItem.backButtonTitle = t ?? "Search"
-        nearestNavigationController?.pushViewController(vc, animated: true)
+        navigationItem.backButtonTitle = t ?? "Search"
+        navigationController?.pushViewController(vc, animated: true)
     }
     
     func toast(_ message: String) {
         hideAllAllToasts()
         var style = ToastStyle()
         style.backgroundColor = .systemGray
-        nearestNavigationController?.view.makeToast(message, duration: 1.5, position: .top, style: style)
+        navigationController?.view.makeToast(message, duration: 1.5, position: .top, style: style)
     }
     
     func hideAllAllToasts() {
-        nearestNavigationController?.view.hideAllToasts()
+        navigationController?.view.hideAllToasts()
     }
 }

@@ -93,13 +93,6 @@ class MultiSearchViewController: UIViewController {
         }
     }
 
-    // MARK: - GENERAL
-
-    private func pushViewController(_ vc: UIViewController, withBackButtonTitle t: String? = nil) {
-        navigationItem.backButtonTitle = t ?? "Search"
-        navigationController?.pushViewController(vc, animated: true)
-    }
-
     // MARK: - INVENTORY
 
     private func inventoryBarButtonItem() -> UIBarButtonItem {
