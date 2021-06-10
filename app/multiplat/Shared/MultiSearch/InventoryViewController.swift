@@ -7,6 +7,7 @@
 
 import UIKit
 import KitchenCommon
+import Toast
 
 class InventoryViewController: UIViewController {
 
@@ -103,6 +104,24 @@ fileprivate class InventoryTableView: UITableView {
 }
 
 extension InventoryTableView: UITableViewDelegate {
+
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        guard let item = diffableDataSource.itemIdentifier(for: indexPath) else {
+            return
+        }
+        switch item {
+        case .recipes:
+            hideAllAllToasts() // a convenience measure for better ux
+        case .pairings:
+            toast("Inventory Pairings Coming Soon")
+        case .cliques:
+            toast("Inventory Cliques Coming Soon")
+        case .ingredient(_):
+            toast("Haven't Decided What This Action Should Do. Ideas?")
+        }
+        deselectRow(at: indexPath, animated: true)
+    }
+
     func scrollViewDidScroll(_ scrollView: UIScrollView) {
         guard let firstVisibleSection = indexPathsForVisibleRows?.first?.section,
               let ingredientSection = diffableDataSource.snapshot().indexOfSection(.ingredients) else {
@@ -179,6 +198,10 @@ fileprivate class InventoryActionCell: UITableViewCell {
         }
     }
 
+    var isImplemented: Bool {
+        item == .recipes
+    }
+
     var text: String? {
         switch item {
         case .pairings:
@@ -190,6 +213,13 @@ fileprivate class InventoryActionCell: UITableViewCell {
         default:
             return nil
         }
+    }
+
+    var secondaryText: String? {
+        if isImplemented {
+            return nil
+        }
+        return "Coming Soon"
     }
 
     var imageName: String {
@@ -207,7 +237,6 @@ fileprivate class InventoryActionCell: UITableViewCell {
 
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
-        self.accessoryType = .disclosureIndicator
     }
 
     required init?(coder: NSCoder) {
@@ -215,9 +244,15 @@ fileprivate class InventoryActionCell: UITableViewCell {
     }
 
     override func updateConfiguration(using state: UICellConfigurationState) {
-        var config = defaultContentConfiguration().updated(for: state)
+
+        accessoryType = isImplemented ? .disclosureIndicator : .none
+
+        var config = UIListContentConfiguration.valueCell().updated(for: state)
+
         config.text = text
+        config.secondaryText = secondaryText
         config.image = UIImage(systemName: imageName)
+
         contentConfiguration = config
     }
 }

@@ -11,6 +11,7 @@ import SwiftUI
 import KitchenCommon
 import URLImageStore
 import URLImage
+import Toast
 
 @main
 struct FlavorApp: App {
@@ -25,5 +26,18 @@ struct FlavorApp: App {
                 .environmentObject(store)
                 .environment(\.urlImageService, urlImageService)
         }
+    }
+}
+
+extension UIView {
+    func toast(_ message: String) {
+        hideAllAllToasts()
+        var style = ToastStyle()
+        style.backgroundColor = .systemGray
+        nearestNavigationController?.view.makeToast(message, duration: 1.5, position: .top, style: style)
+    }
+    
+    func hideAllAllToasts() {
+        nearestNavigationController?.view.hideAllToasts()
     }
 }
