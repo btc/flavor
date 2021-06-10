@@ -17,6 +17,7 @@ class InventoryViewController: UIViewController {
 
     private lazy var table: UITableView = {
         let v = InventoryTableView(store: store)
+        v.inventoryDelegate = self
         return v
     }()
 
@@ -46,9 +47,45 @@ class InventoryViewController: UIViewController {
     }
 }
 
+extension InventoryViewController: InventoryTableViewDelegate {
+    fileprivate func didSelect(_ item: InventoryItem) {
+        switch item {
+        case let .action(action):
+            switch action {
+            case .recipes:
+                hideAllAllToasts() // a convenience measure for better ux
+                didSelectRecipes()
+            default:
+                toast("\(action.toastName) Coming Soon")
+            }
+        case .ingredient(_):
+            toast("Haven't Decided What This Action Should Do. Ideas?")
+        }
+    }
+
+    private func didSelectRecipes() {
+        let ingredients: [GID] = store.collections.availableInventoryIds()
+        let swiftUI = RecipeList(ingredients: ingredients)
+            .onRecipeSelected {
+                let r = RecipeIndex.recipe($0)
+                if let url = r.url {
+                    let config = SFSafariViewController.Configuration()
+                    config.barCollapsingEnabled = true
+                    let vc = SFSafariViewController(url: url, configuration: config)
+                    self.nearestViewController?
+                        .present(vc, animated: true)
+                }
+            }
+        let vc = UIHostingController(rootView: swiftUI)
+        pushViewController(vc, withBackButtonTitle: "Inventory")
+    }
+}
+
 fileprivate class InventoryTableView: UITableView {
 
     // TODO add header view for "add more" button
+
+    var inventoryDelegate: InventoryTableViewDelegate?
 
     private var diffableDataSource: InventoryDataSource!
 
@@ -109,49 +146,19 @@ fileprivate class InventoryTableView: UITableView {
     }
 }
 
+fileprivate protocol InventoryTableViewDelegate {
+    func didSelect(_ item: InventoryItem)
+}
+
 extension InventoryTableView: UITableViewDelegate {
+
 
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         guard let item = diffableDataSource.itemIdentifier(for: indexPath) else {
             return
         }
-        switch item {
-        case let .action(action):
-            switch action {
-            case .recipes:
-                hideAllAllToasts() // a convenience measure for better ux
-                didSelectRecipes()
-            default:
-                toast("\(action.toastName) Coming Soon")
-            }
-
-        case .ingredient(_):
-            toast("Haven't Decided What This Action Should Do. Ideas?")
-        }
+        inventoryDelegate?.didSelect(item)
         deselectRow(at: indexPath, animated: true)
-    }
-
-    private func didSelectRecipes() {
-        let ingredients: [GID] = diffableDataSource.snapshot().itemIdentifiers(inSection: .ingredients)
-            .compactMap {
-                guard case let .ingredient(g) = $0 else {
-                    return nil
-                }
-                return g.id
-            }
-        let swiftUI = RecipeList(ingredients: ingredients)
-            .onRecipeSelected {
-                let r = RecipeIndex.recipe($0)
-                if let url = r.url {
-                    let config = SFSafariViewController.Configuration()
-                    config.barCollapsingEnabled = true
-                    let vc = SFSafariViewController(url: url, configuration: config)
-                    self.nearestViewController?
-                        .present(vc, animated: true)
-                }
-            }
-        let vc = UIHostingController(rootView: swiftUI)
-        pushViewController(vc, withBackButtonTitle: "Inventory")
     }
 
     func scrollViewDidScroll(_ scrollView: UIScrollView) {
