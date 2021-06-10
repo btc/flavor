@@ -26,18 +26,20 @@ class TableHeaderView: UITableViewHeaderFooterView {
         v.setImage(UIImage(systemName: "ellipsis.circle"), for: .normal)
         v.showsMenuAsPrimaryAction = true
         v.menu = UIMenu(options: .displayInline, children: [
-            UIAction(title: "Clear Selection",
-                     image: UIImage(systemName: "trash"),
-                     attributes: .destructive) {
-                (_) in
-                // TODO: prompt for confirmation or place a separator here
-                self.coordinator?.clearSelection()
-            },
             UIAction(title: "Add All to Inventory",
                      image: UIImage(systemName: Config.inventorySymbol)) {
                 (_) in
                 self.coordinator?.addSelectionToInventory()
             },
+            UIMenu(options: .displayInline, children: [
+                UIAction(title: "Clear Selection",
+                         image: UIImage(systemName: "trash"),
+                         attributes: .destructive) {
+                    (_) in
+                    // TODO: prompt for confirmation or place a separator here
+                    self.coordinator?.clearSelection()
+                },
+            ]),
         ])
         return v
     }()
