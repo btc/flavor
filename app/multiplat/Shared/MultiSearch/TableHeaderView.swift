@@ -27,7 +27,7 @@ class TableHeaderView: UITableViewHeaderFooterView {
         v.showsMenuAsPrimaryAction = true
         v.menu = UIMenu(options: .displayInline, children: [
             UIAction(title: "Add All to Inventory",
-                     image: UIImage(systemName: Config.inventorySymbol)) {
+                     image: UIImage(systemName: Config.inventorySymbolAdd)) {
                 (_) in
                 self.coordinator?.addSelectionToInventory()
             },

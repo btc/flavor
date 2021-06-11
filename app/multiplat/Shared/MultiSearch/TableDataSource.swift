@@ -161,12 +161,14 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, U
     func contextMenuConfigurationFor(ingredient g: Ingredient, at indexPath: IndexPath) -> UIContextMenuConfiguration? {
         return UIContextMenuConfiguration(identifier: nil, previewProvider: nil) { _ in
 
+            let inInventory = self.coordinator.store.collections.inventory(contains: g.id)
+
             return UIMenu(title: "", children: [
                 UIAction(
-                    title: NSLocalizedString(
-                        self.coordinator.store.collections
-                            .inventory(contains: g.id) ? "Remove from Inventory" : "Add to Inventory", comment: ""),
-                    image: UIImage(systemName: Config.inventorySymbol)
+                    title: NSLocalizedString(inInventory
+                                                ? "Remove from Inventory" : "Add to Inventory", comment: ""),
+                    image: UIImage(systemName: inInventory
+                                    ? Config.inventorySymbolRemove : Config.inventorySymbolAdd)
                 ) { _ in
                     self.coordinator.toggleInventory(g)
                 },

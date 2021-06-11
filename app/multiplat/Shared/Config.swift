@@ -10,7 +10,10 @@ import UIKit
 import SwiftUI
 
 struct Config {
-    static let inventorySymbol = "archivebox"
+    static let inventorySymbol = "bag"
+    static let inventorySymbolRemove = "bag.badge.minus"
+    static let inventorySymbolAdd = "bag.badge.plus"
+    static let inventorySymbolFill = "bag.fill"
     static let secondaryTextColor: Color = .secondaryLabel
     static let secondaryTextUIColor: UIColor = .secondaryLabel
     struct Multi {
