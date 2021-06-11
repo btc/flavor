@@ -118,6 +118,15 @@ extension MultiSearchViewController: UISearchResultsUpdating {
 
 
 extension MultiSearchViewController: CoordinatorObserver {
+    func shareRecipe(_ r: Recipe) {
+        guard let url = r.url else {
+            return
+        }
+        let items = [url]
+        let vc = UIActivityViewController(activityItems: items, applicationActivities: nil)
+        present(vc, animated: true)
+    }
+
     func shareSelection() {
         let gids = coordinator.selection.gids
         let text = MatrixStore.ingredients(gids)
