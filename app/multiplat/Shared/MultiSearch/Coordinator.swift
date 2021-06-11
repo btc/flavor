@@ -80,6 +80,10 @@ class Coordinator: SwipyCellDelegate {
         selection.clear()
     }
 
+    func shareSelection() {
+        observer?.shareSelection()
+    }
+
     func didSelect(item: TableItem) {
         switch item {
         case let .ingredient(g):

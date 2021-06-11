@@ -12,6 +12,7 @@ protocol CoordinatorObserver: AnyObject {
     func recipeSelected(r: Recipe)
     func inventoryChanged()
     func showRecipes()
+    func shareSelection()
 }
 
 class Observation {
