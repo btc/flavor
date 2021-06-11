@@ -150,10 +150,15 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, U
             return nil
         }
 
-        guard case let .ingredient(g) = item else {
-            return nil
+        switch item {
+        case let .ingredient(g):
+            return contextMenuConfigurationFor(ingredient: g, at: indexPath)
+        case let .recipe(r):
+            return contextMenuConfigurationFor(recipe: r)
         }
+    }
 
+    func contextMenuConfigurationFor(ingredient g: Ingredient, at indexPath: IndexPath) -> UIContextMenuConfiguration? {
         return UIContextMenuConfiguration(identifier: nil, previewProvider: nil) { _ in
 
             return UIMenu(title: "", children: [
@@ -173,6 +178,20 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, U
                         return
                     }
                     self.coordinator.didSelect(item: item)
+                }
+            ])
+        }
+    }
+
+    func contextMenuConfigurationFor(recipe: Recipe) -> UIContextMenuConfiguration? {
+        return UIContextMenuConfiguration(identifier: nil, previewProvider: nil) { _ in
+
+            return UIMenu(title: "", children: [
+                UIAction(
+                    title: NSLocalizedString("Share Recipe", comment: ""),
+                    image: UIImage(systemName: "square.and.arrow.up")
+                ) { _ in
+                    self.coordinator.shareRecipe(recipe)
                 }
             ])
         }

@@ -84,6 +84,10 @@ class Coordinator: SwipyCellDelegate {
         observer?.shareSelection()
     }
 
+    func shareRecipe(_ recipe: Recipe) {
+        observer?.shareRecipe(recipe)
+    }
+
     func didSelect(item: TableItem) {
         switch item {
         case let .ingredient(g):
