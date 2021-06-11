@@ -31,6 +31,11 @@ class TableHeaderView: UITableViewHeaderFooterView {
                 (_) in
                 self.coordinator?.addSelectionToInventory()
             },
+            UIAction(title: "Share Selection",
+                     image: UIImage(systemName: "square.and.arrow.up")) {
+                (_) in
+                self.coordinator?.shareSelection()
+            },
             UIMenu(options: .displayInline, children: [
                 UIAction(title: "Clear Selection",
                          image: UIImage(systemName: "minus.circle"),

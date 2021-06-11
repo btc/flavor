@@ -118,6 +118,16 @@ extension MultiSearchViewController: UISearchResultsUpdating {
 
 
 extension MultiSearchViewController: CoordinatorObserver {
+    func shareSelection() {
+        let gids = coordinator.selection.gids
+        let text = MatrixStore.ingredients(gids)
+            .map { $0.titleNormalized }
+            .joined(separator: "\n")
+        let items = [text]
+        let vc = UIActivityViewController(activityItems: items, applicationActivities: nil)
+        present(vc, animated: true)
+    }
+
     func coordinatorChanged() {
         // TODO use combine for this?
         title = coordinator.navigationTitle
