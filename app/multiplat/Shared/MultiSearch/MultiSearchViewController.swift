@@ -150,19 +150,29 @@ extension MultiSearchViewController {
 
         let pairingsResult = MatrixStore.pairings(coordinator.selection)
 
-        if let pairings = pairingsResult.ranks.first, pairings.isPerfect {
+        if let pairings = pairingsResult.ranks.first {
+
+
+            text.append("\n")
+
+            if pairings.isPerfect {
+                if pairings.ids.count == 1 {
+                    text.append("1 PERFECT PAIRING\n")
+                } else {
+                    text.append("\(pairings.ids.count) PERFECT PAIRINGS\n")
+                }
+            } else {
+                let k = pairings.matched
+                let n = pairings.queryCount
+                text.append("PAIRS WITH \(k) of \(n)\n")
+            }
+
+            text.append("\n")
 
             let pairingsText = MatrixStore.ingredients(pairings.ids)
                 .map { $0.titleNormalized }
                 .joined(separator: "\n")
 
-            text.append("\n")
-            if pairings.ids.count == 1 {
-                text.append("1 PERFECT PAIRING\n")
-            } else {
-                text.append("\(pairings.ids.count) PERFECT PAIRINGS\n")
-            }
-            text.append("\n")
             text.append(pairingsText)
         }
 
