@@ -25,6 +25,15 @@ class MultiSearchViewController: UIViewController {
         return v
     }()
 
+    private lazy var shareButton: UIButton = {
+        let image = UIImage(systemName: "square.and.arrow.up")
+        let v = UIButton(primaryAction: UIAction(title: "", image: image) {
+            [weak self] _ in
+            self?.sharePairings()
+        })
+        return v
+    }()
+
     private lazy var inventoryButton: InventoryButton = {
         let image = UIImage(systemName: Config.inventorySymbol)!
         let v = InventoryButton(primaryAction: UIAction(title: "", image: image) {
@@ -80,7 +89,10 @@ class MultiSearchViewController: UIViewController {
         navigationItem.searchController = searchController
         navigationItem.hidesSearchBarWhenScrolling = false
         navigationItem.largeTitleDisplayMode = .always
-        navigationItem.rightBarButtonItem = inventoryBarButtonItem()
+        navigationItem.rightBarButtonItems = [
+            inventoryBarButtonItem(), // TODO: remove
+            UIBarButtonItem(customView: shareButton)
+        ]
         navigationController?.navigationBar.prefersLargeTitles = true
 
         coordinator.manage(view: contentView)
@@ -116,6 +128,49 @@ extension MultiSearchViewController: UISearchResultsUpdating {
     }
 }
 
+extension MultiSearchViewController {
+
+    func sharePairings() {
+
+        var text = ""
+
+        let gids = coordinator.selection.gids
+        let selection = MatrixStore.ingredients(gids)
+            .map { $0.titleNormalized }
+            .joined(separator: "\n")
+
+        if gids.count == 1 {
+            text.append("1 FLAVOR\n")
+        } else {
+            text.append("\(gids.count) FLAVOR$\n")
+        }
+        text.append("\n")
+        text.append(selection)
+        text.append("\n")
+
+        let pairingsResult = MatrixStore.pairings(coordinator.selection)
+
+        if let pairings = pairingsResult.ranks.first, pairings.isPerfect {
+
+            let pairingsText = MatrixStore.ingredients(pairings.ids)
+                .map { $0.titleNormalized }
+                .joined(separator: "\n")
+
+            text.append("\n")
+            if pairings.ids.count == 1 {
+                text.append("1 PERFECT PAIRING\n")
+            } else {
+                text.append("\(pairings.ids.count) PERFECT PAIRINGS\n")
+            }
+            text.append("\n")
+            text.append(pairingsText)
+        }
+
+        let items = [text]
+        let vc = UIActivityViewController(activityItems: items, applicationActivities: nil)
+        present(vc, animated: true)
+    }
+}
 
 extension MultiSearchViewController: CoordinatorObserver {
     func shareRecipe(_ r: Recipe) {
@@ -140,6 +195,7 @@ extension MultiSearchViewController: CoordinatorObserver {
     func coordinatorChanged() {
         // TODO use combine for this?
         title = coordinator.navigationTitle
+        shareButton.isHidden = coordinator.selection.isEmpty
     }
 
     func inventoryChanged() {
