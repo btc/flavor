@@ -10,6 +10,10 @@ import UIKit
 import SwiftUI
 
 struct Config {
+    static let myStuffSymbol = "heart.text.square"
+    static let myStuffSymbolFill = "heart.text.square.fill"
+    static let collectionsSymbol = "bookmark"
+    static let collectionsSymbolFill = "bookmark.fill"
     static let inventorySymbol = "bag"
     static let inventorySymbolRemove = "bag.badge.minus"
     static let inventorySymbolAdd = "bag.badge.plus"

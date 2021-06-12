@@ -20,9 +20,9 @@ struct TabbedContentView: View {
             InventoryView()
                 .tabItem {
                     if selected == 3 {
-                        Image(systemName: Config.inventorySymbolFill)
+                        Image(systemName: Config.myStuffSymbolFill)
                     } else {
-                        Image(systemName: Config.inventorySymbol)
+                        Image(systemName: Config.myStuffSymbol)
                     }
                     Text("My Stuff")
                 }
