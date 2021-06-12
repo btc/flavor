@@ -13,6 +13,7 @@
 		6B0E97D225F4836A00198DDC /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B0E97D125F4836A00198DDC /* SearchView.swift */; };
 		6B0E97D325F4836A00198DDC /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B0E97D125F4836A00198DDC /* SearchView.swift */; };
 		6B1ABFA925F74DE500D66230 /* SwiftUIX in Frameworks */ = {isa = PBXBuildFile; productRef = 6B1ABFA825F74DE500D66230 /* SwiftUIX */; };
+		6B20648B2674518C00563ED7 /* MyStuffViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B20648A2674518C00563ED7 /* MyStuffViewController.swift */; };
 		6B33C5E32668926500C73197 /* URLImage in Frameworks */ = {isa = PBXBuildFile; productRef = 6B33C5E22668926500C73197 /* URLImage */; };
 		6B416F4D2652E32900099DF7 /* SnapKit in Frameworks */ = {isa = PBXBuildFile; productRef = 6B416F4C2652E32900099DF7 /* SnapKit */; };
 		6B43AE062639E50300F8C07E /* IngredientListDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B43AE052639E50300F8C07E /* IngredientListDetailView.swift */; };
@@ -87,6 +88,7 @@
 		6B07379726684C5200B22ADC /* RecipeList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeList.swift; sourceTree = "<group>"; };
 		6B0E97BF25F480E500198DDC /* SearchQueryTokensView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchQueryTokensView.swift; sourceTree = "<group>"; };
 		6B0E97D125F4836A00198DDC /* SearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchView.swift; sourceTree = "<group>"; };
+		6B20648A2674518C00563ED7 /* MyStuffViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyStuffViewController.swift; sourceTree = "<group>"; };
 		6B43AE052639E50300F8C07E /* IngredientListDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IngredientListDetailView.swift; sourceTree = "<group>"; };
 		6B449DB326560EDD00FC4329 /* TableItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableItem.swift; sourceTree = "<group>"; };
 		6B513DC0264B110C008D3DA8 /* Util.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Util.swift; sourceTree = "<group>"; };
@@ -170,6 +172,14 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		6B2064892674517800563ED7 /* My */ = {
+			isa = PBXGroup;
+			children = (
+				6B20648A2674518C00563ED7 /* MyStuffViewController.swift */,
+			);
+			path = My;
+			sourceTree = "<group>";
+		};
 		6B513DBE264B1008008D3DA8 /* Home */ = {
 			isa = PBXGroup;
 			children = (
@@ -215,6 +225,7 @@
 				6B513DC0264B110C008D3DA8 /* Util.swift */,
 				6B513DBE264B1008008D3DA8 /* Home */,
 				6B513DBF264B101F008D3DA8 /* Search */,
+				6B2064892674517800563ED7 /* My */,
 				6BE2AC21264C635D0060062B /* MultiSearch */,
 				6BFE19D22645BA6600D2A98C /* fonts */,
 				6B7C384925EF62CF00AF497F /* Assets.xcassets */,
@@ -496,6 +507,7 @@
 				6BE2AC25264C6AAB0060062B /* MultiSearchViewController.swift in Sources */,
 				6B0E97D225F4836A00198DDC /* SearchView.swift in Sources */,
 				6BE2AC35264E48930060062B /* SnapshotStrategy.swift in Sources */,
+				6B20648B2674518C00563ED7 /* MyStuffViewController.swift in Sources */,
 				6BE2AC23264C63E80060062B /* MultiSearchView.swift in Sources */,
 				6BE0ADE5264424EF0000FAF8 /* HomeView.swift in Sources */,
 				6B7C387225EF62CF00AF497F /* TabbedContentView.swift in Sources */,
