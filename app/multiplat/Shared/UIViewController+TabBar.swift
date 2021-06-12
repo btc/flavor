@@ -40,6 +40,6 @@ extension UIViewController {
 
 extension UIScrollView {
     func shouldHideTabBar() -> Bool {
-        return panGestureRecognizer.translation(in: self).y < 0
+        return panGestureRecognizer.translation(in: self).y < -0.1
     }
 }
