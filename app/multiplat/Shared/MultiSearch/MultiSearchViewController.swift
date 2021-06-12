@@ -169,6 +169,10 @@ extension MultiSearchViewController {
 }
 
 extension MultiSearchViewController: CoordinatorObserver {
+    func changeTabBar(hidden: Bool) {
+        changeTabBarAnish(hidden: hidden)
+    }
+
     func shareRecipe(_ r: Recipe) {
         guard let url = r.url else {
             return
