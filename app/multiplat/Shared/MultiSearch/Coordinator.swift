@@ -76,6 +76,10 @@ class Coordinator: SwipyCellDelegate {
 
     // MARK: - DataSource
 
+    func changeTabBar(hidden: Bool) {
+        observer?.changeTabBar(hidden: hidden)
+    }
+
     func clearSelection() {
         selection.clear()
     }

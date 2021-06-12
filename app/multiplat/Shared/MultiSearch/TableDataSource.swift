@@ -110,6 +110,14 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, U
     // TODO(btc): want the header to refresh but want the section to be the same
     // what is manual way to accomplish? 
     // MARK: - Delegate
+//
+//    func scrollViewDidEndDragging(_ scrollView: UIScrollView, willDecelerate decelerate: Bool) {
+//        coordinator.changeTabBar(hidden: scrollView.shouldHideTabBar())
+//    }
+
+    func scrollViewDidEndDragging(_ scrollView: UIScrollView, willDecelerate decelerate: Bool) {
+        coordinator.changeTabBar(hidden: scrollView.shouldHideTabBar())
+    }
 
     func tableView(_ tableView: UITableView, willDisplayHeaderView view: UIView, forSection section: Int) {
         style(tableViewHeader: view)
