@@ -33,15 +33,6 @@ class MultiSearchViewController: UIViewController {
         })
         return v
     }()
-
-    private lazy var inventoryButton: InventoryButton = {
-        let image = UIImage(systemName: Config.inventorySymbol)!
-        let v = InventoryButton(primaryAction: UIAction(title: "", image: image) {
-            [weak self] _ in
-            self?.inventoryButtonTapped()
-        })
-        return v
-    }()
     
     init(store: Store) {
         self.coordinator = Coordinator(store: store)
@@ -90,7 +81,6 @@ class MultiSearchViewController: UIViewController {
         navigationItem.hidesSearchBarWhenScrolling = false
         navigationItem.largeTitleDisplayMode = .always
         navigationItem.rightBarButtonItems = [
-            inventoryBarButtonItem(), // TODO: remove
             UIBarButtonItem(customView: shareButton)
         ]
         navigationController?.navigationBar.prefersLargeTitles = true
@@ -106,10 +96,6 @@ class MultiSearchViewController: UIViewController {
     }
 
     // MARK: - INVENTORY
-
-    private func inventoryBarButtonItem() -> UIBarButtonItem {
-        return UIBarButtonItem(customView: inventoryButton)
-    }
 
     private func inventoryButtonTapped() {
         pushViewController(makeInventoryVC())
@@ -209,7 +195,7 @@ extension MultiSearchViewController: CoordinatorObserver {
     }
 
     func inventoryChanged() {
-        inventoryButton.animate()
+        // TODO animate something
     }
 
     func showRecipes() {
