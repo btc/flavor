@@ -24,7 +24,7 @@ struct TabbedContentView: View {
                     } else {
                         Image(systemName: Config.inventorySymbol)
                     }
-                    Text("My Inventory")
+                    Text("My Stuff")
                 }
                 .tag(3)
         }
