@@ -25,17 +25,19 @@ pub fn ids_of_downloaded_images() -> anyhow::Result<HashSet<RecipeID>> {
     let stems = paths
         .iter()
         .map(PathBuf::as_path)
-        .map(Path::file_stem)
-        .collect::<Option<Vec<_>>>()
-        .ok_or(anyhow!("failed to stem"))?
-        .into_iter()
-        .map(OsStr::to_str)
-        .collect::<Option<Vec<_>>>()
-        .ok_or(anyhow!("failed to convert OsString"))?
-        .into_iter()
-        .map(str::parse)
+        .map(recipe_id)
         .collect::<Result<HashSet<_>, _>>()?;
     Ok(stems)
+}
+
+pub fn recipe_id<P: AsRef<Path>>(path: P) -> anyhow::Result<RecipeID> {
+    let result =
+        Path::file_stem(path.as_ref()).ok_or(anyhow!("failed to stem"))?;
+    let s = result
+        .to_str()
+        .ok_or(anyhow!("failed to convert to string"))?;
+    let num = s.parse::<RecipeID>()?;
+    Ok(num)
 }
 
 pub fn file_stem(id: RecipeID) -> String {
@@ -50,7 +52,10 @@ fn is_not_ds_store(p: &PathBuf) -> bool {
     p.file_name().unwrap_or_default() != ".DS_Store"
 }
 
-pub fn write<C>(id: RecipeID, bytes: C) -> anyhow::Result<()> where C: AsRef<[u8]> {
+pub fn write<C>(id: RecipeID, bytes: C) -> anyhow::Result<()>
+where
+    C: AsRef<[u8]>,
+{
     let ext = image::guess_format(bytes.as_ref())?
         .extensions_str()
         .first()
