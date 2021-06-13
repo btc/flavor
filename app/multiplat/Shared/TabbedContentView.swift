@@ -17,7 +17,7 @@ struct TabbedContentView: View {
                     Text("Search")
                 }
                 .tag(0)
-            InventoryView()
+            MyStuffView()
                 .tabItem {
                     if selected == 3 {
                         Image(systemName: Config.myStuffSymbolFill)
