@@ -133,4 +133,6 @@ public class InventoryStore {
 //            completionHandler?(false)
 //        }
     }
+
+    // TODO delete a collection
 }
