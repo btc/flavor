@@ -18,6 +18,8 @@ reqwest = { version = "*", features = ["blocking"] }
 image = "*"
 rayon = "*"
 backoff = "0.3.0"
+color-thief = "0.2.1"
+rgb = "0.8.27"
 
 [[bin]]
 name = "dl_images"
