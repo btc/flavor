@@ -5,6 +5,7 @@ pub mod images;
 pub mod json;
 mod matcher;
 pub mod cache;
+mod color;
 
 // TODO(btc): figure out issue with i64 newtype
 //
