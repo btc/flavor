@@ -112,6 +112,7 @@ dependencies = [
  "rayon",
  "regex",
  "scraper",
+ "serde",
  "thiserror",
  "trie-rs",
  "walkdir",
