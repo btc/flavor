@@ -1,33 +1,46 @@
 pub use db::DB;
+use serde::{Deserialize, Serialize};
+use std::fmt;
+use std::fmt::Display;
+use std::num::ParseIntError;
+use std::str::FromStr;
 
+pub mod cache;
+mod color;
 mod db;
 pub mod images;
 pub mod json;
 mod matcher;
-pub mod cache;
-mod color;
 
-// TODO(btc): figure out issue with i64 newtype
-//
-// see repo GitHub issue #40 https://github.com/btc/flavordb/issues/40
-//
-// extern crate derive_more;
-// use derive_more::From;
-// use derive_more::Into;
-// use serde::Serialize;
-//
-// #[derive(
-//     Serialize,
-//     Default,
-//     Copy,
-//     Clone,
-//     Eq,
-//     Hash,
-//     PartialOrd,
-//     PartialEq,
-//     From,
-//     Into,
-// )]
-// #[from(forward)]
-// pub struct RecipeID(pub i64);
-pub type RecipeID = i32;
+#[derive(
+    Serialize,
+    Deserialize,
+    Clone,
+    Ord,
+    PartialOrd,
+    Copy,
+    Debug,
+    Eq,
+    PartialEq,
+    Hash,
+)]
+pub struct RecipeID(i32);
+
+impl From<RecipeID> for i32 {
+    fn from(r: RecipeID) -> Self {
+        r.0
+    }
+}
+
+impl Display for RecipeID {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        self.0.fmt(f)
+    }
+}
+
+impl FromStr for RecipeID {
+    type Err = ParseIntError;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        Ok(RecipeID(s.parse::<i32>()?))
+    }
+}

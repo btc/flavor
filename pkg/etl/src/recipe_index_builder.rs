@@ -22,15 +22,15 @@ impl RecipeIndexBuilder {
             ingredients: self.build_postings(),
             recipe_url: recipes
                 .iter()
-                .map(|(&id, recipe)| (id, recipe.url.clone()))
+                .map(|(&id, recipe)| (id.into(), recipe.url.clone()))
                 .collect(),
             recipe_title: recipes
                 .iter()
-                .map(|(&id, recipe)| (id, recipe.schema.name.clone()))
+                .map(|(&id, recipe)| (id.into(), recipe.schema.name.clone()))
                 .collect(),
             recipe_image: recipes
                 .iter()
-                .map(|(&id, recipe)| (id, recipe.schema.image.clone()))
+                .map(|(&id, recipe)| (id.into(), recipe.schema.image.clone()))
                 .collect(),
             recipe_ingredients: self.build_recipe_ingredients(),
         })
@@ -44,7 +44,7 @@ impl RecipeIndexBuilder {
             let mut set = recipe_index::Ingredients {
                 gid: Vec::from_iter(ingredients.clone().into_iter()),
             };
-            out.insert(r, set);
+            out.insert(r.into(), set);
         }
         out
     }

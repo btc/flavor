@@ -1,6 +1,6 @@
 use crate::cache::maybe_get_or_insert_with;
 use crate::images::recipe_id;
-use crate::{images, DB};
+use crate::{images, DB, RecipeID};
 use anyhow::anyhow;
 use color_thief::get_palette;
 use color_thief::ColorFormat::Rgb;
@@ -36,7 +36,7 @@ fn compute_colors() -> anyhow::Result<()> {
         fs::read_dir(images::path())?
             .collect::<Result<Vec<DirEntry>, io::Error>>()?;
 
-    let mut recipe_to_palette: HashMap<i32, Vec<u8>> = HashMap::default();
+    let mut recipe_to_palette: HashMap<RecipeID, Vec<u8>> = HashMap::default();
 
     for dir_entry in recipe_image_filenames {
         let image_name = dir_entry.path();
