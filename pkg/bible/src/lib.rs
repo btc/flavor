@@ -1,10 +1,13 @@
 use std::collections::HashSet;
 use std::convert::TryInto;
-use std::fmt::Debug;
-use std::fs;
+use std::fmt;
 use std::hash::Hash;
 use std::iter::repeat;
 use std::path::{Path, PathBuf};
+use std::{
+    fmt::{Debug, Display},
+    fs,
+};
 
 use anyhow::anyhow;
 use anyhow::Context;
@@ -13,12 +16,12 @@ use lazy_static::lazy_static;
 use rayon::prelude::*;
 use regex::Regex;
 use scraper::{ElementRef, Html, Selector};
+use serde::{Deserialize, Serialize};
 use thiserror::Error;
 use walkdir::{DirEntry, WalkDir};
 
 use flavor_common::{
-    filter_oks, from_repo_root, ReadPathsToStrings, strip_tags, swap,
-    zipcopy,
+    filter_oks, from_repo_root, strip_tags, swap, zipcopy, ReadPathsToStrings,
 };
 
 use crate::combinators::*;
@@ -44,8 +47,31 @@ pub enum Error {
     GetTitleHtml { index: usize, html: String },
 }
 
-// TODO use struct newtype impl
-pub type IngredientID = i64;
+#[derive(
+    Serialize,
+    Deserialize,
+    Clone,
+    Ord,
+    PartialOrd,
+    Copy,
+    Debug,
+    Eq,
+    PartialEq,
+    Hash,
+)]
+pub struct IngredientID(i64);
+
+impl From<IngredientID> for i64 {
+    fn from(r: IngredientID) -> Self {
+        r.0
+    }
+}
+
+impl fmt::Display for IngredientID {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        Display::fmt(&self.0, f)
+    }
+}
 
 pub struct IngredientNames {
     pub id: IngredientID,
@@ -55,7 +81,7 @@ pub struct IngredientNames {
 impl From<(i64, HashSet<String>)> for IngredientNames {
     fn from((id, set): (i64, HashSet<String>)) -> Self {
         Self {
-            id: id,
+            id: IngredientID(id),
             aliases: set,
         }
     }
@@ -95,15 +121,13 @@ fn files_to_skip() -> Result<HashSet<String>> {
 
 fn normalize_title(title: &str) -> String {
     lazy_static! {
-        static ref DROP_PARENS: Regex =
-            Regex::new(r"([^\(]+) \(").unwrap();
+        static ref DROP_PARENS: Regex = Regex::new(r"([^\(]+) \(").unwrap();
         static ref DROP_IN_GENERAL: Regex =
             Regex::new(r"(.+)—IN GENERAL").unwrap();
     }
     let f = |input: &str| -> String {
         let input = DROP_PARENS.capture_first_group_or_default(input);
-        let input =
-            DROP_IN_GENERAL.capture_first_group_or_default(&input);
+        let input = DROP_IN_GENERAL.capture_first_group_or_default(&input);
         let input = input.to_lowercase();
         let input = input.trim();
         return input.to_string();
@@ -128,9 +152,7 @@ impl CaptureExt for Regex {
     }
 }
 
-pub fn get_titles_verbatim(
-    elems: &[ElementRef],
-) -> Result<Vec<String>> {
+pub fn get_titles_verbatim(elems: &[ElementRef]) -> Result<Vec<String>> {
     let sel = Selector::parse(".recipe-title span.b1").unwrap(); // TODO
     let mut out: Vec<String> = Vec::new();
     for (i, elem) in elems.iter().enumerate() {
@@ -165,11 +187,10 @@ fn assocs(ids: Vec<i64>, htmls: &[IngredientHtml]) {
         })
         .collect();
 
-    let assocs_results: Vec<Vec<Result<Parse>>> =
-        assocs_raw_stripped
-            .par_iter()
-            .map(|g| g.iter().map(|s| parse_assoc_html(s)).collect())
-            .collect();
+    let assocs_results: Vec<Vec<Result<Parse>>> = assocs_raw_stripped
+        .par_iter()
+        .map(|g| g.iter().map(|s| parse_assoc_html(s)).collect())
+        .collect();
 
     // TODO add assocs to computation
     let _ids_assocs: Vec<(i64, String)> = assocs_results
@@ -197,15 +218,11 @@ fn get_elements(parses: &Vec<Html>) -> (Vec<usize>, Vec<ElementRef>) {
 }
 
 fn parse_html(strings: &[String]) -> Vec<Html> {
-    return strings
-        .iter()
-        .map(|s| Html::parse_document(&s))
-        .collect();
+    return strings.iter().map(|s| Html::parse_document(&s)).collect();
 }
 
 pub fn get_some_titles() -> Result<Vec<String>> {
-    let paths =
-        &file_paths_sorted(from_repo_root(BOOK_PATH))?[11..12];
+    let paths = &file_paths_sorted(from_repo_root(BOOK_PATH))?[11..12];
     assert_eq!(1, paths.len());
     let strings = paths.to_vec().read_to_strings()?;
     let parses = parse_html(&strings);
@@ -225,9 +242,7 @@ pub fn book_path() -> PathBuf {
     flavor_common::from_repo_root(BOOK_PATH)
 }
 
-pub fn file_paths_sorted<P: AsRef<Path>>(
-    book_path: P,
-) -> Result<Vec<PathBuf>> {
+pub fn file_paths_sorted<P: AsRef<Path>>(book_path: P) -> Result<Vec<PathBuf>> {
     let exclude = files_to_skip()?;
     let to_string = |e: &PathBuf| {
         // NB: this assumes path is UTF-8 which is true for the etl use-case
@@ -247,8 +262,8 @@ pub fn file_paths_sorted<P: AsRef<Path>>(
 
 #[cfg(test)]
 mod tests {
-    use crate::*;
     use crate::names::ingredient_names;
+    use crate::*;
 
     #[test]
     fn test_ingredient_names() -> anyhow::Result<()> {
@@ -261,8 +276,8 @@ mod tests {
     #[test]
     fn test_gids_have_useful_properties() -> anyhow::Result<()> {
         // i.e. can be used as hash keys and be compared
-        let gid = IngredientID::from(1);
-        let other = IngredientID::from(2);
+        let gid = IngredientID(1);
+        let other = IngredientID(2);
         let mut h = HashSet::new();
         h.insert(gid);
         assert_eq!(gid, gid);

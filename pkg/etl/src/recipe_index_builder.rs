@@ -5,6 +5,8 @@ use nyt::DB;
 use crate::pb;
 use crate::pb::recipe_index;
 use std::iter::FromIterator;
+use itertools::Itertools;
+use bible::IngredientID;
 
 pub(crate) struct RecipeIndexBuilder {
     use_idf: bool,
@@ -42,7 +44,7 @@ impl RecipeIndexBuilder {
         let mut out = HashMap::<i32, recipe_index::Ingredients>::default();
         for (&r, ingredients) in &self.db.recipe_ingredients {
             let mut set = recipe_index::Ingredients {
-                gid: Vec::from_iter(ingredients.clone().into_iter()),
+                gid: Vec::from_iter(ingredients.clone().into_iter().map(|id| id.into())),
             };
             out.insert(r.into(), set);
         }
@@ -51,7 +53,7 @@ impl RecipeIndexBuilder {
 
     fn build_postings(
         &self,
-    ) -> HashMap<bible::IngredientID, recipe_index::Postings> {
+    ) -> HashMap<i64, recipe_index::Postings> {
         let mut ingredients = HashMap::default();
 
         // iterate over all ingredients
@@ -71,7 +73,7 @@ impl RecipeIndexBuilder {
             }
             let mut ingredient_index = recipe_index::Postings::default();
             ingredient_index.scores = doc_scores;
-            ingredients.entry(ingredient).or_insert(ingredient_index);
+            ingredients.entry(ingredient.into()).or_insert(ingredient_index);
         }
 
         ingredients
