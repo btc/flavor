@@ -90,7 +90,7 @@ pub fn paths() -> anyhow::Result<Vec<PathBuf>> {
 
 pub fn identified_recipes() -> Result<HashMap<RecipeID, Recipe>> {
     let recipes = recipes()?;
-    let identified = (0..).map(RecipeID::from).zip(recipes).collect();
+    let identified = (0..).map(RecipeID).zip(recipes).collect();
     Ok(identified)
 }
 
@@ -100,5 +100,5 @@ pub fn identify_recipes<I>(
     where
         I: IntoIterator<Item = Recipe>,
 {
-    (0..).map(RecipeID::from).zip(recipes).collect()
+    (0..).map(RecipeID).zip(recipes).collect()
 }
