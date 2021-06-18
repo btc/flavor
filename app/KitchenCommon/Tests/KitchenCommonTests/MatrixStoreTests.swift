@@ -31,35 +31,33 @@ class MatrixStoreTests: XCTestCase {
     }
 
     func testMatrixOperation() throws {
-        let store = MatrixStore()
         var query = MatrixStore.Selection()
         (0...100).forEach {
             query.insert($0)
         }
         XCTAssertEqual(101, query.count)
 
-        let result = store.cliques(forSelection: query,
+        let result = MatrixStore.cliques(forSelection: query,
                                    withAnLeastNMatches: 1)
         XCTAssertEqual(39, result.ranks.count)
         XCTAssertEqual(101, Int(result.first!.queryCount))
         XCTAssertEqual(63, result.first!.matched)
 
         let titles = result.ranks[1].ids.map {
-            store.normalizedTitle(of: $0)
+            MatrixStore.normalizedTitle(of: $0)
         }
         XCTAssertEqual(1, titles.count)
 
     }
 
     func testMatrixOperationBenchmark() throws {
-        let store = MatrixStore()
         var query = MatrixStore.Selection()
         (0...100).forEach {
             query.insert($0)
         }
 
         measure {
-            let _ = store.cliques(forSelection: query,
+            let _ = MatrixStore.cliques(forSelection: query,
                                        withAnLeastNMatches: 2)
         }
     }
