@@ -27,7 +27,7 @@ public class Store: NSObject, ObservableObject {
 
     private let sql: SQL
 
-    public let collections: InventoryStore
+    public let inventory: InventoryStore
 
     #if os(macOS)
     public let legacy: LegacyStore
@@ -41,7 +41,7 @@ public class Store: NSObject, ObservableObject {
             guard let update = listUpdates else {
                 return
             }
-            inventory = update.entries
+            legacyInventory = update.entries
                 .filter {
                     $0.value.0 != .removed ||
                     $0.value.1.timeIntervalSinceNow > -5 // (seconds)
@@ -52,7 +52,7 @@ public class Store: NSObject, ObservableObject {
     }
 
     @Published
-    public private(set) var inventory = [Ingredient]() // NB: O(n) inserts in this iteration
+    public private(set) var legacyInventory = [Ingredient]() // NB: O(n) inserts in this iteration
 
     @Published
     public private(set) var history = [Ingredient]()
@@ -86,7 +86,7 @@ public class Store: NSObject, ObservableObject {
         self.legacy = LegacyStore()
         #endif
 
-        self.collections = try InventoryStore()
+        self.inventory = try InventoryStore()
 
         super.init()
         try self.searcher.index(ingredients: Protos.ingredients)

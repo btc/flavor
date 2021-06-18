@@ -114,7 +114,7 @@ class Coordinator: SwipyCellDelegate {
 
     func toggleInventory(_ g: Ingredient) {
         DispatchQueue.main.async {
-            guard self.store.collections.inventory(toggle: g.id) else {
+            guard self.store.inventory.toggle(ingredient: g.id) else {
                 self.notificationFeedback.notificationOccurred(.error)
                 return
             }
@@ -125,7 +125,7 @@ class Coordinator: SwipyCellDelegate {
     func addSelectionToInventory() {
         DispatchQueue.main.async {
             for s in self.selection.gids {
-                _ = self.store.collections.inventory(add: s)
+                _ = self.store.inventory.add(ingredient: s)
             }
             self.didUpdateInventory(ingredients: self.selection.gids)
         }

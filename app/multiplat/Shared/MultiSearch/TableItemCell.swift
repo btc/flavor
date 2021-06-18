@@ -72,7 +72,7 @@ class TableItemCell: SwipyCell {
         config.text = Config.Multi.rowTextTransform(g.titleNormalized)
 
         config.image = Self.image
-        config.imageProperties.tintColor = coordinator.store.collections.inventory(contains: g.id) ? .systemGray2 : .systemGray6
+        config.imageProperties.tintColor = coordinator.store.inventory.contains(ingredient: g.id) ? .systemGray2 : .systemGray6
 
         // TODO(btc): unclear whether this is the right size.
         config.imageProperties.reservedLayoutSize = CGSize(width: 5, height: 0)
