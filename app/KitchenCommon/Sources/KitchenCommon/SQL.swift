@@ -16,6 +16,8 @@ public class SQL: Indexer {
         case cannotDeleteInventory
     }
 
+    // MARK: - Common Types
+
     public static let idOfInventoryList: Int64 = 1
 
     struct List {
@@ -39,17 +41,23 @@ public class SQL: Indexer {
         static let updatedAt = Expression<Date>("updated_at")
     }
 
+    // MARK: - FTS Table
+
     struct IngredientsFTS {
         static let table = VirtualTable("ings_fts")
         static let id = Expression<Int64>("id")
         static let title = Expression<String>("title")
     }
 
+    // MARK: - Assocs Table
+
     struct Assocs {
         static let table = Table("assocs")
         static let first = Expression<Int64>("first_id")
         static let second = Expression<Int64>("second_id")
     }
+
+    // MARK: - Initialization, Lifecycle and Connection
 
     private var db: Connection!
 
@@ -86,6 +94,8 @@ public class SQL: Indexer {
         db = nil
     }
 
+    // MARK: - Lists and Entries
+
     func createList(named name: String) throws -> Int64 {
         return try db.run(List.table.insert(
             List.name <- name
@@ -105,8 +115,8 @@ public class SQL: Indexer {
 
     func rename(list id: Int64, to name: String) throws {
         let n = try db.run(List.table
-            .filter(List.id == id)
-            .update(List.name <- name)
+                            .filter(List.id == id)
+                            .update(List.name <- name)
         )
         if n != 1 {
             fatalError()
@@ -127,8 +137,8 @@ public class SQL: Indexer {
 
     // a convenience method which defaults to available state
     func addEntry(list lid: Int64,
-                          ingredient gid: Int64,
-                          state: Entries.State = .available) throws {
+                  ingredient gid: Int64,
+                  state: Entries.State = .available) throws {
         try updateEntry(list: lid, ingredient: gid, state: state)
     }
 
@@ -157,11 +167,11 @@ public class SQL: Indexer {
         // NB: row removal is unsupported to facilitate DB sync!
 
         let n = try db.run(Entries.table
-            .filter(Entries.listID == id && Entries.ingredientID == g)
-            .update(
-                Entries.state <- state.rawValue.datatypeValue,
-                Entries.updatedAt <- Date()
-            )
+                            .filter(Entries.listID == id && Entries.ingredientID == g)
+                            .update(
+                                Entries.state <- state.rawValue.datatypeValue,
+                                Entries.updatedAt <- Date()
+                            )
         )
         if n != 1 {
             try insertEntry(list: id, ingredient: g, state: state)
@@ -188,11 +198,13 @@ public class SQL: Indexer {
         return try db.scalar(q.count).datatypeValue
     }
 
+    // MARK: - FTS
+
     public func search(query: String) throws -> [Int64] {
         let q = IngredientsFTS.table
             .where(
                 SQL.IngredientsFTS.table.match("*\(query)*")
-        )
+            )
             .order([IngredientsFTS.title.asc])
             .select(IngredientsFTS.id)
         return try db.prepare(q).map {
@@ -225,6 +237,8 @@ public class SQL: Indexer {
             }
         }
     }
+
+    // MARK: - Assocs
 
     internal func insertAssocs(ingredients: [Ingredient]) throws {
         var seen = Dictionary<Int64, Set<Int64>>()
@@ -309,8 +323,8 @@ public class SQL: Indexer {
                 t.column(Entries.updatedAt)
 
                 t.check(Entries.state == Entries.State.available.rawValue
-                    || Entries.state == Entries.State.outOfStock.rawValue
-                    || Entries.state == Entries.State.removed.rawValue
+                            || Entries.state == Entries.State.outOfStock.rawValue
+                            || Entries.state == Entries.State.removed.rawValue
                 )
                 t.foreignKey(Entries.listID,
                              references: List.table, List.id,
