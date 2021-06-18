@@ -99,7 +99,7 @@ extension InventoryViewController: InventoryTableViewDelegate {
     }
 
     private func didSelectRecipes() {
-        let ingredients: [GID] = store.collections.availableInventoryIds()
+        let ingredients: [GID] = store.inventory.IdsOfAvailable()
         let swiftUI = RecipeList(ingredients: ingredients)
             .onRecipeSelected {
                 let r = RecipeIndex.recipe($0)
@@ -163,7 +163,7 @@ fileprivate class InventoryTableView: UITableView {
         self.diffableDataSource = dataSource
 
         DispatchQueue.main.async {
-            let gs = store.collections.availableInventory()
+            let gs = store.inventory.available()
             let items = gs.map { g in InventoryItem.ingredient(g) }
             var snapshot = InventorySnapshot()
             snapshot.appendSections([

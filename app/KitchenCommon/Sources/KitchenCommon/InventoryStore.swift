@@ -61,29 +61,29 @@ public class InventoryStore {
         self.inventory = try Self.loadInventory(db)
     }
 
-    public func availableInventory() -> [Ingredient] {
+    public func available() -> [Ingredient] {
         let ids = inventory
             .filter { (_, v) in v == SQL.Entries.State.available }
             .map { (k, _) in k }
         return MatrixStore.ingredients(ids)
     }
 
-    public func availableInventoryIds() -> [GID] {
+    public func IdsOfAvailable() -> [GID] {
         let ids = inventory
             .filter { (_, v) in v == SQL.Entries.State.available }
             .map { (k, _) in k }
         return ids
     }
 
-    public func inventory(toggle ingredient: GID) -> Bool {
-        if inventory(contains: ingredient) {
-            return inventory(remove: ingredient)
+    public func toggle(ingredient: GID) -> Bool {
+        if contains(ingredient: ingredient) {
+            return remove(ingredient: ingredient)
         } else {
-            return inventory(add: ingredient)
+            return add(ingredient: ingredient)
         }
     }
 
-    public func inventory(add ingredient: GID) -> Bool {
+    public func add(ingredient: GID) -> Bool {
         do {
             try db.addEntry(list: SQL.idOfInventoryList, ingredient: ingredient)
             inventory[ingredient] = .available
@@ -93,9 +93,9 @@ public class InventoryStore {
         }
     }
 
-    public func inventory(remove ingredient: GID, outOfStock: Bool = true) -> Bool {
+    public func remove(ingredient: GID, justOutOfStock: Bool = true) -> Bool {
         do {
-            try db.updateEntry(list: SQL.idOfInventoryList, ingredient: ingredient, state: outOfStock ? .outOfStock : .removed)
+            try db.updateEntry(list: SQL.idOfInventoryList, ingredient: ingredient, state: justOutOfStock ? .outOfStock : .removed)
             inventory[ingredient] = .outOfStock
             return true
         } catch {
@@ -103,7 +103,7 @@ public class InventoryStore {
         }
     }
 
-    public func inventory(contains ingredient: GID, state: SQL.Entries.State = .available) -> Bool {
+    public func contains(ingredient: GID, state: SQL.Entries.State = .available) -> Bool {
         inventory[ingredient] == state
     }
 
@@ -112,10 +112,10 @@ public class InventoryStore {
             uniqueKeysWithValues: try sql.allEntries(forList: SQL.idOfInventoryList)
                 .map { row in
                     (
-                        try row.get(SQL.Entries.ingredientID),
-                        try SQL.Entries.State(rawValue: row.get(SQL.Entries.state))!
+                        row[SQL.Entries.ingredientID],
+                        SQL.Entries.State(rawValue: row[SQL.Entries.state])!
                     )
-            }
+                }
         )
     }
 }

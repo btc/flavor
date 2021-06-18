@@ -169,7 +169,7 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, U
     func contextMenuConfigurationFor(ingredient g: Ingredient, at indexPath: IndexPath) -> UIContextMenuConfiguration? {
         return UIContextMenuConfiguration(identifier: nil, previewProvider: nil) { _ in
 
-            let inInventory = self.coordinator.store.collections.inventory(contains: g.id)
+            let inInventory = self.coordinator.store.inventory.contains(ingredient: g.id)
 
             return UIMenu(title: "", children: [
                 UIAction(
