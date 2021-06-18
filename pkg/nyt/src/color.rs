@@ -1,6 +1,6 @@
 use crate::cache::maybe_get_or_insert_with;
 use crate::images::recipe_id;
-use crate::{images, DB, RecipeID};
+use crate::{images, RecipeID, DB};
 use anyhow::anyhow;
 use color_thief::get_palette;
 use color_thief::ColorFormat::Rgb;
@@ -11,7 +11,6 @@ use std::fs::DirEntry;
 use std::{fs, io};
 
 fn compute_colors() -> anyhow::Result<()> {
-
     /* NB: re: |max_colors_for_recipe_palettes|
 
     a recipe image may have colors that stand out
@@ -116,6 +115,7 @@ mod tests {
     use crate::color::*;
 
     #[test]
+    #[ignore]
     fn test_compute_colors() -> anyhow::Result<()> {
         compute_colors()?;
         Ok(())
