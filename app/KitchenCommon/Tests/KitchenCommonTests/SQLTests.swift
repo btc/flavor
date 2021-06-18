@@ -18,6 +18,29 @@ class SQLTests: XCTestCase {
     override func tearDownWithError() throws {
     }
 
+    func testPairingsAndCollections() throws {
+        let (db, close) = try makeTempDB()
+        defer { close() }
+
+        // create an unassociated pairing
+        _ = try db.savePairing([1,2,3])
+
+        // create one in a specified collection
+        let cid = try db.createCollection(named: "foobar")
+        _ = try db.savePairing([4,5,6], collection: cid)
+
+        // associate the first one
+        let pid = try db.savePairing([1,2,3])
+        try db.move(pairing: pid, toCollection: cid)
+
+        // check collection count
+        XCTAssertEqual(1, try db.allCollections().count)
+
+        // erase the only collection
+        try db.removeCollection(id: cid)
+        XCTAssertEqual(0, try db.allCollections().count)
+    }
+
     func testCreateList() throws {
         let (db, close) = try makeTempDB()
         defer { close() }

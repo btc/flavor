@@ -10,15 +10,46 @@ import Foundation
 import SQLiteMigrationManager
 import SQLite
 
+public typealias CID = Int64
+public typealias PID = Int64
+
 public class SQL: Indexer {
 
     enum DBError: Error {
         case cannotDeleteInventory
+        case nilPairingID
     }
 
     // MARK: - Common Types
 
     public static let idOfInventoryList: Int64 = 1
+
+    struct Sync {
+        static let removed = Expression<Bool>("removed")
+        static let updatedAt = Expression<Date>("updated_at")
+    }
+
+    // MARK: - Collections Tables
+
+    struct Collection {
+        static let table = Table("collections")
+        static let id = Expression<Int64>("id")
+        static let name = Expression<String>("name")
+    }
+
+    struct Pairing {
+        static let table = Table("pairings")
+        static let id = Expression<Int64>("id")
+        static let collection = Expression<Int64?>("collection_id")
+
+        public struct Ingredients {
+            static let table = Table("pairing_ingredients")
+            static let pairingID = Expression<Int64>("pairing_id")
+            static let ingredientID = Expression<Int64>("ingredient_id")
+        }
+    }
+
+    // MARK: - List Table
 
     struct List {
         static let table = Table("lists")
@@ -72,7 +103,7 @@ public class SQL: Indexer {
             db: conn,
             migrations: [
                 InitialMigration(db: db),
-                NextMigration(db: db),
+                CollectionsMigration(db: db),
             ],
             bundle: Bundle.main)
 
@@ -289,6 +320,132 @@ public class SQL: Indexer {
         return try db.prepare(q).map { row in
             (try row.get(Assocs.first),
              try row.get(Assocs.second))
+        }
+    }
+
+    // MARK: - Collection Methods
+
+    public func allCollections() throws -> [CID] {
+        let query = Collection.table
+            .filter(Sync.removed == false)
+            .select(Collection.id)
+        return try db.prepare(query).map { row in
+            row[Collection.id]
+        }
+    }
+
+    public func createCollection(named name: String) throws -> CID {
+        return try db.run(Collection.table.insert(
+            Collection.name <- name,
+            Sync.updatedAt <- Date()
+        ))
+    }
+
+    public func removeCollection(id: CID) throws {
+        try db.run(Collection.table
+                    .filter(Collection.id == id)
+                    .update(
+                        Sync.removed <- true,
+                        Sync.updatedAt <- Date()
+                    )
+        )
+    }
+
+    public func removePairing(id: PID) throws {
+        try db.run(Pairing.table
+                    .filter(Pairing.id == id)
+                    .update(
+                        Sync.removed <- true,
+                        Sync.updatedAt <- Date()
+                    )
+        )
+    }
+
+    public func move(pairing: PID, toCollection c: CID) throws {
+        let entry = Pairing.table.filter(
+            Pairing.id == pairing
+        )
+        try db.run(entry.update(
+            Pairing.collection <- c,
+            Sync.updatedAt <- Date()
+        ))
+    }
+
+    public func savePairing(_ ingredients: [GID], collection: CID? = nil) throws -> Int64 {
+
+        var pairingID: Int64? = nil
+
+        try db.transaction {
+
+            pairingID = try db.run(Pairing.table.insert(
+                Pairing.collection <- collection,
+                Sync.updatedAt <- Date()
+            ))
+
+            guard let pairingID = pairingID else {
+                throw DBError.nilPairingID
+            }
+
+            for ingredientID in ingredients {
+                try db.run(Pairing.Ingredients.table.insert(
+                    Pairing.Ingredients.ingredientID <- ingredientID,
+                    Pairing.Ingredients.pairingID <- pairingID,
+                    Sync.updatedAt <- Date()
+                ))
+            }
+        }
+
+        guard let pairingID = pairingID else {
+            throw DBError.nilPairingID
+        }
+        return pairingID
+    }
+
+
+    // MARK: - Migrations
+
+    struct CollectionsMigration: Migration {
+        var version: Int64 = 4
+        let db: SQL
+
+        init(db: SQL) {
+            self.db = db
+        }
+
+        func addLWWElementSetColumns(_ t: TableBuilder) {
+            t.column(Sync.removed, defaultValue: false)
+            t.column(Sync.updatedAt)
+        }
+
+        func migrateDatabase(_ db: Connection) throws {
+
+
+            try db.run(Collection.table.create { t in
+                t.column(Collection.id, primaryKey: .autoincrement)
+                t.column(Collection.name,
+                         check: Collection.name != ""
+                )
+
+                addLWWElementSetColumns(t)
+            })
+
+            try db.run(Pairing.table.create { t in
+                t.column(Pairing.id, primaryKey: .autoincrement)
+                t.column(Pairing.collection, references: Collection.table, Collection.id)
+
+                addLWWElementSetColumns(t)
+            })
+
+            try db.run(Pairing.Ingredients.table.create { t in
+                t.column(Pairing.Ingredients.ingredientID)
+                t.column(Pairing.Ingredients.pairingID, references: Pairing.table, Pairing.id)
+
+                addLWWElementSetColumns(t)
+
+                t.unique(Pairing.Ingredients.ingredientID,
+                         Pairing.Ingredients.pairingID
+                )
+            })
         }
     }
 
