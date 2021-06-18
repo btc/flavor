@@ -7,7 +7,6 @@
 
 import Foundation
 
-public typealias CID = Int32
 
 // TODO(btc): move to common place
 //
@@ -119,20 +118,4 @@ public class InventoryStore {
             }
         )
     }
-
-    // MARK: - Collections / Pairings
-
-    public func savePairing(_ ids: [GID], collection: CID? = nil, completionHandler: ((Bool) -> Void)? = nil) {
-        completionHandler?(false)
-//        do {
-//            let lid = try db.createList()
-//            try db.addEntries(list: lid, ingredient: ids)
-//            try db.add(list: lid, to: collection)
-//            completionHandler?(true)
-//        } catch {
-//            completionHandler?(false)
-//        }
-    }
-
-    // TODO delete a collection
 }
