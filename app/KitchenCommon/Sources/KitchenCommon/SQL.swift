@@ -325,7 +325,7 @@ public class SQL: Indexer {
 
     // MARK: - Collection Methods
 
-    public func allCollections() throws -> [CID] {
+    func allCollections() throws -> [CID] {
         let query = Collection.table
             .filter(Sync.removed == false)
             .select(Collection.id)
@@ -334,14 +334,14 @@ public class SQL: Indexer {
         }
     }
 
-    public func createCollection(named name: String) throws -> CID {
+    func createCollection(named name: String) throws -> CID {
         return try db.run(Collection.table.insert(
             Collection.name <- name,
             Sync.updatedAt <- Date()
         ))
     }
 
-    public func removeCollection(id: CID) throws {
+    func removeCollection(id: CID) throws {
         try db.run(Collection.table
                     .filter(Collection.id == id)
                     .update(
@@ -351,7 +351,7 @@ public class SQL: Indexer {
         )
     }
 
-    public func removePairing(id: PID) throws {
+    func removePairing(id: PID) throws {
         try db.run(Pairing.table
                     .filter(Pairing.id == id)
                     .update(
@@ -361,7 +361,7 @@ public class SQL: Indexer {
         )
     }
 
-    public func move(pairing: PID, toCollection c: CID) throws {
+    func move(pairing: PID, toCollection c: CID) throws {
         let entry = Pairing.table.filter(
             Pairing.id == pairing
         )
@@ -371,7 +371,7 @@ public class SQL: Indexer {
         ))
     }
 
-    public func savePairing(_ ingredients: [GID], collection: CID? = nil) throws -> Int64 {
+    func savePairing(_ ingredients: [GID], collection: CID? = nil) throws -> Int64 {
 
         var pairingID: Int64? = nil
 
