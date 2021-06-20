@@ -21,7 +21,7 @@ class TableHeaderView: UITableViewHeaderFooterView {
 
     weak var coordinator: Coordinator?
 
-    lazy var clear: UIButton = {
+    lazy var menu: UIButton = {
         let v = UIButton(type: .system)
         v.setImage(UIImage(systemName: "ellipsis.circle"), for: .normal)
         v.showsMenuAsPrimaryAction = true
@@ -57,7 +57,7 @@ class TableHeaderView: UITableViewHeaderFooterView {
 
     override init(reuseIdentifier: String?) {
         super.init(reuseIdentifier: Self.reuse)
-        clear.translatesAutoresizingMaskIntoConstraints = false
+        menu.translatesAutoresizingMaskIntoConstraints = false
     }
 
     required init?(coder aDecoder: NSCoder) {
@@ -85,7 +85,7 @@ class TableHeaderView: UITableViewHeaderFooterView {
         // to do so.
         super.updateConfiguration(using: state)
 
-        for button in [clear, seeRecipes] {
+        for button in [menu, seeRecipes] {
             if !contentView.subviews.contains(button) {
                 contentView.addSubview(button)
                 button.snp.makeConstraints { (make) -> Void in
@@ -97,7 +97,7 @@ class TableHeaderView: UITableViewHeaderFooterView {
             }
         }
 
-        clear.isHidden = !(section == .pairingsSelection)
+        menu.isHidden = !(section == .pairingsSelection)
         seeRecipes.isHidden = !(section == .recipes)
     }
 
