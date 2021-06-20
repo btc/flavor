@@ -33,7 +33,16 @@ class MultiSearchViewController: UIViewController {
         })
         return v
     }()
-    
+
+    private lazy var saveButton: UIButton = {
+        let image = UIImage(systemName: Config.collectionsSymbol)
+        let v = UIButton(primaryAction: UIAction(title: "", image: image) {
+            [weak self] _ in
+            self?.saveSelection()
+        })
+        return v
+    }()
+
     init(store: Store) {
         self.coordinator = Coordinator(store: store)
 
@@ -80,8 +89,11 @@ class MultiSearchViewController: UIViewController {
         navigationItem.searchController = searchController
         navigationItem.hidesSearchBarWhenScrolling = false
         navigationItem.largeTitleDisplayMode = .always
-        navigationItem.rightBarButtonItems = [
+        navigationItem.leftBarButtonItems = [
             UIBarButtonItem(customView: shareButton)
+        ]
+        navigationItem.rightBarButtonItems = [
+            UIBarButtonItem(customView: saveButton)
         ]
         navigationController?.navigationBar.prefersLargeTitles = true
 
@@ -169,6 +181,18 @@ extension MultiSearchViewController {
 }
 
 extension MultiSearchViewController: CoordinatorObserver {
+    func saveSelection() {
+        let ids = coordinator.selection.gids
+        coordinator.store.collections.savePairing(ids) { success in
+            if success {
+                self.toast("Saved Pairing")
+            } else {
+                self.toast("Error Saving the Pairing")
+            }
+        }
+        // TODO animate
+    }
+
     func changeTabBar(hidden: Bool) {
         changeTabBarAnish(hidden: hidden)
     }

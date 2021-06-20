@@ -88,6 +88,10 @@ class Coordinator: SwipyCellDelegate {
         observer?.shareSelection()
     }
 
+    func saveSelection() {
+        observer?.saveSelection()
+    }
+
     func shareRecipe(_ recipe: Recipe) {
         observer?.shareRecipe(recipe)
     }
