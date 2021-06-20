@@ -13,6 +13,7 @@ protocol CoordinatorObserver: AnyObject {
     func inventoryChanged()
     func showRecipes()
     func shareSelection()
+    func saveSelection()
     func shareRecipe(_ r: Recipe)
     func changeTabBar(hidden: Bool)
 }
