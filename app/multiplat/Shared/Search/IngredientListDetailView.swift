@@ -27,7 +27,7 @@ struct IngredientListDetailView: View {
     var body: some View {
         VStack {
             Form {
-                Section("\(ingredients.count) ingredients") {
+                Section(header: "\(ingredients.count) ingredients") {
                     ForEach(ingredients, id: \.id) { g in
                         HStack {
                             Text(g.titleNormalized)

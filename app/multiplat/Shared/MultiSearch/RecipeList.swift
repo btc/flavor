@@ -39,7 +39,7 @@ struct RecipeList: View {
     var body: some View {
         
         List {
-            Section("NYT COOKING") {
+            Section(header: "NYT COOKING") {
                 ForEach(
                     RecipeIndex.search(
                         ingredients: Set(ingredients),
