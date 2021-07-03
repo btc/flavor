@@ -30,10 +30,16 @@ message RecipeIndex {
     }
     repeated DocumentScore scores = 1; 
   }
+  enum RecipeType {
+    OTHER = 0;
+    NON_VEGETARIAN = 1;
+    ALCOHOLIC = 2;
+  }
   map<int64, Postings> ingredients = 1;
   map<int32, string> recipe_url = 2;
   map<int32, string> recipe_title = 3;
   map<int32, string> recipe_image = 4;
+  map<int32, RecipeType> recipe_type = 6;
   map<int32, Ingredients> recipe_ingredients = 5;
 }
 
