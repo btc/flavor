@@ -21,7 +21,7 @@ fn main() {
 }
 
 fn run() -> anyhow::Result<()> {
-    let recipes = nyt::DB::identified_recipes()?;
+    let recipes = nyt::Database::identified_recipes()?;
     let images: HashMap<RecipeID, &str> = recipes
         .iter()
         .map(|(&id, r)| (id, r.schema.image.as_str()))

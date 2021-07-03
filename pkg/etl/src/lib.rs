@@ -30,7 +30,7 @@ use flavor_common::{
     filter_oks, from_repo_root, graph, read_paths_to_strings,
     relative_to_repo_root, strip_tags, swap, zipcopy,
 };
-use nyt::{DB, RecipeID};
+use nyt::{Database, RecipeID};
 
 use bible::ingredient_html::IngredientHtml;
 use recipe_index_builder::RecipeIndexBuilder;
@@ -275,7 +275,7 @@ pub fn run() -> Result<()> {
         ingredients.push(g);
     }
 
-    let nyt_db = DB::load()?;
+    let nyt_db = Database::load()?;
     let builder = RecipeIndexBuilder::new(nyt_db);
 
     let mut container = pb::TransferContainer::default();

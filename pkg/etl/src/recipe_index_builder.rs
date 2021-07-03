@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-use nyt::DB;
+use nyt::Database;
 
 use crate::pb;
 use crate::pb::recipe_index;
@@ -10,16 +10,16 @@ use bible::IngredientID;
 
 pub(crate) struct RecipeIndexBuilder {
     use_idf: bool,
-    db: DB,
+    db: Database,
 }
 
 impl RecipeIndexBuilder {
-    pub fn new(db: DB) -> Self {
+    pub fn new(db: Database) -> Self {
         Self { db, use_idf: true }
     }
 
     pub fn build(&self) -> anyhow::Result<pb::RecipeIndex> {
-        let recipes = DB::identified_recipes()?;
+        let recipes = Database::identified_recipes()?;
         Ok(pb::RecipeIndex {
             ingredients: self.build_postings(),
             recipe_url: recipes

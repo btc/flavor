@@ -1,7 +1,7 @@
 use std::process::exit;
 
 use flavor_common::{debug_write_json, debug_write_sorted};
-use nyt::DB;
+use nyt::Database;
 
 fn main() {
     if let Err(e) = run() {
@@ -11,7 +11,7 @@ fn main() {
 }
 
 fn run() -> anyhow::Result<()> {
-    let db = DB::load()?;
+    let db = Database::load()?;
     debug_write_json(&db.ingredients_recipes, "nyt.json")?;
     debug_write_sorted(
         &db.ingredients_not_in_a_recipe(),

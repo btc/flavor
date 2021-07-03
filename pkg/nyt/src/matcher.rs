@@ -1,6 +1,6 @@
 use std::collections::{HashMap, HashSet};
 
-use crate::db::MapOfSets;
+use crate::database::MapOfSets;
 use crate::json::Recipe;
 use crate::RecipeID;
 use bible::IngredientNames;
