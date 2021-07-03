@@ -104,9 +104,42 @@ public struct Flavordb_RecipeIndex {
 
   public var recipeImage: Dictionary<Int32,String> = [:]
 
+  public var recipeType: Dictionary<Int32,Flavordb_RecipeIndex.RecipeType> = [:]
+
   public var recipeIngredients: Dictionary<Int32,Flavordb_RecipeIndex.Ingredients> = [:]
 
   public var unknownFields = SwiftProtobuf.UnknownStorage()
+
+  public enum RecipeType: SwiftProtobuf.Enum {
+    public typealias RawValue = Int
+    case other // = 0
+    case nonVegetarian // = 1
+    case alcoholic // = 2
+    case UNRECOGNIZED(Int)
+
+    public init() {
+      self = .other
+    }
+
+    public init?(rawValue: Int) {
+      switch rawValue {
+      case 0: self = .other
+      case 1: self = .nonVegetarian
+      case 2: self = .alcoholic
+      default: self = .UNRECOGNIZED(rawValue)
+      }
+    }
+
+    public var rawValue: Int {
+      switch self {
+      case .other: return 0
+      case .nonVegetarian: return 1
+      case .alcoholic: return 2
+      case .UNRECOGNIZED(let i): return i
+      }
+    }
+
+  }
 
   public struct Ingredients {
     // SwiftProtobuf.Message conformance is added in an extension below. See the
@@ -148,6 +181,19 @@ public struct Flavordb_RecipeIndex {
 
   public init() {}
 }
+
+#if swift(>=4.2)
+
+extension Flavordb_RecipeIndex.RecipeType: CaseIterable {
+  // The compiler won't synthesize support with the UNRECOGNIZED case.
+  public static var allCases: [Flavordb_RecipeIndex.RecipeType] = [
+    .other,
+    .nonVegetarian,
+    .alcoholic,
+  ]
+}
+
+#endif  // swift(>=4.2)
 
 public struct Flavordb_Clique {
   // SwiftProtobuf.Message conformance is added in an extension below. See the
@@ -321,6 +367,7 @@ extension Flavordb_RecipeIndex: SwiftProtobuf.Message, SwiftProtobuf._MessageImp
     2: .standard(proto: "recipe_url"),
     3: .standard(proto: "recipe_title"),
     4: .standard(proto: "recipe_image"),
+    6: .standard(proto: "recipe_type"),
     5: .standard(proto: "recipe_ingredients"),
   ]
 
@@ -335,6 +382,7 @@ extension Flavordb_RecipeIndex: SwiftProtobuf.Message, SwiftProtobuf._MessageImp
       case 3: try { try decoder.decodeMapField(fieldType: SwiftProtobuf._ProtobufMap<SwiftProtobuf.ProtobufInt32,SwiftProtobuf.ProtobufString>.self, value: &self.recipeTitle) }()
       case 4: try { try decoder.decodeMapField(fieldType: SwiftProtobuf._ProtobufMap<SwiftProtobuf.ProtobufInt32,SwiftProtobuf.ProtobufString>.self, value: &self.recipeImage) }()
       case 5: try { try decoder.decodeMapField(fieldType: SwiftProtobuf._ProtobufMessageMap<SwiftProtobuf.ProtobufInt32,Flavordb_RecipeIndex.Ingredients>.self, value: &self.recipeIngredients) }()
+      case 6: try { try decoder.decodeMapField(fieldType: SwiftProtobuf._ProtobufEnumMap<SwiftProtobuf.ProtobufInt32,Flavordb_RecipeIndex.RecipeType>.self, value: &self.recipeType) }()
       default: break
       }
     }
@@ -356,6 +404,9 @@ extension Flavordb_RecipeIndex: SwiftProtobuf.Message, SwiftProtobuf._MessageImp
     if !self.recipeIngredients.isEmpty {
       try visitor.visitMapField(fieldType: SwiftProtobuf._ProtobufMessageMap<SwiftProtobuf.ProtobufInt32,Flavordb_RecipeIndex.Ingredients>.self, value: self.recipeIngredients, fieldNumber: 5)
     }
+    if !self.recipeType.isEmpty {
+      try visitor.visitMapField(fieldType: SwiftProtobuf._ProtobufEnumMap<SwiftProtobuf.ProtobufInt32,Flavordb_RecipeIndex.RecipeType>.self, value: self.recipeType, fieldNumber: 6)
+    }
     try unknownFields.traverse(visitor: &visitor)
   }
 
@@ -364,10 +415,19 @@ extension Flavordb_RecipeIndex: SwiftProtobuf.Message, SwiftProtobuf._MessageImp
     if lhs.recipeURL != rhs.recipeURL {return false}
     if lhs.recipeTitle != rhs.recipeTitle {return false}
     if lhs.recipeImage != rhs.recipeImage {return false}
+    if lhs.recipeType != rhs.recipeType {return false}
     if lhs.recipeIngredients != rhs.recipeIngredients {return false}
     if lhs.unknownFields != rhs.unknownFields {return false}
     return true
   }
+}
+
+extension Flavordb_RecipeIndex.RecipeType: SwiftProtobuf._ProtoNameProviding {
+  public static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
+    0: .same(proto: "OTHER"),
+    1: .same(proto: "NON_VEGETARIAN"),
+    2: .same(proto: "ALCOHOLIC"),
+  ]
 }
 
 extension Flavordb_RecipeIndex.Ingredients: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
