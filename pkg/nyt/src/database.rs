@@ -12,13 +12,13 @@ use std::cmp::{max, min};
 
 pub type MapOfSets<A, B> = HashMap<A, HashSet<B>>;
 
-pub struct DB {
+pub struct Database {
     pub recipe_ingredients: MapOfSets<RecipeID, bible::IngredientID>,
     pub ingredients_recipes: MapOfSets<bible::IngredientID, RecipeID>,
     names: HashMap<bible::IngredientID, IngredientNames>,
 }
 
-impl DB {
+impl Database {
     pub fn load() -> Result<Self> {
         let names = bible::names::ingredient_names()?;
         // TODO(btc): provide intuitive way to invalidate the cache
@@ -151,11 +151,11 @@ where
 }
 
 mod tests {
-    use crate::DB;
+    use crate::Database;
 
     #[test]
     fn test_pairings() -> anyhow::Result<()> {
-        let db = DB::load()?;
+        let db = Database::load()?;
         let pairings = db.pairings();
         assert_eq!(71223, pairings.len());
         Ok(())

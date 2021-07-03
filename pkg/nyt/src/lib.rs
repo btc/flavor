@@ -1,4 +1,4 @@
-pub use db::DB;
+pub use database::Database;
 use serde::{Deserialize, Serialize};
 use std::fmt;
 use std::fmt::Display;
@@ -7,7 +7,7 @@ use std::str::FromStr;
 
 pub mod cache;
 mod color;
-mod db;
+mod database;
 pub mod images;
 pub mod json;
 mod matcher;

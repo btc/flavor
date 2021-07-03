@@ -1,6 +1,6 @@
 use crate::cache::maybe_get_or_insert_with;
 use crate::images::recipe_id;
-use crate::{images, RecipeID, DB};
+use crate::{images, RecipeID, Database};
 use anyhow::anyhow;
 use color_thief::get_palette;
 use color_thief::ColorFormat::Rgb;
@@ -69,7 +69,7 @@ fn compute_colors() -> anyhow::Result<()> {
 
     assert!(!recipe_to_palette.is_empty());
 
-    let db = DB::load()?;
+    let db = Database::load()?;
 
     let palettes_path = from_repo_root("data/nyt/colors/ingredient_palettes");
     fs::create_dir_all(&palettes_path)?;
