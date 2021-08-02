@@ -19,7 +19,7 @@ walkdir = "2"
 trie-rs = "*"
 literal = "*"
 regex = "1"
-serde = "1.0.126"
+serde = { version = "1.0", features = ["derive"] }
 
 [[bin]]
 name = "debug_title_parser"
