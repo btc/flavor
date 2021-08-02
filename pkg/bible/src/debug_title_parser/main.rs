@@ -30,7 +30,7 @@ fn main() -> anyhow::Result<()> {
     assert_eq!(htmls.len(), ids.len());
     assert_eq!(0, ids[0]);
 
-    let titles_raw: Vec<&str> = htmls.iter().map(|x| x.title).collect();
+    let titles_raw: Vec<&str> = htmls.iter().map(|x| x.title.as_str()).collect();
     assert_eq!(titles_raw.iter().unique().count(), titles_raw.len());
 
     let titles_htmls: Vec<Html> =

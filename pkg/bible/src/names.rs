@@ -25,7 +25,7 @@ pub fn ingredient_names() -> anyhow::Result<Vec<IngredientNames>, Error> {
         .context("failed to cast usize into i64")?;
     let ids: Vec<i64> = (0..count).into_iter().collect();
 
-    let titles_raw: Vec<&str> = htmls.iter().map(|x| x.title).collect();
+    let titles_raw: Vec<&str> = htmls.iter().map(|x| x.title.as_str()).collect();
     let titles_htmls: Vec<Html> =
         titles_raw.iter().map(|t| Html::parse_document(t)).collect();
     let titles_elems: Vec<ElementRef> =

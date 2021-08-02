@@ -176,7 +176,7 @@ pub fn get_titles_verbatim(elems: &[ElementRef]) -> Result<Vec<String>> {
 
 fn assocs(ids: Vec<i64>, htmls: &[IngredientHtml]) {
     let preprocess_assoc_for_parsing =
-        |&assoc| strip_tags(assoc).to_lowercase();
+        |assoc: &String| strip_tags(assoc).to_lowercase();
     let assocs_raw_stripped: Vec<Vec<String>> = htmls
         .iter()
         .map(|html| {

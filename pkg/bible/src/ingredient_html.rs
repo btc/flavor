@@ -3,14 +3,14 @@ use std::collections::HashSet;
 use itertools::Itertools;
 
 #[derive(Clone, Default)]
-pub struct IngredientHtml<'a> {
-    pub title: &'a str,
-    pub headnotes: Vec<&'a str>,
-    pub assocs: Vec<&'a str>,
-    pub affinities: Vec<&'a str>,
+pub struct IngredientHtml {
+    pub title: String,
+    pub headnotes: Vec<String>,
+    pub assocs: Vec<String>,
+    pub affinities: Vec<String>,
 }
 
-impl<'a> IngredientHtml<'a> {
+impl IngredientHtml {
     pub fn parse_lines(
         files: &[String],
     ) -> (Vec<usize>, Vec<IngredientHtml>) {
@@ -33,19 +33,19 @@ impl<'a> IngredientHtml<'a> {
                         curr = IngredientHtml::default();
                         in_affinities = false;
                     }
-                    curr.title = line;
+                    curr.title = line.to_string();
                 }
 
                 if is_assoc_or_affinity(line) {
                     if in_affinities {
-                        curr.affinities.push(line);
+                        curr.affinities.push(line.to_string());
                     } else {
-                        curr.assocs.push(line);
+                        curr.assocs.push(line.to_string());
                     }
                 }
 
                 if in_headnote {
-                    curr.headnotes.push(line);
+                    curr.headnotes.push(line.to_string());
                     in_headnote = false;
                 }
 
