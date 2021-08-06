@@ -35,7 +35,20 @@ impl RecipeIndexBuilder {
                 .map(|(&id, recipe)| (id.into(), recipe.schema.image.clone()))
                 .collect(),
             recipe_ingredients: self.build_recipe_ingredients(),
+            recipe_type: self.build_recipe_types(),
         })
+    }
+
+    fn build_recipe_types(
+        &self,
+    ) -> HashMap<i32, i32> {
+        let val = recipe_index::RecipeType::Meat;
+        let val = recipe_index::RecipeType::Other;
+        let val = recipe_index::RecipeType::Alcohol;
+
+        // TODO(btc): if recipe title contains term, filter
+
+        Default::default()
     }
 
     fn build_recipe_ingredients(

@@ -27,7 +27,7 @@ struct RecipeList: View {
         ingredients.count == 1
     }
     
-    var recipes: Binding<[RID]> {
+    var recipes: Binding<RecipeSearchResult> {
         Binding(get: {
             RecipeIndex.search(
                 ingredients: Set(ingredients),
@@ -44,7 +44,7 @@ struct RecipeList: View {
                     RecipeIndex.search(
                         ingredients: Set(ingredients),
                         limit: Config.numRecipesInRecipeList,
-                        pinned: pinned), id: \.self) {
+                        pinned: pinned).recipes, id: \.self) {
                     
                     recipeID in
                     
@@ -67,7 +67,7 @@ struct RecipeList: View {
             Filters(
                 ingredients: ingredients,
                 pinned: $pinned,
-                recipes: recipes,
+                recipeSearchResult: recipes,
                 showFilters: $showFilters)
         }
     }
@@ -89,10 +89,18 @@ struct RecipeList: View {
 fileprivate struct Flavor: View {
     
     let g: Ingredient
+
+    let pinnable: Bool
     
     @Binding var selection: Set<GID>
     
     @State var highlight = false
+
+    // TODO: color the icon / box according to pinnable state
+
+    var backgroundColor: Color {
+        pinnable ? Color.clear : Color.systemGray2
+    }
     
     var body: some View {
         HStack {
@@ -106,7 +114,7 @@ fileprivate struct Flavor: View {
             )
         }
         .contentShape(Rectangle())
-        .background(highlight ? .systemGray6 : .clear)
+        .background(backgroundColor)
         .onTapGesture {
             if selection.contains(g.id) {
                 selection.remove(g.id)
@@ -130,10 +138,14 @@ fileprivate struct Filters: View {
     
     @Binding var pinned: Set<GID>
     
-    @Binding var recipes: [RID]
+    @Binding var recipeSearchResult: RecipeSearchResult
     
     @Binding var showFilters: Bool
-    
+
+    var recipes: [RID] {
+        recipeSearchResult.recipes
+    }
+
     var body: some View {
         let gs = MatrixStore.ingredients(ingredients)
         
@@ -153,7 +165,10 @@ fileprivate struct Filters: View {
 
                 Section(header: header, footer: footer) {
                     ForEach(gs, id: \.id) { g in
-                        Flavor(g: g, selection: $pinned)
+                        Flavor(g: g,
+                               pinnable: recipeSearchResult.pinnable.contains(g.id),
+                               selection: $pinned
+                               )
                     }
                 }
 
@@ -261,7 +276,9 @@ struct RecipeList_Previews: PreviewProvider {
         Filters(
             ingredients: [1, 20, 30],
             pinned: .constant([20]),
-            recipes: .constant([5]),
+            recipeSearchResult: .constant(RecipeSearchResult(
+                recipes: [5], pinnable: [30]
+            )),
             showFilters: .constant(true)
         )
         RecipeList(ingredients: [1, 20, 30])

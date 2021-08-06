@@ -34,6 +34,16 @@ public struct Recipe: Hashable {
     }
 }
 
+public struct RecipeSearchResult {
+    public let recipes: [RID]
+    public let pinnable: Set<GID>
+
+    public init(recipes: [RID], pinnable: Set<GID>) {
+        self.recipes = recipes
+        self.pinnable = pinnable
+    }
+}
+
 public struct RecipeIndex {
 
     static private var index: Flavordb_RecipeIndex {
@@ -52,17 +62,20 @@ public struct RecipeIndex {
     // for info about the algorithm, see:
     // https://nlp.stanford.edu/IR-book/html/htmledition/efficient-scoring-and-ranking-1.html
     //
-    static public func search(ingredients query: Set<GID>, limit k: Int = 100000, pinned: Set<GID>? = nil) -> [RID] {
+    static public func search(ingredients query: Set<GID>, limit k: Int = 100000, pinned: Set<GID>? = nil) -> RecipeSearchResult {
 
         let docScores: [Flavordb_RecipeIndex.Postings.DocumentScore] = query
             .map(getScores) // gets a list of scores for each id in query
             .flatMap { $0 } // flattens the list of lists
 
-        var cumulativeScores: [RID:Float] = [:]
+        var recipeScores: [RID:Float] = [:]
 
         for p in docScores {
-            cumulativeScores[p.document, default: 0] += p.score
+            recipeScores[p.document, default: 0] += p.score
         }
+
+        recipeScores = recipeScores
+            .filter { (_, score) in score > 0 }
 
         if let pinned = pinned, !pinned.isEmpty {
 
@@ -79,13 +92,17 @@ public struct RecipeIndex {
                 result.formIntersection(curr)
             }
 
-            cumulativeScores = cumulativeScores
+            recipeScores = recipeScores
                 .filter { (recipe, _) in intersection.contains(recipe) }
         }
 
         // TODO return docScores.count
 
-        return Self.top(k: k, of: cumulativeScores)
+        let recipes = Self.top(k: k, of: recipeScores)
+
+        let pinnable = pinnable(of: query, given: recipeScores)
+
+        return RecipeSearchResult(recipes: recipes, pinnable: pinnable)
     }
 
     static public func name(ofRecipe rid: RID) -> String? {
@@ -142,6 +159,28 @@ public struct RecipeIndex {
         }
 
         return pq.reversed().map { $0.id }
+    }
+
+    private static func pinnable(of query: Set<GID>, given recipeScores: [RID:Float]) -> Set<GID> {
+
+        var ingredientsInRecipes = Set<GID>()
+
+        for (r, _) in recipeScores {
+            let gids = ingredients(inRecipe: r)
+            for gid in gids {
+                ingredientsInRecipes.insert(gid)
+            }
+        }
+
+        var pinnable = Set<GID>()
+
+        for ingredient in query {
+            if ingredientsInRecipes.contains(ingredient) {
+                pinnable.insert(ingredient)
+            }
+        }
+
+        return pinnable
     }
 }
 
