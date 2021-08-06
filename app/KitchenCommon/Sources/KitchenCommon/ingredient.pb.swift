@@ -114,7 +114,7 @@ public struct Flavordb_RecipeIndex {
     public typealias RawValue = Int
     case other // = 0
     case nonVegetarian // = 1
-    case alcoholic // = 2
+    case alcohol // = 2
     case UNRECOGNIZED(Int)
 
     public init() {
@@ -125,7 +125,7 @@ public struct Flavordb_RecipeIndex {
       switch rawValue {
       case 0: self = .other
       case 1: self = .nonVegetarian
-      case 2: self = .alcoholic
+      case 2: self = .alcohol
       default: self = .UNRECOGNIZED(rawValue)
       }
     }
@@ -134,7 +134,7 @@ public struct Flavordb_RecipeIndex {
       switch self {
       case .other: return 0
       case .nonVegetarian: return 1
-      case .alcoholic: return 2
+      case .alcohol: return 2
       case .UNRECOGNIZED(let i): return i
       }
     }
@@ -189,7 +189,7 @@ extension Flavordb_RecipeIndex.RecipeType: CaseIterable {
   public static var allCases: [Flavordb_RecipeIndex.RecipeType] = [
     .other,
     .nonVegetarian,
-    .alcoholic,
+    .alcohol,
   ]
 }
 
@@ -426,7 +426,7 @@ extension Flavordb_RecipeIndex.RecipeType: SwiftProtobuf._ProtoNameProviding {
   public static let _protobuf_nameMap: SwiftProtobuf._NameMap = [
     0: .same(proto: "OTHER"),
     1: .same(proto: "NON_VEGETARIAN"),
-    2: .same(proto: "ALCOHOLIC"),
+    2: .same(proto: "ALCOHOL"),
   ]
 }
 
