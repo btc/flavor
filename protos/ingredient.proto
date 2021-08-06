@@ -32,8 +32,8 @@ message RecipeIndex {
   }
   enum RecipeType {
     OTHER = 0;
-    NON_VEGETARIAN = 1;
-    ALCOHOLIC = 2;
+    MEAT = 1;
+    ALCOHOL = 2;
   }
   map<int64, Postings> ingredients = 1;
   map<int32, string> recipe_url = 2;
