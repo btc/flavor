@@ -61,6 +61,7 @@ extension ManyModel: SnapshotStrategy {
     func update(selection s: MatrixStore.Selection) {
         results = MatrixStore.pairings(s)
         recipes = RecipeIndex.search(ingredients: results.selection.gidset, limit: Config.Multi.numRecipesOnHome)
+            .recipes
     }
 
     func items(forSection s: TableSection) -> [TableItem]? {
