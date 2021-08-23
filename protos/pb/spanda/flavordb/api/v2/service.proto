@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package pb.spanda.flavordb.api.v2;
+
+option go_package = "pb/spanda/flavordb/api/v2;apiv2";
+
+service EventIngest {
+  rpc Upload (EventRequest) returns (EventResponse) {
+  }
+}
+
+message EventResponse {
+  bool ok = 1;
+}
+
+message EventRequest {
+  AppleDevice device = 1;
+}
+
+message AppleDevice {
+  string identifier_for_vendor = 1;
+  bool is_multitasking_supported = 2;
+  string user_interface_idiom = 3;
+  string system_name = 4;
+  string name = 5;
+  string localized_model = 6;
+  string model = 7;
+}
