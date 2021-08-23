@@ -1,10 +1,11 @@
 include Makefile.service
 
+SWPLUGREPO=./.dev/grpc-swift
 json = ./build/generated/ingredients.protodata.json
 sha_txt = ./app/codegen/output.shasum.txt
 flame = ./build/perf.svg
 
-compile_protos:
+compile_protos: $(SWPLUGREPO)/protoc-gen-swift $(SWPLUGREPO)/protoc-gen-grpc-swift
 	sh compile_protos.sh
 
 generate: compile_protos gen_json update_json_shasum gen_swift
@@ -48,3 +49,13 @@ install_fastlane_macos:
 fmt:
 	cargo fmt
 	cargo fix
+
+
+$(SWPLUGREPO)/protoc-gen-swift: $(SWPLUGREPO)
+		cd .dev/grpc-swift && make plugins
+
+$(SWPLUGREPO)/protoc-gen-grpc-swift: $(SWPLUGREPO)
+		cd .dev/grpc-swift && make plugins
+
+$(SWPLUGREPO):
+		git clone https://github.com/grpc/grpc-swift $@
