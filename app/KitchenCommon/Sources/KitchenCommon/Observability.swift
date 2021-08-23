@@ -7,10 +7,21 @@
 
 import Foundation
 import UIKit
+import GRPC
+import NIO
 
 public class Observer {
+    var group: MultiThreadedEventLoopGroup
+    var channel: ClientConnection
+    var service: Pb_Frame_V1_UploadImageClient
+
     internal init() {
+        group = MultiThreadedEventLoopGroup(numberOfThreads: 1)
+        channel = ClientConnection.secure(group: group!)
+            .connect(host: "TODO.app", port: 443)
+        service = Pb(channel: channel!)
     }
+
 
     public func didEnterForeground() {
     }
