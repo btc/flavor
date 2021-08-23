@@ -23,6 +23,8 @@ public protocol IngredientActionDelegate {
 
 public class Store: NSObject, ObservableObject {
 
+    public let events: Observer
+
     private let searcher: Indexer
 
     private let sql: SQL
@@ -91,6 +93,8 @@ public class Store: NSObject, ObservableObject {
         self.inventory = try InventoryStore()
         self.collections = CollectionsStore(sql: self.inventory.db) // TODO refactor SQL out of inventory
 
+        self.events = Observer()
+        
         super.init()
         try self.searcher.index(ingredients: Protos.ingredients)
         listUpdates = try loadViewModel(forListWithID: SQL.idOfInventoryList)
