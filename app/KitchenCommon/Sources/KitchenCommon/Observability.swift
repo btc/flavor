@@ -6,20 +6,23 @@
 //
 
 import Foundation
+#if canImport(UIKit)
 import UIKit
+#endif
 import GRPC
 import NIO
 
 public class Observer {
     var group: MultiThreadedEventLoopGroup
     var channel: ClientConnection
-    var service: Pb_Frame_V1_UploadImageClient
+    var service: Pb_Spanda_Flavordb_Api_V2_EventIngestClient
 
     internal init() {
         group = MultiThreadedEventLoopGroup(numberOfThreads: 1)
-        channel = ClientConnection.secure(group: group!)
+        // NB(btc): usingPlatformAppropriateTLS is untested. may not actually work
+        channel = ClientConnection.usingPlatformAppropriateTLS(for: group)
             .connect(host: "TODO.app", port: 443)
-        service = Pb(channel: channel!)
+        service = Pb_Spanda_Flavordb_Api_V2_EventIngestClient(channel: channel)
     }
 
 
@@ -32,6 +35,7 @@ public class Observer {
     public func didViewRecipes() {
     }
 
+    #if canImport(UIKit)
     private func device() -> Pb_Spanda_Flavordb_Api_V2_AppleDevice {
         let device = UIDevice.current
         var pb = Pb_Spanda_Flavordb_Api_V2_AppleDevice()
@@ -45,4 +49,5 @@ public class Observer {
         pb.localizedModel = device.localizedModel
         return pb
     }
+    #endif
 }
