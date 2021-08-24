@@ -5,6 +5,26 @@ json = ./build/generated/ingredients.protodata.json
 sha_txt = ./app/codegen/output.shasum.txt
 flame = ./build/perf.svg
 
+# TODO run tests for swift and rust
+
+test: compile_protos test_apple test_rust
+
+test_rust:
+	cargo test
+
+test_apple: test_apple_core test_ios_app
+
+test_apple_core:
+	swift test --package-path ./app/KitchenCommon
+
+test_ios_app:
+	xcodebuild \
+		-workspace ./app/xcode.xcworkspace \
+		-scheme MVP \
+		-sdk iphonesimulator \
+		-destination 'platform=iOS Simulator,name=iPhone 12,OS=14.3' \
+		test
+
 compile_protos: $(SWPLUGREPO)/protoc-gen-swift $(SWPLUGREPO)/protoc-gen-grpc-swift
 	sh compile_protos.sh
 
