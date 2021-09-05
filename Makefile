@@ -79,3 +79,7 @@ $(SWPLUGREPO)/protoc-gen-grpc-swift: $(SWPLUGREPO)
 
 $(SWPLUGREPO):
 		git clone https://github.com/grpc/grpc-swift $@
+
+buf_install_macos:
+	brew tap bufbuild/buf
+	brew install buf
