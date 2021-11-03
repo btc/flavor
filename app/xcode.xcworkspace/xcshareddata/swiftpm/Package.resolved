@@ -15,8 +15,8 @@
         "repositoryURL": "https://github.com/stephencelis/SQLite.swift.git",
         "state": {
           "branch": null,
-          "revision": "0a9893ec030501a3956bee572d6b4fdd3ae158a1",
-          "version": "0.12.2"
+          "revision": "9af51e2edf491c0ea632e369a6566e09b65aa333",
+          "version": "0.13.0"
         }
       },
       {
@@ -24,8 +24,8 @@
         "repositoryURL": "https://github.com/garriguv/SQLiteMigrationManager.swift",
         "state": {
           "branch": null,
-          "revision": "ecd16bf20cb389541400e9255ce55ce183c6f2c4",
-          "version": "0.7.0"
+          "revision": "edd732911cde57d9674e364a4796af775c977c7d",
+          "version": "0.8.0"
         }
       },
       {
@@ -51,7 +51,7 @@
         "repositoryURL": "https://github.com/SwiftUIX/SwiftUIX",
         "state": {
           "branch": "master",
-          "revision": "dbd1ace523694081494ae2931530748cf473cdd0",
+          "revision": "e5ad3d85eafd5cd65e78cf6db23ff3acb0fea82d",
           "version": null
         }
       },
@@ -78,8 +78,8 @@
         "repositoryURL": "https://github.com/dmytro-anokhin/url-image",
         "state": {
           "branch": null,
-          "revision": "a55b6597f6ce67dfbdc136ecfb8c8436b14ca41d",
-          "version": "3.1.0"
+          "revision": "4042f955f1fdff00ced85545e1eecdbf969b5cd0",
+          "version": "3.1.1"
         }
       }
     ]
