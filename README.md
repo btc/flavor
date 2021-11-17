@@ -1,4 +1,4 @@
-![alt text][banner]
+![flavor-vision](https://user-images.githubusercontent.com/734339/142224900-330ebedb-68ce-4cd1-98e7-884f32ce1e0f.png)
 
 [![Rust](https://github.com/btc/flavordb/actions/workflows/rust.yml/badge.svg)](https://github.com/btc/flavordb/actions/workflows/rust.yml)
 
