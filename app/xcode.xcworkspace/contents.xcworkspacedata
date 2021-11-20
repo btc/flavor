@@ -2,6 +2,9 @@
 <Workspace
    version = "1.0">
    <FileRef
+      location = "group:Flavor/Flavor.xcodeproj">
+   </FileRef>
+   <FileRef
       location = "group:multiplat/MVP1.xcodeproj">
    </FileRef>
    <FileRef
