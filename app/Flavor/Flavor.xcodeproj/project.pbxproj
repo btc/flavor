@@ -18,6 +18,7 @@
 		6BC3370027489D2E0042319E /* FlavorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BC336FF27489D2E0042319E /* FlavorTests.swift */; };
 		6BC3370A27489D2E0042319E /* FlavorUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BC3370927489D2E0042319E /* FlavorUITests.swift */; };
 		6BC3370C27489D2E0042319E /* FlavorUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BC3370B27489D2E0042319E /* FlavorUITestsLaunchTests.swift */; };
+		FA880D5AF0D3798F997E6277 /* libPods-Flavor.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 8393E339435B8BF82EC626F9 /* libPods-Flavor.a */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -38,6 +39,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		245BCFF027823A1D09399C93 /* Pods-Flavor.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Flavor.release.xcconfig"; path = "Target Support Files/Pods-Flavor/Pods-Flavor.release.xcconfig"; sourceTree = "<group>"; };
 		6BB6DFDF274A3C3F0052E27D /* OmniSearchViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OmniSearchViewController.swift; sourceTree = "<group>"; };
 		6BB6DFE1274A3F470052E27D /* DI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DI.swift; sourceTree = "<group>"; };
 		6BB6DFE4274A41EE0052E27D /* TabBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabBarController.swift; sourceTree = "<group>"; };
@@ -50,6 +52,8 @@
 		6BC3370527489D2E0042319E /* FlavorUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FlavorUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		6BC3370927489D2E0042319E /* FlavorUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlavorUITests.swift; sourceTree = "<group>"; };
 		6BC3370B27489D2E0042319E /* FlavorUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlavorUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		7FEC2F546B1812BC72994A2C /* Pods-Flavor.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Flavor.debug.xcconfig"; path = "Target Support Files/Pods-Flavor/Pods-Flavor.debug.xcconfig"; sourceTree = "<group>"; };
+		8393E339435B8BF82EC626F9 /* libPods-Flavor.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-Flavor.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -59,6 +63,7 @@
 			files = (
 				6BB6DFDC274A35BC0052E27D /* KitchenCommon in Frameworks */,
 				6BB6DFD9274A35840052E27D /* Swinject in Frameworks */,
+				FA880D5AF0D3798F997E6277 /* libPods-Flavor.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -79,9 +84,20 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		1400AD9650945148BB9623E1 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				7FEC2F546B1812BC72994A2C /* Pods-Flavor.debug.xcconfig */,
+				245BCFF027823A1D09399C93 /* Pods-Flavor.release.xcconfig */,
+			);
+			name = Pods;
+			path = ../Pods;
+			sourceTree = "<group>";
+		};
 		6BB6DFDA274A35BC0052E27D /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				8393E339435B8BF82EC626F9 /* libPods-Flavor.a */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -119,6 +135,7 @@
 				6BC3370827489D2E0042319E /* FlavorUITests */,
 				6BC336EC27489D2C0042319E /* Products */,
 				6BB6DFDA274A35BC0052E27D /* Frameworks */,
+				1400AD9650945148BB9623E1 /* Pods */,
 			);
 			sourceTree = "<group>";
 		};
@@ -176,6 +193,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 6BC3370F27489D2E0042319E /* Build configuration list for PBXNativeTarget "Flavor" */;
 			buildPhases = (
+				03F4684BF3FFDBFAD070AD71 /* [CP] Check Pods Manifest.lock */,
 				6BC336E727489D2C0042319E /* Sources */,
 				6BC336E827489D2C0042319E /* Frameworks */,
 				6BC336E927489D2C0042319E /* Resources */,
@@ -262,7 +280,7 @@
 			);
 			mainGroup = 6BC336E227489D2C0042319E;
 			packageReferences = (
-				6BB6DFD7274A35840052E27D /* XCRemoteSwiftPackageReference "Swinject" */,
+				6BB6DFD7274A35840052E27D /* XCRemoteSwiftPackageReference "Swinject.git" */,
 			);
 			productRefGroup = 6BC336EC27489D2C0042319E /* Products */;
 			projectDirPath = "";
@@ -300,6 +318,31 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		03F4684BF3FFDBFAD070AD71 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-Flavor-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		6BC336E727489D2C0042319E /* Sources */ = {
@@ -464,6 +507,7 @@
 		};
 		6BC3371027489D2E0042319E /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 7FEC2F546B1812BC72994A2C /* Pods-Flavor.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -493,6 +537,7 @@
 		};
 		6BC3371127489D2E0042319E /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 245BCFF027823A1D09399C93 /* Pods-Flavor.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -658,7 +703,7 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		6BB6DFD7274A35840052E27D /* XCRemoteSwiftPackageReference "Swinject" */ = {
+		6BB6DFD7274A35840052E27D /* XCRemoteSwiftPackageReference "Swinject.git" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/Swinject/Swinject.git";
 			requirement = {
@@ -671,7 +716,7 @@
 /* Begin XCSwiftPackageProductDependency section */
 		6BB6DFD8274A35840052E27D /* Swinject */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 6BB6DFD7274A35840052E27D /* XCRemoteSwiftPackageReference "Swinject" */;
+			package = 6BB6DFD7274A35840052E27D /* XCRemoteSwiftPackageReference "Swinject.git" */;
 			productName = Swinject;
 		};
 		6BB6DFDB274A35BC0052E27D /* KitchenCommon */ = {
