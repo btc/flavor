@@ -23,18 +23,16 @@ struct FlavorApp: App {
     }
 }
 
+
+class AppDelegate: NSObject, UIApplicationDelegate {
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool
+    { return true }
+}
+
 fileprivate struct Container: UIViewControllerRepresentable {
     typealias UIViewControllerType = UIViewController
     func makeUIViewController(context: Context) ->  UIViewController {
         DI.container.resolve(TabBarController.self)!
     }
     func updateUIViewController(_ uiViewController:  UIViewController, context: Context) { }
-}
-
-class AppDelegate: NSObject, UIApplicationDelegate
-{
-    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool
-    {
-        return true
-    }
 }
