@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		6B86E592274A5A9C006B95B6 /* R.generated.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B86E591274A5A9C006B95B6 /* R.generated.swift */; };
 		6BB6DFD9274A35840052E27D /* Swinject in Frameworks */ = {isa = PBXBuildFile; productRef = 6BB6DFD8274A35840052E27D /* Swinject */; };
 		6BB6DFDC274A35BC0052E27D /* KitchenCommon in Frameworks */ = {isa = PBXBuildFile; productRef = 6BB6DFDB274A35BC0052E27D /* KitchenCommon */; };
 		6BB6DFE0274A3C3F0052E27D /* OmniSearchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BB6DFDF274A3C3F0052E27D /* OmniSearchViewController.swift */; };
@@ -40,6 +41,7 @@
 
 /* Begin PBXFileReference section */
 		245BCFF027823A1D09399C93 /* Pods-Flavor.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Flavor.release.xcconfig"; path = "Target Support Files/Pods-Flavor/Pods-Flavor.release.xcconfig"; sourceTree = "<group>"; };
+		6B86E591274A5A9C006B95B6 /* R.generated.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = R.generated.swift; sourceTree = "<group>"; };
 		6BB6DFDF274A3C3F0052E27D /* OmniSearchViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OmniSearchViewController.swift; sourceTree = "<group>"; };
 		6BB6DFE1274A3F470052E27D /* DI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DI.swift; sourceTree = "<group>"; };
 		6BB6DFE4274A41EE0052E27D /* TabBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabBarController.swift; sourceTree = "<group>"; };
@@ -156,6 +158,7 @@
 				6BB6DFE1274A3F470052E27D /* DI.swift */,
 				6BB6DFDD274A3C030052E27D /* UI */,
 				6BC336F227489D2D0042319E /* Assets.xcassets */,
+				6B86E591274A5A9C006B95B6 /* R.generated.swift */,
 				6BC336F427489D2D0042319E /* Preview Content */,
 			);
 			path = Flavor;
@@ -194,6 +197,7 @@
 			buildConfigurationList = 6BC3370F27489D2E0042319E /* Build configuration list for PBXNativeTarget "Flavor" */;
 			buildPhases = (
 				03F4684BF3FFDBFAD070AD71 /* [CP] Check Pods Manifest.lock */,
+				6BB6DFE7274A58330052E27D /* ShellScript */,
 				6BC336E727489D2C0042319E /* Sources */,
 				6BC336E827489D2C0042319E /* Frameworks */,
 				6BC336E927489D2C0042319E /* Resources */,
@@ -280,7 +284,7 @@
 			);
 			mainGroup = 6BC336E227489D2C0042319E;
 			packageReferences = (
-				6BB6DFD7274A35840052E27D /* XCRemoteSwiftPackageReference "Swinject.git" */,
+				6BB6DFD7274A35840052E27D /* XCRemoteSwiftPackageReference "Swinject" */,
 			);
 			productRefGroup = 6BC336EC27489D2C0042319E /* Products */;
 			projectDirPath = "";
@@ -342,6 +346,25 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
+		6BB6DFE7274A58330052E27D /* ShellScript */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				$SRCROOT/Flavor/R.generated.swift,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"$PODS_ROOT/R.swift/rswift\" generate \"$SRCROOT/Flavor/R.generated.swift\"\n";
+		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -351,6 +374,7 @@
 			files = (
 				6BC336EF27489D2C0042319E /* FlavorApp.swift in Sources */,
 				6BB6DFE5274A41EE0052E27D /* TabBarController.swift in Sources */,
+				6B86E592274A5A9C006B95B6 /* R.generated.swift in Sources */,
 				6BB6DFE0274A3C3F0052E27D /* OmniSearchViewController.swift in Sources */,
 				6BB6DFE2274A3F470052E27D /* DI.swift in Sources */,
 			);
@@ -703,7 +727,7 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		6BB6DFD7274A35840052E27D /* XCRemoteSwiftPackageReference "Swinject.git" */ = {
+		6BB6DFD7274A35840052E27D /* XCRemoteSwiftPackageReference "Swinject" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/Swinject/Swinject.git";
 			requirement = {
@@ -716,7 +740,7 @@
 /* Begin XCSwiftPackageProductDependency section */
 		6BB6DFD8274A35840052E27D /* Swinject */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 6BB6DFD7274A35840052E27D /* XCRemoteSwiftPackageReference "Swinject.git" */;
+			package = 6BB6DFD7274A35840052E27D /* XCRemoteSwiftPackageReference "Swinject" */;
 			productName = Swinject;
 		};
 		6BB6DFDB274A35BC0052E27D /* KitchenCommon */ = {
