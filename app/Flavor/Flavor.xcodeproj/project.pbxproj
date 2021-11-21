@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		6BB6DFD9274A35840052E27D /* Swinject in Frameworks */ = {isa = PBXBuildFile; productRef = 6BB6DFD8274A35840052E27D /* Swinject */; };
+		6BB6DFDC274A35BC0052E27D /* KitchenCommon in Frameworks */ = {isa = PBXBuildFile; productRef = 6BB6DFDB274A35BC0052E27D /* KitchenCommon */; };
 		6BC336EF27489D2C0042319E /* FlavorApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BC336EE27489D2C0042319E /* FlavorApp.swift */; };
 		6BC336F127489D2C0042319E /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BC336F027489D2C0042319E /* ContentView.swift */; };
 		6BC336F327489D2D0042319E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6BC336F227489D2D0042319E /* Assets.xcassets */; };
@@ -51,6 +53,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				6BB6DFDC274A35BC0052E27D /* KitchenCommon in Frameworks */,
+				6BB6DFD9274A35840052E27D /* Swinject in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -71,6 +75,13 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		6BB6DFDA274A35BC0052E27D /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		6BC336E227489D2C0042319E = {
 			isa = PBXGroup;
 			children = (
@@ -78,6 +89,7 @@
 				6BC336FE27489D2E0042319E /* FlavorTests */,
 				6BC3370827489D2E0042319E /* FlavorUITests */,
 				6BC336EC27489D2C0042319E /* Products */,
+				6BB6DFDA274A35BC0052E27D /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -143,6 +155,10 @@
 			dependencies = (
 			);
 			name = Flavor;
+			packageProductDependencies = (
+				6BB6DFD8274A35840052E27D /* Swinject */,
+				6BB6DFDB274A35BC0052E27D /* KitchenCommon */,
+			);
 			productName = Flavor;
 			productReference = 6BC336EB27489D2C0042319E /* Flavor.app */;
 			productType = "com.apple.product-type.application";
@@ -215,6 +231,9 @@
 				Base,
 			);
 			mainGroup = 6BC336E227489D2C0042319E;
+			packageReferences = (
+				6BB6DFD7274A35840052E27D /* XCRemoteSwiftPackageReference "Swinject" */,
+			);
 			productRefGroup = 6BC336EC27489D2C0042319E /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -605,6 +624,29 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		6BB6DFD7274A35840052E27D /* XCRemoteSwiftPackageReference "Swinject" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Swinject/Swinject.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		6BB6DFD8274A35840052E27D /* Swinject */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6BB6DFD7274A35840052E27D /* XCRemoteSwiftPackageReference "Swinject" */;
+			productName = Swinject;
+		};
+		6BB6DFDB274A35BC0052E27D /* KitchenCommon */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = KitchenCommon;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 6BC336E327489D2C0042319E /* Project object */;
 }
