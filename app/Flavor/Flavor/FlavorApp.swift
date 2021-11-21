@@ -14,20 +14,21 @@ struct FlavorApp: App {
 
     @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
 
-    let container: Container = {
-        let container = Container()
-        container.register(Store.self) { _ in try! Store() }
-        return container
-    }()
-
-    init() {
-    }
-
     var body: some Scene {
         WindowGroup {
-            ContentView()
+        Container()
+            .edgesIgnoringSafeArea(.all)
+            .background(.white)
         }
     }
+}
+
+fileprivate struct Container: UIViewControllerRepresentable {
+    typealias UIViewControllerType = UIViewController
+    func makeUIViewController(context: Context) ->  UIViewController {
+        DI.container.resolve(TabBarController.self)!
+    }
+    func updateUIViewController(_ uiViewController:  UIViewController, context: Context) { }
 }
 
 class AppDelegate: NSObject, UIApplicationDelegate
