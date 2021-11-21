@@ -9,7 +9,7 @@
 /* Begin PBXBuildFile section */
 		610063AC346945D3A4C07639 /* libPods-Flavor.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 6B86E593274A5B90006B95B6 /* libPods-Flavor.a */; };
 		6B86E592274A5A9C006B95B6 /* R.generated.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B86E591274A5A9C006B95B6 /* R.generated.swift */; };
-		6B86E599274A7BD4006B95B6 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 6B86E598274A7BD4006B95B6 /* Localizable.strings */; };
+		6B86E59A274A7D03006B95B6 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 6B86E59C274A7D03006B95B6 /* Localizable.strings */; };
 		6BB6DFD9274A35840052E27D /* Swinject in Frameworks */ = {isa = PBXBuildFile; productRef = 6BB6DFD8274A35840052E27D /* Swinject */; };
 		6BB6DFDC274A35BC0052E27D /* KitchenCommon in Frameworks */ = {isa = PBXBuildFile; productRef = 6BB6DFDB274A35BC0052E27D /* KitchenCommon */; };
 		6BB6DFE0274A3C3F0052E27D /* OmniSearchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BB6DFDF274A3C3F0052E27D /* OmniSearchViewController.swift */; };
@@ -47,7 +47,7 @@
 		54161EF83306472AB9966EFD /* Pods-FlavorTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FlavorTests.release.xcconfig"; path = "Target Support Files/Pods-FlavorTests/Pods-FlavorTests.release.xcconfig"; sourceTree = "<group>"; };
 		6B86E591274A5A9C006B95B6 /* R.generated.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = R.generated.swift; sourceTree = "<group>"; };
 		6B86E593274A5B90006B95B6 /* libPods-Flavor.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; path = "libPods-Flavor.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		6B86E598274A7BD4006B95B6 /* Localizable.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; path = Localizable.strings; sourceTree = "<group>"; };
+		6B86E59B274A7D03006B95B6 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		6BB6DFDF274A3C3F0052E27D /* OmniSearchViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OmniSearchViewController.swift; sourceTree = "<group>"; };
 		6BB6DFE1274A3F470052E27D /* DI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DI.swift; sourceTree = "<group>"; };
 		6BB6DFE4274A41EE0052E27D /* TabBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabBarController.swift; sourceTree = "<group>"; };
@@ -60,6 +60,9 @@
 		6BC3370527489D2E0042319E /* FlavorUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FlavorUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		6BC3370927489D2E0042319E /* FlavorUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlavorUITests.swift; sourceTree = "<group>"; };
 		6BC3370B27489D2E0042319E /* FlavorUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlavorUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		6BDBAE4E274A7FE000691215 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
+		6BDBAE4F274A7FE500691215 /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = it.lproj/Localizable.strings; sourceTree = "<group>"; };
+		6BDBAE50274A7FE600691215 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
 		7FEC2F546B1812BC72994A2C /* Pods-Flavor.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Flavor.debug.xcconfig"; path = "Target Support Files/Pods-Flavor/Pods-Flavor.debug.xcconfig"; sourceTree = "<group>"; };
 		8393E339435B8BF82EC626F9 /* libPods-Flavor.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-Flavor.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		E4C412F71D77135597441BF1 /* Pods-FlavorTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FlavorTests.debug.xcconfig"; path = "Target Support Files/Pods-FlavorTests/Pods-FlavorTests.debug.xcconfig"; sourceTree = "<group>"; };
@@ -110,7 +113,7 @@
 			isa = PBXGroup;
 			children = (
 				6BC336F227489D2D0042319E /* Assets.xcassets */,
-				6B86E598274A7BD4006B95B6 /* Localizable.strings */,
+				6B86E59C274A7D03006B95B6 /* Localizable.strings */,
 				6B86E591274A5A9C006B95B6 /* R.generated.swift */,
 			);
 			path = Resources;
@@ -328,7 +331,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				6BC336F627489D2D0042319E /* Preview Assets.xcassets in Resources */,
-				6B86E599274A7BD4006B95B6 /* Localizable.strings in Resources */,
+				6B86E59A274A7D03006B95B6 /* Localizable.strings in Resources */,
 				6BC336F327489D2D0042319E /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -459,6 +462,20 @@
 			targetProxy = 6BC3370627489D2E0042319E /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		6B86E59C274A7D03006B95B6 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				6B86E59B274A7D03006B95B6 /* en */,
+				6BDBAE4E274A7FE000691215 /* fr */,
+				6BDBAE4F274A7FE500691215 /* it */,
+				6BDBAE50274A7FE600691215 /* es */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
 		6BC3370D27489D2E0042319E /* Debug */ = {
