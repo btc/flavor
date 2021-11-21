@@ -210,12 +210,50 @@ struct R: Rswift.Validatable {
 
   /// This `R.string` struct is generated, and contains static references to 1 localization tables.
   struct string {
-    /// This `R.string.localizable` struct is generated, and contains static references to 1 localization keys.
+    /// This `R.string.localizable` struct is generated, and contains static references to 3 localization keys.
     struct localizable {
+      /// en translation: My Stuff
+      ///
+      /// Locales: en
+      static let myStuffTabItem = Rswift.StringResource(key: "myStuff.tabItem", tableName: "Localizable", bundle: R.hostingBundle, locales: ["en"], comment: nil)
+      /// en translation: Search
+      ///
+      /// Locales: en, fr, it, es
+      static let searchTabItem = Rswift.StringResource(key: "search.tabItem", tableName: "Localizable", bundle: R.hostingBundle, locales: ["en", "fr", "it", "es"], comment: nil)
       /// en translation: Veggies, Fruits, Spices, and More
       ///
       /// Locales: en, fr, it, es
       static let searchPlaceholder = Rswift.StringResource(key: "search.placeholder", tableName: "Localizable", bundle: R.hostingBundle, locales: ["en", "fr", "it", "es"], comment: nil)
+
+      /// en translation: My Stuff
+      ///
+      /// Locales: en
+      static func myStuffTabItem(preferredLanguages: [String]? = nil) -> String {
+        guard let preferredLanguages = preferredLanguages else {
+          return NSLocalizedString("myStuff.tabItem", bundle: hostingBundle, comment: "")
+        }
+
+        guard let (_, bundle) = localeBundle(tableName: "Localizable", preferredLanguages: preferredLanguages) else {
+          return "myStuff.tabItem"
+        }
+
+        return NSLocalizedString("myStuff.tabItem", bundle: bundle, comment: "")
+      }
+
+      /// en translation: Search
+      ///
+      /// Locales: en, fr, it, es
+      static func searchTabItem(preferredLanguages: [String]? = nil) -> String {
+        guard let preferredLanguages = preferredLanguages else {
+          return NSLocalizedString("search.tabItem", bundle: hostingBundle, comment: "")
+        }
+
+        guard let (_, bundle) = localeBundle(tableName: "Localizable", preferredLanguages: preferredLanguages) else {
+          return "search.tabItem"
+        }
+
+        return NSLocalizedString("search.tabItem", bundle: bundle, comment: "")
+      }
 
       /// en translation: Veggies, Fruits, Spices, and More
       ///
