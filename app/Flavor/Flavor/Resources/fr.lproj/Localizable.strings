@@ -1,2 +1,3 @@
 
 search.placeholder = "Légumes, Fruits, Épices, et Plus";
+search.tabItem = "Search";

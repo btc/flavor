@@ -13,6 +13,8 @@ class DI {
         let container = Container()
         container.register(Store.self) { _ in try! Store() }
         container.register(TabBarController.self) { _ in TabBarController() }
+        container.register(MyStuffViewController.self) { _ in MyStuffViewController() }
+        container.register(OmniSearchViewController.self) { _ in OmniSearchViewController() }
         // UINavigationController(rootViewController: MyStuffViewController(store: store))
         return container
     }()
