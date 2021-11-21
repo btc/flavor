@@ -1,0 +1,7 @@
+workspace 'xcode'
+
+target 'Flavor' do
+    platform :ios, '15.0'
+    pod 'R.swift' 
+    project 'Flavor/Flavor.xcodeproj'
+end

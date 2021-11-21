@@ -1,0 +1,20 @@
+PODS:
+  - R.swift (6.0.0):
+    - R.swift.Library (~> 5.3.0)
+  - R.swift.Library (5.3.0)
+
+DEPENDENCIES:
+  - R.swift
+
+SPEC REPOS:
+  trunk:
+    - R.swift
+    - R.swift.Library
+
+SPEC CHECKSUMS:
+  R.swift: 5ec056f5ba2744de1c3f6deeb4882ae2630f6e63
+  R.swift.Library: 0fc583cb55a99e28901299cc451614cad1161962
+
+PODFILE CHECKSUM: 4a3b928a85d24d4cfaaa2ab2ff3c7f50df65305f
+
+COCOAPODS: 1.11.2
