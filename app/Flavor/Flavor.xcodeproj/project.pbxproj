@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		610063AC346945D3A4C07639 /* libPods-Flavor.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 6B86E593274A5B90006B95B6 /* libPods-Flavor.a */; };
 		6B86E592274A5A9C006B95B6 /* R.generated.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B86E591274A5A9C006B95B6 /* R.generated.swift */; };
+		6B86E599274A7BD4006B95B6 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 6B86E598274A7BD4006B95B6 /* Localizable.strings */; };
 		6BB6DFD9274A35840052E27D /* Swinject in Frameworks */ = {isa = PBXBuildFile; productRef = 6BB6DFD8274A35840052E27D /* Swinject */; };
 		6BB6DFDC274A35BC0052E27D /* KitchenCommon in Frameworks */ = {isa = PBXBuildFile; productRef = 6BB6DFDB274A35BC0052E27D /* KitchenCommon */; };
 		6BB6DFE0274A3C3F0052E27D /* OmniSearchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BB6DFDF274A3C3F0052E27D /* OmniSearchViewController.swift */; };
@@ -46,6 +47,7 @@
 		54161EF83306472AB9966EFD /* Pods-FlavorTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FlavorTests.release.xcconfig"; path = "Target Support Files/Pods-FlavorTests/Pods-FlavorTests.release.xcconfig"; sourceTree = "<group>"; };
 		6B86E591274A5A9C006B95B6 /* R.generated.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = R.generated.swift; sourceTree = "<group>"; };
 		6B86E593274A5B90006B95B6 /* libPods-Flavor.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; path = "libPods-Flavor.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		6B86E598274A7BD4006B95B6 /* Localizable.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; path = Localizable.strings; sourceTree = "<group>"; };
 		6BB6DFDF274A3C3F0052E27D /* OmniSearchViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OmniSearchViewController.swift; sourceTree = "<group>"; };
 		6BB6DFE1274A3F470052E27D /* DI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DI.swift; sourceTree = "<group>"; };
 		6BB6DFE4274A41EE0052E27D /* TabBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabBarController.swift; sourceTree = "<group>"; };
@@ -102,6 +104,16 @@
 			);
 			name = Pods;
 			path = ../Pods;
+			sourceTree = "<group>";
+		};
+		6B86E595274A7A3F006B95B6 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				6BC336F227489D2D0042319E /* Assets.xcassets */,
+				6B86E598274A7BD4006B95B6 /* Localizable.strings */,
+				6B86E591274A5A9C006B95B6 /* R.generated.swift */,
+			);
+			path = Resources;
 			sourceTree = "<group>";
 		};
 		6BB6DFDA274A35BC0052E27D /* Frameworks */ = {
@@ -167,8 +179,7 @@
 				6BC336EE27489D2C0042319E /* FlavorApp.swift */,
 				6BB6DFE1274A3F470052E27D /* DI.swift */,
 				6BB6DFDD274A3C030052E27D /* UI */,
-				6BC336F227489D2D0042319E /* Assets.xcassets */,
-				6B86E591274A5A9C006B95B6 /* R.generated.swift */,
+				6B86E595274A7A3F006B95B6 /* Resources */,
 				6BC336F427489D2D0042319E /* Preview Content */,
 			);
 			path = Flavor;
@@ -292,6 +303,9 @@
 			knownRegions = (
 				en,
 				Base,
+				es,
+				it,
+				fr,
 			);
 			mainGroup = 6BC336E227489D2C0042319E;
 			packageReferences = (
@@ -314,6 +328,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				6BC336F627489D2D0042319E /* Preview Assets.xcassets in Resources */,
+				6B86E599274A7BD4006B95B6 /* Localizable.strings in Resources */,
 				6BC336F327489D2D0042319E /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -392,11 +407,11 @@
 			outputFileListPaths = (
 			);
 			outputPaths = (
-				$SRCROOT/Flavor/R.generated.swift,
+				$SRCROOT/Flavor/Resources/R.generated.swift,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"$PODS_ROOT/R.swift/rswift\" generate \"$SRCROOT/Flavor/R.generated.swift\"\n";
+			shellScript = "\"$PODS_ROOT/R.swift/rswift\" generate \"$SRCROOT/Flavor/Resources/R.generated.swift\"\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
