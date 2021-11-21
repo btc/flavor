@@ -145,8 +145,8 @@
 		6BB6DFDE274A3C0A0052E27D /* Screens */ = {
 			isa = PBXGroup;
 			children = (
-				6BB6DFDF274A3C3F0052E27D /* OmniSearchViewController.swift */,
-				6BDBAE55274AFFA100691215 /* MyStuffViewController.swift */,
+				6BDBAE57274B01B400691215 /* My Stuff */,
+				6BDBAE58274B01C000691215 /* OmniSearch */,
 			);
 			path = Screens;
 			sourceTree = "<group>";
@@ -216,6 +216,22 @@
 				6BC3370B27489D2E0042319E /* FlavorUITestsLaunchTests.swift */,
 			);
 			path = FlavorUITests;
+			sourceTree = "<group>";
+		};
+		6BDBAE57274B01B400691215 /* My Stuff */ = {
+			isa = PBXGroup;
+			children = (
+				6BDBAE55274AFFA100691215 /* MyStuffViewController.swift */,
+			);
+			path = "My Stuff";
+			sourceTree = "<group>";
+		};
+		6BDBAE58274B01C000691215 /* OmniSearch */ = {
+			isa = PBXGroup;
+			children = (
+				6BB6DFDF274A3C3F0052E27D /* OmniSearchViewController.swift */,
+			);
+			path = OmniSearch;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
