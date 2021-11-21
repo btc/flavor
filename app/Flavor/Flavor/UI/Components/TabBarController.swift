@@ -16,14 +16,14 @@ class TabBarController: UITabBarController {
 
         let search = DI.container.resolve(OmniSearchViewController.self)!
         search.tabBarItem = UITabBarItem(
-            title: NSLocalizedString("search.tabItem", comment: "title of search tab, displayed on the tab bar"),
+            title: R.string.localizable.searchTabItem(),
             image: UIImage(systemSymbol: SFSymbol.magnifyingglassCircle),
             selectedImage: UIImage(systemSymbol: SFSymbol.magnifyingglassCircleFill)
         )
 
         let myStuff = DI.container.resolve(MyStuffViewController.self)!
         myStuff.tabBarItem = UITabBarItem(
-            title: NSLocalizedString("myStuff.tabItem", comment: "title of My Stuff tab, displayed on the tab bar"),
+            title: R.string.localizable.myStuffTabItem(),
             image: UIImage(systemSymbol: SFSymbol.heartTextSquare),
             selectedImage: UIImage(systemSymbol: SFSymbol.heartTextSquareFill)
         )
