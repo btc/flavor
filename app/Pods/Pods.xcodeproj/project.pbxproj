@@ -49,12 +49,20 @@
 		C6E9D3B3DB7EA0E3ABEE1C309DD28CAA /* StoryboardViewControllerResource.swift in Sources */ = {isa = PBXBuildFile; fileRef = F02536CED8E590AA380713A1F1DC9424 /* StoryboardViewControllerResource.swift */; };
 		E7EDB3AA12481F80105C8690E40FB617 /* UIFont+FontResource.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC75843867C5B40F483E0CD06A8694A7 /* UIFont+FontResource.swift */; };
 		E98B5CAC40D4274B58237C8B50E21FD4 /* Bundle+FileResource.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7A22C6BA11A3D76A6C1FF485B6ABE7A /* Bundle+FileResource.swift */; };
+		EE6D2F4A9205B90F3562A1A26DD6DFA1 /* Pods-FlavorTests-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = A3AA6442B06D93CFA418362F8A79FBFD /* Pods-FlavorTests-dummy.m */; };
 		EFCCD8E6D5656DA87D3CA3BF1CC4435A /* TypedStoryboardSegueInfo+UIStoryboardSegue.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF8126F72192ADDB2B23A4D7D12E23FC /* TypedStoryboardSegueInfo+UIStoryboardSegue.swift */; };
-		F9A47B9567C823CE74F147139C277512 /* Pods-Flavor-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = 4413AC5006FEF8B462FBCB4CAD08C2D9 /* Pods-Flavor-umbrella.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		FD6CAEEF0C078914B00857929E0EB26E /* Pods-Flavor-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = E9ECC9FD70DC34433CC02335E5EBE027 /* Pods-Flavor-dummy.m */; };
+		F9A47B9567C823CE74F147139C277512 /* Pods-Flavor-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = A344DD1517714117FE06C1BB661A88F3 /* Pods-Flavor-umbrella.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		FD6CAEEF0C078914B00857929E0EB26E /* Pods-Flavor-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = F092A402DFAD43F9EABD41F6A3EDE34C /* Pods-Flavor-dummy.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		4BD551CC51B619961AF84AF37E0554A3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 993DFF68D0A96D54F2522DCACAF0375B;
+			remoteInfo = "Pods-Flavor";
+		};
 		58B48B4C207202B61C2F0D75FF65ED1B /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
@@ -83,33 +91,36 @@
 		0A8A0E458863B7EEAB1F30106C6482DE /* NibResource+UIKit.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "NibResource+UIKit.swift"; path = "Library/UIKit/NibResource+UIKit.swift"; sourceTree = "<group>"; };
 		0F574F74BFBC2805EA921E0B3F68652F /* UIViewController+StoryboardSegueIdentifierProtocol.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "UIViewController+StoryboardSegueIdentifierProtocol.swift"; path = "Library/UIKit/UIViewController+StoryboardSegueIdentifierProtocol.swift"; sourceTree = "<group>"; };
 		11C82C8CF9693B16A91F527ECE1F2F56 /* UINib+NibResource.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "UINib+NibResource.swift"; path = "Library/UIKit/UINib+NibResource.swift"; sourceTree = "<group>"; };
-		129CE8DDAB0B6744A46054AC7DC76A1F /* Pods-Flavor-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-Flavor-acknowledgements.markdown"; sourceTree = "<group>"; };
 		19A610F0BE4841758CA6D0DE7A8B560B /* ColorResource.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ColorResource.swift; path = Library/Core/ColorResource.swift; sourceTree = "<group>"; };
 		1F6284DD23A9DC368E62ECB4B8737218 /* R.swift.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = R.swift.release.xcconfig; sourceTree = "<group>"; };
+		2051648830F2FF9B93C029FB870B4ED6 /* Pods-Flavor.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-Flavor.release.xcconfig"; sourceTree = "<group>"; };
 		2D51BED72BFDE35709D2F35C23B171BA /* NibResource.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = NibResource.swift; path = Library/Core/NibResource.swift; sourceTree = "<group>"; };
 		31E25118019A69124281E4CE1C396333 /* R.swift.Library-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "R.swift.Library-umbrella.h"; sourceTree = "<group>"; };
 		36706481ED5D470D45E911080BB661D4 /* StoryboardSegueIdentifierProtocol.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = StoryboardSegueIdentifierProtocol.swift; path = Library/Core/StoryboardSegueIdentifierProtocol.swift; sourceTree = "<group>"; };
 		377614FA66999F79E025C0A40822C54B /* FileResource.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = FileResource.swift; path = Library/Core/FileResource.swift; sourceTree = "<group>"; };
-		4413AC5006FEF8B462FBCB4CAD08C2D9 /* Pods-Flavor-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Pods-Flavor-umbrella.h"; sourceTree = "<group>"; };
 		4C5195A247CCEFF2F5220C058E0726F9 /* UICollectionView+ReuseIdentifierProtocol.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "UICollectionView+ReuseIdentifierProtocol.swift"; path = "Library/UIKit/UICollectionView+ReuseIdentifierProtocol.swift"; sourceTree = "<group>"; };
 		5427F70939DC52ECAA5DAC097D0033EC /* Identifier.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Identifier.swift; path = Library/Core/Identifier.swift; sourceTree = "<group>"; };
 		589C2C35429B14B4348FF37AE189F5B8 /* StoryboardResourceWithInitialController+UIKit.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "StoryboardResourceWithInitialController+UIKit.swift"; path = "Library/UIKit/StoryboardResourceWithInitialController+UIKit.swift"; sourceTree = "<group>"; };
 		6700D9C1E322A09C408920B346A414D0 /* Pods-Flavor */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; name = "Pods-Flavor"; path = "libPods-Flavor.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		6F19E2B9C19AB2392B38BA86DDCBBE7E /* Pods-Flavor-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-Flavor-acknowledgements.markdown"; sourceTree = "<group>"; };
 		70C5F2997A929013F500353AA72D57ED /* UITableView+ReuseIdentifierProtocol.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "UITableView+ReuseIdentifierProtocol.swift"; path = "Library/UIKit/UITableView+ReuseIdentifierProtocol.swift"; sourceTree = "<group>"; };
 		787C3DD9F8C90D9233FE2C387DFD1A1C /* UIStoryboard+StoryboardViewControllerResource.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "UIStoryboard+StoryboardViewControllerResource.swift"; path = "Library/UIKit/UIStoryboard+StoryboardViewControllerResource.swift"; sourceTree = "<group>"; };
 		7B6F7725CE54137D7FD18B1EFB0E8E99 /* R.swift.Library.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = R.swift.Library.debug.xcconfig; sourceTree = "<group>"; };
 		7D6865FA624CB9FDA7D2B92F9BD9963B /* FontResource.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = FontResource.swift; path = Library/Core/FontResource.swift; sourceTree = "<group>"; };
+		7ED60FF62A00102C20741729971B54D6 /* Pods-Flavor-acknowledgements.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-Flavor-acknowledgements.plist"; sourceTree = "<group>"; };
 		806FECEE456B92636E6ED23B18CDEBE4 /* UIImage+ImageResource.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "UIImage+ImageResource.swift"; path = "Library/UIKit/UIImage+ImageResource.swift"; sourceTree = "<group>"; };
-		810D5468471DC373C434EF0FFC2F8AF2 /* Pods-Flavor.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-Flavor.release.xcconfig"; sourceTree = "<group>"; };
-		868F3892292548BEBFC510E2C3E2E77D /* Pods-Flavor-acknowledgements.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-Flavor-acknowledgements.plist"; sourceTree = "<group>"; };
-		893AB034F6F324533CAA3CA2CA38488F /* Pods-Flavor.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = "Pods-Flavor.modulemap"; sourceTree = "<group>"; };
 		91711A2BBCA31416A7E49F4E75BC5BAB /* UIColor+ColorResource.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "UIColor+ColorResource.swift"; path = "Library/UIKit/UIColor+ColorResource.swift"; sourceTree = "<group>"; };
 		9920803972B3AAD4A78B346632460CC0 /* ImageResource.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ImageResource.swift; path = Library/Core/ImageResource.swift; sourceTree = "<group>"; };
+		9CC4794C9AD5E915FA2780C8BD62750C /* Pods-FlavorTests-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-FlavorTests-acknowledgements.markdown"; sourceTree = "<group>"; };
 		9D940727FF8FB9C785EB98E56350EF41 /* Podfile */ = {isa = PBXFileReference; explicitFileType = text.script.ruby; includeInIndex = 1; indentWidth = 2; name = Podfile; path = ../Podfile; sourceTree = SOURCE_ROOT; tabWidth = 2; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
 		A0C8C1E55A92D5612A2E038A554B531F /* UIStoryboard+StoryboardResource.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "UIStoryboard+StoryboardResource.swift"; path = "Library/UIKit/UIStoryboard+StoryboardResource.swift"; sourceTree = "<group>"; };
+		A344DD1517714117FE06C1BB661A88F3 /* Pods-Flavor-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Pods-Flavor-umbrella.h"; sourceTree = "<group>"; };
+		A3AA6442B06D93CFA418362F8A79FBFD /* Pods-FlavorTests-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Pods-FlavorTests-dummy.m"; sourceTree = "<group>"; };
+		A42DAFAAD147CD55642946E4EE69A552 /* Pods-FlavorTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-FlavorTests.debug.xcconfig"; sourceTree = "<group>"; };
 		A79C3DD5681EED326FED1651EF8FEA5C /* UIViewController+NibResource.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "UIViewController+NibResource.swift"; path = "Library/UIKit/UIViewController+NibResource.swift"; sourceTree = "<group>"; };
 		B7A22C6BA11A3D76A6C1FF485B6ABE7A /* Bundle+FileResource.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "Bundle+FileResource.swift"; path = "Library/Foundation/Bundle+FileResource.swift"; sourceTree = "<group>"; };
 		BB918C379F84BC83E0C73FC74D914372 /* R.swift.Library-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "R.swift.Library-prefix.pch"; sourceTree = "<group>"; };
+		C0374FA7033F9CC4B0193AB44E8A440B /* Pods-Flavor.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-Flavor.debug.xcconfig"; sourceTree = "<group>"; };
 		C4AC8A7732057F7447EB8E446DCE8B78 /* Validatable.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Validatable.swift; path = Library/Core/Validatable.swift; sourceTree = "<group>"; };
 		CA4E3B66CE4D02048C77392B64FD0ABB /* libR.swift.Library.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libR.swift.Library.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		CF8126F72192ADDB2B23A4D7D12E23FC /* TypedStoryboardSegueInfo+UIStoryboardSegue.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "TypedStoryboardSegueInfo+UIStoryboardSegue.swift"; path = "Library/UIKit/TypedStoryboardSegueInfo+UIStoryboardSegue.swift"; sourceTree = "<group>"; };
@@ -117,9 +128,12 @@
 		DC3086EC9564737D4D38BDCB9FBFB66F /* StringResource.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = StringResource.swift; path = Library/Core/StringResource.swift; sourceTree = "<group>"; };
 		DC75843867C5B40F483E0CD06A8694A7 /* UIFont+FontResource.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "UIFont+FontResource.swift"; path = "Library/UIKit/UIFont+FontResource.swift"; sourceTree = "<group>"; };
 		DF8B651AD88B221CD1454F9D7BADBAC7 /* StoryboardResource.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = StoryboardResource.swift; path = Library/Core/StoryboardResource.swift; sourceTree = "<group>"; };
-		E9ECC9FD70DC34433CC02335E5EBE027 /* Pods-Flavor-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Pods-Flavor-dummy.m"; sourceTree = "<group>"; };
-		EA2C78AE615B2C26E3CAFDDFF5DE09F9 /* Pods-Flavor.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-Flavor.debug.xcconfig"; sourceTree = "<group>"; };
+		E30B5F1A21AC9F268BE51393D69C7ADB /* Pods-Flavor.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = "Pods-Flavor.modulemap"; sourceTree = "<group>"; };
+		E318ACA003A07ED7C868A381CC83B810 /* Pods-FlavorTests-acknowledgements.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-FlavorTests-acknowledgements.plist"; sourceTree = "<group>"; };
+		EE69215CFCA1D536F08BEE354D10FA7A /* Pods-FlavorTests */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; name = "Pods-FlavorTests"; path = "libPods-FlavorTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		F02536CED8E590AA380713A1F1DC9424 /* StoryboardViewControllerResource.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = StoryboardViewControllerResource.swift; path = Library/Core/StoryboardViewControllerResource.swift; sourceTree = "<group>"; };
+		F092A402DFAD43F9EABD41F6A3EDE34C /* Pods-Flavor-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Pods-Flavor-dummy.m"; sourceTree = "<group>"; };
+		F15F7512D257AEA53240F8A2B665F2DF /* Pods-FlavorTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-FlavorTests.release.xcconfig"; sourceTree = "<group>"; };
 		F3D4FD71B0C34FD1FAF185AE96442B43 /* R.swift.Library.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = R.swift.Library.modulemap; sourceTree = "<group>"; };
 		F553A12EED532E7AE3021677116F7942 /* Data+FileResource.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "Data+FileResource.swift"; path = "Library/Foundation/Data+FileResource.swift"; sourceTree = "<group>"; };
 		F6A328F5A863B6D690E9BF620C9F877B /* R.swift.Library-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "R.swift.Library-dummy.m"; sourceTree = "<group>"; };
@@ -127,6 +141,13 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		23DD95C6FE5DF92B39CAC99A8BDD8CE6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		5671B7B2B57DF466A336F60D6B9BB32B /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -144,12 +165,27 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		1868A20ACBBD6793E52D7D63F3AC3BE1 /* Targets Support Files */ = {
+		0451A1546FDDE5E91C431FB8302586FC /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				B3019EBE4170919635224B3FC9B4E0DF /* Pods-Flavor */,
+				6700D9C1E322A09C408920B346A414D0 /* Pods-Flavor */,
+				EE69215CFCA1D536F08BEE354D10FA7A /* Pods-FlavorTests */,
+				CA4E3B66CE4D02048C77392B64FD0ABB /* libR.swift.Library.a */,
 			);
-			name = "Targets Support Files";
+			name = Products;
+			sourceTree = "<group>";
+		};
+		0EBCFE23721DA0F5574C01F1F7B75BFB /* Pods-FlavorTests */ = {
+			isa = PBXGroup;
+			children = (
+				9CC4794C9AD5E915FA2780C8BD62750C /* Pods-FlavorTests-acknowledgements.markdown */,
+				E318ACA003A07ED7C868A381CC83B810 /* Pods-FlavorTests-acknowledgements.plist */,
+				A3AA6442B06D93CFA418362F8A79FBFD /* Pods-FlavorTests-dummy.m */,
+				A42DAFAAD147CD55642946E4EE69A552 /* Pods-FlavorTests.debug.xcconfig */,
+				F15F7512D257AEA53240F8A2B665F2DF /* Pods-FlavorTests.release.xcconfig */,
+			);
+			name = "Pods-FlavorTests";
+			path = "Target Support Files/Pods-FlavorTests";
 			sourceTree = "<group>";
 		};
 		219F236634CC855B73BCE7981342A7A7 /* Support Files */ = {
@@ -183,6 +219,21 @@
 			path = R.swift;
 			sourceTree = "<group>";
 		};
+		72CD7378CFCC0206E00AACEC9AFBC119 /* Pods-Flavor */ = {
+			isa = PBXGroup;
+			children = (
+				E30B5F1A21AC9F268BE51393D69C7ADB /* Pods-Flavor.modulemap */,
+				6F19E2B9C19AB2392B38BA86DDCBBE7E /* Pods-Flavor-acknowledgements.markdown */,
+				7ED60FF62A00102C20741729971B54D6 /* Pods-Flavor-acknowledgements.plist */,
+				F092A402DFAD43F9EABD41F6A3EDE34C /* Pods-Flavor-dummy.m */,
+				A344DD1517714117FE06C1BB661A88F3 /* Pods-Flavor-umbrella.h */,
+				C0374FA7033F9CC4B0193AB44E8A440B /* Pods-Flavor.debug.xcconfig */,
+				2051648830F2FF9B93C029FB870B4ED6 /* Pods-Flavor.release.xcconfig */,
+			);
+			name = "Pods-Flavor";
+			path = "Target Support Files/Pods-Flavor";
+			sourceTree = "<group>";
+		};
 		78377322A9E1561FD3166038031EF478 /* Support Files */ = {
 			isa = PBXGroup;
 			children = (
@@ -191,15 +242,6 @@
 			);
 			name = "Support Files";
 			path = "../Target Support Files/R.swift";
-			sourceTree = "<group>";
-		};
-		83EE8F76B33FEFA8FBF2FC7D0373C564 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				6700D9C1E322A09C408920B346A414D0 /* Pods-Flavor */,
-				CA4E3B66CE4D02048C77392B64FD0ABB /* libR.swift.Library.a */,
-			);
-			name = Products;
 			sourceTree = "<group>";
 		};
 		9E1A85C9B14FE73418D32206A4161BF5 /* R.swift.Library */ = {
@@ -237,19 +279,13 @@
 			path = R.swift.Library;
 			sourceTree = "<group>";
 		};
-		B3019EBE4170919635224B3FC9B4E0DF /* Pods-Flavor */ = {
+		CA25B7F6B413160FE42C41F8EEB74961 /* Targets Support Files */ = {
 			isa = PBXGroup;
 			children = (
-				893AB034F6F324533CAA3CA2CA38488F /* Pods-Flavor.modulemap */,
-				129CE8DDAB0B6744A46054AC7DC76A1F /* Pods-Flavor-acknowledgements.markdown */,
-				868F3892292548BEBFC510E2C3E2E77D /* Pods-Flavor-acknowledgements.plist */,
-				E9ECC9FD70DC34433CC02335E5EBE027 /* Pods-Flavor-dummy.m */,
-				4413AC5006FEF8B462FBCB4CAD08C2D9 /* Pods-Flavor-umbrella.h */,
-				EA2C78AE615B2C26E3CAFDDFF5DE09F9 /* Pods-Flavor.debug.xcconfig */,
-				810D5468471DC373C434EF0FFC2F8AF2 /* Pods-Flavor.release.xcconfig */,
+				72CD7378CFCC0206E00AACEC9AFBC119 /* Pods-Flavor */,
+				0EBCFE23721DA0F5574C01F1F7B75BFB /* Pods-FlavorTests */,
 			);
-			name = "Pods-Flavor";
-			path = "Target Support Files/Pods-Flavor";
+			name = "Targets Support Files";
 			sourceTree = "<group>";
 		};
 		CF1408CF629C7361332E53B88F7BD30C = {
@@ -258,8 +294,8 @@
 				9D940727FF8FB9C785EB98E56350EF41 /* Podfile */,
 				D89477F20FB1DE18A04690586D7808C4 /* Frameworks */,
 				465B090EA1DA9CE61C4360D8C3785379 /* Pods */,
-				83EE8F76B33FEFA8FBF2FC7D0373C564 /* Products */,
-				1868A20ACBBD6793E52D7D63F3AC3BE1 /* Targets Support Files */,
+				0451A1546FDDE5E91C431FB8302586FC /* Products */,
+				CA25B7F6B413160FE42C41F8EEB74961 /* Targets Support Files */,
 			);
 			sourceTree = "<group>";
 		};
@@ -273,6 +309,13 @@
 /* End PBXGroup section */
 
 /* Begin PBXHeadersBuildPhase section */
+		05D0C5B09BBB2E683D8C9485156492E6 /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		6E6BFAC41D826EDABDA9859A304FEF7D /* Headers */ = {
 			isa = PBXHeadersBuildPhase;
 			buildActionMask = 2147483647;
@@ -292,6 +335,24 @@
 /* End PBXHeadersBuildPhase section */
 
 /* Begin PBXNativeTarget section */
+		32AB319ACD34FA35DE4715F2E44D58FD /* Pods-FlavorTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F95DD43EDABFAC723032FDFB96666CC9 /* Build configuration list for PBXNativeTarget "Pods-FlavorTests" */;
+			buildPhases = (
+				05D0C5B09BBB2E683D8C9485156492E6 /* Headers */,
+				709C1F4FCE9902A57255C61315ECB11C /* Sources */,
+				23DD95C6FE5DF92B39CAC99A8BDD8CE6 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D00D1276796C2FB0BC881F9CAE80F524 /* PBXTargetDependency */,
+			);
+			name = "Pods-FlavorTests";
+			productName = "Pods-FlavorTests";
+			productReference = EE69215CFCA1D536F08BEE354D10FA7A /* Pods-FlavorTests */;
+			productType = "com.apple.product-type.library.static";
+		};
 		993DFF68D0A96D54F2522DCACAF0375B /* Pods-Flavor */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 964C7FF5CCB5FCE95701690770F94A61 /* Build configuration list for PBXNativeTarget "Pods-Flavor" */;
@@ -347,11 +408,12 @@
 				en,
 			);
 			mainGroup = CF1408CF629C7361332E53B88F7BD30C;
-			productRefGroup = 83EE8F76B33FEFA8FBF2FC7D0373C564 /* Products */;
+			productRefGroup = 0451A1546FDDE5E91C431FB8302586FC /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				993DFF68D0A96D54F2522DCACAF0375B /* Pods-Flavor */,
+				32AB319ACD34FA35DE4715F2E44D58FD /* Pods-FlavorTests */,
 				230984053C6652DFF510F450F21C5CF7 /* R.swift */,
 				B12748D8506CB48696BD90F2CA4F4E38 /* R.swift.Library */,
 			);
@@ -391,6 +453,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				FD6CAEEF0C078914B00857929E0EB26E /* Pods-Flavor-dummy.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		709C1F4FCE9902A57255C61315ECB11C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EE6D2F4A9205B90F3562A1A26DD6DFA1 /* Pods-FlavorTests-dummy.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -450,12 +520,40 @@
 			target = 230984053C6652DFF510F450F21C5CF7 /* R.swift */;
 			targetProxy = 991C71C124CCD53631ADC3B2DEEDB8D8 /* PBXContainerItemProxy */;
 		};
+		D00D1276796C2FB0BC881F9CAE80F524 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = "Pods-Flavor";
+			target = 993DFF68D0A96D54F2522DCACAF0375B /* Pods-Flavor */;
+			targetProxy = 4BD551CC51B619961AF84AF37E0554A3 /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		2355C510B1ADB069DD76607B04C6B1E0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = F15F7512D257AEA53240F8A2B665F2DF /* Pods-FlavorTests.release.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MACH_O_TYPE = staticlib;
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOLFLAGS = "";
+				PODS_ROOT = "$(SRCROOT)";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 		6A5756583F9E5FBB5AE620FE7FCD65C5 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 810D5468471DC373C434EF0FFC2F8AF2 /* Pods-Flavor.release.xcconfig */;
+			baseConfigurationReference = 2051648830F2FF9B93C029FB870B4ED6 /* Pods-Flavor.release.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
 				CLANG_ENABLE_OBJC_WEAK = NO;
@@ -475,6 +573,27 @@
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
+		};
+		75A46438AFFDC629324E11CB0CFB9555 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A42DAFAAD147CD55642946E4EE69A552 /* Pods-FlavorTests.debug.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MACH_O_TYPE = staticlib;
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOLFLAGS = "";
+				PODS_ROOT = "$(SRCROOT)";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
 		};
 		7653982B685BE64C4D0247208D60A7AA /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -688,7 +807,7 @@
 		};
 		F94C8E7489A48A28B91F994AF5E78C13 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = EA2C78AE615B2C26E3CAFDDFF5DE09F9 /* Pods-Flavor.debug.xcconfig */;
+			baseConfigurationReference = C0374FA7033F9CC4B0193AB44E8A440B /* Pods-Flavor.debug.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
 				CLANG_ENABLE_OBJC_WEAK = NO;
@@ -743,6 +862,15 @@
 			buildConfigurations = (
 				7653982B685BE64C4D0247208D60A7AA /* Debug */,
 				CFF7F19A5A415F94B6829CC6FEB2C387 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F95DD43EDABFAC723032FDFB96666CC9 /* Build configuration list for PBXNativeTarget "Pods-FlavorTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				75A46438AFFDC629324E11CB0CFB9555 /* Debug */,
+				2355C510B1ADB069DD76607B04C6B1E0 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
