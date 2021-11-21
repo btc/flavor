@@ -6,8 +6,6 @@
 //
 
 import SwiftUI
-import Swinject
-import KitchenCommon
 
 @main
 struct FlavorApp: App {
