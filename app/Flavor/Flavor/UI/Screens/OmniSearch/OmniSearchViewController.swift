@@ -7,8 +7,33 @@
 
 import Foundation
 import UIKit
+import SFSafeSymbols
 
 class OmniSearchViewController: UIViewController {
+
+    private var contentView: UITableView = {
+        let v = UITableView(frame: .null, style: .plain) // TODO: correct style?
+        return v
+    }()
+
+    private lazy var shareButton: UIButton = {
+        let image = UIImage(systemSymbol: SFSymbol.squareAndArrowUp)
+        let v = UIButton(primaryAction: UIAction(title: "", image: image) {
+            [weak self] _ in
+            self?.sharePairings.execute()
+        })
+        return v
+    }()
+
+    private lazy var saveButton: UIButton = {
+        let image = UIImage(systemSymbol: SFSymbol.bookmark)
+        let v = UIButton(primaryAction: UIAction(title: "", image: image) {
+            [weak self] _ in
+            // TODO save selection
+        })
+        return v
+    }()
+
     private let sharePairings: SharePairings
 
     init(sharePairings: SharePairings) {
