@@ -286,12 +286,12 @@
 		6BE2AC21264C635D0060062B /* MultiSearch */ = {
 			isa = PBXGroup;
 			children = (
+				6BE2AC24264C6AAB0060062B /* MultiSearchViewController.swift */,
 				6BB8DB01266D16AB006C7659 /* InventoryButton.swift */,
 				6BB8DAFF266C68DD006C7659 /* TableItemCell.swift */,
 				6BE2AC2E264DFBF40060062B /* InitialModel.swift */,
 				6BE2AC2A264CD7FA0060062B /* ManyModel.swift */,
 				6BE2AC22264C63E80060062B /* MultiSearchView.swift */,
-				6BE2AC24264C6AAB0060062B /* MultiSearchViewController.swift */,
 				6BB8DAF8266AAB22006C7659 /* InventoryViewController.swift */,
 				6B07379726684C5200B22ADC /* RecipeList.swift */,
 				6B915B1A26509AC700F45CD9 /* Observer.swift */,
