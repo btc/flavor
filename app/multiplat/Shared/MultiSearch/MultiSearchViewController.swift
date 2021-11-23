@@ -68,6 +68,13 @@ class MultiSearchViewController: UIViewController {
         
         view.addSubview(contentView)
         
+        setupNavigation()
+
+        coordinator.manage(view: contentView)
+        coordinator.observer = self
+    }
+
+    private func setupNavigation() {
         let swiftUI = HomeSearchResultsView(query: query)
             .onIngredientSelected { [weak self] g in
                 guard let this = self else {
@@ -97,9 +104,6 @@ class MultiSearchViewController: UIViewController {
             UIBarButtonItem(customView: saveButton)
         ]
         navigationController?.navigationBar.prefersLargeTitles = true
-
-        coordinator.manage(view: contentView)
-        coordinator.observer = self
     }
     
     override func viewDidLayoutSubviews() {
