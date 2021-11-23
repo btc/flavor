@@ -32,10 +32,8 @@
 		6BB8DAFE266C2933006C7659 /* SwipyCell in Frameworks */ = {isa = PBXBuildFile; productRef = 6BB8DAFD266C2933006C7659 /* SwipyCell */; };
 		6BB8DB00266C68DD006C7659 /* TableItemCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BB8DAFF266C68DD006C7659 /* TableItemCell.swift */; };
 		6BB8DB02266D16AB006C7659 /* InventoryButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BB8DB01266D16AB006C7659 /* InventoryButton.swift */; };
-		6BBB91E826488AE100D8856E /* HomeTableHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BBB91E726488AE100D8856E /* HomeTableHeaderView.swift */; };
 		6BDC126F264F13B300175AA2 /* SelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BDC126E264F13B300175AA2 /* SelectionView.swift */; };
 		6BE0ADD026435F650000FAF8 /* HomeSearchResultsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE0ADCF26435F650000FAF8 /* HomeSearchResultsView.swift */; };
-		6BE0ADE5264424EF0000FAF8 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE0ADE4264424EF0000FAF8 /* HomeView.swift */; };
 		6BE2AC23264C63E80060062B /* MultiSearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE2AC22264C63E80060062B /* MultiSearchView.swift */; };
 		6BE2AC25264C6AAB0060062B /* MultiSearchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE2AC24264C6AAB0060062B /* MultiSearchViewController.swift */; };
 		6BE2AC2B264CD7FA0060062B /* ManyModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE2AC2A264CD7FA0060062B /* ManyModel.swift */; };
@@ -44,7 +42,6 @@
 		6BE2AC37264E48FD0060062B /* TableSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE2AC36264E48FD0060062B /* TableSection.swift */; };
 		6BE397322625056C0078EEBD /* TagCloudView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE397312625056C0078EEBD /* TagCloudView.swift */; };
 		6BFE19B22645784C00D2A98C /* Color+Style.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BFE19B12645784C00D2A98C /* Color+Style.swift */; };
-		6BFE19C12645A25500D2A98C /* IngredientView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BFE19C02645A25500D2A98C /* IngredientView.swift */; };
 		6BFE19DB2645BAEF00D2A98C /* bookish-regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 6BFE19DA2645BAEF00D2A98C /* bookish-regular.ttf */; };
 /* End PBXBuildFile section */
 
@@ -85,10 +82,8 @@
 		6BB8DAF8266AAB22006C7659 /* InventoryViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InventoryViewController.swift; sourceTree = "<group>"; };
 		6BB8DAFF266C68DD006C7659 /* TableItemCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableItemCell.swift; sourceTree = "<group>"; };
 		6BB8DB01266D16AB006C7659 /* InventoryButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InventoryButton.swift; sourceTree = "<group>"; };
-		6BBB91E726488AE100D8856E /* HomeTableHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeTableHeaderView.swift; sourceTree = "<group>"; };
 		6BDC126E264F13B300175AA2 /* SelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectionView.swift; sourceTree = "<group>"; };
 		6BE0ADCF26435F650000FAF8 /* HomeSearchResultsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeSearchResultsView.swift; sourceTree = "<group>"; };
-		6BE0ADE4264424EF0000FAF8 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		6BE2AC22264C63E80060062B /* MultiSearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultiSearchView.swift; sourceTree = "<group>"; };
 		6BE2AC24264C6AAB0060062B /* MultiSearchViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultiSearchViewController.swift; sourceTree = "<group>"; };
 		6BE2AC2A264CD7FA0060062B /* ManyModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManyModel.swift; sourceTree = "<group>"; };
@@ -97,7 +92,6 @@
 		6BE2AC36264E48FD0060062B /* TableSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableSection.swift; sourceTree = "<group>"; };
 		6BE397312625056C0078EEBD /* TagCloudView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagCloudView.swift; sourceTree = "<group>"; };
 		6BFE19B12645784C00D2A98C /* Color+Style.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Style.swift"; sourceTree = "<group>"; };
-		6BFE19C02645A25500D2A98C /* IngredientView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IngredientView.swift; sourceTree = "<group>"; };
 		6BFE19DA2645BAEF00D2A98C /* bookish-regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "bookish-regular.ttf"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -137,9 +131,6 @@
 		6B513DBE264B1008008D3DA8 /* Home */ = {
 			isa = PBXGroup;
 			children = (
-				6BE0ADE4264424EF0000FAF8 /* HomeView.swift */,
-				6BFE19C02645A25500D2A98C /* IngredientView.swift */,
-				6BBB91E726488AE100D8856E /* HomeTableHeaderView.swift */,
 				6BE0ADCF26435F650000FAF8 /* HomeSearchResultsView.swift */,
 			);
 			path = Home;
@@ -395,10 +386,8 @@
 				6B20648B2674518C00563ED7 /* MyStuffViewController.swift in Sources */,
 				6BE2AC23264C63E80060062B /* MultiSearchView.swift in Sources */,
 				6B20648D26755E6100563ED7 /* UIViewController+TabBar.swift in Sources */,
-				6BE0ADE5264424EF0000FAF8 /* HomeView.swift in Sources */,
 				6B7C387225EF62CF00AF497F /* TabbedContentView.swift in Sources */,
 				6B43AE062639E50300F8C07E /* IngredientListDetailView.swift in Sources */,
-				6BFE19C12645A25500D2A98C /* IngredientView.swift in Sources */,
 				6BB8DB00266C68DD006C7659 /* TableItemCell.swift in Sources */,
 				6B915B1D265203CE00F45CD9 /* TableHeaderView.swift in Sources */,
 				6BE2AC37264E48FD0060062B /* TableSection.swift in Sources */,
@@ -411,7 +400,6 @@
 				6B7C387025EF62CF00AF497F /* FlavorApp.swift in Sources */,
 				6BB8DB02266D16AB006C7659 /* InventoryButton.swift in Sources */,
 				6BFE19B22645784C00D2A98C /* Color+Style.swift in Sources */,
-				6BBB91E826488AE100D8856E /* HomeTableHeaderView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
