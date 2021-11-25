@@ -1,4 +1,4 @@
-![flavor-vision](https://user-images.githubusercontent.com/734339/142224900-330ebedb-68ce-4cd1-98e7-884f32ce1e0f.png)
+<img width="1071" alt="image" src="https://user-images.githubusercontent.com/734339/143391947-083b1475-3e7b-4661-8af1-caf2e596b2fe.png">
 
 [![Rust](https://github.com/btc/flavordb/actions/workflows/rust.yml/badge.svg)](https://github.com/btc/flavordb/actions/workflows/rust.yml)
 
@@ -40,6 +40,8 @@ For more info, see: https://git-lfs.github.com
 * This project uses [poetry.](https://python-poetry.org/docs/basic-usage/) [Install](https://python-poetry.org/docs/#osx-linux-bashonwindows-install-instructions)
 * For managing Python versions on your local machine, we recommended [pyenv](https://github.com/pyenv/pyenv#installation). Install: `brew install pyenv`
 
+![image](https://user-images.githubusercontent.com/734339/143391997-33eed52b-acde-4e05-9a6b-23ca3ec8a58c.png)
+
 [basecamp]: https://3.basecamp.com/4989531/buckets/20889696/questionnaires/3479060290
 [figma]: https://www.figma.com/file/kMzZ2PSjAURY9ikHp5KFmf/Flavor-DB-(Brain-%2B-Sage-version)?node-id=0%3A1
 [jira]: https://flavordb.atlassian.net/issues/?filter=10001
@@ -47,3 +49,4 @@ For more info, see: https://git-lfs.github.com
 [banner]: docs/uspto.png
 [cart]: https://github.com/Carthage/Carthage#adding-frameworks-to-an-application
 [combine]: https://developer.apple.com/documentation/combine/receiving_and_handling_events_with_combine
+
