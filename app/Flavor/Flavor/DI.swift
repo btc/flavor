@@ -16,6 +16,13 @@ class DI {
 
         container.register(TabBarController.self) { _ in TabBarController() }
         container.register(MyStuffViewController.self) { _ in MyStuffViewController() }
+        /*
+        container.register(PairingSuggestionsPresenter.self) { r in
+            PairingSuggestionsPresenter()
+        }.initCompleted { r, p in
+            p.delegate = r.resolve(OmniSearchViewController.self)!
+        }
+         */
         container.register(OmniSearchViewController.self) { r in
             OmniSearchViewController(
                 sharePairings: r.resolve(SharePairings.self)!
