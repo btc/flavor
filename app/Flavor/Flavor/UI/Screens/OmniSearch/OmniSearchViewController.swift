@@ -11,6 +11,8 @@ import SFSafeSymbols
 
 class OmniSearchViewController: UIViewController {
 
+    private lazy var dataSource = makeDataSource()
+
     private var contentView: UITableView = {
         let v = UITableView(frame: .null, style: .plain) // TODO: correct style?
         return v
@@ -49,6 +51,38 @@ class OmniSearchViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
+        setupTableView()
+    }
+
+    private func setupTableView() {
         view.addSubview(contentView)
+    }
+
+    private func setupNavigation() {
+
+    }
+}
+
+private extension OmniSearchViewController {
+    func makeDataSource() -> UITableViewDiffableDataSource<Int, Int> {
+       // let cellRegistration = makeCell()
+      //  let header = makeHeader()
+
+        let dataSource = UITableViewDiffableDataSource<Int, Int>( tableView: contentView) {
+            view, indexPath, item in
+            if let cell = view.dequeueReusableCell(
+                withIdentifier: TableItemCell.reuseIdentifier) as? TableItemCell {
+                return cell
+            }
+            return DI.container.resolve(TableItemCell.self)!
+        }
+
+        return dataSource
+    }
+}
+
+extension OmniSearchViewController: PairingSuggestionsPresenterDelegate {
+    func foo() {
+        // TODO
     }
 }
