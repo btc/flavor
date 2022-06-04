@@ -1,6 +1,6 @@
 module github.com/btc/flavordb
 
-go 1.14
+go 1.18
 
 require (
 	github.com/cenkalti/backoff/v3 v3.2.2 // indirect
