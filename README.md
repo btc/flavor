@@ -19,6 +19,8 @@ Right now, there is one usage of Rust. It's the ETL pipeline that transforms the
 ---
 # iOS
 ## getting started
+1. Complete the Rust setup.
+1. Complete the Git LFS setup.
 1. `brew install protobuf`
 1. `brew install swift-protobuf`
 1. `make generate` to populate the app with ingredient data
