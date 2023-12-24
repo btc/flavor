@@ -92,7 +92,7 @@ pub fn run() -> Result<()> {
     }
 
     let titles_raw: Vec<&str> =
-        htmls.iter().map(|x| x.title).collect();
+        htmls.iter().map(|x| x.title.as_str()).collect();
     assert_eq!(titles_raw.iter().unique().count(), titles_raw.len());
 
     let titles_htmls: Vec<Html> =
