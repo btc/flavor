@@ -48,3 +48,8 @@ install_fastlane_macos:
 fmt:
 	cargo fmt
 	cargo fix
+
+dev_ios:
+	brew bundle
+	gem install bundler
+	bundle install

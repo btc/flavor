@@ -1,0 +1,11 @@
+workspace 'xcode'
+
+target 'Flavor' do
+    platform :ios, '15.0'
+    pod 'R.swift' 
+    project 'Flavor/Flavor.xcodeproj'
+
+    target 'FlavorTests' do
+        inherit! :search_paths
+    end
+end

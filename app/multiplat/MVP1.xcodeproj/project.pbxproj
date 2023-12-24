@@ -9,29 +9,19 @@
 /* Begin PBXBuildFile section */
 		6B07379826684C5200B22ADC /* RecipeList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B07379726684C5200B22ADC /* RecipeList.swift */; };
 		6B0E97C025F480E500198DDC /* SearchQueryTokensView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B0E97BF25F480E500198DDC /* SearchQueryTokensView.swift */; };
-		6B0E97C125F480E500198DDC /* SearchQueryTokensView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B0E97BF25F480E500198DDC /* SearchQueryTokensView.swift */; };
 		6B0E97D225F4836A00198DDC /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B0E97D125F4836A00198DDC /* SearchView.swift */; };
-		6B0E97D325F4836A00198DDC /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B0E97D125F4836A00198DDC /* SearchView.swift */; };
-		6B1ABFA925F74DE500D66230 /* SwiftUIX in Frameworks */ = {isa = PBXBuildFile; productRef = 6B1ABFA825F74DE500D66230 /* SwiftUIX */; };
 		6B20648B2674518C00563ED7 /* MyStuffViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B20648A2674518C00563ED7 /* MyStuffViewController.swift */; };
 		6B20648D26755E6100563ED7 /* UIViewController+TabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B20648C26755E6100563ED7 /* UIViewController+TabBar.swift */; };
 		6B33C5E32668926500C73197 /* URLImage in Frameworks */ = {isa = PBXBuildFile; productRef = 6B33C5E22668926500C73197 /* URLImage */; };
 		6B416F4D2652E32900099DF7 /* SnapKit in Frameworks */ = {isa = PBXBuildFile; productRef = 6B416F4C2652E32900099DF7 /* SnapKit */; };
 		6B43AE062639E50300F8C07E /* IngredientListDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B43AE052639E50300F8C07E /* IngredientListDetailView.swift */; };
-		6B43AE072639E50300F8C07E /* IngredientListDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B43AE052639E50300F8C07E /* IngredientListDetailView.swift */; };
 		6B449DB426560EDD00FC4329 /* TableItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B449DB326560EDD00FC4329 /* TableItem.swift */; };
 		6B513DC1264B110C008D3DA8 /* Util.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B513DC0264B110C008D3DA8 /* Util.swift */; };
-		6B513DC2264B110C008D3DA8 /* Util.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B513DC0264B110C008D3DA8 /* Util.swift */; };
 		6B7C386325EF62CF00AF497F /* Tests_iOS.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B7C386225EF62CF00AF497F /* Tests_iOS.swift */; };
-		6B7C386E25EF62CF00AF497F /* Tests_macOS.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B7C386D25EF62CF00AF497F /* Tests_macOS.swift */; };
 		6B7C387025EF62CF00AF497F /* FlavorApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B7C384725EF62CE00AF497F /* FlavorApp.swift */; };
-		6B7C387125EF62CF00AF497F /* FlavorApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B7C384725EF62CE00AF497F /* FlavorApp.swift */; };
 		6B7C387225EF62CF00AF497F /* TabbedContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B7C384825EF62CE00AF497F /* TabbedContentView.swift */; };
-		6B7C387325EF62CF00AF497F /* TabbedContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B7C384825EF62CE00AF497F /* TabbedContentView.swift */; };
 		6B7C387425EF62CF00AF497F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6B7C384925EF62CF00AF497F /* Assets.xcassets */; };
-		6B7C387525EF62CF00AF497F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6B7C384925EF62CF00AF497F /* Assets.xcassets */; };
 		6B7C388A25EF62E900AF497F /* KitchenCommon in Frameworks */ = {isa = PBXBuildFile; productRef = 6B7C388925EF62E900AF497F /* KitchenCommon */; };
-		6B7C389025EF634900AF497F /* KitchenCommon in Frameworks */ = {isa = PBXBuildFile; productRef = 6B7C388F25EF634900AF497F /* KitchenCommon */; };
 		6B915B1B26509AC700F45CD9 /* Observer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B915B1A26509AC700F45CD9 /* Observer.swift */; };
 		6B915B1D265203CE00F45CD9 /* TableHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B915B1C265203CE00F45CD9 /* TableHeaderView.swift */; };
 		6B9B28E025F4A07600B1E611 /* SwiftUIX in Frameworks */ = {isa = PBXBuildFile; productRef = 6B9B28DF25F4A07600B1E611 /* SwiftUIX */; };
@@ -42,30 +32,17 @@
 		6BB8DAFE266C2933006C7659 /* SwipyCell in Frameworks */ = {isa = PBXBuildFile; productRef = 6BB8DAFD266C2933006C7659 /* SwipyCell */; };
 		6BB8DB00266C68DD006C7659 /* TableItemCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BB8DAFF266C68DD006C7659 /* TableItemCell.swift */; };
 		6BB8DB02266D16AB006C7659 /* InventoryButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BB8DB01266D16AB006C7659 /* InventoryButton.swift */; };
-		6BBB91E826488AE100D8856E /* HomeTableHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BBB91E726488AE100D8856E /* HomeTableHeaderView.swift */; };
-		6BBB91E926488AE100D8856E /* HomeTableHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BBB91E726488AE100D8856E /* HomeTableHeaderView.swift */; };
 		6BDC126F264F13B300175AA2 /* SelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BDC126E264F13B300175AA2 /* SelectionView.swift */; };
 		6BE0ADD026435F650000FAF8 /* HomeSearchResultsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE0ADCF26435F650000FAF8 /* HomeSearchResultsView.swift */; };
-		6BE0ADD126435F650000FAF8 /* HomeSearchResultsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE0ADCF26435F650000FAF8 /* HomeSearchResultsView.swift */; };
-		6BE0ADE5264424EF0000FAF8 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE0ADE4264424EF0000FAF8 /* HomeView.swift */; };
-		6BE0ADE6264424EF0000FAF8 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE0ADE4264424EF0000FAF8 /* HomeView.swift */; };
 		6BE2AC23264C63E80060062B /* MultiSearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE2AC22264C63E80060062B /* MultiSearchView.swift */; };
 		6BE2AC25264C6AAB0060062B /* MultiSearchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE2AC24264C6AAB0060062B /* MultiSearchViewController.swift */; };
-		6BE2AC29264CD7F00060062B /* SingleModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE2AC28264CD7F00060062B /* SingleModel.swift */; };
 		6BE2AC2B264CD7FA0060062B /* ManyModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE2AC2A264CD7FA0060062B /* ManyModel.swift */; };
 		6BE2AC2F264DFBF40060062B /* InitialModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE2AC2E264DFBF40060062B /* InitialModel.swift */; };
-		6BE2AC31264E06C70060062B /* TableDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE2AC30264E06C70060062B /* TableDataSource.swift */; };
-		6BE2AC33264E1EA60060062B /* Coordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE2AC32264E1EA60060062B /* Coordinator.swift */; };
 		6BE2AC35264E48930060062B /* SnapshotStrategy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE2AC34264E48930060062B /* SnapshotStrategy.swift */; };
 		6BE2AC37264E48FD0060062B /* TableSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE2AC36264E48FD0060062B /* TableSection.swift */; };
 		6BE397322625056C0078EEBD /* TagCloudView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE397312625056C0078EEBD /* TagCloudView.swift */; };
-		6BE397332625056C0078EEBD /* TagCloudView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE397312625056C0078EEBD /* TagCloudView.swift */; };
 		6BFE19B22645784C00D2A98C /* Color+Style.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BFE19B12645784C00D2A98C /* Color+Style.swift */; };
-		6BFE19B32645784C00D2A98C /* Color+Style.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BFE19B12645784C00D2A98C /* Color+Style.swift */; };
-		6BFE19C12645A25500D2A98C /* IngredientView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BFE19C02645A25500D2A98C /* IngredientView.swift */; };
-		6BFE19C22645A25500D2A98C /* IngredientView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BFE19C02645A25500D2A98C /* IngredientView.swift */; };
 		6BFE19DB2645BAEF00D2A98C /* bookish-regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 6BFE19DA2645BAEF00D2A98C /* bookish-regular.ttf */; };
-		6BFE19DC2645BAEF00D2A98C /* bookish-regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 6BFE19DA2645BAEF00D2A98C /* bookish-regular.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -75,13 +52,6 @@
 			proxyType = 1;
 			remoteGlobalIDString = 6B7C384D25EF62CF00AF497F;
 			remoteInfo = "multiplat (iOS)";
-		};
-		6B7C386A25EF62CF00AF497F /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 6B7C384225EF62CE00AF497F /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 6B7C385525EF62CF00AF497F;
-			remoteInfo = "multiplat (macOS)";
 		};
 /* End PBXContainerItemProxy section */
 
@@ -99,13 +69,11 @@
 		6B7C384925EF62CF00AF497F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		6B7C384E25EF62CF00AF497F /* MVP1.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MVP1.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		6B7C385125EF62CF00AF497F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		6B7C385625EF62CF00AF497F /* MVP1.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MVP1.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		6B7C385825EF62CF00AF497F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		6B7C385925EF62CF00AF497F /* macOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = macOS.entitlements; sourceTree = "<group>"; };
 		6B7C385E25EF62CF00AF497F /* Tests iOS.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Tests iOS.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		6B7C386225EF62CF00AF497F /* Tests_iOS.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tests_iOS.swift; sourceTree = "<group>"; };
 		6B7C386425EF62CF00AF497F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		6B7C386925EF62CF00AF497F /* Tests macOS.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Tests macOS.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		6B7C386D25EF62CF00AF497F /* Tests_macOS.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tests_macOS.swift; sourceTree = "<group>"; };
 		6B7C386F25EF62CF00AF497F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		6B915B1A26509AC700F45CD9 /* Observer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Observer.swift; sourceTree = "<group>"; };
@@ -114,22 +82,16 @@
 		6BB8DAF8266AAB22006C7659 /* InventoryViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InventoryViewController.swift; sourceTree = "<group>"; };
 		6BB8DAFF266C68DD006C7659 /* TableItemCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableItemCell.swift; sourceTree = "<group>"; };
 		6BB8DB01266D16AB006C7659 /* InventoryButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InventoryButton.swift; sourceTree = "<group>"; };
-		6BBB91E726488AE100D8856E /* HomeTableHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeTableHeaderView.swift; sourceTree = "<group>"; };
 		6BDC126E264F13B300175AA2 /* SelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectionView.swift; sourceTree = "<group>"; };
 		6BE0ADCF26435F650000FAF8 /* HomeSearchResultsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeSearchResultsView.swift; sourceTree = "<group>"; };
-		6BE0ADE4264424EF0000FAF8 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		6BE2AC22264C63E80060062B /* MultiSearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultiSearchView.swift; sourceTree = "<group>"; };
 		6BE2AC24264C6AAB0060062B /* MultiSearchViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultiSearchViewController.swift; sourceTree = "<group>"; };
-		6BE2AC28264CD7F00060062B /* SingleModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SingleModel.swift; sourceTree = "<group>"; };
 		6BE2AC2A264CD7FA0060062B /* ManyModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManyModel.swift; sourceTree = "<group>"; };
 		6BE2AC2E264DFBF40060062B /* InitialModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InitialModel.swift; sourceTree = "<group>"; };
-		6BE2AC30264E06C70060062B /* TableDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableDataSource.swift; sourceTree = "<group>"; };
-		6BE2AC32264E1EA60060062B /* Coordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Coordinator.swift; sourceTree = "<group>"; };
 		6BE2AC34264E48930060062B /* SnapshotStrategy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnapshotStrategy.swift; sourceTree = "<group>"; };
 		6BE2AC36264E48FD0060062B /* TableSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableSection.swift; sourceTree = "<group>"; };
 		6BE397312625056C0078EEBD /* TagCloudView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagCloudView.swift; sourceTree = "<group>"; };
 		6BFE19B12645784C00D2A98C /* Color+Style.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Style.swift"; sourceTree = "<group>"; };
-		6BFE19C02645A25500D2A98C /* IngredientView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IngredientView.swift; sourceTree = "<group>"; };
 		6BFE19DA2645BAEF00D2A98C /* bookish-regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "bookish-regular.ttf"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -148,23 +110,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		6B7C385325EF62CF00AF497F /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				6B7C389025EF634900AF497F /* KitchenCommon in Frameworks */,
-				6B1ABFA925F74DE500D66230 /* SwiftUIX in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		6B7C385B25EF62CF00AF497F /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		6B7C386625EF62CF00AF497F /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -185,9 +131,6 @@
 		6B513DBE264B1008008D3DA8 /* Home */ = {
 			isa = PBXGroup;
 			children = (
-				6BE0ADE4264424EF0000FAF8 /* HomeView.swift */,
-				6BFE19C02645A25500D2A98C /* IngredientView.swift */,
-				6BBB91E726488AE100D8856E /* HomeTableHeaderView.swift */,
 				6BE0ADCF26435F650000FAF8 /* HomeSearchResultsView.swift */,
 			);
 			path = Home;
@@ -240,9 +183,7 @@
 			isa = PBXGroup;
 			children = (
 				6B7C384E25EF62CF00AF497F /* MVP1.app */,
-				6B7C385625EF62CF00AF497F /* MVP1.app */,
 				6B7C385E25EF62CF00AF497F /* Tests iOS.xctest */,
-				6B7C386925EF62CF00AF497F /* Tests macOS.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -292,20 +233,17 @@
 		6BE2AC21264C635D0060062B /* MultiSearch */ = {
 			isa = PBXGroup;
 			children = (
+				6BE2AC24264C6AAB0060062B /* MultiSearchViewController.swift */,
 				6BB8DB01266D16AB006C7659 /* InventoryButton.swift */,
-				6BE2AC32264E1EA60060062B /* Coordinator.swift */,
 				6BB8DAFF266C68DD006C7659 /* TableItemCell.swift */,
 				6BE2AC2E264DFBF40060062B /* InitialModel.swift */,
 				6BE2AC2A264CD7FA0060062B /* ManyModel.swift */,
 				6BE2AC22264C63E80060062B /* MultiSearchView.swift */,
-				6BE2AC24264C6AAB0060062B /* MultiSearchViewController.swift */,
 				6BB8DAF8266AAB22006C7659 /* InventoryViewController.swift */,
 				6B07379726684C5200B22ADC /* RecipeList.swift */,
 				6B915B1A26509AC700F45CD9 /* Observer.swift */,
 				6BDC126E264F13B300175AA2 /* SelectionView.swift */,
-				6BE2AC28264CD7F00060062B /* SingleModel.swift */,
 				6BE2AC34264E48930060062B /* SnapshotStrategy.swift */,
-				6BE2AC30264E06C70060062B /* TableDataSource.swift */,
 				6B915B1C265203CE00F45CD9 /* TableHeaderView.swift */,
 				6B449DB326560EDD00FC4329 /* TableItem.swift */,
 				6BE2AC36264E48FD0060062B /* TableSection.swift */,
@@ -350,27 +288,6 @@
 			productReference = 6B7C384E25EF62CF00AF497F /* MVP1.app */;
 			productType = "com.apple.product-type.application";
 		};
-		6B7C385525EF62CF00AF497F /* MVP1 (macOS) */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 6B7C387B25EF62CF00AF497F /* Build configuration list for PBXNativeTarget "MVP1 (macOS)" */;
-			buildPhases = (
-				6B7C385225EF62CF00AF497F /* Sources */,
-				6B7C385325EF62CF00AF497F /* Frameworks */,
-				6B7C385425EF62CF00AF497F /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			name = "MVP1 (macOS)";
-			packageProductDependencies = (
-				6B7C388F25EF634900AF497F /* KitchenCommon */,
-				6B1ABFA825F74DE500D66230 /* SwiftUIX */,
-			);
-			productName = "multiplat (macOS)";
-			productReference = 6B7C385625EF62CF00AF497F /* MVP1.app */;
-			productType = "com.apple.product-type.application";
-		};
 		6B7C385D25EF62CF00AF497F /* Tests iOS */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 6B7C387E25EF62CF00AF497F /* Build configuration list for PBXNativeTarget "Tests iOS" */;
@@ -389,24 +306,6 @@
 			productReference = 6B7C385E25EF62CF00AF497F /* Tests iOS.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
-		6B7C386825EF62CF00AF497F /* Tests macOS */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 6B7C388125EF62CF00AF497F /* Build configuration list for PBXNativeTarget "Tests macOS" */;
-			buildPhases = (
-				6B7C386525EF62CF00AF497F /* Sources */,
-				6B7C386625EF62CF00AF497F /* Frameworks */,
-				6B7C386725EF62CF00AF497F /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				6B7C386B25EF62CF00AF497F /* PBXTargetDependency */,
-			);
-			name = "Tests macOS";
-			productName = "Tests macOS";
-			productReference = 6B7C386925EF62CF00AF497F /* Tests macOS.xctest */;
-			productType = "com.apple.product-type.bundle.ui-testing";
-		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -419,16 +318,9 @@
 					6B7C384D25EF62CF00AF497F = {
 						CreatedOnToolsVersion = 12.4;
 					};
-					6B7C385525EF62CF00AF497F = {
-						CreatedOnToolsVersion = 12.4;
-					};
 					6B7C385D25EF62CF00AF497F = {
 						CreatedOnToolsVersion = 12.4;
 						TestTargetID = 6B7C384D25EF62CF00AF497F;
-					};
-					6B7C386825EF62CF00AF497F = {
-						CreatedOnToolsVersion = 12.4;
-						TestTargetID = 6B7C385525EF62CF00AF497F;
 					};
 				};
 			};
@@ -453,9 +345,7 @@
 			projectRoot = "";
 			targets = (
 				6B7C384D25EF62CF00AF497F /* MVP1 (iOS) */,
-				6B7C385525EF62CF00AF497F /* MVP1 (macOS) */,
 				6B7C385D25EF62CF00AF497F /* Tests iOS */,
-				6B7C386825EF62CF00AF497F /* Tests macOS */,
 			);
 		};
 /* End PBXProject section */
@@ -470,23 +360,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		6B7C385425EF62CF00AF497F /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				6B7C387525EF62CF00AF497F /* Assets.xcassets in Resources */,
-				6BFE19DC2645BAEF00D2A98C /* bookish-regular.ttf in Resources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		6B7C385C25EF62CF00AF497F /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		6B7C386725EF62CF00AF497F /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -504,7 +378,6 @@
 				6B915B1B26509AC700F45CD9 /* Observer.swift in Sources */,
 				6BB8DAF7266A0EF5006C7659 /* Config.swift in Sources */,
 				6BE2AC2F264DFBF40060062B /* InitialModel.swift in Sources */,
-				6BE2AC29264CD7F00060062B /* SingleModel.swift in Sources */,
 				6BE0ADD026435F650000FAF8 /* HomeSearchResultsView.swift in Sources */,
 				6BE397322625056C0078EEBD /* TagCloudView.swift in Sources */,
 				6BE2AC25264C6AAB0060062B /* MultiSearchViewController.swift in Sources */,
@@ -513,14 +386,11 @@
 				6B20648B2674518C00563ED7 /* MyStuffViewController.swift in Sources */,
 				6BE2AC23264C63E80060062B /* MultiSearchView.swift in Sources */,
 				6B20648D26755E6100563ED7 /* UIViewController+TabBar.swift in Sources */,
-				6BE0ADE5264424EF0000FAF8 /* HomeView.swift in Sources */,
 				6B7C387225EF62CF00AF497F /* TabbedContentView.swift in Sources */,
 				6B43AE062639E50300F8C07E /* IngredientListDetailView.swift in Sources */,
-				6BFE19C12645A25500D2A98C /* IngredientView.swift in Sources */,
 				6BB8DB00266C68DD006C7659 /* TableItemCell.swift in Sources */,
 				6B915B1D265203CE00F45CD9 /* TableHeaderView.swift in Sources */,
 				6BE2AC37264E48FD0060062B /* TableSection.swift in Sources */,
-				6BE2AC31264E06C70060062B /* TableDataSource.swift in Sources */,
 				6B513DC1264B110C008D3DA8 /* Util.swift in Sources */,
 				6BE2AC2B264CD7FA0060062B /* ManyModel.swift in Sources */,
 				6B07379826684C5200B22ADC /* RecipeList.swift in Sources */,
@@ -530,27 +400,6 @@
 				6B7C387025EF62CF00AF497F /* FlavorApp.swift in Sources */,
 				6BB8DB02266D16AB006C7659 /* InventoryButton.swift in Sources */,
 				6BFE19B22645784C00D2A98C /* Color+Style.swift in Sources */,
-				6BBB91E826488AE100D8856E /* HomeTableHeaderView.swift in Sources */,
-				6BE2AC33264E1EA60060062B /* Coordinator.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		6B7C385225EF62CF00AF497F /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				6B0E97D325F4836A00198DDC /* SearchView.swift in Sources */,
-				6B7C387325EF62CF00AF497F /* TabbedContentView.swift in Sources */,
-				6BFE19C22645A25500D2A98C /* IngredientView.swift in Sources */,
-				6BE397332625056C0078EEBD /* TagCloudView.swift in Sources */,
-				6BBB91E926488AE100D8856E /* HomeTableHeaderView.swift in Sources */,
-				6BFE19B32645784C00D2A98C /* Color+Style.swift in Sources */,
-				6B43AE072639E50300F8C07E /* IngredientListDetailView.swift in Sources */,
-				6B513DC2264B110C008D3DA8 /* Util.swift in Sources */,
-				6BE0ADE6264424EF0000FAF8 /* HomeView.swift in Sources */,
-				6B0E97C125F480E500198DDC /* SearchQueryTokensView.swift in Sources */,
-				6BE0ADD126435F650000FAF8 /* HomeSearchResultsView.swift in Sources */,
-				6B7C387125EF62CF00AF497F /* FlavorApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -562,14 +411,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		6B7C386525EF62CF00AF497F /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				6B7C386E25EF62CF00AF497F /* Tests_macOS.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -577,11 +418,6 @@
 			isa = PBXTargetDependency;
 			target = 6B7C384D25EF62CF00AF497F /* MVP1 (iOS) */;
 			targetProxy = 6B7C385F25EF62CF00AF497F /* PBXContainerItemProxy */;
-		};
-		6B7C386B25EF62CF00AF497F /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 6B7C385525EF62CF00AF497F /* MVP1 (macOS) */;
-			targetProxy = 6B7C386A25EF62CF00AF497F /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -704,11 +540,11 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 23;
+				CURRENT_PROJECT_VERSION = 26;
 				DEVELOPMENT_TEAM = 976H852GCK;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = iOS/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -730,11 +566,11 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 23;
+				CURRENT_PROJECT_VERSION = 26;
 				DEVELOPMENT_TEAM = 976H852GCK;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = iOS/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -747,55 +583,6 @@
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VALIDATE_PRODUCT = YES;
-			};
-			name = Release;
-		};
-		6B7C387C25EF62CF00AF497F /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = macOS/macOS.entitlements;
-				CODE_SIGN_IDENTITY = "-";
-				CODE_SIGN_STYLE = Automatic;
-				COMBINE_HIDPI_IMAGES = YES;
-				DEVELOPMENT_TEAM = 976H852GCK;
-				ENABLE_PREVIEWS = YES;
-				INFOPLIST_FILE = macOS/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-				);
-				MACOSX_DEPLOYMENT_TARGET = 11.0;
-				PRODUCT_BUNDLE_IDENTIFIER = flavordb.multiplat;
-				PRODUCT_NAME = MVP1;
-				SDKROOT = macosx;
-				SWIFT_VERSION = 5.0;
-			};
-			name = Debug;
-		};
-		6B7C387D25EF62CF00AF497F /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = macOS/macOS.entitlements;
-				CODE_SIGN_IDENTITY = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
-				COMBINE_HIDPI_IMAGES = YES;
-				DEVELOPMENT_TEAM = 976H852GCK;
-				ENABLE_HARDENED_RUNTIME = YES;
-				ENABLE_PREVIEWS = YES;
-				INFOPLIST_FILE = macOS/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-				);
-				MACOSX_DEPLOYMENT_TARGET = 11.0;
-				PRODUCT_BUNDLE_IDENTIFIER = flavordb.multiplat;
-				PRODUCT_NAME = MVP1;
-				SDKROOT = macosx;
-				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
 		};
@@ -846,50 +633,6 @@
 			};
 			name = Release;
 		};
-		6B7C388225EF62CF00AF497F /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
-				CODE_SIGN_STYLE = Automatic;
-				COMBINE_HIDPI_IMAGES = YES;
-				DEVELOPMENT_TEAM = 976H852GCK;
-				INFOPLIST_FILE = "Tests macOS/Info.plist";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-					"@loader_path/../Frameworks",
-				);
-				MACOSX_DEPLOYMENT_TARGET = 11.1;
-				PRODUCT_BUNDLE_IDENTIFIER = "flavordb.Tests-macOS";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = macosx;
-				SWIFT_VERSION = 5.0;
-				TEST_TARGET_NAME = "multiplat (macOS)";
-			};
-			name = Debug;
-		};
-		6B7C388325EF62CF00AF497F /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
-				CODE_SIGN_STYLE = Automatic;
-				COMBINE_HIDPI_IMAGES = YES;
-				DEVELOPMENT_TEAM = 976H852GCK;
-				INFOPLIST_FILE = "Tests macOS/Info.plist";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-					"@loader_path/../Frameworks",
-				);
-				MACOSX_DEPLOYMENT_TARGET = 11.1;
-				PRODUCT_BUNDLE_IDENTIFIER = "flavordb.Tests-macOS";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = macosx;
-				SWIFT_VERSION = 5.0;
-				TEST_TARGET_NAME = "multiplat (macOS)";
-			};
-			name = Release;
-		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -911,29 +654,11 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		6B7C387B25EF62CF00AF497F /* Build configuration list for PBXNativeTarget "MVP1 (macOS)" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				6B7C387C25EF62CF00AF497F /* Debug */,
-				6B7C387D25EF62CF00AF497F /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 		6B7C387E25EF62CF00AF497F /* Build configuration list for PBXNativeTarget "Tests iOS" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				6B7C387F25EF62CF00AF497F /* Debug */,
 				6B7C388025EF62CF00AF497F /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		6B7C388125EF62CF00AF497F /* Build configuration list for PBXNativeTarget "Tests macOS" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				6B7C388225EF62CF00AF497F /* Debug */,
-				6B7C388325EF62CF00AF497F /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -984,11 +709,6 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		6B1ABFA825F74DE500D66230 /* SwiftUIX */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 6B9B28DE25F4A07600B1E611 /* XCRemoteSwiftPackageReference "SwiftUIX" */;
-			productName = SwiftUIX;
-		};
 		6B33C5E22668926500C73197 /* URLImage */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 6B33C5E12668926500C73197 /* XCRemoteSwiftPackageReference "url-image" */;
@@ -1000,10 +720,6 @@
 			productName = SnapKit;
 		};
 		6B7C388925EF62E900AF497F /* KitchenCommon */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = KitchenCommon;
-		};
-		6B7C388F25EF634900AF497F /* KitchenCommon */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = KitchenCommon;
 		};

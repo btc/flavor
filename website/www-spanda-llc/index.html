@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="manifest" href="/site.webmanifest">
+<title>Spanda, LLC</title>
+<style>
+
+    body {
+    }
+
+    nav .header {
+        height: 46px;
+        background-color: rgb(255, 0, 0);
+    }
+
+    .description {
+        line-height: 1.25;
+        white-space: pre-wrap;
+        font-size: 20px;
+    }
+
+    .splash {
+        margin-top: -48px;
+        position: relative;
+        height: 100vh;
+        width: 100%;
+        -webkit-box-align: center;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .logo {
+        width: 180px;
+        margin-bottom: 30px;
+    }
+
+    span.redacted {
+        color: black;
+        background-color: black;
+    }
+</style>
+</head>
+
+<body>
+    <div class="app-container">
+    <nav class="header">
+        <!-- TODO: handle container/grid and links -->
+    </nav>
+
+    <div class="container col-lg-6">
+        <div class="d-flex splash">
+            <div class="row flex-row align-items-center">
+                <div class="gy-5 left col-xl-6 col-sm-12">
+                    <img class="logo" src="img/Spanda-LLC.svg">
+                    <div class="description">
+Spanda, LLC is an art project that explores <span class="redacted">the relationship between the formless and the manifested world.</span>
+
+<span class="redacted">We believe there is value beyond belief.</span> 
+
+<span class="redacted">We believe the greatest gift we can give to ourselves and others lies in the deepening and broadening of this capacity to hold presence,</span> loving awareness, <span class="redacted">sharing what we already have</span> for the benefit of all.
+</div>
+                </div>
+
+                <div class="gy-5 right col-sm-12 col-xl-6 justify-content-center d-flex">
+                    <a tabindex="0" role="button" data-bs-toggle="popover" data-bs-trigger="focus" title="Flavor for iOS" data-bs-content="Coming Soon">
+                    <img class="flavor d-flex mx-lg-auto" src="img/flavor-icon.svg" width=120px>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <footer>
+    </footer>
+    </div>
+    <!-- Option 1: Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <script>
+        document.write('<script src="http://' + (location.host || 'localhost').split(':')[0] +
+            ':35720/livereload.js?snipver=1"></' + 'script>')
+        </script>
+    <script>
+        var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'))
+        var popoverList = popoverTriggerList.map(function (popoverTriggerEl) {
+            return new bootstrap.Popover(popoverTriggerEl)
+        })
+    </script>
+</body>
+</html>
