@@ -52,7 +52,7 @@ public enum Flavordb_ListEntryState: SwiftProtobuf.Enum {
 
 extension Flavordb_ListEntryState: CaseIterable {
   // The compiler won't synthesize support with the UNRECOGNIZED case.
-  public static var allCases: [Flavordb_ListEntryState] = [
+  public static let allCases: [Flavordb_ListEntryState] = [
     .available,
     .outOfStock,
   ]
@@ -186,7 +186,7 @@ public struct Flavordb_RecipeIndex {
 
 extension Flavordb_RecipeIndex.RecipeType: CaseIterable {
   // The compiler won't synthesize support with the UNRECOGNIZED case.
-  public static var allCases: [Flavordb_RecipeIndex.RecipeType] = [
+  public static let allCases: [Flavordb_RecipeIndex.RecipeType] = [
     .other,
     .nonVegetarian,
     .alcoholic,
@@ -287,6 +287,20 @@ public struct Flavordb_Assoc {
   public init() {}
 }
 
+#if swift(>=5.5) && canImport(_Concurrency)
+extension Flavordb_ListEntryState: @unchecked Sendable {}
+extension Flavordb_TransferContainer: @unchecked Sendable {}
+extension Flavordb_RecipeIndex: @unchecked Sendable {}
+extension Flavordb_RecipeIndex.RecipeType: @unchecked Sendable {}
+extension Flavordb_RecipeIndex.Ingredients: @unchecked Sendable {}
+extension Flavordb_RecipeIndex.Postings: @unchecked Sendable {}
+extension Flavordb_RecipeIndex.Postings.DocumentScore: @unchecked Sendable {}
+extension Flavordb_Clique: @unchecked Sendable {}
+extension Flavordb_Ingredient: @unchecked Sendable {}
+extension Flavordb_Assoc: @unchecked Sendable {}
+extension Flavordb_Assoc.OneOf_Value: @unchecked Sendable {}
+#endif  // swift(>=5.5) && canImport(_Concurrency)
+
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
 
 fileprivate let _protobuf_package = "flavordb"
@@ -327,6 +341,10 @@ extension Flavordb_TransferContainer: SwiftProtobuf.Message, SwiftProtobuf._Mess
   }
 
   public func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
+    // The use of inline closures is to circumvent an issue where the compiler
+    // allocates stack space for every if/case branch local when no optimizations
+    // are enabled. https://github.com/apple/swift-protobuf/issues/1034 and
+    // https://github.com/apple/swift-protobuf/issues/1182
     if !self.ingredients.isEmpty {
       try visitor.visitRepeatedMessageField(value: self.ingredients, fieldNumber: 1)
     }
@@ -342,9 +360,9 @@ extension Flavordb_TransferContainer: SwiftProtobuf.Message, SwiftProtobuf._Mess
     if self.count != 0 {
       try visitor.visitSingularInt64Field(value: self.count, fieldNumber: 5)
     }
-    if let v = self._recipes {
+    try { if let v = self._recipes {
       try visitor.visitSingularMessageField(value: v, fieldNumber: 6)
-    }
+    } }()
     try unknownFields.traverse(visitor: &visitor)
   }
 
@@ -676,8 +694,9 @@ extension Flavordb_Assoc: SwiftProtobuf.Message, SwiftProtobuf._MessageImplement
 
   public func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
     // The use of inline closures is to circumvent an issue where the compiler
-    // allocates stack space for every case branch when no optimizations are
-    // enabled. https://github.com/apple/swift-protobuf/issues/1034
+    // allocates stack space for every if/case branch local when no optimizations
+    // are enabled. https://github.com/apple/swift-protobuf/issues/1034 and
+    // https://github.com/apple/swift-protobuf/issues/1182
     switch self.value {
     case .id?: try {
       guard case .id(let v)? = self.value else { preconditionFailure() }
