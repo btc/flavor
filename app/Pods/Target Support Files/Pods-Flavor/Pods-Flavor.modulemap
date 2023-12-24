@@ -1,0 +1,6 @@
+module Pods_Flavor {
+  umbrella header "Pods-Flavor-umbrella.h"
+
+  export *
+  module * { export * }
+}

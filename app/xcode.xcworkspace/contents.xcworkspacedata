@@ -2,18 +2,15 @@
 <Workspace
    version = "1.0">
    <FileRef
+      location = "group:Flavor/Flavor.xcodeproj">
+   </FileRef>
+   <FileRef
       location = "group:multiplat/MVP1.xcodeproj">
-   </FileRef>
-   <FileRef
-      location = "group:mac2/macOS Browser Prototype.xcodeproj">
-   </FileRef>
-   <FileRef
-      location = "group:macapp/macOS First Prototype.xcodeproj">
    </FileRef>
    <FileRef
       location = "group:KitchenCommon">
    </FileRef>
    <FileRef
-      location = "group:macapp/Pods/Pods.xcodeproj">
+      location = "group:Pods/Pods.xcodeproj">
    </FileRef>
 </Workspace>
