@@ -17,7 +17,7 @@ derive_more = "0.99.14"
 reqwest = { version = "*", features = ["blocking"] }
 image = "*"
 rayon = "*"
-backoff = "0.3.0"
+backoff = "0.3"
 color-thief = "0.2.1"
 rgb = "0.8.27"
 
