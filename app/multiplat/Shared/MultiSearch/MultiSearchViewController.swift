@@ -253,6 +253,28 @@ extension MultiSearchViewController: CoordinatorObserver {
             }
         }
     }
+    
+    func refreshTableView() {
+        let currentOffset = contentView.contentOffset
+        contentView.reloadData()
+        contentView.layoutIfNeeded()
+        contentView.setContentOffset(currentOffset, animated: false)
+        refreshHeaders()
+    }
+    
+    private func refreshHeaders() {
+        let visibleSectionIndices = self.contentView.indexPathsForVisibleRows?.map { $0.section } ?? []
+        let uniqueVisibleSectionIndices = Set(visibleSectionIndices)
+        
+        for sectionIndex in uniqueVisibleSectionIndices {
+            if let header = contentView.headerView(forSection: sectionIndex) as? TableHeaderView {
+                if let section = self.coordinator.dataSource?.snapshot().sectionIdentifiers[sectionIndex] {
+                    header.section = section
+                }
+            }
+        }
+    }
+    
 }
 
 class Coordinator: SwipyCellDelegate {
@@ -408,11 +430,11 @@ class Coordinator: SwipyCellDelegate {
                     let items = snapshot.itemIdentifiers(inSection: .recipes)
                     self.dataSource?.setNeedsConfiguration(items: items)
                 }
+                self.observer?.refreshTableView()
             }
             self.observer?.coordinatorChanged()
         }
     }
-
     // MARK: - Fetch
 
     func prefetchItemsAt(indexPaths: [IndexPath]) {
