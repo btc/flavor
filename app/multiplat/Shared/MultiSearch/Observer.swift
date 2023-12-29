@@ -16,6 +16,7 @@ protocol CoordinatorObserver: AnyObject {
     func saveSelection()
     func shareRecipe(_ r: Recipe)
     func changeTabBar(hidden: Bool)
+    func refreshTableView()
 }
 
 class Observation {
