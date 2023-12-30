@@ -257,6 +257,9 @@ extension MultiSearchViewController: CoordinatorObserver {
     func refreshTableView() {
         let currentOffset = contentView.contentOffset
         let selectedIndexPaths = contentView.indexPathsForSelectedRows
+        
+        
+        
         contentView.reloadData()
         contentView.layoutIfNeeded()
         contentView.setContentOffset(currentOffset, animated: false)
@@ -373,6 +376,7 @@ class Coordinator: SwipyCellDelegate {
         switch item {
         case let .ingredient(g):
             selection.insert(g.id)
+            _ = store.inventory.add(ingredient: g.id)
         case let .recipe(r):
             observer?.recipeSelected(r: r)
         }
@@ -673,7 +677,7 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, U
         guard let item = self.itemIdentifier(for: indexPath) else {
             return nil
         }
-
+        print("Context menu requested for indexPath: \(indexPath), item: \(item)")
         switch item {
         case let .ingredient(g):
             return contextMenuConfigurationFor(ingredient: g, at: indexPath)
