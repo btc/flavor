@@ -256,10 +256,15 @@ extension MultiSearchViewController: CoordinatorObserver {
     
     func refreshTableView() {
         let currentOffset = contentView.contentOffset
+        let selectedIndexPaths = contentView.indexPathsForSelectedRows
         contentView.reloadData()
         contentView.layoutIfNeeded()
         contentView.setContentOffset(currentOffset, animated: false)
         refreshHeaders()
+    
+        selectedIndexPaths?.forEach { indexPath in
+                contentView.selectRow(at: indexPath, animated: false, scrollPosition: .none)
+            }
     }
     
     private func refreshHeaders() {
