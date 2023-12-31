@@ -690,7 +690,8 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, U
         return UIContextMenuConfiguration(identifier: nil, previewProvider: nil) { _ in
 
             let inInventory = self.coordinator.store.inventory.contains(ingredient: g.id)
-
+            let inSelection = self.coordinator.selection.contains(g.id)
+            
             return UIMenu(title: "", children: [
                 UIAction(
                     title: NSLocalizedString(inInventory
@@ -699,19 +700,28 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, U
                                     ? Config.inventorySymbolRemove : Config.inventorySymbolAdd)
                 ) { _ in
                     self.coordinator.toggleInventory(g)
+                   
                 },
                 UIAction(
-                    title: NSLocalizedString("Add to Selection", comment: ""),
-                    image: UIImage(systemName: "plus")
-                ) { _ in
-                    guard let item = self.itemIdentifier(for: indexPath) else {
-                        return
-                    }
-                    self.coordinator.didSelect(item: item)
+                        title: NSLocalizedString(inSelection
+                                                    ? "Remove from Selection" : "Add to Selection", comment: ""),
+                                image: UIImage(systemName: inSelection
+                                                ? "minus.circle.fill" : "plus.circle.fill")
+                        )  { _ in
+                            guard let item = self.itemIdentifier(for: indexPath) else {
+                                return
+                            }
+                            if inSelection {
+                                // Item is already in the selection, so remove it
+                                self.coordinator.didDeselect(item: item)
+                            } else {
+                                // Item is not in the selection, so add it
+                                self.coordinator.didSelect(item: item)
+                            }
+                        }
+                    ])
                 }
-            ])
-        }
-    }
+            }
 
     func contextMenuConfigurationFor(recipe: Recipe) -> UIContextMenuConfiguration? {
         return UIContextMenuConfiguration(identifier: nil, previewProvider: nil) { _ in
