@@ -2,6 +2,8 @@
 
 [![Rust](https://github.com/btc/flavordb/actions/workflows/rust.yml/badge.svg)](https://github.com/btc/flavordb/actions/workflows/rust.yml)
 
+[Xcode Cloud Usage](https://appstoreconnect.apple.com/teams/69a6de7b-0dd7-47e3-e053-5b8c7c11a4d1/access/ci/usage)
+
 ---
 # RUST
 ## getting started
