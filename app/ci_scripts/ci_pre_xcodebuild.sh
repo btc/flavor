@@ -8,4 +8,6 @@ fi
 # FIXME remove
 export PATH="$(brew --prefix rust)/bin:$PATH"
 
+which cargo
+
 make generate
