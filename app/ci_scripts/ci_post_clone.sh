@@ -1,8 +1,6 @@
 #!/bin/sh
 
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -y
-
-brew install \
+brew install rust \
     git-lfs \
     protobuf \
     swift-protobuf
