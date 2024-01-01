@@ -145,7 +145,7 @@ extension MultiSearchViewController {
         if gids.count == 1 {
             text.append("1 FLAVOR\n")
         } else {
-            text.append("\(gids.count) FLAVOR$\n")
+            text.append("\(gids.count) FLAVORS\n")
         }
         text.append("\n")
         text.append(selection)
@@ -253,7 +253,7 @@ extension MultiSearchViewController: CoordinatorObserver {
             }
         }
     }
-    
+
     func refreshTableView() {
         let currentOffset = contentView.contentOffset
         let selectedIndexPaths = contentView.indexPathsForSelectedRows
@@ -264,12 +264,12 @@ extension MultiSearchViewController: CoordinatorObserver {
         contentView.layoutIfNeeded()
         contentView.setContentOffset(currentOffset, animated: false)
         refreshHeaders()
-    
+
         selectedIndexPaths?.forEach { indexPath in
-                contentView.selectRow(at: indexPath, animated: false, scrollPosition: .none)
-            }
+            contentView.selectRow(at: indexPath, animated: false, scrollPosition: .none)
+        }
     }
-    
+
     private func refreshHeaders() {
         let visibleSectionIndices = self.contentView.indexPathsForVisibleRows?.map { $0.section } ?? []
         let uniqueVisibleSectionIndices = Set(visibleSectionIndices)
