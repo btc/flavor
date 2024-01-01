@@ -9,4 +9,4 @@ brew install \
 git lfs install
 git lfs pull
 
-./ci_scripts/ci_pre_xcodebuild.sh
+./ci_pre_xcodebuild.sh
