@@ -8,9 +8,9 @@ brew install \
 
 # FIXME remove
 export PATH="$(brew --prefix rust)/bin:$PATH"
-which cargo
+echo $(which cargo)
 
 git lfs install
 git lfs pull
 
-./ci_pre_xcodebuild.sh
+make generate
