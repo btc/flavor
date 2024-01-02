@@ -5,8 +5,8 @@ if [ -n "$CI_PRIMARY_REPOSITORY_PATH" ]; then
     cd $CI_PRIMARY_REPOSITORY_PATH
 fi
 
-export PATH=$(brew --prefix rust)/bin:$PATH
+export PATH="$(brew --prefix rust)/bin:$PATH"
 
-which cargo
+echo $(which cargo)
 
 make generate
