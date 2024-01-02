@@ -5,8 +5,7 @@ if [ -n "$CI_PRIMARY_REPOSITORY_PATH" ]; then
     cd $CI_PRIMARY_REPOSITORY_PATH
 fi
 
-# FIXME remove
-export PATH="$(brew --prefix rust)/bin:$PATH"
+export PATH=$(brew --prefix rust)/bin:$PATH
 
 which cargo
 
