@@ -266,7 +266,9 @@ extension MultiSearchViewController: CoordinatorObserver {
         refreshHeaders()
 
         selectedIndexPaths?.forEach { indexPath in
-            contentView.selectRow(at: indexPath, animated: false, scrollPosition: .none)
+            if indexPath.section < contentView.numberOfSections && indexPath.row < contentView.numberOfRows(inSection: indexPath.section) {
+                contentView.selectRow(at: indexPath, animated: false, scrollPosition: .none)
+            }
         }
     }
 
