@@ -13,9 +13,7 @@ gen_swift:
 	cd app/codegen && ./swiftgen
 
 gen_json: build/generated
-	which cargo
-	echo $(PATH)
-
+	export PATH="$(brew --prefix rust)/bin:$PATH"
 	cd pkg/etl && RUST_LOG=info cargo run
 	make print_json_size
 
