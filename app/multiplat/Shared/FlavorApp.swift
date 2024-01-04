@@ -31,7 +31,7 @@ struct FlavorApp: App {
 
 extension UIViewController {
     func pushViewController(_ vc: UIViewController, withBackButtonTitle t: String? = nil) {
-        navigationItem.backButtonTitle = t ?? "My Stuff"
+        navigationItem.backButtonTitle = t ?? "Search"
         navigationController?.pushViewController(vc, animated: true)
     }
     
