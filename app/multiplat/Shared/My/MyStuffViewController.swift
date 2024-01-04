@@ -103,7 +103,7 @@ extension MyStuffViewController: InventoryTableViewDelegate {
 
     private func didSelectInventory() {
         let vc = InventoryViewController(store: store)
-        pushViewController(vc)
+        pushViewController(vc, withBackButtonTitle: "My Stuff")
     }
 }
 

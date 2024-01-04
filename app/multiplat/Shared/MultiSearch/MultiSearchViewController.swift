@@ -115,7 +115,7 @@ class MultiSearchViewController: UIViewController {
     // MARK: - INVENTORY
 
     private func inventoryButtonTapped() {
-        pushViewController(makeInventoryVC())
+        pushViewController(makeInventoryVC(), withBackButtonTitle: "My stuff")
     }
     
     private func makeInventoryVC() -> UIViewController {
