@@ -1,19 +1,22 @@
 #!/bin/sh
 
-brew install \
-    git-lfs \
-    protobuf \
-    rust \
-    swift-protobuf
 
-# FIXME remove
-export PATH="$(brew --prefix rust)/bin:$PATH"
-echo $(which cargo)
+brew install rust
 
-git lfs install
-git lfs pull
 
-if [ -n "$CI_PRIMARY_REPOSITORY_PATH" ]; then
-    cd $CI_PRIMARY_REPOSITORY_PATH
+if ! command -v rustc &> /dev/null; then
+    echo "Rust installation failed"
+    exit 1
 fi
-make generate
+
+
+echo "Rust installed at: $(which rustc)"
+
+export PATH="$(brew --prefix rust)/bin:$PATH"
+
+if ! command -v cargo &> /dev/null; then
+    echo "Cargo not found in path"
+    exit 1
+fi
+
+echo "Cargo found at: $(which cargo)"
