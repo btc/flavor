@@ -1,5 +1,14 @@
 #!/bin/sh
 
+if ! xcode-select -p &> /dev/null; then
+    echo "Installing Apple Command Line Tools..."
+    xcode-select --install
+    # Check if the installation was successful
+    if [ $? -ne 0 ]; then
+        echo "Failed to install Apple Command Line Tools."
+        exit 1
+    fi
+fi
 
 brew install rust
 
