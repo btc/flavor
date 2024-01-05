@@ -1,11 +1,10 @@
 #!/bin/sh
 
 
-xcode-select --install
-
-brew install rust
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
 
 
+export PATH="$HOME/.cargo/bin:$PATH"
 if ! command -v rustc &> /dev/null; then
     echo "Rust installation failed"
     exit 1
