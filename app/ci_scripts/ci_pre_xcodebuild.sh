@@ -5,8 +5,10 @@ if [ -n "$CI_PRIMARY_REPOSITORY_PATH" ]; then
     cd $CI_PRIMARY_REPOSITORY_PATH
 fi
 
-export PATH="$(brew --prefix rust)/bin:$PATH"
-
-echo $(which cargo)
-
-make generate
+if [ "$(basename "$PWD")" = "flavor" ]; then
+    export PATH="$HOME/.cargo/bin:$PATH"
+    echo "Cargo found at: $(which cargo)"
+    make generate
+else
+    echo "Not in the 'flavor' directory, can't run 'make generate'"
+fi

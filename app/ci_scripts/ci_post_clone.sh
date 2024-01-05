@@ -29,6 +29,5 @@ brew install \
 git lfs install
 git lfs pull
 
-make generate
 
 
