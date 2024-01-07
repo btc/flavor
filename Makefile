@@ -50,12 +50,7 @@ fmt:
 	cargo fmt
 	cargo fix
 
-
-$(SWPLUGREPO)/protoc-gen-swift: $(SWPLUGREPO)
-		cd .dev/grpc-swift && make plugins
-
-$(SWPLUGREPO)/protoc-gen-grpc-swift: $(SWPLUGREPO)
-		cd .dev/grpc-swift && make plugins
-
-$(SWPLUGREPO):
-		git clone https://github.com/grpc/grpc-swift $@
+dev_ios:
+	brew bundle
+	gem install bundler
+	bundle install

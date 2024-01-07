@@ -11,7 +11,7 @@ import UIKit
 
 class TableHeaderView: UITableViewHeaderFooterView {
 
-    static let reuse: String = String(describing: self)
+    static let reuse: String = String(describing: TableHeaderView.self)
 
     var section: TableSection? {
         didSet {

@@ -12,7 +12,7 @@ build = "build.rs"
 [dependencies]
 scraper = "*"
 walkdir = "2"
-prost = "0.7"
+prost = "0.12"
 bytes = "*"
 anyhow = "*"
 regex = "1"
@@ -32,5 +32,5 @@ nyt = { path = "../nyt" }
 bible = { path = "../bible" }
 
 [build-dependencies]
-prost-build = { version = "0.7" }
+prost-build = { version = "0.12" }
 flavor-common = { path = "../flavor-common" }

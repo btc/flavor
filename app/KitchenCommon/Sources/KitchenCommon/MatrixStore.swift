@@ -135,7 +135,7 @@ public class MatrixStore: NSObject {
             }
         }
 
-        func contains(_ gid: GID) -> Bool {
+        public func contains(_ gid: GID) -> Bool {
             gidset.contains(gid)
         }
 

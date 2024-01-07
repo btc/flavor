@@ -68,6 +68,13 @@ class MultiSearchViewController: UIViewController {
         
         view.addSubview(contentView)
         
+        setupNavigation()
+
+        coordinator.manage(view: contentView)
+        coordinator.observer = self
+    }
+
+    private func setupNavigation() {
         let swiftUI = HomeSearchResultsView(query: query)
             .onIngredientSelected { [weak self] g in
                 guard let this = self else {
@@ -77,6 +84,7 @@ class MultiSearchViewController: UIViewController {
                 guard let searchController = this.navigationItem.searchController else {
                     fatalError("y u no search controller!")
                 }
+                searchController.dismiss(animated: true)
                 searchController.searchBar.text = nil
             }
 
@@ -97,9 +105,6 @@ class MultiSearchViewController: UIViewController {
             UIBarButtonItem(customView: saveButton)
         ]
         navigationController?.navigationBar.prefersLargeTitles = true
-
-        coordinator.manage(view: contentView)
-        coordinator.observer = self
     }
     
     override func viewDidLayoutSubviews() {
@@ -141,7 +146,7 @@ extension MultiSearchViewController {
         if gids.count == 1 {
             text.append("1 FLAVOR\n")
         } else {
-            text.append("\(gids.count) FLAVOR$\n")
+            text.append("\(gids.count) FLAVORS\n")
         }
         text.append("\n")
         text.append(selection)
@@ -249,6 +254,38 @@ extension MultiSearchViewController: CoordinatorObserver {
             }
         }
     }
+
+    func refreshTableView() {
+        let currentOffset = contentView.contentOffset
+        let selectedIndexPaths = contentView.indexPathsForSelectedRows
+        
+        
+        
+        contentView.reloadData()
+        contentView.layoutIfNeeded()
+        contentView.setContentOffset(currentOffset, animated: false)
+        refreshHeaders()
+
+        selectedIndexPaths?.forEach { indexPath in
+            if indexPath.section < contentView.numberOfSections && indexPath.row < contentView.numberOfRows(inSection: indexPath.section) {
+                contentView.selectRow(at: indexPath, animated: false, scrollPosition: .none)
+            }
+        }
+    }
+
+    private func refreshHeaders() {
+        let visibleSectionIndices = self.contentView.indexPathsForVisibleRows?.map { $0.section } ?? []
+        let uniqueVisibleSectionIndices = Set(visibleSectionIndices)
+        
+        for sectionIndex in uniqueVisibleSectionIndices {
+            if let header = contentView.headerView(forSection: sectionIndex) as? TableHeaderView {
+                if let section = self.coordinator.dataSource?.snapshot().sectionIdentifiers[sectionIndex] {
+                    header.section = section
+                }
+            }
+        }
+    }
+    
 }
 
 class Coordinator: SwipyCellDelegate {
@@ -404,11 +441,11 @@ class Coordinator: SwipyCellDelegate {
                     let items = snapshot.itemIdentifiers(inSection: .recipes)
                     self.dataSource?.setNeedsConfiguration(items: items)
                 }
+                self.observer?.refreshTableView()
             }
             self.observer?.coordinatorChanged()
         }
     }
-
     // MARK: - Fetch
 
     func prefetchItemsAt(indexPaths: [IndexPath]) {
@@ -642,7 +679,6 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, U
         guard let item = self.itemIdentifier(for: indexPath) else {
             return nil
         }
-
         switch item {
         case let .ingredient(g):
             return contextMenuConfigurationFor(ingredient: g, at: indexPath)
@@ -655,7 +691,8 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, U
         return UIContextMenuConfiguration(identifier: nil, previewProvider: nil) { _ in
 
             let inInventory = self.coordinator.store.inventory.contains(ingredient: g.id)
-
+            let inSelection = self.coordinator.selection.contains(g.id)
+            
             return UIMenu(title: "", children: [
                 UIAction(
                     title: NSLocalizedString(inInventory
@@ -664,19 +701,28 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, U
                                     ? Config.inventorySymbolRemove : Config.inventorySymbolAdd)
                 ) { _ in
                     self.coordinator.toggleInventory(g)
+                   
                 },
                 UIAction(
-                    title: NSLocalizedString("Add to Selection", comment: ""),
-                    image: UIImage(systemName: "plus")
-                ) { _ in
-                    guard let item = self.itemIdentifier(for: indexPath) else {
-                        return
-                    }
-                    self.coordinator.didSelect(item: item)
+                        title: NSLocalizedString(inSelection
+                                                    ? "Remove from Selection" : "Add to Selection", comment: ""),
+                                image: UIImage(systemName: inSelection
+                                                ? "minus.circle.fill" : "plus.circle.fill")
+                        )  { _ in
+                            guard let item = self.itemIdentifier(for: indexPath) else {
+                                return
+                            }
+                            if inSelection {
+                                // Item is already in the selection, so remove it
+                                self.coordinator.didDeselect(item: item)
+                            } else {
+                                // Item is not in the selection, so add it
+                                self.coordinator.didSelect(item: item)
+                            }
+                        }
+                    ])
                 }
-            ])
-        }
-    }
+            }
 
     func contextMenuConfigurationFor(recipe: Recipe) -> UIContextMenuConfiguration? {
         return UIContextMenuConfiguration(identifier: nil, previewProvider: nil) { _ in

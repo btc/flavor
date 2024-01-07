@@ -92,7 +92,7 @@ pub fn run() -> Result<()> {
     }
 
     let titles_raw: Vec<&str> =
-        htmls.iter().map(|x| x.title).collect();
+        htmls.iter().map(|x| x.title.as_str()).collect();
     assert_eq!(titles_raw.iter().unique().count(), titles_raw.len());
 
     let titles_htmls: Vec<Html> =
@@ -145,13 +145,13 @@ pub fn run() -> Result<()> {
     assert_eq!(num_assocs, num_assocs_found);
 
     let preprocess_assoc_for_parsing =
-        |&assoc| strip_tags(assoc).to_lowercase();
+        |assoc: &str| strip_tags(assoc).to_lowercase();
     let assocs_raw_stripped: Vec<Vec<String>> = htmls
         .iter()
         .map(|html| {
             html.assocs
                 .iter()
-                .map(preprocess_assoc_for_parsing)
+                .map(|assoc| preprocess_assoc_for_parsing(assoc.as_str()))
                 .collect()
         })
         .collect();

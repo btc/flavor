@@ -1,6 +1,8 @@
-![alt text][banner]
+![image](https://user-images.githubusercontent.com/734339/143391997-33eed52b-acde-4e05-9a6b-23ca3ec8a58c.png)
 
 [![Rust](https://github.com/btc/flavordb/actions/workflows/rust.yml/badge.svg)](https://github.com/btc/flavordb/actions/workflows/rust.yml)
+
+[Xcode Cloud Usage](https://appstoreconnect.apple.com/teams/69a6de7b-0dd7-47e3-e053-5b8c7c11a4d1/access/ci/usage)
 
 ---
 # RUST
@@ -19,6 +21,8 @@ Right now, there is one usage of Rust. It's the ETL pipeline that transforms the
 ---
 # iOS
 ## getting started
+1. Complete the Rust setup.
+1. Complete the Git LFS setup.
 1. `brew install protobuf`
 1. `brew install swift-protobuf`
 1. `make generate` to populate the app with ingredient data
@@ -47,3 +51,4 @@ For more info, see: https://git-lfs.github.com
 [banner]: docs/uspto.png
 [cart]: https://github.com/Carthage/Carthage#adding-frameworks-to-an-application
 [combine]: https://developer.apple.com/documentation/combine/receiving_and_handling_events_with_combine
+
