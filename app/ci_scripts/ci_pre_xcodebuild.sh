@@ -11,4 +11,8 @@ if [ "$(basename "$PWD")" = "flavor" ]; then
     make generate
 else
     echo "Not in the 'flavor' directory, can't run 'make generate'"
+    echo "$(pwd)"
+    echo $(pwd)
+    echo $CI_PRIMARY_REPOSITORY_PATH
+    exit 1
 fi
