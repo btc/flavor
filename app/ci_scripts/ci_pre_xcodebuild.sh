@@ -2,7 +2,7 @@
 
 # if env var is set, then cd to that directory before running make
 if [ -n "$CI_PRIMARY_REPOSITORY_PATH" ]; then
-    cd $CI_PRIMARY_REPOSITORY_PATH
+    cd $CI_PRIMARY_REPOSITORY_PATH/flavor
 fi
 
 if [ "$(basename "$PWD")" = "flavor" ]; then
