@@ -18,7 +18,7 @@ public class CollectionsStore {
 
     public func savePairing(_ ids: [GID], _ completion: ((Bool) -> Void)?  = nil) {
 
-        if !isNovel(selection: ids) {
+        if isNovel(selection: ids) {
             completion?(true)
             return
         }
@@ -36,6 +36,23 @@ public class CollectionsStore {
             } catch {
                 DispatchQueue.main.async {
                     completion?(false)
+                }
+            }
+        }
+    }
+    
+    public func retrievePairings(_ completion: @escaping ([SQL.PairingData]) -> Void) {
+        DispatchQueue.global(qos: .userInitiated).async {
+            do {
+                let pairings = try self.sql.retrievePairings()
+                DispatchQueue.main.async {
+                    print("Retrieved pairings:", pairings)
+                    completion(pairings)
+                }
+            } catch {
+                DispatchQueue.main.async {
+                    print("Error retrieving pairings:", error)
+                    completion([])
                 }
             }
         }

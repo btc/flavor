@@ -49,6 +49,7 @@ struct MyStuffView_Previews: PreviewProvider {
 class MyStuffViewController: UIViewController {
 
     private let store: Store
+    private var pairings: [SQL.PairingData] = []
 
     private lazy var table: UITableView = {
         let v = MyStuffTableView(store: store)
@@ -75,6 +76,9 @@ class MyStuffViewController: UIViewController {
         navigationController?.navigationBar.prefersLargeTitles = true
 
         view.addSubview(table)
+        store.collections.retrievePairings { [weak self] pairings in
+           print(pairings)
+        }
     }
 
     override func viewDidLayoutSubviews() {

@@ -49,6 +49,14 @@ public class SQL: Indexer {
         }
     }
 
+  
+    // MARK: - Data Models:
+    public struct PairingData {
+        let id: PID
+        let ingredientIDs: [GID]
+    }
+    
+    
     // MARK: - List Table
 
     struct List {
@@ -400,6 +408,34 @@ public class SQL: Indexer {
         }
         return pairingID
     }
+    
+    func retrievePairings() throws -> [PairingData] 
+    {
+        var pairings = [PairingData]()
+
+            
+        let pairingIDs = try db.prepare(Pairing.table.select(Pairing.id))
+        for pairing in pairingIDs {
+            let pairingID = try pairing.get(Pairing.id)
+
+            let ingredientsQuery = Pairing.Ingredients.table
+                .filter(Pairing.Ingredients.pairingID == pairingID)
+                .select(Pairing.Ingredients.ingredientID)
+
+            var ingredientIDs = [GID]()
+            for ingredient in try db.prepare(ingredientsQuery) {
+                let ingredientID = try ingredient.get(Pairing.Ingredients.ingredientID)
+                ingredientIDs.append(ingredientID)
+            }
+
+            let pairingData = PairingData(id: pairingID, ingredientIDs: ingredientIDs)
+            pairings.append(pairingData)
+        }
+
+        return pairings
+    }
+    
+    
 
 
     // MARK: - Migrations
