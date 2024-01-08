@@ -29,5 +29,4 @@ brew install \
 git lfs install
 git lfs pull
 
-defaults delete com.apple.dt.Xcode IDEDisableAutomaticPackageResolution
 
