@@ -52,8 +52,8 @@ public class SQL: Indexer {
   
     // MARK: - Data Models:
     public struct PairingData {
-        let id: PID
-        let ingredientIDs: [GID]
+        public let id: PID
+        public let ingredientIDs: [GID]
     }
     
     

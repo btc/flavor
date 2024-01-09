@@ -51,7 +51,7 @@ class MyStuffViewController: UIViewController {
     private let store: Store
     private var pairings: [SQL.PairingData] = []
 
-    private lazy var table: UITableView = {
+    private lazy var table: MyStuffTableView = {
         let v = MyStuffTableView(store: store)
         v.inventoryDelegate = self
         return v
@@ -77,8 +77,9 @@ class MyStuffViewController: UIViewController {
 
         view.addSubview(table)
         store.collections.retrievePairings { [weak self] pairings in
-           print(pairings)
-        }
+                guard let self = self else { return }
+                self.table.updateWithPairings(pairings)
+            }
     }
 
     override func viewDidLayoutSubviews() {
@@ -170,6 +171,24 @@ fileprivate class MyStuffTableView: UITableView {
 
     required init?(coder: NSCoder) {
         fatalError()
+    }
+    
+    func updateWithPairings(_ pairings: [SQL.PairingData]) {
+        var snapshot = self.diffableDataSource.snapshot()
+
+        let pairingItems = pairings.map { pairingData in
+            let ingredientNames = pairingData.ingredientIDs.compactMap { id in
+                       MatrixStore.ingredient(withGID: id).titleNormalized
+                   }.joined(separator: ", ")
+
+                   return Item.collection(Collection(title: ingredientNames, id: Int(pairingData.id)))
+            }
+
+        snapshot.appendItems(pairingItems, toSection: .collections)
+
+        DispatchQueue.main.async {
+            self.diffableDataSource.apply(snapshot, animatingDifferences: true)
+        }
     }
 }
 
