@@ -76,10 +76,6 @@ class MyStuffViewController: UIViewController {
         navigationController?.navigationBar.prefersLargeTitles = true
 
         view.addSubview(table)
-        store.collections.retrievePairings { [weak self] pairings in
-                guard let self = self else { return }
-                self.table.updateWithPairings(pairings)
-            }
     }
 
     override func viewDidLayoutSubviews() {
@@ -152,20 +148,21 @@ fileprivate class MyStuffTableView: UITableView {
 
         self.diffableDataSource = dataSource
 
-        DispatchQueue.main.async {
-
             // TODO load inventory from DB
-            // TODO load collections overview from DB
-
+        store.collections.retrievePairings { [weak self] pairings in
+            guard let self = self else { return }
+            let processedPairings = self.processPairings(pairings)
+            
             var snapshot = InventorySnapshot()
             snapshot.appendSections([
                 .inventory,
                 .collections
             ])
-            let collections: [Item] = []
             snapshot.appendItems([.inventory], toSection: .inventory)
-            snapshot.appendItems(collections, toSection: .collections)
-            dataSource.apply(snapshot)
+            snapshot.appendItems(processedPairings, toSection: .collections)
+            DispatchQueue.main.async {
+                dataSource.apply(snapshot)
+            }
         }
     }
 
@@ -173,21 +170,13 @@ fileprivate class MyStuffTableView: UITableView {
         fatalError()
     }
     
-    func updateWithPairings(_ pairings: [SQL.PairingData]) {
-        var snapshot = self.diffableDataSource.snapshot()
-
-        let pairingItems = pairings.map { pairingData in
+    func processPairings(_ pairings: [SQL.PairingData]) -> [Item] {
+       return pairings.map { pairingData in
             let ingredientNames = pairingData.ingredientIDs.compactMap { id in
-                       MatrixStore.ingredient(withGID: id).titleNormalized
-                   }.joined(separator: ", ")
+                MatrixStore.ingredient(withGID: id).titleNormalized
+            }.joined(separator: ", ")
 
-                   return Item.collection(Collection(title: ingredientNames, id: Int(pairingData.id)))
-            }
-
-        snapshot.appendItems(pairingItems, toSection: .collections)
-
-        DispatchQueue.main.async {
-            self.diffableDataSource.apply(snapshot, animatingDifferences: true)
+            return Item.collection(Collection(title: ingredientNames, id: Int(pairingData.id)))
         }
     }
 }
@@ -254,7 +243,7 @@ fileprivate class CollectionCell: UITableViewCell {
     }
 
     override func updateConfiguration(using state: UICellConfigurationState) {
-        accessoryType = .disclosureIndicator
+        accessoryType = .none
         var config = defaultContentConfiguration().updated(for: state)
         config.text = item?.title
         contentConfiguration = config

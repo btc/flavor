@@ -49,7 +49,6 @@ public class SQL: Indexer {
         }
     }
 
-  
     // MARK: - Data Models:
     public struct PairingData {
         public let id: PID
@@ -154,8 +153,8 @@ public class SQL: Indexer {
 
     func rename(list id: Int64, to name: String) throws {
         let n = try db.run(List.table
-                            .filter(List.id == id)
-                            .update(List.name <- name)
+            .filter(List.id == id)
+            .update(List.name <- name)
         )
         if n != 1 {
             fatalError()
@@ -348,24 +347,24 @@ public class SQL: Indexer {
             Sync.updatedAt <- Date()
         ))
     }
-
+    
     func removeCollection(id: CID) throws {
         try db.run(Collection.table
-                    .filter(Collection.id == id)
-                    .update(
-                        Sync.removed <- true,
-                        Sync.updatedAt <- Date()
-                    )
+            .filter(Collection.id == id)
+            .update(
+                Sync.removed <- true,
+                Sync.updatedAt <- Date()
+            )
         )
     }
 
     func removePairing(id: PID) throws {
         try db.run(Pairing.table
-                    .filter(Pairing.id == id)
-                    .update(
-                        Sync.removed <- true,
-                        Sync.updatedAt <- Date()
-                    )
+            .filter(Pairing.id == id)
+            .update(
+                Sync.removed <- true,
+                Sync.updatedAt <- Date()
+            )
         )
     }
 
@@ -409,11 +408,10 @@ public class SQL: Indexer {
         return pairingID
     }
     
-    func retrievePairings() throws -> [PairingData] 
+    func retrievePairings() throws -> [PairingData]
     {
         var pairings = [PairingData]()
 
-            
         let pairingIDs = try db.prepare(Pairing.table.select(Pairing.id))
         for pairing in pairingIDs {
             let pairingID = try pairing.get(Pairing.id)
@@ -434,9 +432,6 @@ public class SQL: Indexer {
 
         return pairings
     }
-    
-    
-
 
     // MARK: - Migrations
 
