@@ -1,6 +1,10 @@
 #!/bin/sh
 
-brew install rust \
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+
+export PATH="$HOME/.cargo/bin:$PATH"
+
+brew install \
     git-lfs \
     protobuf \
     swift-protobuf
@@ -8,4 +12,4 @@ brew install rust \
 git lfs install
 git lfs pull
 
-./ci_pre_xcodebuild.sh
+
