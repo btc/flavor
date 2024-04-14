@@ -51,4 +51,3 @@ For more info, see: https://git-lfs.github.com
 [banner]: docs/uspto.png
 [cart]: https://github.com/Carthage/Carthage#adding-frameworks-to-an-application
 [combine]: https://developer.apple.com/documentation/combine/receiving_and_handling_events_with_combine
-
