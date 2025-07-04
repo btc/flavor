@@ -537,6 +537,14 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, U
 
         tableView.reloadSectionIndexTitles()
 
+        for (sectionIndex, sectionId) in snapshot.sectionIdentifiers.enumerated() {
+            if let header = tableView.headerView(forSection: sectionIndex) as? TableHeaderView {
+                var newConfig = header.defaultContentConfiguration()
+                newConfig.text = viewModel.titleForHeader(inSection: sectionId)
+                header.contentConfiguration = newConfig
+            }
+        }
+
         // TODO: this is a fix for the view appearing weird when scrolling to top
         // FIXME: this is weird when recipes present
 
