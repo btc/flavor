@@ -13,7 +13,10 @@ public class CollectionsStore {
     }
 
     public func isNovel(selection: [GID]) -> Bool {
-        mostRecentsIds?.elementsEqual(selection) ?? false
+        guard let mostRecent = mostRecentsIds else {
+            return true // First time, so it's novel
+        }
+        return Set(selection) != mostRecent // Compare as sets to ignore order
     }
 
     public func savePairing(_ ids: [GID], _ completion: ((Bool) -> Void)?  = nil) {
