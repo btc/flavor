@@ -193,7 +193,7 @@ extension MultiSearchViewController: CoordinatorObserver {
             if success {
                 self.toast("Saved Pairing")
             } else {
-                self.toast("Error Saving the Pairing")
+                self.toast("Pairing already saved")
             }
         }
         // TODO animate

@@ -50,7 +50,7 @@ class MyStuffViewController: UIViewController {
 
     private let store: Store
 
-    private lazy var table: UITableView = {
+    private lazy var table: MyStuffTableView = {
         let v = MyStuffTableView(store: store)
         v.inventoryDelegate = self
         return v
@@ -147,25 +147,36 @@ fileprivate class MyStuffTableView: UITableView {
 
         self.diffableDataSource = dataSource
 
-        DispatchQueue.main.async {
-
-            // TODO load inventory from DB
-            // TODO load collections overview from DB
+        // TODO load inventory from DB
+        store.collections.retrievePairings { [weak self] pairings in
+            guard let self = self else { return }
+            let processedPairings = self.processPairings(pairings)
 
             var snapshot = InventorySnapshot()
             snapshot.appendSections([
                 .inventory,
                 .collections
             ])
-            let collections: [Item] = []
             snapshot.appendItems([.inventory], toSection: .inventory)
-            snapshot.appendItems(collections, toSection: .collections)
-            dataSource.apply(snapshot)
+            snapshot.appendItems(processedPairings, toSection: .collections)
+            DispatchQueue.main.async {
+                dataSource.apply(snapshot)
+            }
         }
     }
 
     required init?(coder: NSCoder) {
         fatalError()
+    }
+
+    func processPairings(_ pairings: [SQL.PairingData]) -> [Item] {
+        return pairings.map { pairingData in
+            let ingredientNames = pairingData.ingredientIDs.compactMap { id in
+                MatrixStore.ingredient(withGID: id).titleNormalized
+            }.sorted().joined(separator: ", ")
+
+            return Item.collection(Collection(title: ingredientNames, id: Int(pairingData.id)))
+        }
     }
 }
 
@@ -231,7 +242,7 @@ fileprivate class CollectionCell: UITableViewCell {
     }
 
     override func updateConfiguration(using state: UICellConfigurationState) {
-        accessoryType = .disclosureIndicator
+        accessoryType = .none
         var config = defaultContentConfiguration().updated(for: state)
         config.text = item?.title
         contentConfiguration = config
