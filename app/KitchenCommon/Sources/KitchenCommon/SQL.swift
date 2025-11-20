@@ -49,6 +49,13 @@ public class SQL: Indexer {
         }
     }
 
+    // MARK: - Data Models:
+    public struct PairingData {
+        public let id: PID
+        public let ingredientIDs: [GID]
+    }
+    
+    
     // MARK: - List Table
 
     struct List {
@@ -146,8 +153,8 @@ public class SQL: Indexer {
 
     func rename(list id: Int64, to name: String) throws {
         let n = try db.run(List.table
-                            .filter(List.id == id)
-                            .update(List.name <- name)
+            .filter(List.id == id)
+            .update(List.name <- name)
         )
         if n != 1 {
             fatalError()
@@ -340,24 +347,24 @@ public class SQL: Indexer {
             Sync.updatedAt <- Date()
         ))
     }
-
+    
     func removeCollection(id: CID) throws {
         try db.run(Collection.table
-                    .filter(Collection.id == id)
-                    .update(
-                        Sync.removed <- true,
-                        Sync.updatedAt <- Date()
-                    )
+            .filter(Collection.id == id)
+            .update(
+                Sync.removed <- true,
+                Sync.updatedAt <- Date()
+            )
         )
     }
 
     func removePairing(id: PID) throws {
         try db.run(Pairing.table
-                    .filter(Pairing.id == id)
-                    .update(
-                        Sync.removed <- true,
-                        Sync.updatedAt <- Date()
-                    )
+            .filter(Pairing.id == id)
+            .update(
+                Sync.removed <- true,
+                Sync.updatedAt <- Date()
+            )
         )
     }
 
@@ -400,7 +407,31 @@ public class SQL: Indexer {
         }
         return pairingID
     }
+    
+    func retrievePairings() throws -> [PairingData]
+    {
+        var pairings = [PairingData]()
 
+        let pairingIDs = try db.prepare(Pairing.table.select(Pairing.id))
+        for pairing in pairingIDs {
+            let pairingID = try pairing.get(Pairing.id)
+
+            let ingredientsQuery = Pairing.Ingredients.table
+                .filter(Pairing.Ingredients.pairingID == pairingID)
+                .select(Pairing.Ingredients.ingredientID)
+
+            var ingredientIDs = [GID]()
+            for ingredient in try db.prepare(ingredientsQuery) {
+                let ingredientID = try ingredient.get(Pairing.Ingredients.ingredientID)
+                ingredientIDs.append(ingredientID)
+            }
+
+            let pairingData = PairingData(id: pairingID, ingredientIDs: ingredientIDs)
+            pairings.append(pairingData)
+        }
+
+        return pairings
+    }
 
     // MARK: - Migrations
 
