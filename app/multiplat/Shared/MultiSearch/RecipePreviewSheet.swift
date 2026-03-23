@@ -92,17 +92,15 @@ struct RecipePreviewSheet: View {
                 // CTA button
                 if recipe.url != nil {
                     VStack(spacing: 4) {
-                        SwiftUI.Button {
-                            onViewFullRecipe()
-                        } label: {
-                            Text("View Full Recipe on NYT Cooking")
-                                .fontWeight(.semibold)
-                                .frame(maxWidth: .infinity)
-                                .padding()
-                                .background(Color(.systemGray4))
-                                .cornerRadius(12)
-                        }
-                        .buttonStyle(.plain)
+                        Text("View Full Recipe on NYT Cooking")
+                            .fontWeight(.semibold)
+                            .frame(maxWidth: .infinity)
+                            .padding()
+                            .background(Color(.systemGray4))
+                            .cornerRadius(12)
+                            .onTapGesture {
+                                onViewFullRecipe()
+                            }
 
                         Text("Requires NYT Cooking account")
                             .font(.caption)
