@@ -3,7 +3,7 @@ import Foundation
 
 public typealias RID = Int32
 
-public struct Recipe: Hashable {
+public struct Recipe: Hashable, Identifiable {
     public let url: URL?
     public let title: String
     public let image: URL?
@@ -100,6 +100,11 @@ public struct RecipeIndex {
         index.recipeIngredients[rid]?.gid.map {
             GID($0)
         } ?? []
+    }
+
+    static public func ingredients(forRecipe rid: RID) -> [Ingredient] {
+        let gids = ingredients(inRecipe: rid)
+        return MatrixStore.ingredients(gids)
     }
 
     static public func recipe(_ id: RID) -> Recipe {
