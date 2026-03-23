@@ -20,6 +20,9 @@ struct RecipeList: View {
     @State private var pinned: Set<GID> = []
     
     @State private var showFilters: Bool = false
+
+    @State private var selectedRecipe: Recipe?
+    @State private var pendingRecipeToOpen: RID?
     
     var recipeSelected: ((RID) -> Void)?
     
@@ -37,38 +40,51 @@ struct RecipeList: View {
     }
     
     var body: some View {
-        
-        List {
-            Section(header: "NYT COOKING") {
-                ForEach(
-                    RecipeIndex.search(
-                        ingredients: Set(ingredients),
-                        limit: Config.numRecipesInRecipeList,
-                        pinned: pinned), id: \.self) {
-                    
-                    recipeID in
-                    
-                    RecipeView(id: recipeID, ingredients: Set(ingredients))
-                        .onTapGesture {
-                            recipeSelected?(recipeID)
-                        }
+
+        Group {
+            List {
+                Section(header: "NYT COOKING") {
+                    ForEach(
+                        RecipeIndex.search(
+                            ingredients: Set(ingredients),
+                            limit: Config.numRecipesInRecipeList,
+                            pinned: pinned), id: \.self) {
+
+                        recipeID in
+
+                        RecipeView(id: recipeID, ingredients: Set(ingredients))
+                            .onTapGesture {
+                                selectedRecipe = RecipeIndex.recipe(recipeID)
+                            }
+                    }
                 }
             }
+            .navigationTitle("RECIPES")
+            .if(!isSingle) { view in
+                view.navigationBarItems(
+                    trailing: Button(filterButtonText) {
+                        showFilters.toggle()
+                    }
+                )
+            }
+            .sheet(isPresented: $showFilters) {
+                Filters(
+                    ingredients: ingredients,
+                    pinned: $pinned,
+                    recipes: recipes,
+                    showFilters: $showFilters)
+            }
         }
-        .navigationTitle("RECIPES")
-        .if(!isSingle) { view in
-            view.navigationBarItems(
-                trailing: Button(filterButtonText) {
-                    showFilters.toggle()
-                }
-            )
-        }
-        .sheet(isPresented: $showFilters) {
-            Filters(
-                ingredients: ingredients,
-                pinned: $pinned,
-                recipes: recipes,
-                showFilters: $showFilters)
+        .sheet(item: $selectedRecipe, onDismiss: {
+            if let rid = pendingRecipeToOpen {
+                pendingRecipeToOpen = nil
+                recipeSelected?(rid)
+            }
+        }) { recipe in
+            RecipePreviewSheet(recipe: recipe) {
+                pendingRecipeToOpen = recipe.id
+                selectedRecipe = nil
+            }
         }
     }
     
