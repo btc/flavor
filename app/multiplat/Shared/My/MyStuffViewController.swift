@@ -77,6 +77,11 @@ class MyStuffViewController: UIViewController {
         view.addSubview(table)
     }
 
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        table.reloadPairings()
+    }
+
     override func viewDidLayoutSubviews() {
         table.snp.makeConstraints { (make) -> Void in
             make.edges.equalTo(view)
@@ -114,8 +119,10 @@ fileprivate class MyStuffTableView: UITableView {
     var inventoryDelegate: InventoryTableViewDelegate?
 
     private var diffableDataSource: MyStuffDataSource!
+    private let store: Store
 
     init(store: Store) {
+        self.store = store
         super.init(frame: .null, style: .grouped)
 
         register(CollectionCell.self, forCellReuseIdentifier: CollectionCell.reuseIdentifier)
@@ -147,7 +154,14 @@ fileprivate class MyStuffTableView: UITableView {
 
         self.diffableDataSource = dataSource
 
-        // TODO load inventory from DB
+        reloadPairings()
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError()
+    }
+
+    func reloadPairings() {
         store.collections.retrievePairings { [weak self] pairings in
             guard let self = self else { return }
             let processedPairings = self.processPairings(pairings)
@@ -160,13 +174,9 @@ fileprivate class MyStuffTableView: UITableView {
             snapshot.appendItems([.inventory], toSection: .inventory)
             snapshot.appendItems(processedPairings, toSection: .collections)
             DispatchQueue.main.async {
-                dataSource.apply(snapshot)
+                self.diffableDataSource.apply(snapshot)
             }
         }
-    }
-
-    required init?(coder: NSCoder) {
-        fatalError()
     }
 
     func processPairings(_ pairings: [SQL.PairingData]) -> [Item] {
