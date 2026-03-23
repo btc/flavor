@@ -243,14 +243,19 @@ extension MultiSearchViewController: CoordinatorObserver {
     }
 
     func recipeSelected(r: Recipe) {
-        if let url = r.url {
-            let config = SFSafariViewController.Configuration()
-            config.barCollapsingEnabled = true
-            let vc = SFSafariViewController(url: url, configuration: config)
-            present(vc, animated: true) {
-                if let indexPath = self.coordinator.dataSource?.indexPath(for: .recipe(r)) {
-                    self.contentView.deselectRow(at: indexPath, animated: true)
-                }
+        let sheet = RecipePreviewSheet(recipe: r) { [weak self] in
+            self?.dismiss(animated: true) {
+                guard let self = self, let url = r.url else { return }
+                let config = SFSafariViewController.Configuration()
+                config.barCollapsingEnabled = true
+                let vc = SFSafariViewController(url: url, configuration: config)
+                self.present(vc, animated: true)
+            }
+        }
+        let hostingVC = UIHostingController(rootView: sheet)
+        present(hostingVC, animated: true) {
+            if let indexPath = self.coordinator.dataSource?.indexPath(for: .recipe(r)) {
+                self.contentView.deselectRow(at: indexPath, animated: true)
             }
         }
     }
