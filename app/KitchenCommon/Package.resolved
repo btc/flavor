@@ -12,7 +12,7 @@
       },
       {
         "package": "SQLiteMigrationManager.swift",
-        "repositoryURL": "https://github.com/garriguv/SQLiteMigrationManager.swift.git",
+        "repositoryURL": "https://github.com/garriguv/SQLiteMigrationManager.swift",
         "state": {
           "branch": null,
           "revision": "ecd16bf20cb389541400e9255ce55ce183c6f2c4",
@@ -26,6 +26,15 @@
           "branch": null,
           "revision": "7790acf0a81d08429cb20375bf42a8c7d279c5fe",
           "version": "1.8.0"
+        }
+      },
+      {
+        "package": "SwiftPriorityQueue",
+        "repositoryURL": "https://github.com/davecom/SwiftPriorityQueue",
+        "state": {
+          "branch": null,
+          "revision": "5e7197be04a157f87dc80380c13d3e8dc65fbee5",
+          "version": "1.3.1"
         }
       }
     ]
