@@ -62,8 +62,7 @@ struct PairingsView: View {
                             }
                             .padding(.horizontal, 16)
                             .padding(.vertical, 12)
-                            .background(Color(.systemGray6).opacity(0.95))
-                            .background(.ultraThinMaterial)
+                            .background(Color.black.opacity(0.85))
                             .cornerRadius(12)
                             .padding(.horizontal, 16)
                             .padding(.bottom, 16)
