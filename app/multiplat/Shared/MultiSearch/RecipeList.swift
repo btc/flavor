@@ -96,6 +96,8 @@ struct RecipeList: View {
                         selectionToggled?(gid)
                     }
                 )
+                .presentationDetents([.fraction(0.75), .large])
+                .presentationDragIndicator(.visible)
             }
         }
     }

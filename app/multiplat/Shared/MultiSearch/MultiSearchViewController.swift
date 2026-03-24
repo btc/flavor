@@ -269,6 +269,14 @@ extension MultiSearchViewController: CoordinatorObserver {
             }
         )
         let hostingVC = UIHostingController(rootView: sheet)
+        if let sheetController = hostingVC.sheetPresentationController {
+            let threeQuarter = UISheetPresentationController.Detent.custom { context in
+                context.maximumDetentValue * 0.75
+            }
+            sheetController.detents = [threeQuarter, .large()]
+            sheetController.prefersGrabberVisible = true
+            sheetController.prefersScrollingExpandsWhenScrolledToEdge = true
+        }
         present(hostingVC, animated: true) {
             if let indexPath = self.coordinator.dataSource?.indexPath(for: .recipe(r)) {
                 self.contentView.deselectRow(at: indexPath, animated: true)
