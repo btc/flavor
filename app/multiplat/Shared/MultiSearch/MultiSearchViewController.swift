@@ -26,22 +26,16 @@ class MultiSearchViewController: UIViewController {
         return v
     }()
 
-    private lazy var shareButton: UIButton = {
-        let image = UIImage(systemName: "square.and.arrow.up")
-        let v = UIButton(primaryAction: UIAction(title: "", image: image) {
-            [weak self] _ in
+    private lazy var shareBarItem: UIBarButtonItem = {
+        UIBarButtonItem(image: UIImage(systemName: "square.and.arrow.up"), primaryAction: UIAction { [weak self] _ in
             self?.sharePairings()
         })
-        return v
     }()
 
-    private lazy var saveButton: UIButton = {
-        let image = UIImage(systemName: Config.collectionsSymbol)
-        let v = UIButton(primaryAction: UIAction(title: "", image: image) {
-            [weak self] _ in
+    private lazy var saveBarItem: UIBarButtonItem = {
+        UIBarButtonItem(image: UIImage(systemName: Config.collectionsSymbol), primaryAction: UIAction { [weak self] _ in
             self?.saveSelection()
         })
-        return v
     }()
 
     init(store: Store) {
@@ -104,11 +98,11 @@ class MultiSearchViewController: UIViewController {
         navigationItem.hidesSearchBarWhenScrolling = false
         navigationItem.largeTitleDisplayMode = .always
         let hasSelection = !coordinator.selection.isEmpty
-        shareButton.isEnabled = hasSelection
-        saveButton.isEnabled = hasSelection
+        shareBarItem.isEnabled = hasSelection
+        saveBarItem.isEnabled = hasSelection
         navigationItem.rightBarButtonItems = [
-            UIBarButtonItem(customView: saveButton),
-            UIBarButtonItem(customView: shareButton)
+            saveBarItem,
+            shareBarItem
         ]
         navigationController?.navigationBar.prefersLargeTitles = true
     }
@@ -205,10 +199,6 @@ extension MultiSearchViewController: CoordinatorObserver {
         // TODO animate
     }
 
-    func changeTabBar(hidden: Bool) {
-        changeTabBarAnish(hidden: hidden)
-    }
-
     func shareRecipe(_ r: Recipe) {
         guard let url = r.url else {
             return
@@ -232,8 +222,8 @@ extension MultiSearchViewController: CoordinatorObserver {
         // TODO use combine for this?
         title = coordinator.navigationTitle
         let hasSelection = !coordinator.selection.isEmpty
-        shareButton.isEnabled = hasSelection
-        saveButton.isEnabled = hasSelection
+        shareBarItem.isEnabled = hasSelection
+        saveBarItem.isEnabled = hasSelection
     }
 
     func inventoryChanged() {
@@ -354,10 +344,6 @@ class Coordinator: SwipyCellDelegate {
     }
 
     // MARK: - DataSource
-
-    func changeTabBar(hidden: Bool) {
-        observer?.changeTabBar(hidden: hidden)
-    }
 
     func clearSelection() {
         selection.clear()
@@ -641,15 +627,6 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, U
     // TODO(btc): want the header to refresh but want the section to be the same
     // what is manual way to accomplish?
     // MARK: - Delegate
-//
-//    func scrollViewDidEndDragging(_ scrollView: UIScrollView, willDecelerate decelerate: Bool) {
-//        coordinator.changeTabBar(hidden: scrollView.shouldHideTabBar())
-//    }
-
-    func scrollViewDidEndDragging(_ scrollView: UIScrollView, willDecelerate decelerate: Bool) {
-        coordinator.changeTabBar(hidden: scrollView.shouldHideTabBar())
-    }
-
     func tableView(_ tableView: UITableView, willDisplayHeaderView view: UIView, forSection section: Int) {
         style(tableViewHeader: view)
     }

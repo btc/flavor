@@ -90,10 +90,6 @@ class MyStuffViewController: UIViewController {
 }
 
 extension MyStuffViewController: InventoryTableViewDelegate {
-    func changeTabBar(hidden: Bool) {
-        changeTabBarAriel(hidden: hidden)
-    }
-
     fileprivate func didSelect(_ item: Item) {
         switch item {
         case .inventory:
@@ -195,7 +191,6 @@ fileprivate class MyStuffTableView: UITableView {
 
 fileprivate protocol InventoryTableViewDelegate {
     func didSelect(_ item: Item)
-    func changeTabBar(hidden: Bool)
 }
 
 extension MyStuffTableView: UITableViewDelegate {
@@ -209,9 +204,6 @@ extension MyStuffTableView: UITableViewDelegate {
         deselectRow(at: indexPath, animated: true)
     }
 
-    func scrollViewDidEndDragging(_ scrollView: UIScrollView, willDecelerate decelerate: Bool) {
-        inventoryDelegate?.changeTabBar(hidden: scrollView.shouldHideTabBar())
-    }
 }
 
 fileprivate class MyStuffDataSource: UITableViewDiffableDataSource<Section, Item> {
