@@ -86,9 +86,14 @@ struct RecipePreviewSheet: View {
                         let inInventory = inventorySnapshot.contains(gid)
 
                         HStack(spacing: 10) {
-                            Image(systemName: Config.inventorySymbol)
-                                .font(.callout)
-                                .foregroundColor(inInventory ? .secondary : Color(.systemGray5))
+                            Image(systemName: inInventory ? Config.inventorySymbol : Config.inventorySymbolAdd)
+                                .font(.body)
+                                .foregroundColor(inInventory ? .blue : Color(.systemGray4))
+                                .frame(width: 28, height: 28)
+                                .contentShape(Rectangle())
+                                .onTapGesture {
+                                    toggleInventory(gid)
+                                }
 
                             Text(ingredient.titleNormalized.lowercased())
                                 .font(.body)
@@ -106,23 +111,6 @@ struct RecipePreviewSheet: View {
                         .contentShape(Rectangle())
                         .onTapGesture {
                             toggleSelection(gid)
-                        }
-                        .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-                            if inInventory {
-                                SwiftUI.Button {
-                                    toggleInventory(gid)
-                                } label: {
-                                    Image(systemName: Config.inventorySymbolRemove)
-                                }
-                                .tint(.red)
-                            } else {
-                                SwiftUI.Button {
-                                    toggleInventory(gid)
-                                } label: {
-                                    Image(systemName: Config.inventorySymbolAdd)
-                                }
-                                .tint(.blue)
-                            }
                         }
                     }
                 }
