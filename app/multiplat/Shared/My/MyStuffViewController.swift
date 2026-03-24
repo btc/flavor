@@ -104,6 +104,9 @@ extension MyStuffViewController: InventoryTableViewDelegate {
     }
 
     private func didSelectCollection(_ c: Collection) {
+        let vc = MultiSearchViewController(store: store)
+        vc.select(ingredients: c.ingredientIDs)
+        pushViewController(vc, withBackButtonTitle: "My Stuff")
     }
 
     private func didSelectInventory() {
@@ -185,7 +188,7 @@ fileprivate class MyStuffTableView: UITableView {
                 MatrixStore.ingredient(withGID: id).titleNormalized
             }.sorted().joined(separator: ", ")
 
-            return Item.collection(Collection(title: ingredientNames, id: Int(pairingData.id)))
+            return Item.collection(Collection(title: ingredientNames, id: Int(pairingData.id), ingredientIDs: pairingData.ingredientIDs))
         }
     }
 }
@@ -274,6 +277,7 @@ fileprivate enum Item: Hashable {
 struct Collection: Hashable {
     let title: String
     let id: Int
+    let ingredientIDs: [GID]
 
     func hash(into hasher: inout Hasher) {
         hasher.combine(id)

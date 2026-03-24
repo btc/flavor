@@ -54,6 +54,11 @@ class MultiSearchViewController: UIViewController {
         fatalError("init(coder:) has not been implemented")
     }
 
+    func select(ingredients gids: [GID]) {
+        for gid in gids {
+            coordinator.toggleSelection(gid)
+        }
+    }
     // TODO subscribe to state changes
     @inline(__always)
     var mode: Coordinator.Mode {
