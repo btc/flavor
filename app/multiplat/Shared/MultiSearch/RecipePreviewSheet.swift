@@ -16,17 +16,9 @@ struct RecipePreviewSheet: View {
 
     @State private var selection: Set<GID>
     @State private var inventorySnapshot: Set<GID>
+    @State private var ingredientList: [Ingredient]
 
     private static let nytOrange = Color(red: 208/255, green: 58/255, blue: 38/255)
-
-    private var ingredients: [Ingredient] {
-        RecipeIndex.ingredients(forRecipe: recipe.id)
-    }
-
-    private var placeholder: some View {
-        Rectangle()
-            .fill(Color(.systemGray5))
-    }
 
     init(recipe: Recipe,
          store: Store,
@@ -39,84 +31,27 @@ struct RecipePreviewSheet: View {
         self.onToggleSelection = onToggleSelection
         self._selection = State(initialValue: selection)
         self._inventorySnapshot = State(initialValue: Set(store.inventory.IdsOfAvailable()))
+        self._ingredientList = State(initialValue: RecipeIndex.ingredients(forRecipe: recipe.id))
     }
 
     var body: some View {
         List {
-            // Header section: image + title
-            Section {
-                if let imageURL = recipe.image {
-                    URLImage(imageURL) {
-                        placeholder
-                    }
-                    inProgress: { _ in
-                        placeholder
-                    }
-                    failure: { _, _ in
-                        placeholder
-                    }
-                    content: { image in
-                        image
-                            .resizable()
-                            .aspectRatio(contentMode: .fill)
-                    }
-                    .frame(maxWidth: .infinity, maxHeight: 120)
-                    .clipped()
-                    .listRowInsets(EdgeInsets())
-                }
+            RecipeHeaderView(recipe: recipe)
 
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(recipe.title)
-                        .font(.title3)
-                        .fontWeight(.bold)
-
-                    Text("NYT Cooking")
-                        .font(.subheadline)
-                        .foregroundColor(.secondary)
-                }
-            }
-
-            // Ingredients section
-            let ingredientList = ingredients
             if !ingredientList.isEmpty {
                 Section(header: Text("Ingredients")) {
                     ForEach(ingredientList, id: \.id) { ingredient in
-                        let gid = GID(ingredient.id)
-                        let isSelected = selection.contains(gid)
-                        let inInventory = inventorySnapshot.contains(gid)
-
-                        HStack(spacing: 10) {
-                            Image(systemName: inInventory ? Config.inventorySymbol : Config.inventorySymbolAdd)
-                                .font(.body)
-                                .foregroundColor(inInventory ? .blue : Color(.systemGray4))
-                                .frame(width: 28, height: 28)
-                                .contentShape(Rectangle())
-                                .onTapGesture {
-                                    toggleInventory(gid)
-                                }
-
-                            Text(ingredient.titleNormalized.lowercased())
-                                .font(.body)
-                                .fontWeight(isSelected ? .semibold : .regular)
-                                .foregroundColor(isSelected ? .primary : .secondary)
-
-                            Spacer()
-
-                            if isSelected {
-                                Image(systemName: "checkmark")
-                                    .font(.callout)
-                                    .foregroundColor(.accentColor)
-                            }
-                        }
-                        .contentShape(Rectangle())
-                        .onTapGesture {
-                            toggleSelection(gid)
-                        }
+                        IngredientRow(
+                            ingredient: ingredient,
+                            isSelected: selection.contains(GID(ingredient.id)),
+                            inInventory: inventorySnapshot.contains(GID(ingredient.id)),
+                            onTapRow: { toggleSelection(GID(ingredient.id)) },
+                            onTapInventory: { toggleInventory(GID(ingredient.id)) }
+                        )
                     }
                 }
             }
 
-            // NYT CTA section
             if recipe.url != nil {
                 Section {
                     VStack(spacing: 0) {
@@ -159,6 +94,89 @@ struct RecipePreviewSheet: View {
             } else {
                 inventorySnapshot.insert(gid)
             }
+        }
+    }
+}
+
+// MARK: - Subviews
+
+private struct RecipeHeaderView: View {
+    let recipe: Recipe
+
+    private var placeholder: some View {
+        Rectangle()
+            .fill(Color(.systemGray5))
+    }
+
+    var body: some View {
+        Section {
+            if let imageURL = recipe.image {
+                URLImage(imageURL) {
+                    placeholder
+                }
+                inProgress: { _ in
+                    placeholder
+                }
+                failure: { _, _ in
+                    placeholder
+                }
+                content: { image in
+                    image
+                        .resizable()
+                        .aspectRatio(contentMode: .fill)
+                }
+                .frame(maxWidth: .infinity, maxHeight: 120)
+                .clipped()
+                .listRowInsets(EdgeInsets())
+            }
+
+            VStack(alignment: .leading, spacing: 4) {
+                Text(recipe.title)
+                    .font(.title3)
+                    .fontWeight(.bold)
+
+                Text("NYT Cooking")
+                    .font(.subheadline)
+                    .foregroundColor(.secondary)
+            }
+        }
+    }
+}
+
+private struct IngredientRow: View {
+    let ingredient: Ingredient
+    let isSelected: Bool
+    let inInventory: Bool
+    let onTapRow: () -> Void
+    let onTapInventory: () -> Void
+
+    var body: some View {
+        HStack(spacing: 10) {
+            Image(systemName: inInventory ? Config.inventorySymbol : Config.inventorySymbolAdd)
+                .font(.body)
+                .foregroundColor(inInventory ? .blue : Color(.systemGray4))
+                .frame(width: 28, height: 28)
+                .contentShape(Rectangle())
+                .onTapGesture {
+                    onTapInventory()
+                }
+
+            Text(ingredient.titleNormalized.lowercased())
+                .font(.body)
+                .fontWeight(isSelected ? .semibold : .regular)
+                .foregroundColor(isSelected ? .primary : .secondary)
+
+            Spacer()
+
+            if isSelected {
+                Image(systemName: "checkmark")
+                    .font(.callout)
+                    .foregroundColor(.accentColor)
+            }
+        }
+        .contentShape(Rectangle())
+        .onTapGesture {
+            onTapRow()
         }
     }
 }
