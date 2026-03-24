@@ -10,8 +10,12 @@ import URLImage
 struct RecipePreviewSheet: View {
 
     let recipe: Recipe
-    let selection: Set<GID>
+    let store: Store
     let onViewFullRecipe: () -> Void
+    let onToggleSelection: ((GID) -> Void)?
+
+    @State private var selection: Set<GID>
+    @State private var inventorySnapshot: Set<GID>
 
     private static let nytOrange = Color(red: 208/255, green: 58/255, blue: 38/255)
 
@@ -24,11 +28,23 @@ struct RecipePreviewSheet: View {
             .fill(Color(.systemGray5))
     }
 
-    var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
+    init(recipe: Recipe,
+         store: Store,
+         selection: Set<GID>,
+         onViewFullRecipe: @escaping () -> Void,
+         onToggleSelection: ((GID) -> Void)? = nil) {
+        self.recipe = recipe
+        self.store = store
+        self.onViewFullRecipe = onViewFullRecipe
+        self.onToggleSelection = onToggleSelection
+        self._selection = State(initialValue: selection)
+        self._inventorySnapshot = State(initialValue: Set(store.inventory.IdsOfAvailable()))
+    }
 
-                // Recipe image — compact, just for vibe
+    var body: some View {
+        List {
+            // Header section: image + title
+            Section {
                 if let imageURL = recipe.image {
                     URLImage(imageURL) {
                         placeholder
@@ -46,6 +62,7 @@ struct RecipePreviewSheet: View {
                     }
                     .frame(maxWidth: .infinity, maxHeight: 120)
                     .clipped()
+                    .listRowInsets(EdgeInsets())
                 }
 
                 VStack(alignment: .leading, spacing: 4) {
@@ -57,41 +74,63 @@ struct RecipePreviewSheet: View {
                         .font(.subheadline)
                         .foregroundColor(.secondary)
                 }
-                .padding(.horizontal)
+            }
 
-                // Ingredient list
-                let ingredientList = ingredients
-                if !ingredientList.isEmpty {
-                    VStack(alignment: .leading, spacing: 0) {
-                        Text("Ingredients")
-                            .font(.headline)
-                            .padding(.bottom, 8)
+            // Ingredients section
+            let ingredientList = ingredients
+            if !ingredientList.isEmpty {
+                Section(header: Text("Ingredients")) {
+                    ForEach(ingredientList, id: \.id) { ingredient in
+                        let gid = GID(ingredient.id)
+                        let isSelected = selection.contains(gid)
+                        let inInventory = inventorySnapshot.contains(gid)
 
-                        ForEach(ingredientList, id: \.id) { ingredient in
-                            let isSelected = selection.contains(GID(ingredient.id))
-                            HStack {
-                                Text(ingredient.titleNormalized)
-                                    .font(.body)
-                                    .fontWeight(isSelected ? .semibold : .regular)
-                                    .foregroundColor(isSelected ? .primary : .secondary)
-                                Spacer()
-                                if isSelected {
-                                    Image(systemName: "checkmark")
-                                        .font(.caption)
-                                        .foregroundColor(.accentColor)
-                                }
+                        HStack(spacing: 10) {
+                            Image(systemName: Config.inventorySymbol)
+                                .font(.callout)
+                                .foregroundColor(inInventory ? .secondary : Color(.systemGray5))
+
+                            Text(ingredient.titleNormalized.lowercased())
+                                .font(.body)
+                                .fontWeight(isSelected ? .semibold : .regular)
+                                .foregroundColor(isSelected ? .primary : .secondary)
+
+                            Spacer()
+
+                            if isSelected {
+                                Image(systemName: "checkmark")
+                                    .font(.callout)
+                                    .foregroundColor(.accentColor)
                             }
-                            .frame(minHeight: 36)
-                            if ingredient.id != ingredientList.last?.id {
-                                Divider()
+                        }
+                        .contentShape(Rectangle())
+                        .onTapGesture {
+                            toggleSelection(gid)
+                        }
+                        .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+                            if inInventory {
+                                SwiftUI.Button {
+                                    toggleInventory(gid)
+                                } label: {
+                                    Image(systemName: Config.inventorySymbolRemove)
+                                }
+                                .tint(.red)
+                            } else {
+                                SwiftUI.Button {
+                                    toggleInventory(gid)
+                                } label: {
+                                    Image(systemName: Config.inventorySymbolAdd)
+                                }
+                                .tint(.blue)
                             }
                         }
                     }
-                    .padding(.horizontal)
                 }
+            }
 
-                // NYT CTA
-                if recipe.url != nil {
+            // NYT CTA section
+            if recipe.url != nil {
+                Section {
                     VStack(spacing: 0) {
                         Text("View Full Recipe on NYT Cooking")
                             .fontWeight(.semibold)
@@ -109,12 +148,29 @@ struct RecipePreviewSheet: View {
                             .foregroundColor(.secondary)
                             .padding(.top, 8)
                     }
-                    .padding(.horizontal)
+                    .listRowInsets(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0))
                 }
-
-                Spacer()
             }
-            .padding(.top)
+        }
+        .listStyle(.insetGrouped)
+    }
+
+    private func toggleSelection(_ gid: GID) {
+        if selection.contains(gid) {
+            selection.remove(gid)
+        } else {
+            selection.insert(gid)
+        }
+        onToggleSelection?(gid)
+    }
+
+    private func toggleInventory(_ gid: GID) {
+        if store.inventory.toggle(ingredient: gid) {
+            if inventorySnapshot.contains(gid) {
+                inventorySnapshot.remove(gid)
+            } else {
+                inventorySnapshot.insert(gid)
+            }
         }
     }
 }

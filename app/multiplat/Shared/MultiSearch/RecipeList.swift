@@ -16,15 +16,17 @@ import URLImageStore
 struct RecipeList: View {
 
     let ingredients: [GID]
-    
+    var store: Store?
+
     @State private var pinned: Set<GID> = []
-    
+
     @State private var showFilters: Bool = false
 
     @State private var selectedRecipe: Recipe?
     @State private var pendingRecipeToOpen: RID?
-    
+
     var recipeSelected: ((RID) -> Void)?
+    var selectionToggled: ((GID) -> Void)?
     
     var isSingle: Bool {
         ingredients.count == 1
@@ -81,9 +83,19 @@ struct RecipeList: View {
                 recipeSelected?(rid)
             }
         }) { recipe in
-            RecipePreviewSheet(recipe: recipe, selection: Set(ingredients)) {
-                pendingRecipeToOpen = recipe.id
-                selectedRecipe = nil
+            if let store = store {
+                RecipePreviewSheet(
+                    recipe: recipe,
+                    store: store,
+                    selection: Set(ingredients),
+                    onViewFullRecipe: {
+                        pendingRecipeToOpen = recipe.id
+                        selectedRecipe = nil
+                    },
+                    onToggleSelection: { gid in
+                        selectionToggled?(gid)
+                    }
+                )
             }
         }
     }
@@ -98,6 +110,12 @@ struct RecipeList: View {
     func onRecipeSelected(perform action: @escaping (RID) -> Void) -> Self {
         var copy = self
         copy.recipeSelected = action
+        return copy
+    }
+
+    func onSelectionToggled(perform action: @escaping (GID) -> Void) -> Self {
+        var copy = self
+        copy.selectionToggled = action
         return copy
     }
 }

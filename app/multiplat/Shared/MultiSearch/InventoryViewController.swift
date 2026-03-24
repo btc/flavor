@@ -100,7 +100,7 @@ extension InventoryViewController: InventoryTableViewDelegate {
 
     private func didSelectRecipes() {
         let ingredients: [GID] = store.inventory.IdsOfAvailable()
-        let swiftUI = RecipeList(ingredients: ingredients)
+        let swiftUI = RecipeList(ingredients: ingredients, store: store)
             .onRecipeSelected {
                 let r = RecipeIndex.recipe($0)
                 if let url = r.url {

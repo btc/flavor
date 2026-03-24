@@ -233,25 +233,36 @@ extension MultiSearchViewController: CoordinatorObserver {
     }
 
     func showRecipes() {
-        let swiftUI = RecipeList(ingredients: coordinator.selection.gids)
+        let swiftUI = RecipeList(ingredients: coordinator.selection.gids, store: coordinator.store)
             .onRecipeSelected {
                 let r = RecipeIndex.recipe($0)
                 self.recipeSelected(r: r)
+            }
+            .onSelectionToggled { gid in
+                self.coordinator.toggleSelection(gid)
             }
         let vc = UIHostingController(rootView: swiftUI)
         pushViewController(vc, withBackButtonTitle: title)
     }
 
     func recipeSelected(r: Recipe) {
-        let sheet = RecipePreviewSheet(recipe: r, selection: Set(coordinator.selection.gids)) { [weak self] in
-            self?.dismiss(animated: true) {
-                guard let self = self, let url = r.url else { return }
-                let config = SFSafariViewController.Configuration()
-                config.barCollapsingEnabled = true
-                let vc = SFSafariViewController(url: url, configuration: config)
-                self.present(vc, animated: true)
+        let sheet = RecipePreviewSheet(
+            recipe: r,
+            store: coordinator.store,
+            selection: Set(coordinator.selection.gids),
+            onViewFullRecipe: { [weak self] in
+                self?.dismiss(animated: true) {
+                    guard let self = self, let url = r.url else { return }
+                    let config = SFSafariViewController.Configuration()
+                    config.barCollapsingEnabled = true
+                    let vc = SFSafariViewController(url: url, configuration: config)
+                    self.present(vc, animated: true)
+                }
+            },
+            onToggleSelection: { [weak self] gid in
+                self?.coordinator.toggleSelection(gid)
             }
-        }
+        )
         let hostingVC = UIHostingController(rootView: sheet)
         present(hostingVC, animated: true) {
             if let indexPath = self.coordinator.dataSource?.indexPath(for: .recipe(r)) {
@@ -346,6 +357,14 @@ class Coordinator: SwipyCellDelegate {
 
     func shareRecipe(_ recipe: Recipe) {
         observer?.shareRecipe(recipe)
+    }
+
+    func toggleSelection(_ gid: GID) {
+        if selection.contains(gid) {
+            selection.remove(gid)
+        } else {
+            selection.insert(gid)
+        }
     }
 
     func didSelect(item: TableItem) {
