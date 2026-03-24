@@ -81,7 +81,7 @@ struct RecipeList: View {
                 recipeSelected?(rid)
             }
         }) { recipe in
-            RecipePreviewSheet(recipe: recipe) {
+            RecipePreviewSheet(recipe: recipe, selection: Set(ingredients)) {
                 pendingRecipeToOpen = recipe.id
                 selectedRecipe = nil
             }

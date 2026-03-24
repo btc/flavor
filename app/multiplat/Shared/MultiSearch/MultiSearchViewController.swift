@@ -243,7 +243,7 @@ extension MultiSearchViewController: CoordinatorObserver {
     }
 
     func recipeSelected(r: Recipe) {
-        let sheet = RecipePreviewSheet(recipe: r) { [weak self] in
+        let sheet = RecipePreviewSheet(recipe: r, selection: Set(coordinator.selection.gids)) { [weak self] in
             self?.dismiss(animated: true) {
                 guard let self = self, let url = r.url else { return }
                 let config = SFSafariViewController.Configuration()

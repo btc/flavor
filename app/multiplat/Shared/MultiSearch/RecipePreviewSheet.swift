@@ -10,6 +10,7 @@ import URLImage
 struct RecipePreviewSheet: View {
 
     let recipe: Recipe
+    let selection: Set<GID>
     let onViewFullRecipe: () -> Void
 
     private static let nytOrange = Color(red: 208/255, green: 58/255, blue: 38/255)
@@ -67,9 +68,20 @@ struct RecipePreviewSheet: View {
                             .padding(.bottom, 8)
 
                         ForEach(ingredientList, id: \.id) { ingredient in
-                            Text(ingredient.titleNormalized)
-                                .font(.callout)
-                                .padding(.vertical, 6)
+                            let isSelected = selection.contains(GID(ingredient.id))
+                            HStack {
+                                Text(ingredient.titleNormalized)
+                                    .font(.body)
+                                    .fontWeight(isSelected ? .semibold : .regular)
+                                    .foregroundColor(isSelected ? .primary : .secondary)
+                                Spacer()
+                                if isSelected {
+                                    Image(systemName: "checkmark")
+                                        .font(.caption)
+                                        .foregroundColor(.accentColor)
+                                }
+                            }
+                            .frame(minHeight: 36)
                             if ingredient.id != ingredientList.last?.id {
                                 Divider()
                             }
