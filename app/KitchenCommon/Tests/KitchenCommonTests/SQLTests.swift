@@ -307,4 +307,20 @@ class SQLTests: XCTestCase {
         try db.insertAssocs(ingredients: Protos.ingredients)
         XCTAssertThrowsError(try db.insertAssocs(ingredients: Protos.ingredients))
     }
+
+    func testRemovePairingExcludesFromRetrieval() throws {
+        let (db, close) = try makeTempDB()
+        defer { close() }
+
+        let pid1 = try db.savePairing([1, 2, 3])
+        _ = try db.savePairing([4, 5, 6])
+
+        XCTAssertEqual(2, try db.retrievePairings().count)
+
+        try db.removePairing(id: pid1)
+
+        let remaining = try db.retrievePairings()
+        XCTAssertEqual(1, remaining.count)
+        XCTAssertEqual([4, 5, 6], remaining[0].ingredientIDs.sorted())
+    }
 }

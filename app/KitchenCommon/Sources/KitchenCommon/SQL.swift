@@ -411,7 +411,7 @@ public class SQL: Indexer {
     func retrievePairings() throws -> [PairingData] {
         var pairings = [PairingData]()
 
-        let pairingIDs = try db.prepare(Pairing.table.select(Pairing.id))
+        let pairingIDs = try db.prepare(Pairing.table.select(Pairing.id).filter(Sync.removed == false))
         for pairing in pairingIDs {
             let pairingID = try pairing.get(Pairing.id)
 
