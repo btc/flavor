@@ -12,21 +12,22 @@ struct RecipePreviewSheet: View {
     let recipe: Recipe
     let onViewFullRecipe: () -> Void
 
+    private static let nytOrange = Color(red: 208/255, green: 58/255, blue: 38/255)
+
     private var ingredients: [Ingredient] {
         RecipeIndex.ingredients(forRecipe: recipe.id)
     }
 
     private var placeholder: some View {
-        Image("RecipePlaceholder")
-            .resizable()
-            .aspectRatio(contentMode: .fit)
+        Rectangle()
+            .fill(Color(.systemGray5))
     }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
 
-                // Recipe image
+                // Recipe image — compact, just for vibe
                 if let imageURL = recipe.image {
                     URLImage(imageURL) {
                         placeholder
@@ -40,71 +41,61 @@ struct RecipePreviewSheet: View {
                     content: { image in
                         image
                             .resizable()
-                            .aspectRatio(contentMode: .fit)
+                            .aspectRatio(contentMode: .fill)
                     }
-                    .frame(maxWidth: .infinity)
+                    .frame(maxWidth: .infinity, maxHeight: 120)
                     .clipped()
-                } else {
-                    placeholder
-                        .frame(maxWidth: .infinity)
                 }
 
-                VStack(alignment: .leading, spacing: 8) {
-
-                    // Title
+                VStack(alignment: .leading, spacing: 4) {
                     Text(recipe.title)
-                        .font(.title2)
+                        .font(.title3)
                         .fontWeight(.bold)
 
-                    // Source
                     Text("NYT Cooking")
                         .font(.subheadline)
                         .foregroundColor(.secondary)
-
                 }
                 .padding(.horizontal)
 
-                // Ingredient chips
+                // Ingredient list
                 let ingredientList = ingredients
                 if !ingredientList.isEmpty {
-                    VStack(alignment: .leading, spacing: 8) {
+                    VStack(alignment: .leading, spacing: 0) {
                         Text("Ingredients")
                             .font(.headline)
+                            .padding(.bottom, 8)
 
-                        LazyVGrid(
-                            columns: [GridItem(.adaptive(minimum: 80))],
-                            alignment: .leading,
-                            spacing: 8
-                        ) {
-                            ForEach(ingredientList, id: \.id) { ingredient in
-                                Text(ingredient.titleNormalized)
-                                    .font(.callout)
-                                    .padding(.horizontal, 10)
-                                    .padding(.vertical, 6)
-                                    .background(Color(.systemGray5))
-                                    .cornerRadius(12)
+                        ForEach(ingredientList, id: \.id) { ingredient in
+                            Text(ingredient.titleNormalized)
+                                .font(.callout)
+                                .padding(.vertical, 6)
+                            if ingredient.id != ingredientList.last?.id {
+                                Divider()
                             }
                         }
                     }
                     .padding(.horizontal)
                 }
 
-                // CTA button
+                // NYT CTA
                 if recipe.url != nil {
-                    VStack(spacing: 4) {
+                    VStack(spacing: 0) {
                         Text("View Full Recipe on NYT Cooking")
                             .fontWeight(.semibold)
+                            .foregroundColor(.white)
                             .frame(maxWidth: .infinity)
                             .padding()
-                            .background(Color(.systemGray4))
+                            .background(Self.nytOrange)
                             .cornerRadius(12)
                             .onTapGesture {
                                 onViewFullRecipe()
                             }
 
-                        Text("Requires NYT Cooking account")
+                        Text("Requires NYT Cooking account & subscription")
                             .font(.caption)
                             .foregroundColor(.secondary)
+                            .padding(.top, 8)
                     }
                     .padding(.horizontal)
                 }
