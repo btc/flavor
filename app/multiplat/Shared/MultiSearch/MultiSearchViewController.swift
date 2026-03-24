@@ -103,11 +103,12 @@ class MultiSearchViewController: UIViewController {
         navigationItem.searchController = searchController
         navigationItem.hidesSearchBarWhenScrolling = false
         navigationItem.largeTitleDisplayMode = .always
-        navigationItem.leftBarButtonItems = [
-            UIBarButtonItem(customView: shareButton)
-        ]
+        let hasSelection = !coordinator.selection.isEmpty
+        shareButton.isEnabled = hasSelection
+        saveButton.isEnabled = hasSelection
         navigationItem.rightBarButtonItems = [
-            UIBarButtonItem(customView: saveButton)
+            UIBarButtonItem(customView: saveButton),
+            UIBarButtonItem(customView: shareButton)
         ]
         navigationController?.navigationBar.prefersLargeTitles = true
     }
@@ -230,7 +231,9 @@ extension MultiSearchViewController: CoordinatorObserver {
     func coordinatorChanged() {
         // TODO use combine for this?
         title = coordinator.navigationTitle
-        shareButton.isHidden = coordinator.selection.isEmpty
+        let hasSelection = !coordinator.selection.isEmpty
+        shareButton.isEnabled = hasSelection
+        saveButton.isEnabled = hasSelection
     }
 
     func inventoryChanged() {
