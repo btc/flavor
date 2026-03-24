@@ -100,6 +100,14 @@ public class Store: NSObject, ObservableObject {
         sql.close()
     }
 
+    public func getAllPairings() throws -> [(PID, [GID])] {
+        try sql.retrievePairings().map { ($0.id, $0.ingredientIDs) }
+    }
+
+    public func removePairing(id: PID) throws {
+        try collections.removePairing(id: id)
+    }
+
     public func findIngredient(withID gid: GID) -> Ingredient? {
         return MatrixStore.ingredient(withGID: gid)
     }

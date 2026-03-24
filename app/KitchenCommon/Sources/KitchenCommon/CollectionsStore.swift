@@ -68,4 +68,8 @@ public class CollectionsStore {
             }
         }
     }
+
+    public func removePairing(id: PID) throws {
+        try sql.removePairing(id: id)
+    }
 }
