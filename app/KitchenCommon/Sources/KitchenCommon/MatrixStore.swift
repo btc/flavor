@@ -111,6 +111,83 @@ public class MatrixStore: NSObject {
         return sorted.map { $0.0 }
     }
 
+    public struct CliqueGroup {
+        public let core: [GID]
+        public let variants: [[GID]]
+    }
+
+    static public func groupInventoryCliques(_ cliques: [[GID]]) -> [CliqueGroup] {
+        let bySize = Dictionary(grouping: cliques) { $0.count }
+        var allGroups: [CliqueGroup] = []
+
+        for (_, sameSizeCliques) in bySize {
+            var assigned = Set<Int>()
+            var families: [Set<GID>: [[GID]]] = [:]
+
+            for i in 0..<sameSizeCliques.count {
+                for j in (i+1)..<sameSizeCliques.count {
+                    let setI = Set(sameSizeCliques[i])
+                    let setJ = Set(sameSizeCliques[j])
+                    let shared = setI.intersection(setJ)
+                    if shared.count == sameSizeCliques[i].count - 1 {
+                        let coreKey = shared
+                        if families[coreKey] == nil {
+                            families[coreKey] = []
+                        }
+                        if !assigned.contains(i) {
+                            families[coreKey]!.append(sameSizeCliques[i])
+                            assigned.insert(i)
+                        }
+                        if !assigned.contains(j) {
+                            families[coreKey]!.append(sameSizeCliques[j])
+                            assigned.insert(j)
+                        }
+                    }
+                }
+            }
+
+            for i in 0..<sameSizeCliques.count where !assigned.contains(i) {
+                let clique = sameSizeCliques[i]
+                allGroups.append(CliqueGroup(
+                    core: clique,
+                    variants: [clique]
+                ))
+            }
+
+            for (coreSet, variants) in families {
+                let core = coreSet.sorted {
+                    normalizedTitle(of: $0) < normalizedTitle(of: $1)
+                }
+                let sortedVariants = variants.sorted { a, b in
+                    let diffA = Set(a).subtracting(coreSet).first!
+                    let diffB = Set(b).subtracting(coreSet).first!
+                    return normalizedTitle(of: diffA) < normalizedTitle(of: diffB)
+                }
+                allGroups.append(CliqueGroup(
+                    core: core,
+                    variants: sortedVariants
+                ))
+            }
+        }
+
+        allGroups.sort { a, b in
+            let sizeA = a.variants.first?.count ?? 0
+            let sizeB = b.variants.first?.count ?? 0
+            if sizeA != sizeB {
+                return sizeA > sizeB
+            }
+            let displayA = a.core.map {
+                normalizedTitle(of: $0)
+            }.joined(separator: ", ")
+            let displayB = b.core.map {
+                normalizedTitle(of: $0)
+            }.joined(separator: ", ")
+            return displayA < displayB
+        }
+
+        return allGroups
+    }
+
     static func cliques(forSelection s: Selection, withAnLeastNMatches threshold: Int) -> Result {
 
         let m: Int32 = count32

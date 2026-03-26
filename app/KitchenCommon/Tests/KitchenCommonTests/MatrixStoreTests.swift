@@ -115,6 +115,50 @@ class MatrixStoreTests: XCTestCase {
         XCTAssertTrue(cliques.isEmpty)
     }
 
+    func testGroupInventoryCliques() throws {
+        let inventoryGIDs: [GID] = Array(0...20)
+        let cliques = MatrixStore.findInventoryCliques(inventoryGIDs)
+        let groups = MatrixStore.groupInventoryCliques(cliques)
+
+        for group in groups {
+            XCTAssertFalse(group.core.isEmpty)
+        }
+
+        for group in groups where group.variants.count > 1 {
+            let coreSize = group.core.count
+            for variant in group.variants {
+                XCTAssertGreaterThan(variant.count, coreSize,
+                    "Variant \(variant) should be larger than core \(group.core)")
+            }
+        }
+
+        let allVariants = groups.flatMap { $0.variants }
+        let allVariantSets = allVariants.map { Set($0) }
+        let originalSets = cliques.map { Set($0) }
+        for original in originalSets {
+            let count = allVariantSets.filter { $0 == original }.count
+            XCTAssertEqual(1, count, "Clique \(original) should appear exactly once in groups")
+        }
+        XCTAssertEqual(cliques.count, allVariants.count)
+
+        for group in groups where group.variants.count > 1 {
+            let coreSet = Set(group.core)
+            let intersection = group.variants.map { Set($0) }.reduce(Set(group.variants[0])) { $0.intersection($1) }
+            XCTAssertEqual(coreSet, intersection,
+                "Core should be intersection of all variants")
+        }
+    }
+
+    func testGroupInventoryCliquesNoFamilies() throws {
+        let distinct: [[GID]] = [[0, 1], [2, 3], [4, 5]]
+        let groups = MatrixStore.groupInventoryCliques(distinct)
+
+        for group in groups {
+            XCTAssertEqual(1, group.variants.count)
+        }
+        XCTAssertEqual(3, groups.count)
+    }
+
     func testFindInventoryCliquesBenchmark() throws {
         // Simulate ~100 ingredient inventory
         let inventoryGIDs: [GID] = Array(0...99)
