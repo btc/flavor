@@ -101,6 +101,19 @@ Standard `UITableViewCell` with `.subtitle` style for 1 recipe, or a custom conf
 
 Context menu (long press) behavior is unchanged: "Search with These" and "Save to My Pairings" on every row in every mode. The clique GIDs for a row in Grouped mode are the core + the variant ingredient.
 
+### Testing (KitchenCommon)
+
+All new `MatrixStore` methods get unit tests in `MatrixStoreTests.swift` using real data from `Protos`:
+
+- **`testGroupInventoryCliques`** — verify that cliques differing by one element are grouped together, core is the intersection, variants contain the diff ingredients, and ungrouped cliques (no family) appear separately.
+- **`testGroupInventoryCliquesNoFamilies`** — when no cliques share a core (all fully distinct), every clique is ungrouped.
+- **`testScoreCliquesByUniqueness`** — verify scores are in [0, 1], sorted descending. Cliques containing rare ingredients score higher than cliques with ubiquitous ones.
+- **`testScoreCliquesByUniquenessEmpty`** — empty input returns empty.
+- **`testDiverseCliques`** — verify output cliques are non-overlapping (no shared GIDs), sorted by size, and capped at 10.
+- **`testDiverseCliquesCoversInventory`** — verify the greedy algorithm maximizes inventory coverage (the union of selected cliques' GIDs is as large as possible).
+- **`testTopRecipes`** — verify returns recipe titles, respects count parameter, returns empty array for cliques with no matching recipes.
+- **`testTopRecipesCount`** — requesting 2 recipes returns at most 2, requesting 0 returns empty.
+
 ## What This Spec Does NOT Cover
 
 - Custom section header view for Grouped mode (use standard `titleForHeaderInSection` first, revisit if ingredient lists are too long)
