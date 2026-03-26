@@ -159,6 +159,34 @@ class MatrixStoreTests: XCTestCase {
         XCTAssertEqual(3, groups.count)
     }
 
+    func testScoreCliquesByUniqueness() throws {
+        let inventoryGIDs: [GID] = Array(0...20)
+        let cliques = MatrixStore.findInventoryCliques(inventoryGIDs)
+        let scored = MatrixStore.scoreCliquesByUniqueness(cliques)
+
+        XCTAssertEqual(cliques.count, scored.count)
+
+        for item in scored {
+            XCTAssertGreaterThanOrEqual(item.score, 0.0)
+            XCTAssertLessThanOrEqual(item.score, 1.0)
+        }
+
+        for i in 0..<(scored.count - 1) {
+            XCTAssertGreaterThanOrEqual(scored[i].score, scored[i+1].score)
+        }
+
+        let scoredSets = scored.map { Set($0.clique) }
+        let originalSets = cliques.map { Set($0) }
+        for original in originalSets {
+            XCTAssertTrue(scoredSets.contains(original), "Missing clique \(original)")
+        }
+    }
+
+    func testScoreCliquesByUniquenessEmpty() throws {
+        let scored = MatrixStore.scoreCliquesByUniqueness([])
+        XCTAssertTrue(scored.isEmpty)
+    }
+
     func testFindInventoryCliquesBenchmark() throws {
         // Simulate ~100 ingredient inventory
         let inventoryGIDs: [GID] = Array(0...99)

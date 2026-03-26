@@ -188,6 +188,43 @@ public class MatrixStore: NSObject {
         return allGroups
     }
 
+    public struct ScoredClique {
+        public let clique: [GID]
+        public let score: Float
+    }
+
+    static public func scoreCliquesByUniqueness(_ cliques: [[GID]]) -> [ScoredClique] {
+        guard !cliques.isEmpty else { return [] }
+
+        var ingredientFrequency: [GID: Int] = [:]
+        for clique in cliques {
+            for gid in clique {
+                ingredientFrequency[gid, default: 0] += 1
+            }
+        }
+
+        let totalCliques = Float(cliques.count)
+
+        var ingredientWeight: [GID: Float] = [:]
+        for (gid, freq) in ingredientFrequency {
+            ingredientWeight[gid] = log(totalCliques / Float(freq))
+        }
+
+        let maxWeight = ingredientWeight.values.max() ?? 1.0
+        guard maxWeight > 0 else {
+            return cliques.map { ScoredClique(clique: $0, score: 0.0) }
+        }
+
+        var scored: [ScoredClique] = cliques.map { clique in
+            let avgWeight = clique.map { ingredientWeight[$0, default: 0] }.reduce(0, +) / Float(clique.count)
+            let normalizedScore = avgWeight / maxWeight
+            return ScoredClique(clique: clique, score: normalizedScore)
+        }
+
+        scored.sort { $0.score > $1.score }
+        return scored
+    }
+
     static func cliques(forSelection s: Selection, withAnLeastNMatches threshold: Int) -> Result {
 
         let m: Int32 = count32
