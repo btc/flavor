@@ -389,9 +389,10 @@ class Coordinator: SwipyCellDelegate {
 
     func toggleInventory(_ g: Ingredient) {
         DispatchQueue.main.async {
-            guard self.store.inventory.toggle(ingredient: g.id) else {
-                self.notificationFeedback.notificationOccurred(.error)
-                return
+            if self.store.inventory.contains(ingredient: g.id, state: .available) {
+                _ = self.store.inventory.remove(ingredient: g.id, justOutOfStock: false)
+            } else {
+                _ = self.store.inventory.add(ingredient: g.id)
             }
             self.didUpdateInventory(ingredients: [g.id])
         }
@@ -406,9 +407,13 @@ class Coordinator: SwipyCellDelegate {
         }
     }
 
-    func addToGroceryList(_ g: Ingredient) {
+    func toggleGroceryList(_ g: Ingredient) {
         DispatchQueue.main.async {
-            _ = self.store.inventory.remove(ingredient: g.id, justOutOfStock: true)
+            if self.store.inventory.contains(ingredient: g.id, state: .outOfStock) {
+                _ = self.store.inventory.remove(ingredient: g.id, justOutOfStock: false)
+            } else {
+                _ = self.store.inventory.remove(ingredient: g.id, justOutOfStock: true)
+            }
             self.didUpdateInventory(ingredients: [g.id])
         }
     }
@@ -520,7 +525,7 @@ class Coordinator: SwipyCellDelegate {
         case .state(_, .left):
             self.toggleInventory(g)
         case .state(_, .right):
-            self.addToGroceryList(g)
+            self.toggleGroceryList(g)
         default:
             break
         }
@@ -708,11 +713,7 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, U
                     image: UIImage(systemName: inGroceryList
                                     ? Config.grocerySymbol : Config.grocerySymbolAdd)
                 ) { _ in
-                    if inGroceryList {
-                        _ = self.coordinator.store.inventory.remove(ingredient: g.id, justOutOfStock: false)
-                    } else {
-                        self.coordinator.addToGroceryList(g)
-                    }
+                    self.coordinator.toggleGroceryList(g)
                 },
                 UIAction(
                     title: NSLocalizedString(inSelection
