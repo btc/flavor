@@ -23,6 +23,8 @@ use nom::sequence::{
 use nom::Finish;
 use nom::IResult;
 
+use scraper;
+
 use crate::food_data::new_trie;
 
 #[derive(Default, Debug)]
@@ -110,8 +112,23 @@ impl Parse {
 pub fn parse_assoc_html(i: &str) -> anyhow::Result<Parse> {
     let (_, result) = complete_assoc(i)
         .finish()
+        .map(|(rem, p)| (rem, filter_bare_modifiers(p)))
         .map_err(nom_error_to_anyhow_debuggable(i))?;
     Ok(result)
+}
+
+/// Removes single-word names that are bare adjective-modifiers,
+/// not real ingredient names. These appear when `conjunction` parses
+/// "X, dried or fresh" as `qualified("X, dried") + word("fresh")`.
+fn filter_bare_modifiers(mut p: Parse) -> Parse {
+    const BARE_MODIFIERS: &[&str] = &[
+        "fresh", "dried", "wild", "sundried", "sun-dried",
+        "winter", "summer",
+    ];
+    for &m in BARE_MODIFIERS {
+        p.remove(m);
+    }
+    p
 }
 
 pub fn parse_title_html(i: &str) -> anyhow::Result<Parse> {
@@ -543,10 +560,37 @@ fn ingredient(i: &str) -> IResult<&str, Parse> {
     Ok((i, out))
 }
 
+/// Loads normalized titles from the book's ebook data.
+/// Returns an empty set on any error (file not found, parse error, etc.).
+fn book_title_set() -> HashSet<String> {
+    load_book_titles().unwrap_or_default()
+}
+
+fn load_book_titles() -> anyhow::Result<HashSet<String>> {
+    let paths = crate::file_paths_sorted(crate::book_path())?;
+    let strings = flavor_common::read_paths_to_strings(&paths)?;
+    let (_, htmls) =
+        crate::ingredient_html::IngredientHtml::parse_lines(&strings);
+    let titles_raw: Vec<&str> =
+        htmls.iter().map(|x| x.title.as_str()).collect();
+    let titles_htmls: Vec<scraper::Html> = titles_raw
+        .iter()
+        .map(|t| scraper::Html::parse_document(t))
+        .collect();
+    let titles_elems: Vec<scraper::ElementRef> = titles_htmls
+        .iter()
+        .map(|doc| doc.root_element())
+        .collect();
+    let titles_verbatim = crate::get_titles_verbatim(&titles_elems)?;
+    let titles_norm = crate::normalize_titles(&titles_verbatim)?;
+    Ok(titles_norm.into_iter().collect())
+}
+
 // recognizes ingredients in format "pepper, bell" or "palm, hearts of"
 fn qualified_inner(input: &str, validate_trie: bool) -> IResult<&str, Parse> {
     lazy_static! {
         static ref TRIE: trie_rs::Trie<u8> = new_trie();
+        static ref BOOK_TITLES: HashSet<String> = book_title_set();
     }
     let (input, (base, _, _, qualifier)) = alt((
         tuple((word, tag(","), multispace1, word2)),
@@ -554,7 +598,10 @@ fn qualified_inner(input: &str, validate_trie: bool) -> IResult<&str, Parse> {
     ))(input)?;
     let qualified_form = format!("{}, {}", base, qualifier);
 
-    if validate_trie && TRIE.predictive_search(&qualified_form).is_empty() {
+    if validate_trie
+        && TRIE.predictive_search(&qualified_form).is_empty()
+        && !BOOK_TITLES.contains(&qualified_form)
+    {
         let e = nom::error::Error {
             input,
             code: nom::error::ErrorKind::ParseTo,
@@ -768,7 +815,7 @@ mod tests {
             ),
             (
                 "beans, green",
-                set! {"beans"},
+                set! {"beans, green", "green beans"},
             ),
             (
                 "asparagus, green",
@@ -776,7 +823,7 @@ mod tests {
             ),
             (
                 "basil, thai",
-                set! {"basil"},
+                set! {"basil, thai", "thai basil"},
             ),
             (
                 "bacon, tempeh",
@@ -784,12 +831,12 @@ mod tests {
             ),
             (
                 "artichokes, jerusalem",
-                set! {"artichokes"},
+                set! {"artichokes, jerusalem", "jerusalem artichokes"},
             ),
             // Multi-word qualifier
             (
                 "beans, fermented black",
-                set! {"beans"},
+                set! {"beans, fermented black", "fermented black beans"},
             ),
             (
                 "bean pastes, fermented",
@@ -902,6 +949,7 @@ mod tests {
             ),
             // Semicolon patterns
             // "apples, dried or fresh" is parsed as conjunction of qualified "apples, dried" or "fresh"
+            // Note: "fresh" is filtered as a bare modifier in parse_assoc_html (post-processing)
             (
                 "apples, dried or fresh; and apple juice",
                 set! {"apples, dried", "dried apples", "fresh"},
@@ -1293,6 +1341,66 @@ mod tests {
             let (_, result) = f(&test_case.0)?;
             assert_eq!(test_case.1, result);
         }
+        Ok(())
+    }
+
+    // Fix 1: Book titles recognized in qualified() disambiguation
+    #[test]
+    fn test_qualified_book_titles() -> anyhow::Result<()> {
+        // These are book titles that should now be recognized by qualified()
+        let cases: Vec<TestCase> = vec![
+            (
+                "pepper, black",
+                set! {"pepper, black", "black pepper"},
+            ),
+            (
+                "artichokes, jerusalem",
+                set! {"artichokes, jerusalem", "jerusalem artichokes"},
+            ),
+            (
+                "basil, thai",
+                set! {"basil, thai", "thai basil"},
+            ),
+            (
+                "beans, fermented black",
+                set! {"beans, fermented black", "fermented black beans"},
+            ),
+        ];
+        run_test_cases_on_combinator(qualified, cases.as_slice())?;
+        Ok(())
+    }
+
+    // Fix 2: Bare modifier filtering in parse_assoc_html
+    #[test]
+    fn test_filter_bare_modifiers() -> anyhow::Result<()> {
+        // "fresh" should be filtered out as a bare modifier
+        let result = parse_assoc_html("apricots, dried or fresh")?;
+        let names = result.names();
+        assert!(
+            names.contains("apricots, dried") || names.contains("dried apricots"),
+            "should contain apricots form, got: {:?}",
+            names
+        );
+        assert!(
+            !names.contains("fresh"),
+            "standalone 'fresh' should be filtered, got: {:?}",
+            names
+        );
+
+        // "winter" should be filtered out as a bare modifier
+        let result = parse_assoc_html("squash, summer and winter")?;
+        let names = result.names();
+        assert!(
+            names.contains("squash, summer") || names.contains("summer squash"),
+            "should contain squash form, got: {:?}",
+            names
+        );
+        assert!(
+            !names.contains("winter"),
+            "standalone 'winter' should be filtered, got: {:?}",
+            names
+        );
+
         Ok(())
     }
 }

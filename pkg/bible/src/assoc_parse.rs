@@ -22,6 +22,10 @@ pub fn preprocess_assoc(raw: &str) -> String {
     let s = strip_leading_delimited(s, '(', ')');
     // Strip leading bracketed qualifiers: "[eastern] mediterranean cuisines" → "mediterranean cuisines"
     let s = strip_leading_delimited(s, '[', ']');
+    // Strip mid-string parenthetical country/region qualifiers:
+    // "southwestern (u.s.) cuisine" → "southwestern cuisine"
+    // "provençal (french) cuisine" → "provençal cuisine"
+    let s = strip_mid_paren_qualifier(&s);
     s
 }
 
@@ -37,6 +41,19 @@ fn strip_leading_delimited(s: String, open: char, close: char) -> String {
         }
     }
     s // moved, no clone on passthrough
+}
+
+/// Removes parenthetical country/region qualifiers that appear mid-string.
+/// e.g. "southwestern (u.s.) cuisine" → "southwestern cuisine"
+/// Only strips when the parenthetical is followed by a space and a word
+/// (not a comma or end of string), to avoid breaking list structures like
+/// "apples (dried and fresh), apple cider".
+fn strip_mid_paren_qualifier(s: &str) -> String {
+    // Remove parenthetical country/region qualifiers mid-string.
+    // Explicit patterns to avoid over-matching.
+    s.replace(" (u.s.) ", " ")
+        .replace(" (american) ", " ")
+        .replace(" (french) ", " ")
 }
 
 pub struct AssocParseReport {
@@ -148,6 +165,27 @@ mod tests {
         assert_eq!(
             "mediterranean cuisines",
             preprocess_assoc("[eastern] mediterranean cuisines")
+        );
+    }
+
+    #[test]
+    fn test_preprocess_strips_mid_paren_qualifier() {
+        assert_eq!(
+            "southwestern cuisine",
+            preprocess_assoc("southwestern (u.s.) cuisine")
+        );
+        assert_eq!(
+            "southern cuisine",
+            preprocess_assoc("southern (u.s.) cuisine")
+        );
+        assert_eq!(
+            "provençal cuisine",
+            preprocess_assoc("provençal (french) cuisine")
+        );
+        // Should NOT strip parentheticals that don't match known patterns
+        assert_eq!(
+            "apples (dried and fresh), apple cider",
+            preprocess_assoc("apples (dried and fresh), apple cider")
         );
     }
 
