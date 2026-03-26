@@ -70,6 +70,11 @@ class RecipePreviewCell: SwipyCell {
         fatalError()
     }
 
+    override func prepareForReuse() {
+        super.prepareForReuse()
+        ingredient = nil
+    }
+
     // MARK: - Configuration
 
     override func updateConfiguration(using state: UICellConfigurationState) {
