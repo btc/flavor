@@ -225,6 +225,34 @@ public class MatrixStore: NSObject {
         return scored
     }
 
+    /// Select up to 10 cliques that are mutually disjoint (no shared
+    /// ingredients) using a greedy algorithm that maximises ingredient
+    /// coverage at each step.
+    static public func diverseCliques(_ cliques: [[GID]]) -> [[GID]] {
+        guard !cliques.isEmpty else { return [] }
+
+        var covered = Set<GID>()
+        var result: [[GID]] = []
+        var remaining = cliques
+
+        while !remaining.isEmpty && result.count < 10 {
+            // Only consider cliques fully disjoint from already-covered ingredients
+            let candidates = remaining
+                .enumerated()
+                .filter { Set($0.element).isDisjoint(with: covered) }
+
+            guard let pick = candidates
+                .max(by: { a, b in a.element.count < b.element.count })
+            else { break }
+
+            result.append(pick.element)
+            covered.formUnion(pick.element)
+            remaining.remove(at: pick.offset)
+        }
+
+        return result
+    }
+
     static func cliques(forSelection s: Selection, withAnLeastNMatches threshold: Int) -> Result {
 
         let m: Int32 = count32

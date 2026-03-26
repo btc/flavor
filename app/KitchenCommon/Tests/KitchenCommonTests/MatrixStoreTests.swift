@@ -187,6 +187,43 @@ class MatrixStoreTests: XCTestCase {
         XCTAssertTrue(scored.isEmpty)
     }
 
+    func testDiverseCliques() throws {
+        let inventoryGIDs: [GID] = Array(0...20)
+        let cliques = MatrixStore.findInventoryCliques(inventoryGIDs)
+        let diverse = MatrixStore.diverseCliques(cliques)
+
+        XCTAssertFalse(diverse.isEmpty)
+        XCTAssertLessThanOrEqual(diverse.count, 10)
+
+        for i in 0..<diverse.count {
+            for j in (i+1)..<diverse.count {
+                let setI = Set(diverse[i])
+                let setJ = Set(diverse[j])
+                XCTAssertTrue(setI.isDisjoint(with: setJ),
+                    "Diverse cliques \(diverse[i]) and \(diverse[j]) should not share ingredients")
+            }
+        }
+
+        let originalSets = Set(cliques.map { Set($0) })
+        for clique in diverse {
+            XCTAssertTrue(originalSets.contains(Set(clique)),
+                "Diverse clique \(clique) should exist in original cliques")
+        }
+    }
+
+    func testDiverseCliquesCoversInventory() throws {
+        let inventoryGIDs: [GID] = Array(0...20)
+        let cliques = MatrixStore.findInventoryCliques(inventoryGIDs)
+        let diverse = MatrixStore.diverseCliques(cliques)
+
+        let coveredGIDs = diverse.reduce(into: Set<GID>()) { $0.formUnion($1) }
+        let allCliqueGIDs = cliques.reduce(into: Set<GID>()) { $0.formUnion($1) }
+        XCTAssertFalse(coveredGIDs.isEmpty)
+        let coverage = Float(coveredGIDs.count) / Float(allCliqueGIDs.count)
+        XCTAssertGreaterThan(coverage, 0.3,
+            "Diverse cliques should cover at least 30% of clique ingredients")
+    }
+
     func testFindInventoryCliquesBenchmark() throws {
         // Simulate ~100 ingredient inventory
         let inventoryGIDs: [GID] = Array(0...99)
