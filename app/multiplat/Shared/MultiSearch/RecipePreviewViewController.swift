@@ -125,7 +125,7 @@ class RecipePreviewViewController: UIViewController {
         view.addSubview(headerView)
 
         imageView.snp.makeConstraints { make in
-            make.width.height.equalTo(72)
+            make.width.height.equalTo(144)
         }
 
         headerStack.snp.makeConstraints { make in
