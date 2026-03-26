@@ -9,24 +9,18 @@ import SwiftUI
 import KitchenCommon
 import URLImage
 import UIKit
-import URLImageStore
 
 // TODO remove better Safari dependency. it's unused.
 
 struct RecipeList: View {
 
     let ingredients: [GID]
-    var store: Store?
 
     @State private var pinned: Set<GID> = []
 
     @State private var showFilters: Bool = false
 
-    @State private var selectedRecipe: Recipe?
-    @State private var pendingRecipeToOpen: RID?
-
     var recipeSelected: ((RID) -> Void)?
-    var selectionToggled: ((GID) -> Void)?
     
     var isSingle: Bool {
         ingredients.count == 1
@@ -56,7 +50,7 @@ struct RecipeList: View {
 
                         RecipeView(id: recipeID, ingredients: Set(ingredients))
                             .onTapGesture {
-                                selectedRecipe = RecipeIndex.recipe(recipeID)
+                                recipeSelected?(recipeID)
                             }
                     }
                 }
@@ -77,29 +71,6 @@ struct RecipeList: View {
                     showFilters: $showFilters)
             }
         }
-        .sheet(item: $selectedRecipe, onDismiss: {
-            if let rid = pendingRecipeToOpen {
-                pendingRecipeToOpen = nil
-                recipeSelected?(rid)
-            }
-        }) { recipe in
-            if let store = store {
-                RecipePreviewSheet(
-                    recipe: recipe,
-                    store: store,
-                    selection: Set(ingredients),
-                    onViewFullRecipe: {
-                        pendingRecipeToOpen = recipe.id
-                        selectedRecipe = nil
-                    },
-                    onToggleSelection: { gid in
-                        selectionToggled?(gid)
-                    }
-                )
-                .presentationDetents([.fraction(0.75), .large])
-                .presentationDragIndicator(.visible)
-            }
-        }
     }
     
     var filterButtonText: String {
@@ -115,11 +86,6 @@ struct RecipeList: View {
         return copy
     }
 
-    func onSelectionToggled(perform action: @escaping (GID) -> Void) -> Self {
-        var copy = self
-        copy.selectionToggled = action
-        return copy
-    }
 }
 
 fileprivate struct Flavor: View {
