@@ -15,6 +15,15 @@ class ChatViewController: UIViewController {
         self.onDismiss = onDismiss
         super.init(nibName: nil, bundle: nil)
         modalPresentationStyle = .pageSheet
+
+        if let sheet = sheetPresentationController {
+            let threeQuarter = UISheetPresentationController.Detent.custom { context in
+                context.maximumDetentValue * 0.6
+            }
+            sheet.detents = [threeQuarter, .large()]
+            sheet.prefersGrabberVisible = true
+            sheet.prefersScrollingExpandsWhenScrolledToEdge = true
+        }
     }
 
     required init?(coder: NSCoder) {

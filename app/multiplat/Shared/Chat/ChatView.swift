@@ -69,6 +69,7 @@ struct ChatView: View {
                     .padding(.vertical, 12)
                 }
                 .background(Self.bg)
+                .scrollDismissesKeyboard(.interactively)
                 .onChange(of: viewModel.messages.count) {
                     withAnimation {
                         proxy.scrollTo(viewModel.messages.last?.id, anchor: .bottom)
