@@ -43,7 +43,12 @@ pub fn ingredient_names() -> anyhow::Result<Vec<IngredientNames>, Error> {
         .map_ok(|p| p.names())
         .zip(sets)
         .map(|(maybe, mut set)| {
-            set.extend(maybe.unwrap_or(Default::default()));
+            match maybe {
+                Ok(names) => set.extend(names),
+                Err(e) => {
+                    log::warn!("title parse failure: {}", e);
+                }
+            }
             set
         })
         .collect_vec();
