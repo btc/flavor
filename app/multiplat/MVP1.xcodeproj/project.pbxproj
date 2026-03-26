@@ -13,6 +13,7 @@
 		2317E4CA835CA71836AFD34F /* ChatViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32DEACDD95614CE0EE39EF56 /* ChatViewController.swift */; };
 		FC5897BBD8B62F95CA3EF12F /* ChatViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7966D706B7456375EAAE6D42 /* ChatViewModel.swift */; };
 		7349032F5EB96284800BE7BE /* ClaudeAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00B876AEF75B9BB52A864F17 /* ClaudeAPIService.swift */; };
+		C1D2E3F4A5B60718394A5B6E /* CliquesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1D2E3F4A5B60718394A5B6D /* CliquesViewController.swift */; };
 		4B84A2DE3ABF86C4F5515837 /* SettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE407BDBE1B42D73BC711EE4 /* SettingsViewController.swift */; };
 		6B07379826684C5200B22ADC /* RecipeList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B07379726684C5200B22ADC /* RecipeList.swift */; };
 		6B0E97C025F480E500198DDC /* SearchQueryTokensView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B0E97BF25F480E500198DDC /* SearchQueryTokensView.swift */; };
@@ -109,6 +110,7 @@
 		6BFE19B12645784C00D2A98C /* Color+Style.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Style.swift"; sourceTree = "<group>"; };
 		6BFE19DA2645BAEF00D2A98C /* bookish-regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "bookish-regular.ttf"; sourceTree = "<group>"; };
 		A1B2C3D4E5F60718293A4B5C /* RecipePreviewSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipePreviewSheet.swift; sourceTree = "<group>"; };
+		C1D2E3F4A5B60718394A5B6D /* CliquesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CliquesViewController.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -270,6 +272,7 @@
 				6BE2AC2E264DFBF40060062B /* InitialModel.swift */,
 				6BE2AC2A264CD7FA0060062B /* ManyModel.swift */,
 				6BE2AC22264C63E80060062B /* MultiSearchView.swift */,
+				C1D2E3F4A5B60718394A5B6D /* CliquesViewController.swift */,
 				6BB8DAF8266AAB22006C7659 /* InventoryViewController.swift */,
 				6B07379726684C5200B22ADC /* RecipeList.swift */,
 				A1B2C3D4E5F60718293A4B5C /* RecipePreviewSheet.swift */,
@@ -429,6 +432,7 @@
 				6B07379826684C5200B22ADC /* RecipeList.swift in Sources */,
 				A1B2C3D4E5F60718293A4B5D /* RecipePreviewSheet.swift in Sources */,
 				6BB8DAF9266AAB22006C7659 /* InventoryViewController.swift in Sources */,
+				C1D2E3F4A5B60718394A5B6E /* CliquesViewController.swift in Sources */,
 				6B0E97C025F480E500198DDC /* SearchQueryTokensView.swift in Sources */,
 				6B449DB426560EDD00FC4329 /* TableItem.swift in Sources */,
 				6B7C387025EF62CF00AF497F /* FlavorApp.swift in Sources */,
