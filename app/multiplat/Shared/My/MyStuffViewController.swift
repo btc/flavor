@@ -79,7 +79,13 @@ class MyStuffViewController: UIViewController {
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        table.commitPendingDeletion()
         table.reloadPairings()
+    }
+
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        table.commitPendingDeletion()
     }
 
     override func viewDidLayoutSubviews() {
@@ -128,6 +134,11 @@ fileprivate class MyStuffTableView: UITableView {
 
     private var diffableDataSource: MyStuffDataSource!
     private let store: Store
+
+    // Undo state
+    private var pendingDeletion: (item: Item, collection: Collection)?
+    private var undoTimer: Timer?
+    private var undoBar: UIView?
 
     init(store: Store) {
         self.store = store
@@ -206,6 +217,123 @@ fileprivate class MyStuffTableView: UITableView {
             return Item.collection(Collection(title: ingredientNames, id: Int(pairingData.id), ingredientIDs: pairingData.ingredientIDs))
         }
     }
+
+    // MARK: - Delete with Undo
+
+    func deletePairing(_ collection: Collection, item: Item) {
+        // Commit any previous pending deletion first
+        commitPendingDeletion()
+
+        pendingDeletion = (item: item, collection: collection)
+
+        // Remove from snapshot
+        var snapshot = diffableDataSource.snapshot()
+        snapshot.deleteItems([item])
+        diffableDataSource.apply(snapshot, animatingDifferences: true)
+
+        showUndoBar()
+
+        undoTimer = Timer.scheduledTimer(withTimeInterval: 3.0, repeats: false) { [weak self] _ in
+            self?.commitPendingDeletion()
+        }
+    }
+
+    func commitPendingDeletion() {
+        guard let pending = pendingDeletion else { return }
+        undoTimer?.invalidate()
+        undoTimer = nil
+        pendingDeletion = nil
+        hideUndoBar()
+
+        let pid = PID(pending.collection.id)
+        DispatchQueue.global(qos: .userInitiated).async { [weak self] in
+            do {
+                try self?.store.removePairing(id: pid)
+            } catch {
+                print("Failed to delete pairing \(pid):", error)
+            }
+        }
+    }
+
+    private func undoDelete() {
+        undoTimer?.invalidate()
+        undoTimer = nil
+        guard let pending = pendingDeletion else { return }
+        pendingDeletion = nil
+        hideUndoBar()
+
+        // Re-insert into snapshot
+        var snapshot = diffableDataSource.snapshot()
+        snapshot.appendItems([pending.item], toSection: .collections)
+        diffableDataSource.apply(snapshot, animatingDifferences: true)
+    }
+
+    // MARK: - Undo Bar
+
+    private func showUndoBar() {
+        hideUndoBar()
+
+        let bar = UIView()
+        bar.backgroundColor = UIColor.black.withAlphaComponent(0.85)
+        bar.layer.cornerRadius = 12
+        bar.translatesAutoresizingMaskIntoConstraints = false
+
+        let label = UILabel()
+        label.text = "Pairing deleted"
+        label.textColor = .white
+        label.font = .systemFont(ofSize: 15)
+        label.translatesAutoresizingMaskIntoConstraints = false
+
+        let undoLabel = UILabel()
+        undoLabel.text = "Undo"
+        undoLabel.textColor = .systemBlue
+        undoLabel.font = .systemFont(ofSize: 15, weight: .semibold)
+        undoLabel.isUserInteractionEnabled = true
+        undoLabel.translatesAutoresizingMaskIntoConstraints = false
+        let tap = UITapGestureRecognizer(target: self, action: #selector(undoTapped))
+        undoLabel.addGestureRecognizer(tap)
+
+        bar.addSubview(label)
+        bar.addSubview(undoLabel)
+        addSubview(bar)
+
+        NSLayoutConstraint.activate([
+            label.leadingAnchor.constraint(equalTo: bar.leadingAnchor, constant: 16),
+            label.centerYAnchor.constraint(equalTo: bar.centerYAnchor),
+
+            undoLabel.trailingAnchor.constraint(equalTo: bar.trailingAnchor, constant: -16),
+            undoLabel.centerYAnchor.constraint(equalTo: bar.centerYAnchor),
+
+            bar.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 16),
+            bar.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -16),
+            bar.bottomAnchor.constraint(equalTo: safeAreaLayoutGuide.bottomAnchor, constant: -16),
+            bar.heightAnchor.constraint(equalToConstant: 48),
+        ])
+
+        bar.alpha = 0
+        bar.transform = CGAffineTransform(translationX: 0, y: 20)
+        UIView.animate(withDuration: 0.25) {
+            bar.alpha = 1
+            bar.transform = .identity
+        }
+
+        self.undoBar = bar
+    }
+
+    private func hideUndoBar() {
+        guard let bar = undoBar else { return }
+        UIView.animate(withDuration: 0.2, animations: {
+            bar.alpha = 0
+            bar.transform = CGAffineTransform(translationX: 0, y: 20)
+        }) { _ in
+            bar.removeFromSuperview()
+        }
+        undoBar = nil
+    }
+
+    @objc private func undoTapped() {
+        undoDelete()
+    }
 }
 
 fileprivate protocol InventoryTableViewDelegate {
@@ -235,6 +363,20 @@ fileprivate class MyStuffDataSource: UITableViewDiffableDataSource<Section, Item
         case .collections:
             return "My Pairings"
         }
+    }
+
+    override func tableView(_ tableView: UITableView, canEditRowAt indexPath: IndexPath) -> Bool {
+        guard let item = itemIdentifier(for: indexPath) else { return false }
+        if case .collection = item { return true }
+        return false
+    }
+
+    override func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCell.EditingStyle, forRowAt indexPath: IndexPath) {
+        guard editingStyle == .delete,
+              let item = itemIdentifier(for: indexPath),
+              case let .collection(collection) = item,
+              let table = tableView as? MyStuffTableView else { return }
+        table.deletePairing(collection, item: item)
     }
 }
 
