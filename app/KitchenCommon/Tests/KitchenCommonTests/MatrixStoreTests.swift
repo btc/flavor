@@ -224,6 +224,37 @@ class MatrixStoreTests: XCTestCase {
             "Diverse cliques should cover at least 30% of clique ingredients")
     }
 
+    func testTopRecipes() throws {
+        let inventoryGIDs: [GID] = Array(0...20)
+        let cliques = MatrixStore.findInventoryCliques(inventoryGIDs)
+        guard let clique = cliques.first else {
+            XCTFail("Need at least one clique")
+            return
+        }
+
+        let recipes = MatrixStore.topRecipes(for: clique, count: 1)
+        XCTAssertLessThanOrEqual(recipes.count, 1)
+
+        for title in recipes {
+            XCTAssertFalse(title.isEmpty)
+        }
+    }
+
+    func testTopRecipesCount() throws {
+        let inventoryGIDs: [GID] = Array(0...20)
+        let cliques = MatrixStore.findInventoryCliques(inventoryGIDs)
+        guard let clique = cliques.first else {
+            XCTFail("Need at least one clique")
+            return
+        }
+
+        let zero = MatrixStore.topRecipes(for: clique, count: 0)
+        XCTAssertTrue(zero.isEmpty)
+
+        let two = MatrixStore.topRecipes(for: clique, count: 2)
+        XCTAssertLessThanOrEqual(two.count, 2)
+    }
+
     func testFindInventoryCliquesBenchmark() throws {
         // Simulate ~100 ingredient inventory
         let inventoryGIDs: [GID] = Array(0...99)

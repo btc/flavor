@@ -253,6 +253,15 @@ public class MatrixStore: NSObject {
         return result
     }
 
+    /// Returns the titles of the top N recipes matching a clique's ingredients.
+    /// Uses RecipeIndex.search to find recipes by TF-IDF score overlap.
+    /// Returns empty array if count is 0 or no recipes match.
+    static public func topRecipes(for clique: [GID], count: Int) -> [String] {
+        guard count > 0 else { return [] }
+        let rids = RecipeIndex.search(ingredients: Set(clique), limit: count)
+        return rids.compactMap { RecipeIndex.name(ofRecipe: $0) }
+    }
+
     static func cliques(forSelection s: Selection, withAnLeastNMatches threshold: Int) -> Result {
 
         let m: Int32 = count32
