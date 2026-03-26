@@ -43,12 +43,12 @@ struct ChatView: View {
                     }
                     .padding()
                 }
-                .onChange(of: viewModel.messages.count) { _ in
+                .onChange(of: viewModel.messages.count) {
                     withAnimation {
                         proxy.scrollTo(viewModel.messages.last?.id, anchor: .bottom)
                     }
                 }
-                .onChange(of: viewModel.messages.last?.content) { _ in
+                .onChange(of: viewModel.messages.last?.content) {
                     proxy.scrollTo(viewModel.messages.last?.id, anchor: .bottom)
                 }
             }
