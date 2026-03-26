@@ -12,7 +12,7 @@ class ChatBubbleWindow: UIWindow {
 
     var onTap: (() -> Void)?
 
-    init(windowScene: UIWindowScene) {
+    override init(windowScene: UIWindowScene) {
         super.init(windowScene: windowScene)
 
         windowLevel = .alert + 1
@@ -27,6 +27,15 @@ class ChatBubbleWindow: UIWindow {
 
     required init?(coder: NSCoder) {
         fatalError()
+    }
+
+    override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
+        let hit = super.hitTest(point, with: event)
+        // Only intercept touches on the bubble; pass everything else to the app
+        if hit === rootViewController?.view || hit == nil {
+            return nil
+        }
+        return hit
     }
 
     // MARK: - Setup
