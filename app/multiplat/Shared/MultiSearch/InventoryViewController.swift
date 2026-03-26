@@ -93,14 +93,23 @@ extension InventoryViewController: InventoryTableViewDelegate {
         case let .action(action):
             switch action {
             case .recipes:
-                hideAllAllToasts() // a convenience measure for better ux
+                hideAllAllToasts()
                 didSelectRecipes()
+            case .cliques:
+                hideAllAllToasts()
+                didSelectCliques()
             default:
                 toast("\(action.toastName) Coming Soon")
             }
         case .ingredient(_):
             toast("Haven't Decided What This Action Should Do. Ideas?")
         }
+    }
+
+    private func didSelectCliques() {
+        let inventoryGIDs = store.inventory.IdsOfAvailable()
+        let vc = CliquesViewController(store: store, inventoryGIDs: inventoryGIDs)
+        pushViewController(vc, withBackButtonTitle: "Inventory")
     }
 
     private func didSelectRecipes() {
@@ -278,7 +287,7 @@ fileprivate class InventoryActionCell: UITableViewCell {
     }
 
     var isImplemented: Bool {
-        item == .recipes
+        item == .recipes || item == .cliques
     }
 
     var secondaryText: String? {
