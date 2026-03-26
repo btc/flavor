@@ -8,14 +8,51 @@ use flavor_common::{read_paths_to_strings, strip_tags};
 
 /// Preprocesses a raw association HTML string for parsing:
 /// strips HTML tags, lowercases, and removes ebook presentation artifacts
-/// (leading `*`, curly quotes).
+/// (leading `*`, curly quotes, region-prefix parens, bracket qualifiers).
 pub fn preprocess_assoc(raw: &str) -> String {
     let s = strip_tags(raw);
     let s = s.to_lowercase();
-    let s = s.trim_start_matches('*');
     let s = s.replace('\u{201c}', "");
     let s = s.replace('\u{201d}', "");
-    s.trim().to_string()
+    let s = s.trim().to_string();
+    // Strip leading `*` after trimming (some entries have leading whitespace before `*`)
+    let s = s.trim_start_matches('*').trim_start().to_string();
+    // Strip leading parenthesized region qualifiers: "(northern) indian cuisine" → "indian cuisine"
+    // Also handles "(central and northern) european cuisines", "(native and north) american cuisines"
+    let s = strip_leading_paren_qualifier(&s);
+    // Strip leading bracketed qualifiers: "[eastern] mediterranean cuisines" → "mediterranean cuisines"
+    let s = strip_leading_bracket_qualifier(&s);
+    s
+}
+
+/// Strips a leading `(<text>) ` pattern from the string.
+/// E.g. "(northern) indian cuisine" → "indian cuisine"
+fn strip_leading_paren_qualifier(s: &str) -> String {
+    if s.starts_with('(') {
+        if let Some(close) = s.find(')') {
+            let rest = &s[close + 1..];
+            let rest = rest.trim_start();
+            if !rest.is_empty() {
+                return rest.to_string();
+            }
+        }
+    }
+    s.to_string()
+}
+
+/// Strips a leading `[<text>] ` pattern from the string.
+/// E.g. "[eastern] mediterranean cuisines" → "mediterranean cuisines"
+fn strip_leading_bracket_qualifier(s: &str) -> String {
+    if s.starts_with('[') {
+        if let Some(close) = s.find(']') {
+            let rest = &s[close + 1..];
+            let rest = rest.trim_start();
+            if !rest.is_empty() {
+                return rest.to_string();
+            }
+        }
+    }
+    s.to_string()
 }
 
 pub struct AssocParseReport {
@@ -58,7 +95,7 @@ pub fn parse_assocs(assocs: &[String]) -> AssocParseReport {
 
 /// Initial ratchet value. Decrease this as combinator coverage improves.
 /// When this reaches 0, all association strings parse successfully.
-pub const KNOWN_ASSOC_ERROR_COUNT: usize = 303;
+pub const KNOWN_ASSOC_ERROR_COUNT: usize = 0;
 
 /// Parses all association strings from the real ebook data.
 /// Bypasses the ETL cache — always re-parses from source.
@@ -112,6 +149,30 @@ mod tests {
     }
 
     #[test]
+    fn test_preprocess_strips_leading_paren_region() {
+        assert_eq!(
+            "indian cuisine",
+            preprocess_assoc("(northern) indian cuisine")
+        );
+        assert_eq!(
+            "european cuisines",
+            preprocess_assoc("(central and northern) european cuisines")
+        );
+        assert_eq!(
+            "asian cuisines",
+            preprocess_assoc("(east) asian cuisines")
+        );
+    }
+
+    #[test]
+    fn test_preprocess_strips_leading_bracket() {
+        assert_eq!(
+            "mediterranean cuisines",
+            preprocess_assoc("[eastern] mediterranean cuisines")
+        );
+    }
+
+    #[test]
     fn test_assoc_parse_ratchet() {
         let report = parse_all_assocs_from_book().unwrap();
 
@@ -132,6 +193,20 @@ mod tests {
         flavor_common::debug_write_sorted(
             &oks,
             "etl/assocs.parsed.ok.txt",
+        )
+        .unwrap();
+
+        // Write verbose audit: input → extracted names for every string
+        let audit: Vec<String> = report
+            .successes
+            .iter()
+            .map(|(input, p)| {
+                format!("{}\t{}", input, p.names().iter().sorted().join(" | "))
+            })
+            .collect();
+        flavor_common::debug_write(
+            &audit,
+            "etl/assocs.parsed.audit.tsv",
         )
         .unwrap();
 
