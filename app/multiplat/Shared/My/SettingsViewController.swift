@@ -5,7 +5,7 @@ import KitchenCommon
 
 class SettingsViewController: UITableViewController {
 
-    private static let keychainKey = "com.flavor.claude-api-key"
+    private static var keychainKey: String { ClaudeAPIService.keychainKey }
 
     private let apiKeyField: UITextField = {
         let tf = UITextField()
@@ -67,6 +67,8 @@ class SettingsViewController: UITableViewController {
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "cell", for: indexPath)
         cell.selectionStyle = .none
+
+        guard apiKeyField.superview == nil else { return cell }
 
         apiKeyField.translatesAutoresizingMaskIntoConstraints = false
         statusLabel.translatesAutoresizingMaskIntoConstraints = false

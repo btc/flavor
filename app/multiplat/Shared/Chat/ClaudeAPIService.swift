@@ -1,6 +1,7 @@
 // app/multiplat/Shared/Chat/ClaudeAPIService.swift
 
 import Foundation
+import KitchenCommon
 
 enum ClaudeAPIError: Error, LocalizedError {
     case noAPIKey
@@ -33,7 +34,7 @@ class ClaudeAPIService {
     private static let model = "claude-sonnet-4-6-20250514"
     private static let maxTokens = 1024
     private static let apiVersion = "2023-06-01"
-    private static let keychainKey = "com.flavor.claude-api-key"
+    static let keychainKey = "com.flavor.claude-api-key"
 
     static func hasAPIKey() -> Bool {
         KeychainService.read(key: keychainKey) != nil
@@ -86,6 +87,7 @@ class ClaudeAPIService {
                     }
 
                     for try await line in bytes.lines {
+                        try Task.checkCancellation()
                         if line.hasPrefix("data: ") {
                             let jsonString = String(line.dropFirst(6))
                             guard let data = jsonString.data(using: .utf8),
