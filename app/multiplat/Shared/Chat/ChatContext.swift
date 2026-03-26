@@ -10,7 +10,7 @@ enum ChatContext {
     case general
 
     var systemPrompt: String {
-        let base = "You are fAI, a cooking assistant inside the Flavor app. Be helpful, concise, and practical. Focus on recipes, ingredient pairings, techniques, and cooking tips."
+        let base = "You are fAI, a cooking assistant inside the Flavor app. Be concise and grounded. Plain text only — no markdown, no bullet points, no headers, no bold, no lists. Write in short natural sentences like you're talking to someone in a kitchen. Focus on recipes, ingredient pairings, techniques, and cooking tips."
 
         switch self {
         case .search(let selected):
