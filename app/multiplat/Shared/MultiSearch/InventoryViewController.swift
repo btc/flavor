@@ -113,17 +113,33 @@ extension InventoryViewController: InventoryTableViewDelegate {
     }
 
     private func didSelectRecipes() {
-        let ingredients: [GID] = store.inventory.IdsOfAvailable()
-        let swiftUI = RecipeList(ingredients: ingredients, store: store)
-            .onRecipeSelected {
-                let r = RecipeIndex.recipe($0)
-                if let url = r.url {
-                    let config = SFSafariViewController.Configuration()
-                    config.barCollapsingEnabled = true
-                    let vc = SFSafariViewController(url: url, configuration: config)
-                    self.nearestViewController?
-                        .present(vc, animated: true)
+        let inventoryGIDs: [GID] = store.inventory.IdsOfAvailable()
+        let swiftUI = RecipeList(ingredients: inventoryGIDs)
+            .onRecipeSelected { [weak self] rid in
+                guard let self = self else { return }
+                let r = RecipeIndex.recipe(rid)
+                let previewVC = RecipePreviewViewController(
+                    recipe: r,
+                    store: self.store,
+                    selection: Set(inventoryGIDs),
+                    onViewFullRecipe: { [weak self] in
+                        guard let url = r.url else { return }
+                        let config = SFSafariViewController.Configuration()
+                        config.barCollapsingEnabled = true
+                        let safari = SFSafariViewController(url: url, configuration: config)
+                        self?.navigationController?.topViewController?.present(safari, animated: true)
+                    },
+                    onToggleSelection: { _ in }
+                )
+                if let sheet = previewVC.sheetPresentationController {
+                    let threeQuarter = UISheetPresentationController.Detent.custom { context in
+                        context.maximumDetentValue * 0.75
+                    }
+                    sheet.detents = [threeQuarter, .large()]
+                    sheet.prefersGrabberVisible = true
+                    sheet.prefersScrollingExpandsWhenScrolledToEdge = true
                 }
+                self.navigationController?.topViewController?.present(previewVC, animated: true)
             }
         let vc = UIHostingController(rootView: swiftUI)
         pushViewController(vc, withBackButtonTitle: "Inventory")
