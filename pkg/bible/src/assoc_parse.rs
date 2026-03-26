@@ -2,7 +2,9 @@ use anyhow::Result;
 use itertools::Itertools;
 
 use crate::combinators::{parse_assoc_html, Parse};
-use flavor_common::strip_tags;
+use crate::ingredient_html::IngredientHtml;
+use crate::{book_path, file_paths_sorted};
+use flavor_common::{read_paths_to_strings, strip_tags};
 
 /// Preprocesses a raw association HTML string for parsing:
 /// strips HTML tags, lowercases, and removes ebook presentation artifacts
@@ -54,6 +56,29 @@ pub fn parse_assocs(assocs: &[String]) -> AssocParseReport {
     }
 }
 
+/// Initial ratchet value. Decrease this as combinator coverage improves.
+/// When this reaches 0, all association strings parse successfully.
+pub const KNOWN_ASSOC_ERROR_COUNT: usize = 2320;
+
+/// Parses all association strings from the real ebook data.
+/// Bypasses the ETL cache — always re-parses from source.
+pub fn parse_all_assocs_from_book() -> Result<AssocParseReport> {
+    let paths = file_paths_sorted(book_path())?;
+    let strings = read_paths_to_strings(&paths)?;
+    let (_, htmls) = IngredientHtml::parse_lines(&strings);
+
+    let all_assocs: Vec<String> = htmls
+        .iter()
+        .flat_map(|html| {
+            html.assocs
+                .iter()
+                .map(|a| preprocess_assoc(a))
+        })
+        .collect();
+
+    Ok(parse_assocs(&all_assocs))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -84,5 +109,43 @@ mod tests {
     #[test]
     fn test_preprocess_passthrough() {
         assert_eq!("almonds", preprocess_assoc("almonds"));
+    }
+
+    #[test]
+    fn test_assoc_parse_ratchet() {
+        let report = parse_all_assocs_from_book().unwrap();
+
+        // Write errors to debug file for agent/developer inspection
+        flavor_common::debug_write_sorted(
+            &report.errors,
+            "etl/assocs.parsed.err.txt",
+        )
+        .unwrap();
+
+        // Write successes for reference
+        let oks: Vec<String> = report
+            .successes
+            .iter()
+            .map(|(_, p)| p.names().iter().sorted().join(" | "))
+            .unique()
+            .collect();
+        flavor_common::debug_write_sorted(
+            &oks,
+            "etl/assocs.parsed.ok.txt",
+        )
+        .unwrap();
+
+        eprintln!(
+            "Assoc parse: {} ok, {} unique errors, {} total",
+            report.ok_count, report.err_count, report.total
+        );
+
+        assert!(
+            report.err_count <= KNOWN_ASSOC_ERROR_COUNT,
+            "Assoc parse errors increased: got {}, expected <= {}. \
+             Check debug/etl/assocs.parsed.err.txt for details.",
+            report.err_count,
+            KNOWN_ASSOC_ERROR_COUNT,
+        );
     }
 }

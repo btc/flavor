@@ -20,6 +20,7 @@ apples~~X~~> (peak: september–november)
 apples~~X~~>, apple cider and apple juice
 apples~~X~~>, apple cider, apple juice
 apples~~X~~>, apple cider, or apple juice
+apples~~X~~>, baked
 apples~~X~~>, e.g., apple juice, applesauce
 apples~~X~~>, esp. green
 apples~~X~~>, tart, e.g., granny smith, winesap
@@ -31,13 +32,15 @@ artichokes~~X~~>, jerusalem
 artichokes~~X~~>, jerusalem (peak: autumn/spring)
 artichoke~~X~~>, jerusalem
 arugula~~X~~> (peak: spring/summer)
-asian cuisine, and sometimes called~~X~~> “the potato of asia”
+asian cuisine, and sometimes called the~~X~~> potato of asia
 asian cuisines~~X~~> (except japanese)
 asian cuisines~~X~~>, esp. black sesame seeds
 asparagus~~X~~>, e.g., green, purple, white (peak: april)
 asparagus~~X~~>, esp. white
 asparagus~~X~~>, green
 avocados~~X~~> (peak: spring/summer)
+bacon~~X~~>, i.e., made from smoked portobello mushrooms
+bacon~~X~~>, tempeh
 bagels, whole grain~~X~~>, e.g., with nut butter
 bagel~~X~~>, whole grain, e.g., with nut butter
 baked goods~~X~~>, e.g., bagels, biscuits, breads, cakes, cookies, pastries, rolls
@@ -141,7 +144,6 @@ baked goods~~X~~>, e.g., pies, tarts
 baked goods~~X~~>, e.g., spice cakes
 baked goods~~X~~>, esp. italian, e.g., cakes, cookies, piecrusts
 baked goods~~X~~>, multigrain, e.g., breads, muffins
-baked~~X~~> “fries”
 bamboo shoots~~X~~> (peak: spring/summer)
 basil~~X~~> (peak: september)
 basil~~X~~> (peak: summer)
@@ -154,10 +156,11 @@ beans, black, and fermented black bean~~X~~> sauce
 beans, black~~X~~> (fermented)
 beans, fava~~X~~> (peak: april–june)
 beans, white~~X~~>, e.g., cannellini
-beans~~X~~> (one of the “three sisters”)
+beans~~X~~> (one of the three sisters)
 beans~~X~~>, dried
 beans~~X~~>, dried, e.g., black, kidney, pinto
 beans~~X~~>, dried, e.g., black, white
+beans~~X~~>, dried, e.g., cannellini, white (esp. winter savory)
 beans~~X~~>, e.g., adzuki, baked beans, green, purees
 beans~~X~~>, e.g., adzuki, fermented black, green
 beans~~X~~>, e.g., baked beans, black
@@ -246,7 +249,6 @@ beverages~~X~~>, e.g., hot chocolate
 beverages~~X~~>, e.g., hot chocolate, hot cocoa
 beverages~~X~~>, e.g., sparkling water
 beverages~~X~~>, hot or iced, e.g., coffee, tea
-biscuits with~~X~~> “sausage” and gravy
 black bean paste~~X~~>, e.g., fermented
 blackberries~~X~~> (peak: june)
 blueberries~~X~~> (peak: july)
@@ -254,6 +256,8 @@ blueberries~~X~~> (peak: spring/summer)
 bok choy~~X~~> (peak: summer/ autumn)
 bok choy~~X~~> (peak: summer/autumn)
 bonito flakes~~X~~>, dried
+bowls~~X~~>, e.g., grains/veggies/dressings
+bowls~~X~~>, japanese
 boysenberries~~X~~> (peak: june)
 boysenberries~~X~~> (peak: spring/summer)
 bread and bread crumbs~~X~~>, e.g., whole-grain
@@ -297,6 +301,7 @@ bread~~X~~>, garlic
 bread~~X~~>, whole grain, e.g., with nut butter or other spread
 bread~~X~~>/toast, seven-grain
 breakfast dishes~~X~~>, e.g., cereals, french toast, pancakes, toast, waffles
+breakfast dishes~~X~~>, e.g., french toast, pancakes, waffles
 breakfast dishes~~X~~>, e.g., pancakes, waffles
 breakfast~~X~~> / brunch, e.g., coffee cake, french toast, pancakes
 breakfast~~X~~>/brunch, e.g., french toast
@@ -306,10 +311,9 @@ broccoli~~X~~> (peak: february)
 brown rice syrup~~X~~> + cinnamon + coconut oil + oats + pecans
 brussels sprouts~~X~~> (peak: december)
 brussels sprouts~~X~~> (peak: november–february)
-buns~~X~~>, e.g., whole-grain “burger”
+buns~~X~~>, e.g., whole-grain burger
 burritos~~X~~>, breakfast
 burritos~~X~~>, e.g., with beans, rice, and vegetables on whole-grain tortillas
-butter or earth balance~~X~~> “butter”
 butter~~X~~> / ghee
 butter~~X~~>, brown
 butter~~X~~>, e.g., brown, goat’s milk
@@ -374,6 +378,7 @@ cheese~~X~~>, aged, e.g., blue, gruyère, parmesan, roquefort
 cheese~~X~~>, e.g., asiago, blue, brie, camembert, chèvre, feta, fontina, goat, gruyère, mild, muenster, parmesan, pecorino, ricotta, romano, taleggio, soft, triple cream
 cheese~~X~~>, e.g., asiago, blue, cheddar, fontina, goat, gorgonzola, gruyère, monterey jack, mozzarella, parmesan, pecorino, ricotta, smoked, taleggio
 cheese~~X~~>, e.g., asiago, cheddar, feta, goat, gruyère, monterey jack, mozzarella, parmesan, pecorino, provolone, ricotta, ricotta salata, swiss
+cheese~~X~~>, e.g., asiago, feta, goat, gruyère, mozzarella, parmesan, ricotta, ricotta salata, sheep’s milk, swiss
 cheese~~X~~>, e.g., asiago, feta, goat, monterey jack, mozzarella, parmesan, swiss
 cheese~~X~~>, e.g., blue (e.g., cabrales, gorgonzola, roquefort, stilton), brie, cream, feta, goat, gruyère, halloumi, parmesan, pecorino, ricotta
 cheese~~X~~>, e.g., blue, brie, cream, cow’s milk, feta, fresh, goat, ricotta, soft, taleggio
@@ -425,10 +430,12 @@ cheese~~X~~>, e.g., cream, monterey jack, parmesan
 cheese~~X~~>, e.g., cream, ricotta, ricotta salata
 cheese~~X~~>, e.g., feta, fontina, fresh, mozzarella, parmesan, pecorino, ricotta, ricotta salata, romano, sheep’s milk, smoked mozzarella, white
 cheese~~X~~>, e.g., feta, fresh white, goat, mozzarella, parmesan, pecorino, ricotta
+cheese~~X~~>, e.g., feta, goat (esp. fresh), gorgonzola, parmesan
 cheese~~X~~>, e.g., feta, goat, halloumi, sheep’s milk
 cheese~~X~~>, e.g., feta, goat, mozzarella, parmesan, ricotta, sheep’s milk, soft
 cheese~~X~~>, e.g., feta, goat, ricotta salata
 cheese~~X~~>, e.g., feta, goat, sheep’s milk, white
+cheese~~X~~>, e.g., feta, grana padano, parmesan, pecorino, ricotta
 cheese~~X~~>, e.g., feta, monterey jack, queso añejo
 cheese~~X~~>, e.g., feta, mozzarella, parmesan, smoked mozzarella
 cheese~~X~~>, e.g., fontina, goat, gruyère, dry jack, parmesan, pecorino romano, ricotta, ricotta salata
@@ -446,6 +453,7 @@ cheese~~X~~>, e.g., pungent: asiago, blue (gorgonzola, roquefort, stilton), feta
 cheese~~X~~>, e.g., queso fresco
 cheese~~X~~>, esp. feta, goat, parmesan, ricotta salata
 cheese~~X~~>, esp. soft, e.g., burrata
+cheese~~X~~>, nut, e.g., pinenut, pumpkin seed–macadamia parmesan
 cheese~~X~~>, other, e.g., blue, parmesan
 cheese~~X~~>, other, e.g., cream, goat, gruyère, mozzarella, parmesan, pecorino, romano
 cheese~~X~~>, other, e.g., cream, neufchâtel, ricotta
@@ -463,6 +471,7 @@ chestnuts~~X~~> (peak: autumn/winter)
 chestnuts~~X~~> (peak: october–november)
 chestnuts~~X~~> (traditional)
 chestnuts~~X~~>, roasted
+chicken~~X~~> (+ chicken-flavored vegetarian stock)
 chickpeas~~X~~>, e.g. hummus
 chickpeas~~X~~>, fresh
 chilaquiles~~X~~> (i.e., beans + cheese + salsa + tortillas or tortilla chips + optional egg)
@@ -506,6 +515,7 @@ chiles~~X~~>, e.g., dried red, fresh green, jalapeño; chili pepper sauce and ch
 chiles~~X~~>, e.g., dried red, jalapeño; chili pepper flakes, chili pepper paste, and chili powder
 chiles~~X~~>, e.g., dried, and chili paste, chili pepper flakes, and chili sauce
 chiles~~X~~>, e.g., dried, fresh, jalapeño, red, green; chili pepper flakes and chili powder
+chiles~~X~~>, e.g., dried, fresh; and chili powder
 chiles~~X~~>, e.g., dried, jalapeño, red; chili pepper flakes and chili powder
 chiles~~X~~>, e.g., dried, red; and chili paste
 chiles~~X~~>, e.g., dried, scotch bonnet
@@ -524,6 +534,7 @@ chiles~~X~~>, e.g., jalapeño, and chili pepper flakes
 chiles~~X~~>, e.g., jalapeño, and chili powder
 chiles~~X~~>, e.g., jalapeño, serrano, thai; chili pepper paste and chili pepper sauce
 chiles~~X~~>, e.g., jalapeño, serrano; and chili pepper flakes
+chiles~~X~~>, e.g., jalapeño, serrano; chili pepper flakes and chili powder
 chiles~~X~~>, e.g., jalapeño, thai; and chili pepper flakes
 chiles~~X~~>, e.g., jalapeño; and chili pepper flakes
 chiles~~X~~>, e.g., jalapeño; and chili pepper sauce
@@ -604,7 +615,8 @@ corn on the~~X~~> cob
 cornmeal~~X~~> (e.g., as a crust)
 cornmeal~~X~~>, e.g., as corn bread
 cornmeal~~X~~>, e.g., to crust
-corn~~X~~> (one of the “three sisters”)
+corn~~X~~> (one of the three sisters)
+corn~~X~~> (peak: july–august)
 corn~~X~~> (peak: september)
 corn~~X~~> / cornmeal
 corn~~X~~>, e.g., corn on the cob
@@ -613,6 +625,8 @@ corn~~X~~>, e.g., on the cob
 corn~~X~~>, e.g., on the cob (in husks)
 corn~~X~~>, e.g., summer sweet
 couscous~~X~~>, israeli
+crabcakes~~X~~>, meatless
+crabcakes~~X~~>, vegetarian
 cranberries~~X~~> (peak: autumn/ winter)
 cranberries~~X~~> (peak: september–december)
 cranberries~~X~~>, e.g., dried, and cranberry juice
@@ -686,8 +700,8 @@ desserts~~X~~>, e.g., fruit cobblers, crisps, pies, tarts
 desserts~~X~~>, e.g., fruit crisps
 desserts~~X~~>, e.g., fruit crisps and crumbles
 desserts~~X~~>, e.g., fruit tarts
+desserts~~X~~>, e.g., red velvet
 desserts~~X~~>, e.g., tarts (when fully ripe)
-desserts~~X~~>, e.g., “red velvet”
 desserts~~X~~>, esp. chocolate
 desserts~~X~~>, esp. creamy
 desserts~~X~~>, esp. japanese, e.g., yōkan
@@ -712,7 +726,6 @@ drinks~~X~~>, e.g., eggnog, hot chocolate
 drinks~~X~~>, e.g., piña coladas
 drinks~~X~~>, e.g., sparkling water, sparkling wine
 drinks~~X~~>, e.g., sparkling wine cocktails
-drinks~~X~~>, e.g., “lemonade”
 drinks~~X~~>, esp. cream- or milk-based, e.g., eggnogs
 drinks~~X~~>, esp. sparkling
 dukkah~~X~~> (egyptian spice blend of almonds + coriander + cumin + salt + sesame seeds + sumac)
@@ -759,6 +772,7 @@ figs~~X~~> (peak: august)
 figs~~X~~> (peak: september–october)
 filipino cuisine~~X~~> [+ annatto seeds + coconut milk + garlic]
 fines herbes~~X~~> (i.e., tarragon + chervil + chives + parsley)
+fish filets~~X~~> (i.e., with tofu)
 flours~~X~~>, e.g., spelt, whole wheat
 flours~~X~~>, other
 flour~~X~~>, chickpea
@@ -815,6 +829,7 @@ fruit~~X~~>, fresh
 fruit~~X~~>, fresh, e.g., apples, bananas, blueberries, strawberries
 fruit~~X~~>, fresh, e.g., bananas
 fruit~~X~~>, fresh, e.g., berries, pineapple
+fruit~~X~~>, other dried, e.g., apricots
 fruit~~X~~>, other dried, e.g., figs
 fruit~~X~~>, other tropical
 fruit~~X~~>, tree, e.g., apples, pears
@@ -860,6 +875,7 @@ grains~~X~~>, other, e.g, barley, rice
 grains~~X~~>, other, e.g., barley, quinoa, rice
 grains~~X~~>, other, e.g., barley, rice
 grains~~X~~>, other, e.g., brown rice
+grains~~X~~>, other, e.g., bulgur, corn, oats, quinoa, rice
 grains~~X~~>, other, e.g., oats
 grains~~X~~>, other, e.g., quieter-flavored
 grains~~X~~>, other, less chewy, e.g., barley, brown rice, quinoa
@@ -942,6 +958,7 @@ greens~~X~~>, salad, e.g., arugula
 greens~~X~~>, salad, e.g., baby chard
 greens~~X~~>, salad, e.g., frisée
 greens~~X~~>, salad, e.g., mesclun
+greens~~X~~>, salad, esp. asian, e.g., baby bok choy, mizuna, tatsoi
 greens~~X~~>, salad, esp. lighter
 greens~~X~~>, stewed
 greens~~X~~>, winter, e.g., escarole, radicchio
@@ -949,6 +966,8 @@ greens~~X~~>, winter, e.g., mustard
 grilled dishes~~X~~>, e.g., vegetables
 guavas~~X~~> (peak: summer/autumn)
 guava~~X~~> (peak: summer/autumn)
+gyros~~X~~>, esp. when served with pita and tzatziki sauce
+gyros~~X~~>, vegetarian, e.g., eggplant + pita bread + tzatziki sauce
 hash~~X~~>, e.g., bell peppers, cheese, eggs, onions, potatoes, scallions, spinach, sweet potatoes, tomatoes, vegetables
 hash~~X~~>, e.g., red flannel
 hash~~X~~>, e.g., served with eggs
@@ -974,6 +993,7 @@ hot dogs~~X~~>, vegetarian
 huckleberries~~X~~> (peak: august–september)
 huevos~~X~~> (or tofu) rancheros: eggs on tortillas with dairy or vegan cheese, pico de gallo, guacamole, and (cashew) sour cream
 hummus with raw~~X~~> veggies and/or whole-grain pita
+hummus~~X~~>, i.e., white bean
 ice cream~~X~~>, e.g., butter pecan
 ice cream~~X~~>, e.g., coconut milk–based
 ice cream~~X~~>, e.g., rum
@@ -1016,6 +1036,7 @@ kohlrabi~~X~~> (peak: september–november)
 kohlrabi~~X~~> (peak: summer/autumn)
 kumquats~~X~~> (peak: autumn/winter)
 lasagna~~X~~>, e.g., with spinach, other vegetables, [tofu] ricotta, and tomato sauce
+lasagna~~X~~>, made with zucchini strips instead of noodles
 leeks~~X~~>, esp. with black truffles
 legumes~~X~~>, e.g., adzuki or black beans, chickpeas, lentils
 legumes~~X~~>, e.g., beans (e.g., black, kidney, white), black-eyed peas, chickpeas, lentils, split peas
@@ -1054,10 +1075,10 @@ liqueurs~~X~~>, e.g., brandy, cointreau, grand marnier, kirsch, orange
 liqueurs~~X~~>, e.g., cointreau, curaçao, framboise, grand marnier, kirsch
 liqueurs~~X~~>, e.g., crème de cassis, crème de menthe, grand marnier, kirsch
 liqueurs~~X~~>, fruit (e.g., orange)
+liqueurs~~X~~>, orange, e.g., cointreau, grand marnier
 liqueur~~X~~>, anise-flavored, e.g., pernod
 liqueur~~X~~>, e.g., amaretto, grand marnier
 loaves~~X~~>, e.g., mock meatloaf
-loaves~~X~~>, e.g., mock “meatloaf”
 loaves~~X~~>, vegetarian
 louisiana cuisine~~X~~>, in which the chayote is known as mirliton
 lovage~~X~~> (peak: september–october)
@@ -1066,7 +1087,15 @@ ma po tofu~~X~~>, vegetarian
 macaroni and cheese~~X~~> (for yellow/orange color)
 mangoes~~X~~> (peak: spring/summer)
 masa harina~~X~~>, i.e., ground corn dough
+mashed cauliflower~~X~~>, à la mashed potatoes
 mashed potatoes with~~X~~> skins
+mayonnaise~~X~~>, vegan
+meat loaf~~X~~>, made with grains, nuts, and/or vegetables
+meatballs or meatloaf~~X~~>, vegetarian
+meatballs~~X~~> (e.g., brown rice + onion + parsley + walnuts)
+meatballs~~X~~>, e.g., with pasta
+meatloaf~~X~~>, i.e., loaf made with mushrooms and nuts
+meatloaf~~X~~>, vegetarian
 melons~~X~~>, e.g., cantaloupe (peak: august)
 melon~~X~~>, bitter
 melon~~X~~>, e.g., cantaloupe or honeydew
@@ -1097,6 +1126,7 @@ milk~~X~~>, e.g., sweetened condensed (e.g., in coffee)
 milk~~X~~>, nondairy
 milk~~X~~>, nondairy, e.g., almond, rice, soy
 milk~~X~~>, soy
+mint~~X~~>, esp. spearmint
 mirepoix~~X~~> (carrots + celery + onions)
 mirepoix~~X~~> (celery + carrots + onions)
 mirin~~X~~>, i.e., rice wine
@@ -1109,7 +1139,6 @@ miso~~X~~>, light
 miso~~X~~>, sweet white
 miso~~X~~>, white
 mizuna noodles~~X~~>, buckwheat
-mock~~X~~> “seafood” salad
 morel~~X~~> (peak: april), shiitake
 mostarda~~X~~> (mustard fruits)
 muffins~~X~~>, fruit and/or whole grain
@@ -1127,9 +1156,10 @@ mushrooms~~X~~>, e.g., dried, oyster (e.g., smoked), shiitake
 mushrooms~~X~~>, e.g., enoki, oyster, portobello, shiitake, white noodles, asian, e.g., shirataki
 mushrooms~~X~~>, e.g., porcini or portobello
 mushrooms~~X~~>, e.g., porcini or shiitake
-mushrooms~~X~~>, e.g., portobello “steaks,” with mashed potatoes and gravy
+mushrooms~~X~~>, e.g., portobello steaks, with mashed potatoes and gravy
 mushrooms~~X~~>, e.g., shiitake, wood ear
 mushrooms~~X~~>, esp. asian
+mushrooms~~X~~>, esp. cremini, porcini, portobello, shiitake, trumpet, wild
 mushrooms~~X~~>, esp. cremini, shiitake
 mushrooms~~X~~>, other
 mushrooms~~X~~>, other, e.g., button, cremini, maitake, oyster, porcini, portobello, wild
@@ -1188,6 +1218,7 @@ noodles~~X~~>, asian, e.g., soba, udon
 noodles~~X~~>, asian, e.g., somen
 noodles~~X~~>, asian, e.g., wheat
 noodles~~X~~>, asian, esp. rice
+noodles~~X~~>, e.g., asian, with sesame sauce and vegetables
 noodles~~X~~>, esp. asian, e.g., buckwheat, rice, soba, udon
 noodles~~X~~>, esp. asian, e.g., chinese egg, rice, soba, udon
 noodles~~X~~>, esp. asian, e.g., ramen or udon
@@ -1215,6 +1246,7 @@ nuts~~X~~>, e.g., almonds, cashews, pine nuts, walnuts
 nuts~~X~~>, e.g., almonds, hazelnuts, macadamia, peanuts,
 nuts~~X~~>, e.g., almonds, hazelnuts, peanuts, pecans, pine nuts, pistachios, walnuts
 nuts~~X~~>, e.g., almonds, hazelnuts, peanuts, pecans, pine nuts, walnuts
+nuts~~X~~>, e.g., almonds, hazelnuts, peanuts, pecans, pistachios, walnuts, and nut butters
 nuts~~X~~>, e.g., almonds, hazelnuts, pecans, pine nuts, pistachios
 nuts~~X~~>, e.g., almonds, hazelnuts, pecans, pine nuts, pistachios, walnuts
 nuts~~X~~>, e.g., almonds, hazelnuts, pine nuts, pistachios, walnuts
@@ -1259,6 +1291,7 @@ oils~~X~~>, other, e.g., canola, coconut, neutral
 oils~~X~~>, other, e.g., hazelnut, walnut
 oils~~X~~>, other, e.g., nut, olive
 oil~~X~~>, e.g., canola, grapeseed, hazelnut, nut, olive, peanut, pecan, pumpkin seed, safflower, sunflower seed, truffle, walnut
+oil~~X~~>, e.g., canola, grapeseed, hazelnut, nut, olive, sunflower seed, walnut
 oil~~X~~>, e.g., canola, grapeseed, olive, pumpkin seed, walnut
 oil~~X~~>, e.g., canola, grapeseed, red chili, sesame
 oil~~X~~>, e.g., canola, hazelnut, macadamia nut, mustard, nut, olive, peanut, safflower, vegetable, walnut
@@ -1281,6 +1314,7 @@ oil~~X~~>, e.g., olive, sunflower seed
 oil~~X~~>, other quieter, e.g., olive
 oil~~X~~>, other, e.g., canola, olive, sunflower
 oil~~X~~>, pumpkin seed
+oil~~X~~>, truffle
 okra~~X~~> (peak: august)
 olives~~X~~>, black
 olives~~X~~>, e.g., black, green; and olive paste
@@ -1293,6 +1327,7 @@ onions~~X~~>, e.g., green or red
 onions~~X~~>, e.g., grilled and/or red
 onions~~X~~>, e.g., spring, vidalia (peak: may)
 onions~~X~~>, esp. caramelized
+onions~~X~~>, esp. red
 onions~~X~~>, green
 onions~~X~~>, green, e.g., scallions
 onions~~X~~>, other
@@ -1331,6 +1366,8 @@ pancakes~~X~~>, e.g., sweet potato
 pancakes~~X~~>, savory
 pancakes~~X~~>, savory, e.g., corn, griddle
 pancakes~~X~~>, scallion
+panir in indian~~X~~> dishes, e.g., curries, tikka masalas
+panna cotta~~X~~>, vegan
 papayas~~X~~> (peak: summer/autumn)
 papaya~~X~~> (peak: summer/autumn)
 papaya~~X~~>, green
@@ -1373,6 +1410,9 @@ pepper~~X~~>, black
 pepper~~X~~>, black or white
 pepper~~X~~>, e.g., black or white
 persimmons~~X~~> (peak: october–january)
+pestos~~X~~> (+ garlic + olive oil + parmesan cheese + pine nuts)
+pestos~~X~~> (arugula + garlic + parmesan + pine nuts)
+pestos~~X~~> (e.g., fiddleheads + almonds + olive oil + parmesan)
 pesto~~X~~>, e.g., with whole-grain bread or vegetables
 pho~~X~~>, vegetarian
 phyllo dough~~X~~>, e.g., spelt, whole-wheat
@@ -1400,8 +1440,8 @@ plums~~X~~>, esp. unripe
 plums~~X~~>, fresh or dried
 polentas~~X~~>, e.g., with mushrooms and/ or vegetables (and optional cheese)
 pomegranates~~X~~> (peak: october–december)
+popcorn~~X~~>, e.g., caramel corn
 popcorn~~X~~>, e.g., with nutritional yeast
-popcorn~~X~~>, e.g., “caramel corn”
 popped sorghum~~X~~> (like popcorn)
 porridges~~X~~>, e.g., savory or sweet
 posole~~X~~>, vegetarian
@@ -1426,7 +1466,6 @@ purees~~X~~>, e.g., carrot, root vegetable
 purees~~X~~>, e.g., carrots, potatoes, sweet potatoes
 purees~~X~~>, e.g., potato, root vegetable, turnip
 purees~~X~~>, vegetable
-pâtés~~X~~>, e.g., “fish”
 pâtés~~X~~>, mushroom
 pâtés~~X~~>, vegetarian, e.g., lentil, nut
 quince~~X~~> (peak: october–december)
@@ -1436,10 +1475,10 @@ raspberries~~X~~> (peak: june–august)
 ratatouille~~X~~> (+ bell peppers + garlic + onions + tomatoes + zucchini)
 raw foods~~X~~> (e.g., salads)
 rhubarb~~X~~> (peak: april)
+rice and root rice~~X~~> (a raw alternative to rice)
 rice, brown~~X~~>, e.g., with cinnamon
 rices~~X~~>, other, e.g., basmati, brown, long-grain brown, red
 rice~~X~~> (e.g., wild) and rice stuffing
-rice~~X~~> and “root rice” (a raw alternative to rice)
 rice~~X~~>, basmati, esp. in southern india
 rice~~X~~>, e.g. brown, wild
 rice~~X~~>, e.g., arborio, carnaroli; and risottos
@@ -1476,8 +1515,11 @@ ricotta~~X~~> + greens + pasta
 ricotta~~X~~> + honey + lemon + sour cream
 ricotta~~X~~> + peas + thyme
 ricotta~~X~~> + sage + zucchini blossoms
+ricotta~~X~~>, pine nut
 ricotta~~X~~>, taleggio
+ricotta~~X~~>, tofu
 risottos~~X~~>, e.g., with vegetables (and optional cheese)
+risottos~~X~~>, i.e., made with farro, aka farrottos
 root vegetables~~X~~>, e.g., carrots, celery root, parsnips, rutabagas, sweet potatoes, turnips
 root vegetables~~X~~>, e.g., carrots, rutabagas
 root vegetables~~X~~>, other, e.g., carrots, celery root, rutabagas, turnips
@@ -1499,8 +1541,8 @@ salad dressings~~X~~>, e.g., creamy
 salad dressings~~X~~>, e.g., creamy, hot
 salad dressings~~X~~>, e.g., creamy, vinaigrette
 salad dressings~~X~~>, e.g., green goddess
+salad dressings~~X~~>, e.g., lemon vinaigrette
 salad dressings~~X~~>, e.g., lemon vinaigrettes
-salad dressings~~X~~>, e.g., lemon “vinaigrette”
 salad dressings~~X~~>, e.g., miso
 salad dressings~~X~~>, e.g., mustard vinaigrette
 salad dressings~~X~~>, e.g., peanut
@@ -1518,6 +1560,7 @@ salad dressing~~X~~>, e.g., russian, thousand island
 salad dressing~~X~~>, e.g., thousand island
 salad dressing~~X~~>, e.g., vinaigrette
 salads~~X~~> (esp. fuyu)
+salads~~X~~> (esp. young leaves), e.g., asian, green, noodle
 salads~~X~~>, e.g. carrot, waldorf
 salads~~X~~>, e.g. cucumber, pasta
 salads~~X~~>, e.g., arugula, endive, green, mesclun, radicchio, tricolore salad (arugula + endive + radicchio)
@@ -1525,14 +1568,15 @@ salads~~X~~>, e.g., as a topping
 salads~~X~~>, e.g., asian noodle, fruit, green, pasta, rice
 salads~~X~~>, e.g., asian, chilled noodle
 salads~~X~~>, e.g., bean, bread (e.g., panzanella), grain, green, spinach, tomato
+salads~~X~~>, e.g., bean, caesar, chickpea, fruit, grain, green, pasta, potato, spinach, tofu (e.g., tuna), vegetable
 salads~~X~~>, e.g., bean, green, hoppin’ john, tomato
-salads~~X~~>, e.g., bean, “caesar,” chickpea, fruit, grain, green, pasta, potato, spinach, tofu (e.g., “tuna”), vegetable
 salads~~X~~>, e.g., bitter green, mixed green
 salads~~X~~>, e.g., cabbage (cold or warm), green
+salads~~X~~>, e.g., chicken (e.g., + carrots + celery + mayonnaise), taco
 salads~~X~~>, e.g., egg, fruit, macaroni, potato, and vegetable
 salads~~X~~>, e.g., egg, green, potato (cold or hot)
 salads~~X~~>, e.g., fruit and green
-salads~~X~~>, e.g., fruit,“quieter”
+salads~~X~~>, e.g., fruit,quieter
 salads~~X~~>, e.g., grain, green (esp. young sorrel)
 salads~~X~~>, e.g., grain, mixed green, tricolore (radicchio + arugula + endive)
 salads~~X~~>, e.g., green, green bean, potato
@@ -1545,9 +1589,6 @@ salads~~X~~>, e.g., raw zucchini
 salads~~X~~>, e.g., rice noodle
 salads~~X~~>, e.g., spinach, tricolore salad (i.e., endive + arugula + radicchio)
 salads~~X~~>, e.g., wild rice
-salads~~X~~>, e.g., “chicken” (e.g., + carrots + celery + mayonnaise), taco
-salads~~X~~>, e.g., “egg,” green
-salads~~X~~>, e.g., “egg,” potato, tofu
 salads~~X~~>, esp. mint-garnished
 salads~~X~~>, esp. with white truffles
 salads~~X~~>, fruit
@@ -1556,7 +1597,7 @@ salads~~X~~>, potato
 salads~~X~~>, when leaves are young
 salads~~X~~>, when popped or sprouted
 salad~~X~~>, egg
-salad~~X~~>, vegan “egg”
+salad~~X~~>, vegan egg
 salsas~~X~~>, e.g., green, esp. salsa verde
 salsas~~X~~>, e.g., pico de gallo
 salsas~~X~~>, e.g., salsa verde
@@ -1573,30 +1614,25 @@ salt~~X~~>, esp. sea
 salt~~X~~>, kosher
 salt~~X~~>, kosher or sea
 salt~~X~~>, sea
-sandwiches~~X~~>, e.g., avocadolt, “blt”
-sandwiches~~X~~>, e.g., baos, “pulled pork,” “reuben”
+sandwiches~~X~~>, e.g., baos, pulled pork, reuben
 sandwiches~~X~~>, e.g., bánh mì
-sandwiches~~X~~>, e.g., club (with crisp tempeh “bacon”), philly “cheesesteak,” “reuben”
+sandwiches~~X~~>, e.g., club (with crisp tempeh bacon), philly cheesesteak, reuben
 sandwiches~~X~~>, e.g., egg salad
 sandwiches~~X~~>, e.g., egg salad, grilled cheese, tea
 sandwiches~~X~~>, e.g., egg salad, wraps
+sandwiches~~X~~>, e.g., french dip, panini, wraps
 sandwiches~~X~~>, e.g., grilled cheese
 sandwiches~~X~~>, e.g., grilled cheese, italian
 sandwiches~~X~~>, e.g., grilled cheese, panini
+sandwiches~~X~~>, e.g., grilled cheese, reuben
 sandwiches~~X~~>, e.g., grilled cheese, wraps
-sandwiches~~X~~>, e.g., grilled cheese, “reuben”
 sandwiches~~X~~>, e.g., grilled mozzarella
-sandwiches~~X~~>, e.g., on whole-grain bread, pita, or tortilla; with cheese, nut butter, or tofu and/ or fruits (e.g., apples, bananas) or vegetables (e.g., avocado, bell peppers, onions, tomatoes); or a classic veg “reuben”
+sandwiches~~X~~>, e.g., on whole-grain bread, pita, or tortilla; with cheese, nut butter, or tofu and/ or fruits (e.g., apples, bananas) or vegetables (e.g., avocado, bell peppers, onions, tomatoes); or a classic veg reuben
 sandwiches~~X~~>, e.g., peanut butter
 sandwiches~~X~~>, e.g., sabich (eggplant + hard-boiled egg + hummus), seitan shawarma
+sandwiches~~X~~>, e.g., sloppy joes
 sandwiches~~X~~>, e.g., vegetarian blt
 sandwiches~~X~~>, e.g., veggie burgers
-sandwiches~~X~~>, e.g., “blts”
-sandwiches~~X~~>, e.g., “french dip,” panini, wraps
-sandwiches~~X~~>, e.g., “reuben,” tblt, wraps
-sandwiches~~X~~>, e.g., “reuben,” “sausage”
-sandwiches~~X~~>, e.g., “reuben”
-sandwiches~~X~~>, e.g., “sloppy joes”
 satays~~X~~>, i.e., skewers
 sauces~~X~~>, creamy
 sauces~~X~~>, dessert
@@ -1618,10 +1654,6 @@ sauces~~X~~>, e.g., red tomato-based
 sauces~~X~~>, e.g., red wine, tomato
 sauces~~X~~>, e.g., reduced wine
 sauces~~X~~>, e.g., vegan xo
-sauces~~X~~>, e.g., “bolognese”
-sauces~~X~~>, e.g., “cheese-y”
-sauces~~X~~>, e.g., “cheese”
-sauces~~X~~>, e.g., “chimichurri”
 sauces~~X~~>, esp. classic french, e.g., béarnaise, hollandaise; creamy, tartar
 sauces~~X~~>, esp. creamy, e.g., alfredo
 sauces~~X~~>, esp. dipping sauces
@@ -1633,14 +1665,18 @@ sauces~~X~~>, light-colored
 sauces~~X~~>, oil-based
 sausages~~X~~>, vegan
 sausages~~X~~>, vegetarian
+sausage~~X~~>, vegan
 sausage~~X~~>, vegan chorizo (e.g., seitan + olive oil + smoked paprika)
+sausage~~X~~>, vegan, e.g., field roast italian
 savory~~X~~>, summer
 savory~~X~~>, winter
 scrambles~~X~~>, egg or tofu
 scrambles~~X~~>, i.e., tofu
 scrambles~~X~~>, tempeh
 scrambles~~X~~>, tofu
+sea vegetables~~X~~>, e.g., arame, dulse, hiziki, wakame
 sea vegetables~~X~~>, e.g., arame, hiziki, wakame
+sea vegetables~~X~~>, e.g., arame, wakame
 sea vegetables~~X~~>, e.g., dried, kombu
 sea vegetables~~X~~>, e.g., dulse
 sea vegetables~~X~~>, e.g., dulse, hiziki
@@ -1735,6 +1771,7 @@ soups~~X~~>, e.g., celery root, potato
 soups~~X~~>, e.g., celery, celery root, leek, tomato
 soups~~X~~>, e.g., celery, celery root, potato, vegetable
 soups~~X~~>, e.g., chestnut, butternut squash
+soups~~X~~>, e.g., chinese, winter melon
 soups~~X~~>, e.g., coconut milk–based
 soups~~X~~>, e.g., cold and/or fruit
 soups~~X~~>, e.g., cold or hot
@@ -1744,8 +1781,6 @@ soups~~X~~>, e.g., collard green
 soups~~X~~>, e.g., cream-based, mushroom, white bean
 soups~~X~~>, e.g., escarole, minestrone, potato, white bean
 soups~~X~~>, e.g., fruit, white gazpacho
-soups~~X~~>, e.g., fruit, “gazpacho,” watermelon
-soups~~X~~>, e.g., fruit, “gazpacho”
 soups~~X~~>, e.g., gazpacho, white bean
 soups~~X~~>, e.g., hot and sour
 soups~~X~~>, e.g., irish, scottish, or as a thickener, to make creamier
@@ -1767,8 +1802,6 @@ soups~~X~~>, e.g., white asparagus
 soups~~X~~>, e.g., white bean
 soups~~X~~>, e.g., white gazpacho
 soups~~X~~>, e.g., winter melon
-soups~~X~~>, e.g., “creamy,” miso
-soups~~X~~>, e.g., “creamy”
 soups~~X~~>, esp. autumn
 soups~~X~~>, esp. bean, gazpacho, lentil, tomato
 soups~~X~~>, fruit
@@ -1780,8 +1813,8 @@ southwestern~~X~~> (u.s.) cuisine
 southwest~~X~~> (american) cuisine
 southwest~~X~~> (u.s.) cuisine
 soybeans~~X~~>, black
-spaghetti squash~~X~~> “pasta,” e.g., with tomato sauce
-spaghetti~~X~~> and “wheatballs,” with tomato sauce
+spaghetti and wheatballs~~X~~>, with tomato sauce
+spaghetti squash pasta~~X~~>, e.g., with tomato sauce
 spanakopita~~X~~> / spinach pie
 spanakopita~~X~~>, i.e., spinach pie
 spanakopita~~X~~>, or spinach + cheese pie
@@ -1794,7 +1827,7 @@ spirits~~X~~>, e.g., apple brandy, applejack, armagnac, calvados, cognac, cointr
 spreads~~X~~>, e.g., bean, sun-dried tomato
 spreads~~X~~>, e.g., for biscuits, breads
 spreads~~X~~>, e.g., pureed tofu
-spreads~~X~~>, e.g., vegan “cheese”
+spreads~~X~~>, e.g., vegan cheese
 spreads~~X~~>, e.g., whipped feta
 spring rolls~~X~~>, e.g., vietnamese
 spring rolls~~X~~>, i.e., fried
@@ -1835,7 +1868,7 @@ squash, winter~~X~~>, e.g., butternut, delicata
 squash, winter~~X~~>, e.g., butternut, kabocha
 squash, winter~~X~~>, e.g., delicata
 squash, winter~~X~~>, e.g., kabocha
-squash~~X~~> (one of the “three sisters”)
+squash~~X~~> (one of the three sisters)
 squash~~X~~>, acorn
 squash~~X~~>, buttercup
 squash~~X~~>, butternut
@@ -1849,6 +1882,7 @@ squash~~X~~>, other winter, e.g., butternut
 squash~~X~~>, spaghetti
 squash~~X~~>, stuffed
 squash~~X~~>—e.g., acorn, buttercup, butternut, delicata, hubbard, kabocha (peak: october–december)
+steaks~~X~~>, mushroom
 steaks~~X~~>, tofu
 stews~~X~~> (e.g., to thicken)
 stews~~X~~> (served very hot)
@@ -1877,6 +1911,7 @@ strawberries~~X~~> (peak: spring/summer)
 strudels~~X~~>, e.g., phyllo dough
 stuffed baked potatoes~~X~~> / twice-baked potatoes
 stuffed chard~~X~~>, e.g., with currants + pine nuts + rice
+stuffed grape leaves~~X~~>, aka dolmades or dolmas (this region’s answer to sushi!)
 stuffed mushrooms or vegetables~~X~~>, e.g., artichokes or onions
 stuffed mushrooms or vegetables~~X~~>, e.g., bell peppers, eggplants, tomatoes
 stuffed onions~~X~~>, e.g., with cheese, herbs, and/or rice
@@ -1905,6 +1940,7 @@ sugar~~X~~>, e.g., organic brown
 sugar~~X~~>, palm
 summer rolls~~X~~>, i.e., not fried
 sushi rolls~~X~~>, vegetarian
+sushi~~X~~>, e.g., maki rolls stuffed with quinoa
 sushi~~X~~>, e.g., nori rolls
 sushi~~X~~>, noodle
 sushi~~X~~>, nori rolls
@@ -1928,6 +1964,7 @@ tamarind~~X~~>, esp. in southern india
 tamari~~X~~>, low-sodium
 tamari~~X~~>, organic wheat-free
 tangerines~~X~~> (peak: january)
+tartares~~X~~>, e.g., beet (resembling steak tartare)
 tarts~~X~~>, e.g., savory (e.g., onion, zucchini), sweet (e.g., fruit)
 tarts~~X~~>, fruit
 tarts~~X~~>, onion
@@ -1945,7 +1982,7 @@ tibs~~X~~> (i.e., sautés)
 toast~~X~~>, whole wheat with nut butter and banana
 todok~~X~~> (peak: autumn/winter)
 tofu scrambles~~X~~> (for yellow color)
-tofu skin~~X~~> “noodles,” sliced long and served with dipping sauce
+tofu skin noodles~~X~~>, sliced long and served with dipping sauce
 tofu~~X~~>, e.g., extra firm
 tofu~~X~~>, e.g., grilled, with a sauce, rice, and vegetables
 tofu~~X~~>, e.g., in scrambles
@@ -2010,6 +2047,7 @@ vegetables~~X~~>, milder
 vegetables~~X~~>, milder and/or sweeter
 vegetables~~X~~>, other root
 vegetables~~X~~>, pickled
+vegetables~~X~~>, quieter
 vegetables~~X~~>, raw, e.g., carrots, celery, cucumber slices, e.g., with dips
 vegetables~~X~~>, roasted
 vegetables~~X~~>, root
@@ -2023,7 +2061,6 @@ vegetables~~X~~>, summer
 vegetables~~X~~>, summer, e.g., corn, tomatoes, zucchini
 vegetables~~X~~>, sweet, e.g., beets, carrots, corn
 vegetables~~X~~>, sweet, e.g., corn, peas
-vegetables~~X~~>, “quieter”
 veggie burgers~~X~~> (e.g., with rice)
 veggie burgers~~X~~> (e.g., zucchini + almonds)
 veggie burgers~~X~~>, e.g., as a topping
@@ -2085,6 +2122,7 @@ vinegar~~X~~>, e.g., balsamic, brown rice, cider, red wine, rice, sherry, white 
 vinegar~~X~~>, e.g., balsamic, brown rice, cider, wine
 vinegar~~X~~>, e.g., balsamic, brown rice, rice, white wine
 vinegar~~X~~>, e.g., balsamic, champagne or white wine
+vinegar~~X~~>, e.g., balsamic, champagne, cider, fruit, raspberry, red wine, rice, sherry, tarragon, white balsamic, white wine
 vinegar~~X~~>, e.g., balsamic, champagne, cider, raspberry, sherry, white wine
 vinegar~~X~~>, e.g., balsamic, champagne, cider, red wine, rice wine, sherry, tarragon, white balsamic
 vinegar~~X~~>, e.g., balsamic, champagne, cider, red wine, rice wine, sherry, white wine
@@ -2185,7 +2223,7 @@ watercress~~X~~> (peaks: spring, autumn)
 waters~~X~~>, mineral
 water~~X~~>, soda
 wats~~X~~> (i.e., stews)
-wheat berry~~X~~> “risotto,” e.g., with vegetables (and optional cheese)
+wheat berry risotto~~X~~>, e.g., with vegetables (and optional cheese)
 wheat germ~~X~~>, e.g., mixed into yogurt
 wheat~~X~~>, e.g., noodles (esp. in northern china)
 wheat~~X~~>, esp. as flour
@@ -2256,196 +2294,6 @@ yogurt~~X~~>, vegan, e.g., nut-based
 zest~~X~~>, e.g., lemon, orange, etc.
 zucchini and zucchini blossoms~~X~~> (peak: july)
 zucchini~~X~~>, stuffed, e.g., with couscous, mushrooms, pine nuts, raisins, rice, ricotta
-~>  *apples and apple juice
-~>  agave nectar
-~>  allspice
-~>  almonds
-~>  almonds and almond milk
-~>  apples
-~>  apples and apple juice
-~>  apples, apple cider, and apple juice
-~>  apples, baked
-~>  apricots, e.g., dried
-~>  artichokes
-~>  arugula
-~>  asian cuisines
-~>  avocado
-~>  bananas
-~>  barley
-~>  basil
-~>  bay leaf
-~>  beans, adzuki
-~>  beans, e.g., adzuki, cannellini, dried, lima
-~>  beans, e.g., cannellini, fava, flageolet, green, white
-~>  beans, e.g., fava
-~>  bell peppers, e.g., red
-~>  berries, e.g., blackberries, blueberries, gooseberries, raspberries, strawberries
-~>  blueberries
-~>  bread, e.g., rye
-~>  breakfast dishes, e.g., french toast, pancakes, waffles
-~>  broccoli
-~>  brussels sprouts
-~>  butter
-~>  buttermilk
-~>  cabbage
-~>  carrots
-~>  cauliflower
-~>  celery root
-~>  cheese, e.g., blue, cream, goat, gruyère, parmesan
-~>  cheese, e.g., feta, goat (esp. fresh), gorgonzola, parmesan
-~>  cheese, e.g., feta, grana padano, parmesan, pecorino, ricotta
-~>  cheesecake
-~>  cherries
-~>  chia seeds
-~>  chickpeas
-~>  chicory
-~>  chiles, e.g., jalapeño
-~>  chili paste
-~>  chives
-~>  chocolate
-~>  cilantro
-~>  cinnamon
-~>  cloves
-~>  cocoa
-~>  coconut and coconut milk
-~>  coriander
-~>  corn (peak: july–august)
-~>  couscous
-~>  cream
-~>  croquettes
-~>  croutons, e.g., pumpernickel, rye
-~>  crudités
-~>  crème fraîche
-~>  cumin
-~>  dates
-~>  desserts
-~>  dips
-~>  eggplant
-~>  eggs, e.g., custards, frittatas, omelets, quiches, scrambled
-~>  eggs, e.g., hard-boiled, quiches
-~>  endive
-~>  fennel
-~>  figs
-~>  fruit, e.g., citrus
-~>  fruit, other dried, e.g., apricots
-~>  ghee
-~>  ginger
-~>  grains
-~>  grains, e.g., barley, bulgur, couscous, farro, millet, quinoa
-~>  grains, other, e.g., bulgur, corn, oats, quinoa, rice
-~>  granita
-~>  grapes
-~>  grapes, e.g., white
-~>  gratins
-~>  greens, salad, esp. asian, e.g., baby bok choy, mizuna, tatsoi
-~>  gyros, vegetarian, e.g., eggplant + pita bread + tzatziki sauce
-~>  halvah
-~>  honey
-~>  honey, e.g., chestnut, eucalyptus, lavender
-~>  ice cream
-~>  japanese cuisine
-~>  juices
-~>  jícama (peak: winter/spring)
-~>  kelp
-~>  lemon, e.g., juice
-~>  lemon, e.g., juice, zest
-~>  lemongrass
-~>  lentils
-~>  lime
-~>  lime, e.g., juice, zest
-~>  liqueurs, orange, e.g., cointreau, grand marnier
-~>  macadamia nuts
-~>  macrobiotic cuisine
-~>  mango
-~>  mangoes
-~>  maple syrup
-~>  marinades
-~>  mashed cauliflower, à la mashed potatoes
-~>  mediterranean cuisines
-~>  mint
-~>  miso, e.g., white
-~>  mushrooms, e.g., black trumpet
-~>  mushrooms, e.g., enoki, oyster, portobello, shiitake
-~>  mushrooms, e.g., shiitake
-~>  nectarines
-~>  noodles, e.g., asian, with sesame sauce and vegetables
-~>  nutmeg
-~>  nuts, e.g., almonds, hazelnuts, pecans, walnuts
-~>  oil, e.g., canola, grapeseed, hazelnut, nut, olive, sunflower seed, walnut
-~>  oil, olive
-~>  oil, truffle
-~>  oils, e.g., canola, corn, grapeseed, olive, sesame
-~>  oils, e.g., canola, olive, peanut, safflower, sesame, sunflower
-~>  olives
-~>  olives, e.g., black
-~>  onions, e.g., red, sweet
-~>  onions, esp. red
-~>  orange, e.g., juice, zest
-~>  oranges, e.g., juice, zest
-~>  oregano
-~>  parsley
-~>  passion fruit
-~>  pasta
-~>  pastas
-~>  pastas, e.g., fettuccine, gnocchi
-~>  pears
-~>  pepper, black
-~>  pepper, e.g., black
-~>  pepper, e.g., black, white
-~>  pestos
-~>  pickles
-~>  pineapple
-~>  pizzas
-~>  porridges
-~>  potatoes
-~>  potatoes, e.g., baked, fried
-~>  purees
-~>  purees, e.g., parsnip, potato
-~>  pâtés, e.g., walnut-mushroom
-~>  raisins
-~>  ramps
-~>  rice, e.g., basmati
-~>  rice, e.g., brown
-~>  rum
-~>  saffron
-~>  salad dressings
-~>  salads
-~>  salads (esp. young leaves), e.g., asian, green, noodle
-~>  salads, e.g., fruit, green
-~>  salads, e.g., grain, green
-~>  salt, e.g., sea
-~>  sandwiches, e.g., grilled cheese
-~>  sauces
-~>  sauces, e.g., barbecue, sweet-and-sour, tomato
-~>  sea vegetables, e.g., arame, dulse, hiziki, wakame
-~>  sea vegetables, e.g., arame, wakame
-~>  seitan
-~>  sesame, e.g., seeds
-~>  sesame, e.g., seeds, oil
-~>  shallots
-~>  slaws
-~>  snap peas
-~>  sorbets
-~>  soups, e.g., avgolemono, lentil
-~>  soups, e.g., chinese, winter melon
-~>  soups, e.g., squash
-~>  sour cream
-~>  spreads
-~>  squash, winter, e.g., acorn
-~>  star fruit
-~>  stews
-~>  stocks
-~>  sugar snap peas
-~>  sugar, e.g., brown
-~>  tamales
-~>  tempeh
-~>  tofu
-~>  tomatoes and tomato paste
-~>  turnips
-~>  walnuts
-~>  “carpaccio”
-~>  “mashed potatoes”
-~>  “texas caviar”
 ~> (central and northern) european cuisines
 ~> (central and northern) italian cuisine
 ~> (central) european cuisines
@@ -2469,139 +2317,4 @@ zucchini~~X~~>, stuffed, e.g., with couscous, mushrooms, pine nuts, raisins, ric
 ~> (west) african cuisine
 ~> (west) african cuisines
 ~> *apples and apple juice
-~> *apples, apple cider, apple juice
-~> *basil
-~> *beans, dried, e.g., cannellini, white (esp. winter savory)
-~> *cheese, e.g., asiago, feta, goat, gruyère, mozzarella, parmesan, ricotta, ricotta salata, sheep’s milk, swiss
-~> *chiles, e.g., dried, fresh; and chili powder
-~> *chiles, e.g., jalapeño, serrano; chili pepper flakes and chili powder
-~> *chocolate, white
-~> *cinnamon
-~> *coconut milk
-~> *coffee and espresso
-~> *cream and crème fraîche
-~> *cucumbers
-~> *curry leaf and curry powder
-~> *dill
-~> *garlic
-~> *ginger
-~> *guacamole
-~> *hummus
-~> *kirsch
-~> *lemon, e.g., juice, zest
-~> *lime, e.g., juice
-~> *marinades
-~> *mexican cuisine
-~> *mint, esp. spearmint
-~> *mushrooms, e.g., button, chanterelle, cremini, porcini, portabello, shiitake, wild
-~> *mushrooms, esp. cremini, porcini, portobello, shiitake, trumpet, wild
-~> *nutmeg
-~> *nuts, e.g., almonds, hazelnuts, peanuts, pecans, pistachios, walnuts, and nut butters
-~> *oatmeal
-~> *orange, e.g., juice, zest
-~> *oregano
-~> *pears
-~> *pestos
-~> *pizza
-~> *quince paste
-~> *rhubarb
-~> *rice
-~> *rice, e.g., brown
-~> *risottos
-~> *salads, e.g., beet, carrot, green
-~> *sauces, e.g., fruit, sweet-and-sour
-~> *savory
-~> *soy sauce
-~> *strawberries
-~> *stuffed grape leaves, aka dolmades or dolmas (this region’s answer to sushi!)
-~> *thai cuisine
-~> *tomatoes
-~> *tomatoes and tomato sauce
-~> *tomatoes, green and sundried
-~> *tomatoes, tomato paste, and tomato sauce
-~> *vinegar, e.g., balsamic, champagne, cider, fruit, raspberry, red wine, rice, sherry, tarragon, white balsamic, white wine
-~> *yogurt
 ~> [eastern] mediterranean cuisines
-~> “bacon,” i.e., made from smoked portobello mushrooms
-~> “bacon,” tempeh
-~> “bacon”
-~> “bowls,” e.g., grains/veggies/dressings
-~> “bowls,” japanese
-~> “bowls”
-~> “brandade”
-~> “carpaccio”
-~> “cassoulets,” vegetarian
-~> “cheese,” nut, e.g., pinenut, pumpkin seed–macadamia “parmesan”
-~> “cheesecakes”
-~> “chicken nuggets”
-~> “chicken” (+ chicken-flavored vegetarian stock)
-~> “cottage cheese”
-~> “couscous”
-~> “crabcakes,” meatless
-~> “crabcakes,” vegetarian
-~> “crabcakes”
-~> “cream cheese”
-~> “dolmas”
-~> “falafel”
-~> “fish filets” (i.e., with tofu)
-~> “fries,” e.g., baked
-~> “frittatas”
-~> “gremolata”
-~> “guacamole”
-~> “gyros,” esp. when served with pita and tzatziki sauce
-~> “hummus,” i.e., white bean
-~> “hummus”
-~> “ice creams”
-~> “ice cream”
-~> “jerky”
-~> “lasagna,” made with zucchini strips instead of noodles
-~> “mashed potatoes”
-~> “mayonnaise,” vegan
-~> “mayonnaise”
-~> “meat loaf,” made with grains, nuts, and/or vegetables
-~> “meatballs,” e.g., with pasta
-~> “meatballs”
-~> “meatballs” (e.g., brown rice + onion + parsley + walnuts)
-~> “meatballs” and “meat sauce”
-~> “meatballs” or “meatloaf,” vegetarian
-~> “meatloaf,” i.e., loaf made with mushrooms and nuts
-~> “meatloaf,” vegetarian
-~> “mock duck”
-~> “nests”
-~> “paella,” vegetarian
-~> “paellas”
-~> “panir” in indian dishes, e.g., curries, tikka masalas
-~> “panna cotta,” vegan
-~> “pasta”
-~> “pestos”
-~> “pestos” (+ garlic + olive oil + parmesan cheese + pine nuts)
-~> “pestos” (arugula + garlic + parmesan + pine nuts)
-~> “pestos” (e.g., fiddleheads + almonds + olive oil + parmesan)
-~> “pesto”
-~> “piccata”
-~> “polentas”
-~> “polenta”
-~> “popcorn”
-~> “pâtés”
-~> “quiches”
-~> “ricotta,” pine nut
-~> “ricotta,” tofu
-~> “ricotta”
-~> “risottos,” i.e., made with farro, aka farrottos
-~> “risottos”
-~> “sausage,” e.g., chorizo, italian
-~> “sausage,” vegan
-~> “sausage,” vegan, e.g., field roast italian
-~> “sausage”
-~> “schnitzel”
-~> “scrambles”
-~> “sloppy joes”
-~> “sour cream”
-~> “steaks,” mushroom
-~> “steaks”
-~> “sushi,” e.g., maki rolls stuffed with quinoa
-~> “tabboulehs”
-~> “tabbouleh”
-~> “tartares,” e.g., beet (resembling steak tartare)
-~> “veggie burgers”
-~> “whipped cream”
