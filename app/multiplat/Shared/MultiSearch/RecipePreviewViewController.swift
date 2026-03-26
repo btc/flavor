@@ -29,8 +29,13 @@ class RecipePreviewViewController: UIViewController {
 
     // MARK: - UI
 
+    private static let imageMaxSize: CGFloat = 144
+    private static let imageMinSize: CGFloat = 72
+    private static let shrinkScrollRange: CGFloat = 100
+
     private let headerView = UIView()
     private let imageView = UIImageView()
+    private var imageSizeConstraint: Constraint?
     private let titleLabel = UILabel()
     private let subtitleLabel = UILabel()
     private let countLabel = UILabel()
@@ -125,7 +130,7 @@ class RecipePreviewViewController: UIViewController {
         view.addSubview(headerView)
 
         imageView.snp.makeConstraints { make in
-            make.width.height.equalTo(144)
+            imageSizeConstraint = make.width.height.equalTo(Self.imageMaxSize).constraint
         }
 
         headerStack.snp.makeConstraints { make in
@@ -333,6 +338,13 @@ extension RecipePreviewViewController: SwipyCellDelegate {
 // MARK: - UITableViewDelegate
 
 extension RecipePreviewViewController: UITableViewDelegate {
+
+    func scrollViewDidScroll(_ scrollView: UIScrollView) {
+        let offset = max(0, scrollView.contentOffset.y)
+        let progress = min(1, offset / Self.shrinkScrollRange)
+        let size = Self.imageMaxSize - (Self.imageMaxSize - Self.imageMinSize) * progress
+        imageSizeConstraint?.update(offset: size)
+    }
 
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         guard let gid = dataSource.itemIdentifier(for: indexPath) else { return }
