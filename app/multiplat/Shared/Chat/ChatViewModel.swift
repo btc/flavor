@@ -30,9 +30,34 @@ class ChatViewModel: ObservableObject {
 
     private let context: ChatContext
     private var streamTask: Task<Void, Never>?
+    private static let openerMessage = ClaudeMessage(role: "user", content: "[open]")
 
     init(context: ChatContext) {
         self.context = context
+        sendOpener()
+    }
+
+    private func sendOpener() {
+        isStreaming = true
+        let assistantIndex = messages.count
+        messages.append(ChatMessage(role: .assistant, content: ""))
+
+        streamTask = Task {
+            do {
+                let stream = ClaudeAPIService.stream(
+                    messages: [Self.openerMessage],
+                    systemPrompt: context.systemPrompt
+                )
+                for try await text in stream {
+                    messages[assistantIndex].content += text
+                }
+            } catch {
+                let errorMessage = (error as? ClaudeAPIError)?.errorDescription
+                    ?? "Something went wrong."
+                messages.append(ChatMessage(role: .error, content: errorMessage))
+            }
+            isStreaming = false
+        }
     }
 
     func send() {
@@ -42,7 +67,9 @@ class ChatViewModel: ObservableObject {
         inputText = ""
         messages.append(ChatMessage(role: .user, content: text))
 
-        let apiMessages = messages.compactMap { msg -> ClaudeMessage? in
+        // Prepend the hidden opener exchange so the API has full context
+        var apiMessages = [Self.openerMessage]
+        apiMessages += messages.compactMap { msg -> ClaudeMessage? in
             switch msg.role {
             case .user: return ClaudeMessage(role: "user", content: msg.content)
             case .assistant: return ClaudeMessage(role: "assistant", content: msg.content)
