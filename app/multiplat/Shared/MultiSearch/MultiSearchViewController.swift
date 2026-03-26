@@ -235,46 +235,40 @@ extension MultiSearchViewController: CoordinatorObserver {
     }
 
     func showRecipes() {
-        let swiftUI = RecipeList(ingredients: coordinator.selection.gids, store: coordinator.store)
+        let swiftUI = RecipeList(ingredients: coordinator.selection.gids)
             .onRecipeSelected {
                 let r = RecipeIndex.recipe($0)
                 self.recipeSelected(r: r)
-            }
-            .onSelectionToggled { gid in
-                self.coordinator.toggleSelection(gid)
             }
         let vc = UIHostingController(rootView: swiftUI)
         pushViewController(vc, withBackButtonTitle: title)
     }
 
     func recipeSelected(r: Recipe) {
-        let sheet = RecipePreviewSheet(
+        let vc = RecipePreviewViewController(
             recipe: r,
             store: coordinator.store,
             selection: Set(coordinator.selection.gids),
             onViewFullRecipe: { [weak self] in
-                self?.dismiss(animated: true) {
-                    guard let self = self, let url = r.url else { return }
-                    let config = SFSafariViewController.Configuration()
-                    config.barCollapsingEnabled = true
-                    let vc = SFSafariViewController(url: url, configuration: config)
-                    self.present(vc, animated: true)
-                }
+                guard let self = self, let url = r.url else { return }
+                let config = SFSafariViewController.Configuration()
+                config.barCollapsingEnabled = true
+                let vc = SFSafariViewController(url: url, configuration: config)
+                self.present(vc, animated: true)
             },
             onToggleSelection: { [weak self] gid in
                 self?.coordinator.toggleSelection(gid)
             }
         )
-        let hostingVC = UIHostingController(rootView: sheet)
-        if let sheetController = hostingVC.sheetPresentationController {
+        if let sheet = vc.sheetPresentationController {
             let threeQuarter = UISheetPresentationController.Detent.custom { context in
                 context.maximumDetentValue * 0.75
             }
-            sheetController.detents = [threeQuarter, .large()]
-            sheetController.prefersGrabberVisible = true
-            sheetController.prefersScrollingExpandsWhenScrolledToEdge = true
+            sheet.detents = [threeQuarter, .large()]
+            sheet.prefersGrabberVisible = true
+            sheet.prefersScrollingExpandsWhenScrolledToEdge = true
         }
-        present(hostingVC, animated: true) {
+        present(vc, animated: true) {
             if let indexPath = self.coordinator.dataSource?.indexPath(for: .recipe(r)) {
                 self.contentView.deselectRow(at: indexPath, animated: true)
             }
