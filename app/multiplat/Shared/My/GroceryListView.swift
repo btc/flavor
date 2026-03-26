@@ -78,10 +78,10 @@ struct GroceryListView: View {
         .onAppear {
             reload()
         }
-        .onChange(of: showingHistory) { _ in
+        .onChange(of: showingHistory) {
             reload()
         }
-        .onChange(of: searchText) { newValue in
+        .onChange(of: searchText) { _, newValue in
             if newValue.isEmpty {
                 searchResults = []
             } else {

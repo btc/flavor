@@ -34,7 +34,7 @@ struct HomeSearchResultsView: View {
                 ingredientSelected?(g)
             }
         }
-        .onChange(of: query.text) { text in
+        .onChange(of: query.text) { _, text in
             DispatchQueue.global(qos: .userInteractive).async {
                 let curr = store.search(text)
                 DispatchQueue.main.async {

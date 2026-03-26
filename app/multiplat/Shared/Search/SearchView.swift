@@ -92,13 +92,13 @@ struct SearchView: View {
                 resultsList
             }
         }
-        .onChange(of: query) { value in
+        .onChange(of: query) { _, value in
             DispatchQueue.global(qos: .userInteractive).async {
                 // TODO take filters into consideration when deriving completions
                 completions = store.search(value)
             }
         }
-        .onChange(of: searchSelection) { value in
+        .onChange(of: searchSelection) { _, value in
             DispatchQueue.global(qos: .userInteractive).async {
                 if value.isEmpty {
                     results = MatrixStore.Result()

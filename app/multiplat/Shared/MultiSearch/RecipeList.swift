@@ -215,10 +215,10 @@ fileprivate struct Filters: View {
             feedback.prepare()
             selectionFeedback.prepare()
         }
-        .onChange(of: recipes) { [recipes] newValue in
+        .onChange(of: recipes) { oldValue, newValue in
             if newValue.isEmpty {
                 feedback.notificationOccurred(.error)
-            } else if !newValue.isEmpty && recipes.isEmpty {
+            } else if !newValue.isEmpty && oldValue.isEmpty {
                 feedback.notificationOccurred(.success)
             } else {
                 selectionFeedback.selectionChanged()
