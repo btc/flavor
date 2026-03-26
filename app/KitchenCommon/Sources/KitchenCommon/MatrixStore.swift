@@ -124,11 +124,12 @@ public class MatrixStore: NSObject {
             var assigned = Set<Int>()
             var families: [Set<GID>: [[GID]]] = [:]
 
+            // Precompute sets to avoid redundant allocations in O(N²) loop
+            let sets = sameSizeCliques.map { Set($0) }
+
             for i in 0..<sameSizeCliques.count {
                 for j in (i+1)..<sameSizeCliques.count {
-                    let setI = Set(sameSizeCliques[i])
-                    let setJ = Set(sameSizeCliques[j])
-                    let shared = setI.intersection(setJ)
+                    let shared = sets[i].intersection(sets[j])
                     if shared.count == sameSizeCliques[i].count - 1 {
                         let coreKey = shared
                         if families[coreKey] == nil {
@@ -233,21 +234,21 @@ public class MatrixStore: NSObject {
 
         var covered = Set<GID>()
         var result: [[GID]] = []
-        var remaining = cliques
+        // Pair each clique with its precomputed set to avoid repeated allocation
+        var remaining: [(clique: [GID], set: Set<GID>)] = cliques.map { ($0, Set($0)) }
 
         while !remaining.isEmpty && result.count < 10 {
-            // Only consider cliques fully disjoint from already-covered ingredients
-            let candidates = remaining
+            guard let pickIdx = remaining
                 .enumerated()
-                .filter { Set($0.element).isDisjoint(with: covered) }
-
-            guard let pick = candidates
-                .max(by: { a, b in a.element.count < b.element.count })
+                .filter({ $0.element.set.isDisjoint(with: covered) })
+                .max(by: { a, b in a.element.clique.count < b.element.clique.count })?
+                .offset
             else { break }
 
-            result.append(pick.element)
-            covered.formUnion(pick.element)
-            remaining.remove(at: pick.offset)
+            let pick = remaining[pickIdx]
+            result.append(pick.clique)
+            covered.formUnion(pick.set)
+            remaining.remove(at: pickIdx)
         }
 
         return result
