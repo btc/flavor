@@ -76,6 +76,12 @@ class MultiSearchViewController: UIViewController {
         coordinator.observer = self
     }
 
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        let ingredients = coordinator.selectedIngredients
+        ChatContextStore.shared.activeContext = .search(selected: ingredients)
+    }
+
     private func setupNavigation() {
         let swiftUI = HomeSearchResultsView(query: query)
             .onIngredientSelected { [weak self] g in

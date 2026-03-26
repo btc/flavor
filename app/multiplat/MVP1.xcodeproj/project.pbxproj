@@ -7,6 +7,13 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		19ADCB464D246B763AE1741F /* ChatBubbleWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFFC23B17A5E85F8A10DF79C /* ChatBubbleWindow.swift */; };
+		01D25BB9DAAA031DAF342E33 /* ChatContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE7304C9474A12AF8B286359 /* ChatContext.swift */; };
+		9038D41F75BD6FCD63491DED /* ChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 005D9B5C863B41D2408DCEF1 /* ChatView.swift */; };
+		2317E4CA835CA71836AFD34F /* ChatViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32DEACDD95614CE0EE39EF56 /* ChatViewController.swift */; };
+		FC5897BBD8B62F95CA3EF12F /* ChatViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7966D706B7456375EAAE6D42 /* ChatViewModel.swift */; };
+		7349032F5EB96284800BE7BE /* ClaudeAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00B876AEF75B9BB52A864F17 /* ClaudeAPIService.swift */; };
+		4B84A2DE3ABF86C4F5515837 /* SettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE407BDBE1B42D73BC711EE4 /* SettingsViewController.swift */; };
 		6B07379826684C5200B22ADC /* RecipeList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B07379726684C5200B22ADC /* RecipeList.swift */; };
 		6B0E97C025F480E500198DDC /* SearchQueryTokensView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B0E97BF25F480E500198DDC /* SearchQueryTokensView.swift */; };
 		6B0E97D225F4836A00198DDC /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B0E97D125F4836A00198DDC /* SearchView.swift */; };
@@ -57,6 +64,13 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		AFFC23B17A5E85F8A10DF79C /* ChatBubbleWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatBubbleWindow.swift; sourceTree = "<group>"; };
+		CE7304C9474A12AF8B286359 /* ChatContext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatContext.swift; sourceTree = "<group>"; };
+		005D9B5C863B41D2408DCEF1 /* ChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatView.swift; sourceTree = "<group>"; };
+		32DEACDD95614CE0EE39EF56 /* ChatViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatViewController.swift; sourceTree = "<group>"; };
+		7966D706B7456375EAAE6D42 /* ChatViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatViewModel.swift; sourceTree = "<group>"; };
+		00B876AEF75B9BB52A864F17 /* ClaudeAPIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeAPIService.swift; sourceTree = "<group>"; };
+		AE407BDBE1B42D73BC711EE4 /* SettingsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewController.swift; sourceTree = "<group>"; };
 		2E62AB4786A7409898F35D28 /* GroceryListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroceryListView.swift; sourceTree = "<group>"; };
 		6B07379726684C5200B22ADC /* RecipeList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeList.swift; sourceTree = "<group>"; };
 		6B0E97BF25F480E500198DDC /* SearchQueryTokensView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchQueryTokensView.swift; sourceTree = "<group>"; };
@@ -122,11 +136,25 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		B14ABD841521FD6D2E9A764B /* Chat */ = {
+			isa = PBXGroup;
+			children = (
+				AFFC23B17A5E85F8A10DF79C /* ChatBubbleWindow.swift */,
+				CE7304C9474A12AF8B286359 /* ChatContext.swift */,
+				005D9B5C863B41D2408DCEF1 /* ChatView.swift */,
+				32DEACDD95614CE0EE39EF56 /* ChatViewController.swift */,
+				7966D706B7456375EAAE6D42 /* ChatViewModel.swift */,
+				00B876AEF75B9BB52A864F17 /* ClaudeAPIService.swift */,
+			);
+			path = Chat;
+			sourceTree = "<group>";
+		};
 		6B2064892674517800563ED7 /* My */ = {
 			isa = PBXGroup;
 			children = (
 				6B20648A2674518C00563ED7 /* MyStuffViewController.swift */,
 				2E62AB4786A7409898F35D28 /* GroceryListView.swift */,
+				AE407BDBE1B42D73BC711EE4 /* SettingsViewController.swift */,
 			);
 			path = My;
 			sourceTree = "<group>";
@@ -175,6 +203,7 @@
 				6B513DBF264B101F008D3DA8 /* Search */,
 				6B2064892674517800563ED7 /* My */,
 				6BE2AC21264C635D0060062B /* MultiSearch */,
+				B14ABD841521FD6D2E9A764B /* Chat */,
 				6BFE19D22645BA6600D2A98C /* fonts */,
 				6B7C384925EF62CF00AF497F /* Assets.xcassets */,
 			);
@@ -405,6 +434,13 @@
 				6B7C387025EF62CF00AF497F /* FlavorApp.swift in Sources */,
 				6BB8DB02266D16AB006C7659 /* InventoryButton.swift in Sources */,
 				6BFE19B22645784C00D2A98C /* Color+Style.swift in Sources */,
+				19ADCB464D246B763AE1741F /* ChatBubbleWindow.swift in Sources */,
+				01D25BB9DAAA031DAF342E33 /* ChatContext.swift in Sources */,
+				9038D41F75BD6FCD63491DED /* ChatView.swift in Sources */,
+				2317E4CA835CA71836AFD34F /* ChatViewController.swift in Sources */,
+				FC5897BBD8B62F95CA3EF12F /* ChatViewModel.swift in Sources */,
+				7349032F5EB96284800BE7BE /* ClaudeAPIService.swift in Sources */,
+				4B84A2DE3ABF86C4F5515837 /* SettingsViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -556,7 +592,7 @@
 				CURRENT_PROJECT_VERSION = 26;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = iOS/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -581,7 +617,7 @@
 				CURRENT_PROJECT_VERSION = 26;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = iOS/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

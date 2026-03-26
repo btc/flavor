@@ -75,6 +75,10 @@ struct RecipePreviewSheet: View {
                 }
             }
         }
+        .onAppear {
+            let ingredients = RecipeIndex.ingredients(forRecipe: recipe.id)
+            ChatContextStore.shared.activeContext = .recipe(recipe, ingredients: ingredients)
+        }
         .listStyle(.insetGrouped)
     }
 

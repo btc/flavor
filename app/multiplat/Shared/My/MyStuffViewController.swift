@@ -90,6 +90,11 @@ class MyStuffViewController: UIViewController {
         table.reloadPairings()
     }
 
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        ChatContextStore.shared.activeContext = .general
+    }
+
     override func viewDidLayoutSubviews() {
         table.snp.makeConstraints { (make) -> Void in
             make.edges.equalTo(view)

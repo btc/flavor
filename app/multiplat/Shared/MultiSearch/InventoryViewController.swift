@@ -75,6 +75,11 @@ class InventoryViewController: UIViewController {
         view.addSubview(table)
     }
 
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        ChatContextStore.shared.activeContext = .inventory(available: store.inventory.available())
+    }
+
     override func viewDidLayoutSubviews() {
         table.snp.makeConstraints { (make) -> Void in
             make.edges.equalTo(view)
