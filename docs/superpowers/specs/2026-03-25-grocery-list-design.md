@@ -24,10 +24,6 @@ No new states, no new tables. The `updated_at` timestamp on `list_entries` enabl
 - `recentlyChanged(to state: SQL.Entries.State, within duration: TimeInterval) -> [Ingredient]` — items matching `state` where `updated_at > now - duration`. Requires a DB query (the in-memory cache doesn't track timestamps).
 - `batchUpdate(from: SQL.Entries.State, to: SQL.Entries.State)` — flip all items matching `from` to `to`. Updates both DB and in-memory cache.
 
-### Bug fix
-
-`InventoryStore.remove(ingredient:justOutOfStock:)` line 99: when `justOutOfStock == false`, the in-memory cache incorrectly sets `.outOfStock` instead of `.removed`. Fix the cache to reflect the actual state written to DB.
-
 ### No new SQL methods expected
 
 `SQL.allEntries(forList:includingRemoved:includingOutOfStock:)` and `SQL.updateEntry(list:ingredient:state:)` should cover the new queries. A new `SQL.batchUpdateEntries(list:from:to:)` method may be needed for the batch operation.
