@@ -408,6 +408,13 @@ class Coordinator: SwipyCellDelegate {
         }
     }
 
+    func addToGroceryList(_ g: Ingredient) {
+        DispatchQueue.main.async {
+            _ = self.store.inventory.remove(ingredient: g.id, justOutOfStock: true)
+            self.didUpdateInventory(ingredients: [g.id])
+        }
+    }
+
     private func didUpdateInventory(ingredients: [GID]) {
         let items: [TableItem] = MatrixStore.ingredients(ingredients)
             .map { .ingredient($0) }
@@ -510,7 +517,15 @@ class Coordinator: SwipyCellDelegate {
         guard case let .ingredient(g) = cell.item else {
             return
         }
-        self.toggleInventory(g)
+
+        switch state {
+        case .state(_, .left):
+            self.toggleInventory(g)
+        case .state(_, .right):
+            self.addToGroceryList(g)
+        default:
+            break
+        }
     }
 
     func swipyCellDidStartSwiping(_ cell: SwipyCell) {

@@ -25,8 +25,19 @@ class TableItemCell: SwipyCell {
         UIImage(systemName: Config.inventorySymbol)!
     }()
 
+    static let cartImage: UIImage = {
+        UIImage(systemName: Config.grocerySymbol)!
+    }()
+
     static let indicatorView: UIView = {
         let v = UIImageView(image: image)
+        v.tintColor = .white
+        v.contentMode = .center
+        return v
+    }()
+
+    static let groceryIndicatorView: UIView = {
+        let v = UIImageView(image: cartImage)
         v.tintColor = .white
         v.contentMode = .center
         return v
@@ -68,13 +79,20 @@ class TableItemCell: SwipyCell {
     }
 
     private func update(configuration config: inout UIListContentConfiguration, for g: Ingredient) {
-        
+
         config.text = Config.Multi.rowTextTransform(g.titleNormalized)
 
-        config.image = Self.image
-        config.imageProperties.tintColor = coordinator.store.inventory.contains(ingredient: g.id) ? .systemGray2 : .systemGray6
+        if coordinator.store.inventory.contains(ingredient: g.id, state: .available) {
+            config.image = Self.image
+            config.imageProperties.tintColor = .systemGray2
+        } else if coordinator.store.inventory.contains(ingredient: g.id, state: .outOfStock) {
+            config.image = Self.cartImage
+            config.imageProperties.tintColor = .systemGray2
+        } else {
+            config.image = Self.image
+            config.imageProperties.tintColor = .systemGray6
+        }
 
-        // TODO(btc): unclear whether this is the right size.
         config.imageProperties.reservedLayoutSize = CGSize(width: 5, height: 0)
     }
 
@@ -112,6 +130,12 @@ class TableItemCell: SwipyCell {
                              withMode: .none,
                              swipeView: Self.indicatorView,
                              swipeColor: .systemBlue) {
+            _, _, _, _ in
+        }
+        cell.addSwipeTrigger(forState: .state(0, .right),
+                             withMode: .none,
+                             swipeView: Self.groceryIndicatorView,
+                             swipeColor: .systemOrange) {
             _, _, _, _ in
         }
     }
