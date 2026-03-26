@@ -150,7 +150,7 @@ class RecipePreviewViewController: UIViewController {
         config.title = "View Full Recipe on NYT Cooking"
         config.baseBackgroundColor = UIColor(red: 208/255, green: 58/255, blue: 38/255, alpha: 1)
         config.baseForegroundColor = .white
-        config.cornerStyle = .medium
+        config.background.cornerRadius = 12
         config.contentInsets = NSDirectionalEdgeInsets(top: 14, leading: 20, bottom: 14, trailing: 20)
         ctaButton.configuration = config
         ctaButton.addTarget(self, action: #selector(ctaTapped), for: .touchUpInside)
@@ -259,6 +259,7 @@ class RecipePreviewViewController: UIViewController {
         } else {
             selection.insert(gid)
         }
+        selectionFeedback.selectionChanged()
         onToggleSelection(gid)
         reconcileSelection()
     }
