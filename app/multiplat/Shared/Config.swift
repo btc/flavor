@@ -18,6 +18,9 @@ struct Config {
     static let inventorySymbolRemove = "bag.badge.minus"
     static let inventorySymbolAdd = "bag.badge.plus"
     static let inventorySymbolFill = "bag.fill"
+    static let grocerySymbol = "cart"
+    static let grocerySymbolAdd = "cart.badge.plus"
+    static let grocerySymbolFill = "cart.fill"
     static let secondaryTextColor: Color = .secondaryLabel
     static let secondaryTextUIColor: UIColor = .secondaryLabel
     struct Multi {
