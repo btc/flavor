@@ -54,6 +54,21 @@ class TableItemCell: SwipyCell {
         }()
 
         self.shouldAnimateSwipeViews = true // TODO tweak
+
+        delegate = coordinator
+        setTriggerPoints(points: [0.25])
+        addSwipeTrigger(forState: .state(0, .left),
+                        withMode: .none,
+                        swipeView: Self.indicatorView,
+                        swipeColor: .systemBlue) {
+            _, _, _, _ in
+        }
+        addSwipeTrigger(forState: .state(0, .right),
+                        withMode: .none,
+                        swipeView: Self.groceryIndicatorView,
+                        swipeColor: .systemOrange) {
+            _, _, _, _ in
+        }
     }
 
     required init?(coder aDecoder: NSCoder) {
@@ -72,8 +87,6 @@ class TableItemCell: SwipyCell {
         case let .ingredient(g):
             update(configuration: &config, for: g)
         }
-
-        configureSwipes(on: self, forItem: item)
 
         contentConfiguration = config
     }
@@ -115,28 +128,4 @@ class TableItemCell: SwipyCell {
         }
     }
 
-    // MARK: - Swipes
-
-    func configureSwipes(on cell: SwipyCell, forItem item: TableItem) {
-
-        guard case .ingredient(_) = item else {
-            return
-        }
-
-        cell.delegate = coordinator
-
-        cell.setTriggerPoints(points: [0.25])
-        cell.addSwipeTrigger(forState: .state(0, .left),
-                             withMode: .none,
-                             swipeView: Self.indicatorView,
-                             swipeColor: .systemBlue) {
-            _, _, _, _ in
-        }
-        cell.addSwipeTrigger(forState: .state(0, .right),
-                             withMode: .none,
-                             swipeView: Self.groceryIndicatorView,
-                             swipeColor: .systemOrange) {
-            _, _, _, _ in
-        }
-    }
 }

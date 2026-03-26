@@ -66,7 +66,10 @@ class MultiSearchViewController: UIViewController {
 
         
         view.addSubview(contentView)
-        
+        contentView.snp.makeConstraints { (make) -> Void in
+            make.edges.equalTo(view)
+        }
+
         setupNavigation()
 
         coordinator.manage(view: contentView)
@@ -107,11 +110,6 @@ class MultiSearchViewController: UIViewController {
         navigationController?.navigationBar.prefersLargeTitles = true
     }
     
-    override func viewDidLayoutSubviews() {
-        contentView.snp.makeConstraints { (make) -> Void in
-            make.edges.equalTo(view)
-        }
-    }
 
     // MARK: - INVENTORY
 
