@@ -74,6 +74,14 @@ class MyStuffViewController: UIViewController {
         navigationItem.largeTitleDisplayMode = .always
         navigationController?.navigationBar.prefersLargeTitles = true
 
+        navigationItem.rightBarButtonItem = UIBarButtonItem(
+            image: UIImage(systemName: "gearshape"),
+            primaryAction: UIAction { [weak self] _ in
+                guard let self = self else { return }
+                self.navigationController?.pushViewController(SettingsViewController(), animated: true)
+            }
+        )
+
         view.addSubview(table)
     }
 
