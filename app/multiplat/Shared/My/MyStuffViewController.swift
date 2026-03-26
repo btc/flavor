@@ -116,6 +116,7 @@ extension MyStuffViewController: InventoryTableViewDelegate {
         let groceryView = GroceryListView()
             .environmentObject(store)
         let vc = UIHostingController(rootView: groceryView)
+        vc.navigationItem.title = "Grocery List"
         pushViewController(vc, withBackButtonTitle: "My Stuff")
     }
 }

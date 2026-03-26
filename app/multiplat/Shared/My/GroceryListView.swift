@@ -16,16 +16,53 @@ struct GroceryListView: View {
 
     var body: some View {
         List {
+            Section {
+                HStack {
+                    Image(systemName: "magnifyingglass")
+                        .foregroundColor(.secondary)
+                    TextField("Add ingredient to list", text: $searchText)
+                        .autocorrectionDisabled()
+                }
+            }
+
+            if !searchText.isEmpty && !searchResults.isEmpty {
+                Section {
+                    ForEach(searchResults, id: \.id) { ingredient in
+                        HStack {
+                            Image(systemName: Config.grocerySymbolAdd)
+                                .foregroundColor(.secondary)
+                                .imageScale(.small)
+                            Text(ingredient.titleNormalized.lowercased())
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .contentShape(Rectangle())
+                        .onTapGesture {
+                            addToGroceryList(ingredient)
+                            searchText = ""
+                        }
+                    }
+                } header: {
+                    Text("Search Results")
+                }
+            }
+
             if !recentlyPurchased.isEmpty {
                 Section(
                     isExpanded: $showingRecentlyPurchased,
                     content: {
                         ForEach(recentlyPurchased, id: \.id) { ingredient in
-                            Text(ingredient.titleNormalized.lowercased())
-                                .foregroundColor(.secondary)
-                                .onTapGesture {
-                                    undoPurchase(ingredient)
-                                }
+                            HStack {
+                                Image(systemName: Config.grocerySymbol)
+                                    .foregroundColor(.secondary)
+                                    .imageScale(.small)
+                                Text(ingredient.titleNormalized.lowercased())
+                                    .foregroundColor(.secondary)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .contentShape(Rectangle())
+                            .onTapGesture {
+                                undoPurchase(ingredient)
+                            }
                         }
                     },
                     header: {
@@ -42,6 +79,7 @@ struct GroceryListView: View {
                             .imageScale(.small)
                         Text(ingredient.titleNormalized.lowercased())
                     }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     .contentShape(Rectangle())
                     .onTapGesture {
                         markAsPurchased(ingredient)
@@ -53,21 +91,7 @@ struct GroceryListView: View {
                 }
             }
         }
-        .listStyle(.insetGrouped)
-        .navigationTitle("Grocery List")
-        .searchable(text: $searchText, prompt: "Add ingredient to list")
-        .searchSuggestions {
-            if !searchText.isEmpty {
-                ForEach(searchResults, id: \.id) { ingredient in
-                    Text(ingredient.titleNormalized.lowercased())
-                        .searchCompletion(ingredient.titleNormalized)
-                        .onTapGesture {
-                            addToGroceryList(ingredient)
-                            searchText = ""
-                        }
-                }
-            }
-        }
+        .listStyle(.plain)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Menu {
