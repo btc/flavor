@@ -94,6 +94,8 @@ extension MyStuffViewController: InventoryTableViewDelegate {
         switch item {
         case .inventory:
             didSelectInventory()
+        case .groceryList:
+            didSelectGroceryList()
         case let .collection(c):
             didSelectCollection(c)
         }
@@ -108,6 +110,13 @@ extension MyStuffViewController: InventoryTableViewDelegate {
     private func didSelectInventory() {
         let vc = InventoryViewController(store: store)
         pushViewController(vc)
+    }
+
+    private func didSelectGroceryList() {
+        let groceryView = GroceryListView()
+            .environmentObject(store)
+        let vc = UIHostingController(rootView: groceryView)
+        pushViewController(vc, withBackButtonTitle: "My Stuff")
     }
 }
 
@@ -126,6 +135,7 @@ fileprivate class MyStuffTableView: UITableView {
 
         register(CollectionCell.self, forCellReuseIdentifier: CollectionCell.reuseIdentifier)
         register(InventoryCell.self, forCellReuseIdentifier: InventoryCell.reuseIdentifier)
+        register(GroceryListCell.self, forCellReuseIdentifier: GroceryListCell.reuseIdentifier)
 
         let dataSource = MyStuffDataSource(tableView: self) {
             tableView, _, item in
@@ -135,6 +145,13 @@ fileprivate class MyStuffTableView: UITableView {
                 guard let cell = tableView
                         .dequeueReusableCell(
                             withIdentifier: InventoryCell.reuseIdentifier) as? InventoryCell else {
+                    fatalError()
+                }
+                return cell
+            case .groceryList:
+                guard let cell = tableView
+                        .dequeueReusableCell(
+                            withIdentifier: GroceryListCell.reuseIdentifier) as? GroceryListCell else {
                     fatalError()
                 }
                 return cell
@@ -168,9 +185,11 @@ fileprivate class MyStuffTableView: UITableView {
             var snapshot = InventorySnapshot()
             snapshot.appendSections([
                 .inventory,
+                .groceryList,
                 .collections
             ])
             snapshot.appendItems([.inventory], toSection: .inventory)
+            snapshot.appendItems([.groceryList], toSection: .groceryList)
             snapshot.appendItems(processedPairings, toSection: .collections)
             DispatchQueue.main.async {
                 self.diffableDataSource.apply(snapshot)
@@ -211,6 +230,8 @@ fileprivate class MyStuffDataSource: UITableViewDiffableDataSource<Section, Item
         switch snapshot().sectionIdentifiers[section] {
         case .inventory:
             return nil
+        case .groceryList:
+            return nil
         case .collections:
             return "My Pairings"
         }
@@ -227,6 +248,20 @@ fileprivate class InventoryCell: UITableViewCell {
         config.text = "Inventory"
         config.secondaryText = "" // TODO item count?
         config.image = UIImage(systemName: Config.inventorySymbol)
+        contentConfiguration = config
+    }
+}
+
+fileprivate class GroceryListCell: UITableViewCell {
+
+    static var reuseIdentifier: String { String(describing: self) }
+
+    override func updateConfiguration(using state: UICellConfigurationState) {
+        accessoryType = .disclosureIndicator
+        var config = UIListContentConfiguration.valueCell().updated(for: state)
+        config.text = "Grocery List"
+        config.secondaryText = ""
+        config.image = UIImage(systemName: Config.grocerySymbol)
         contentConfiguration = config
     }
 }
@@ -258,11 +293,13 @@ fileprivate typealias InventorySnapshot = NSDiffableDataSourceSnapshot<Section, 
 
 fileprivate enum Section: Hashable {
     case inventory
+    case groceryList
     case collections
 }
 
 fileprivate enum Item: Hashable {
     case inventory
+    case groceryList
     case collection(Collection)
 }
 
