@@ -236,6 +236,42 @@ public class SQL: Indexer {
         return try db.scalar(q.count).datatypeValue
     }
 
+    public func entriesWithState(forList id: Int64,
+                                 state: Entries.State) throws -> [GID] {
+        let q = Entries.table
+            .filter(Entries.listID == id && Entries.state == state.rawValue)
+            .select(Entries.ingredientID)
+        return try db.prepare(q).map { row in
+            row[Entries.ingredientID]
+        }
+    }
+
+    public func recentlyChangedEntries(forList id: Int64,
+                                       to state: Entries.State,
+                                       within duration: TimeInterval) throws -> [GID] {
+        let cutoff = Date().addingTimeInterval(-duration)
+        let q = Entries.table
+            .filter(Entries.listID == id
+                    && Entries.state == state.rawValue
+                    && Entries.updatedAt >= cutoff)
+            .select(Entries.ingredientID)
+        return try db.prepare(q).map { row in
+            row[Entries.ingredientID]
+        }
+    }
+
+    public func batchUpdateEntries(forList id: Int64,
+                                   from: Entries.State,
+                                   to: Entries.State) throws {
+        try db.run(Entries.table
+            .filter(Entries.listID == id && Entries.state == from.rawValue)
+            .update(
+                Entries.state <- to.rawValue,
+                Entries.updatedAt <- Date()
+            )
+        )
+    }
+
     // MARK: - FTS
 
     public func search(query: String) throws -> [Int64] {
