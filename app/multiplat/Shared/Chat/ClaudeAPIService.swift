@@ -31,7 +31,7 @@ struct ClaudeMessage {
 class ClaudeAPIService {
 
     private static let apiURL = URL(string: "https://api.anthropic.com/v1/messages")!
-    private static let model = "claude-sonnet-4-6-20250514"
+    private static let model = "claude-sonnet-4-6"
     private static let maxTokens = 1024
     private static let apiVersion = "2023-06-01"
     static let keychainKey = "com.flavor.claude-api-key"
@@ -83,6 +83,17 @@ class ClaudeAPIService {
                     }
 
                     guard httpResponse.statusCode == 200 else {
+                        // Read error body for details
+                        var errorBody = ""
+                        for try await line in bytes.lines {
+                            errorBody += line
+                        }
+                        if let data = errorBody.data(using: .utf8),
+                           let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+                           let error = json["error"] as? [String: Any],
+                           let message = error["message"] as? String {
+                            throw ClaudeAPIError.apiError(message)
+                        }
                         throw ClaudeAPIError.apiError("API error (HTTP \(httpResponse.statusCode))")
                     }
 

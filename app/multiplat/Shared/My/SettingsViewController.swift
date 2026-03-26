@@ -123,7 +123,7 @@ class SettingsViewController: UITableViewController {
         request.setValue(key, forHTTPHeaderField: "x-api-key")
         request.setValue("2023-06-01", forHTTPHeaderField: "anthropic-version")
         let body: [String: Any] = [
-            "model": "claude-sonnet-4-6-20250514",
+            "model": "claude-sonnet-4-6",
             "max_tokens": 1,
             "messages": [["role": "user", "content": "hi"]]
         ]
