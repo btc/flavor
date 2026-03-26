@@ -30,12 +30,12 @@ class ChatBubbleWindow: UIWindow {
     }
 
     override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
-        let hit = super.hitTest(point, with: event)
-        // Only intercept touches on the bubble; pass everything else to the app
-        if hit === rootViewController?.view || hit == nil {
+        // Only intercept touches that land on the bubble
+        let bubblePoint = convert(point, to: bubbleButton)
+        guard bubbleButton.point(inside: bubblePoint, with: event) else {
             return nil
         }
-        return hit
+        return bubbleButton.hitTest(bubblePoint, with: event)
     }
 
     // MARK: - Setup
