@@ -12,10 +12,16 @@ class CliquesViewController: UITableViewController {
     private let allCliques: [[GID]]
 
     private var currentMode: ViewMode = .flat {
-        didSet { reloadSections() }
+        didSet {
+            UserDefaults.standard.set(currentMode.rawValue, forKey: Config.Cliques.modeKey)
+            reloadSections()
+        }
     }
     private var recipeCount: Int = 1 {
-        didSet { reloadSections() }
+        didSet {
+            UserDefaults.standard.set(recipeCount, forKey: Config.Cliques.recipeCountKey)
+            reloadSections()
+        }
     }
 
     // MARK: - Section model
@@ -47,6 +53,15 @@ class CliquesViewController: UITableViewController {
         self.store = store
         self.allCliques = MatrixStore.findInventoryCliques(inventoryGIDs)
         super.init(style: .grouped)
+
+        if let saved = UserDefaults.standard.string(forKey: Config.Cliques.modeKey),
+           let mode = ViewMode(rawValue: saved) {
+            currentMode = mode
+        }
+        let savedCount = UserDefaults.standard.object(forKey: Config.Cliques.recipeCountKey)
+        if let count = savedCount as? Int {
+            recipeCount = count
+        }
     }
 
     required init?(coder: NSCoder) {

@@ -31,6 +31,10 @@ struct Config {
         static let standardHeaderHeight: CGFloat = 40
         static let numRecipesOnHome = 2
     }
+    struct Cliques {
+        static let modeKey = "CliquesViewMode"
+        static let recipeCountKey = "CliquesRecipeCount"
+    }
     static let numRecipesInRecipeList = 100
     static let recipeImageMaxWidth: CGFloat = 80
     static let recipeImageMaxHeight: CGFloat = 50
