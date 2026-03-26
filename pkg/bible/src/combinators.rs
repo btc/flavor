@@ -12,8 +12,7 @@ use std::ops::Add;
 use anyhow::anyhow;
 use lazy_static::lazy_static;
 use nom::branch::alt;
-use nom::bytes::complete::tag;
-use nom::bytes::complete::take_while;
+use nom::bytes::complete::{tag, take_till, take_while};
 use nom::character::complete::multispace1;
 use nom::combinator::{all_consuming, map, opt, recognize, rest};
 use nom::error::{ErrorKind, ParseError};
@@ -206,11 +205,8 @@ fn trailing_qualifier(i: &str) -> IResult<&str, &str> {
 }
 
 /// Matches a trailing simple comma qualifier: `, <rest>`.
-/// This is a greedy fallback — it consumes everything after the first `, `.
-/// It should only be tried after all more specific patterns have failed.
-/// Does NOT match if the text after `, ` starts with keywords already handled
-/// by `trailing_qualifier` (e.g., esp., i.e.) — those patterns are tried first
-/// in `complete_assoc`, so this is a safe fallback.
+/// Greedy fallback — must be tried last in trailing_noise's alt() chain,
+/// after more specific patterns like trailing_qualifier.
 fn trailing_simple_qualifier(i: &str) -> IResult<&str, &str> {
     let (i, _) = tag(", ")(i)?;
     // Must have at least one character after the comma
@@ -224,69 +220,168 @@ fn trailing_simple_qualifier(i: &str) -> IResult<&str, &str> {
     rest(i)
 }
 
+/// Matches trailing parenthetical content: ` (<anything>)` optionally followed
+/// by any remaining text. Extracts only the base ingredient before the paren.
+/// Handles: `allspice (peak: autumn/winter)`, `apples (dried and fresh), apple cider, and apple juice`
+fn trailing_parens(i: &str) -> IResult<&str, &str> {
+    let (i, _) = tag(" (")(i)?;
+    // Find the closing paren
+    let (i, _) = take_till(|c| c == ')')(i)?;
+    let (i, _) = tag(")")(i)?;
+    // Consume any remaining text after the closing paren
+    rest(i)
+}
+
+/// Matches trailing plus-separated affinity patterns: ` + <rest>`.
+/// Handles: `almond milk + almonds + oat flour + oil`
+fn trailing_plus(i: &str) -> IResult<&str, &str> {
+    let (i, _) = tag(" + ")(i)?;
+    rest(i)
+}
+
+/// Matches trailing slash patterns (spaced): ` / <rest>`.
+/// Handles: `butter / ghee`, `hot chocolate / hot cocoa`
+fn trailing_spaced_slash(i: &str) -> IResult<&str, &str> {
+    let (i, _) = tag(" / ")(i)?;
+    rest(i)
+}
+
+/// Matches trailing slash patterns (unspaced): `/<rest>`.
+/// Handles: `preserves/jams`, `ices/granitas`
+fn trailing_nospace_slash(i: &str) -> IResult<&str, &str> {
+    let (i, _) = tag("/")(i)?;
+    if i.is_empty() {
+        let e = nom::error::Error {
+            input: i,
+            code: ErrorKind::ParseTo,
+        };
+        return Err(nom::Err::Error(e));
+    }
+    rest(i)
+}
+
+/// Matches trailing colon patterns: `: <rest>`.
+/// Handles: `egg dishes: frittatas, omelets, scrambled`
+fn trailing_colon(i: &str) -> IResult<&str, &str> {
+    let (i, _) = tag(": ")(i)?;
+    rest(i)
+}
+
+/// Matches trailing em-dash followed by e.g.: `—e.g., <rest>`.
+/// Handles: `squash—e.g., acorn, buttercup, butternut...`
+fn trailing_emdash(i: &str) -> IResult<&str, &str> {
+    let (i, _) = tag("\u{2014}")(i)?; // em-dash
+    rest(i)
+}
+
+/// Matches trailing bracket patterns: ` [<rest>]`.
+/// Handles: `caribbean cuisines [+ cumin + garlic + ...]`
+fn trailing_bracket(i: &str) -> IResult<&str, &str> {
+    let (i, _) = tag(" [")(i)?;
+    let (i, _) = take_till(|c| c == ']')(i)?;
+    let (i, _) = tag("]")(i)?;
+    rest(i)
+}
+
+/// Matches trailing semicolon patterns: `; <rest>`.
+/// Handles: `apples, dried or fresh; and apple juice`
+fn trailing_semicolon(i: &str) -> IResult<&str, &str> {
+    let (i, _) = tag("; ")(i)?;
+    rest(i)
+}
+
+/// Matches trailing " and <rest>" or " or <rest>" or " and/or <rest>".
+/// Handles: `fruit and fruit jams and preserves` (second "and" is noise),
+///          `almonds and almond-flavored cookies or cream`
+fn trailing_conjunction(i: &str) -> IResult<&str, &str> {
+    let (i, _) = alt((tag(" and/or "), tag(" and "), tag(" or ")))(i)?;
+    rest(i)
+}
+
+/// Matches any trailing noise after a base ingredient and discards it.
+/// Tries specific patterns first, with greedy comma fallback last.
+fn trailing_noise(i: &str) -> IResult<&str, &str> {
+    alt((
+        trailing_parens,
+        trailing_qualifier,
+        trailing_plus,
+        trailing_spaced_slash,
+        trailing_nospace_slash,
+        trailing_colon,
+        trailing_emdash,
+        trailing_bracket,
+        trailing_semicolon,
+        trailing_conjunction,
+        trailing_simple_qualifier, // greedy fallback, must be last
+    ))(i)
+}
+
 fn complete_assoc(i: &str) -> IResult<&str, Parse> {
     let (remainder, output) = alt((
-        all_consuming(fallback), // why need to be first?
+        all_consuming(fallback),
         all_consuming(general_eg_specifics),
-        // --- Trailing qualifier branches (Phase 2a) ---
         // leftside + parens + trailing qualifier
-        all_consuming(map(
-            terminated(
-                map(
-                    separated_pair(
-                        leftside,
-                        multispace1,
-                        delimited(tag("("), parenthesized, tag(")")),
+        all_consuming(terminated(
+            map(
+                separated_pair(
+                    leftside,
+                    multispace1,
+                    delimited(
+                        tag("("),
+                        parenthesized,
+                        tag(")"),
                     ),
-                    Parse::from,
                 ),
-                preceded(opt(tag(",")), trailing_qualifier),
+                Parse::from,
             ),
-            |base| base,
+            preceded(opt(tag(",")), trailing_qualifier),
         )),
         // leftside + trailing qualifier (handles e.g., esp., i.e.)
-        all_consuming(map(
-            terminated(leftside, trailing_qualifier),
-            |base| base,
-        )),
-        // --- End Phase 2a ---
+        all_consuming(terminated(leftside, trailing_qualifier)),
         all_consuming(map(
             separated_pair(
                 leftside,
                 multispace1,
-                delimited(tag("("), parenthesized, tag(")")),
+                delimited(
+                    tag("("),
+                    parenthesized,
+                    tag(")"),
+                ),
             ),
             Parse::from,
         )),
         all_consuming(leftside),
-        // --- Phase 2b: trailing simple comma qualifiers ---
-        // leftside + ", <anything>" — greedy fallback, must be last
-        all_consuming(map(
-            terminated(leftside, trailing_simple_qualifier),
-            |base| base,
-        )),
+        // leftside + any trailing noise (greedy patterns)
+        all_consuming(terminated(leftside, trailing_noise)),
     ))(i)?;
 
     Ok((remainder, output))
 }
 
 fn fallback(i: &str) -> IResult<&str, Parse> {
-    let mut p = Parse::default();
-    if i == "adobo sauce and/or seasoning (see also chiles, chipotle)"
-    {
-        p.insert_str("adobo sauce");
-        p.insert_str("adobo seasoning");
-        p.insert_str("chiles, chipotle"); // TODO reverse
+    lazy_static! {
+        static ref FALLBACKS: Vec<(&'static str, &'static [&'static str])> = vec![
+            ("adobo sauce and/or seasoning (see also chiles, chipotle)",
+             &["adobo sauce", "adobo seasoning", "chiles, chipotle"]),
+            ("asian cuisine, and sometimes called the potato of asia",
+             &["asian cuisine"]),
+            ("squash, summer and esp. winter, e.g., butternut, delicata, kabocha",
+             &["squash"]),
+        ];
     }
-    if !p.names.is_empty() {
-        return Ok(("", p));
+    for (pattern, names) in FALLBACKS.iter() {
+        if i == *pattern {
+            let mut p = Parse::default();
+            for name in *names {
+                p.insert_str(name);
+            }
+            return Ok(("", p));
+        }
     }
-    let e = nom::error::Error {
+    Err(nom::Err::Error(nom::error::Error {
         input: i,
         code: nom::error::ErrorKind::ParseTo,
-    };
-    let r = nom::Err::Error(e);
-    return Err(r);
+    }))
 }
 
 fn leftside(i: &str) -> IResult<&str, Parse> {
@@ -428,12 +523,18 @@ fn or_ing(i: &str) -> IResult<&str, Parse> {
 fn ing_in_general(i: &str) -> IResult<&str, Parse> {
     terminated(
         ingredient,
-        alt((tag("—in general"), tag(", in general"))),
+        alt((
+            tag("—in general or mixed"),
+            tag(", in general or mixed"),
+            tag("—in general"),
+            tag(", in general"),
+        )),
     )(i)
 }
 
 fn ingredient(i: &str) -> IResult<&str, Parse> {
     let (i, out) = alt((
+        map(word4, Parse::from),
         map(word3, Parse::from),
         map(word2, Parse::from),
         qualified,
@@ -443,7 +544,7 @@ fn ingredient(i: &str) -> IResult<&str, Parse> {
 }
 
 // recognizes ingredients in format "pepper, bell" or "palm, hearts of"
-fn qualified(input: &str) -> IResult<&str, Parse> {
+fn qualified_inner(input: &str, validate_trie: bool) -> IResult<&str, Parse> {
     lazy_static! {
         static ref TRIE: trie_rs::Trie<u8> = new_trie();
     }
@@ -453,13 +554,12 @@ fn qualified(input: &str) -> IResult<&str, Parse> {
     ))(input)?;
     let qualified_form = format!("{}, {}", base, qualifier);
 
-    if TRIE.predictive_search(&qualified_form).is_empty() {
+    if validate_trie && TRIE.predictive_search(&qualified_form).is_empty() {
         let e = nom::error::Error {
             input,
             code: nom::error::ErrorKind::ParseTo,
         };
-        let r = nom::Err::Error(e);
-        return Err(r);
+        return Err(nom::Err::Error(e));
     }
 
     let mut r = Parse::from(format!("{} {}", qualifier, base));
@@ -467,19 +567,16 @@ fn qualified(input: &str) -> IResult<&str, Parse> {
     Ok((input, r))
 }
 
-fn qualified_scary(input: &str) -> IResult<&str, Parse> {
-    lazy_static! {
-        static ref TRIE: trie_rs::Trie<u8> = new_trie();
-    }
-    let (input, (base, _, _, qualifier)) = alt((
-        tuple((word, tag(","), multispace1, word2)),
-        tuple((word, tag(","), multispace1, word)),
-    ))(input)?;
-    let qualified_form = format!("{}, {}", base, qualifier);
+fn qualified(input: &str) -> IResult<&str, Parse> {
+    qualified_inner(input, true)
+}
 
-    let mut r = Parse::from(format!("{} {}", qualifier, base));
-    r.insert(qualified_form);
-    Ok((input, r))
+fn qualified_scary(input: &str) -> IResult<&str, Parse> {
+    qualified_inner(input, false)
+}
+
+fn word4(i: &str) -> IResult<&str, &str> {
+    recognize(tuple((word3, multispace1, word)))(i)
 }
 
 fn word3(i: &str) -> IResult<&str, &str> {
@@ -598,26 +695,6 @@ mod tests {
         Ok(())
     }
 
-    fn test_complete_title_on_real_data() -> anyhow::Result<()> {
-        let titles = get_some_titles()?;
-        for input in titles {
-            let lower = input.to_lowercase();
-            match complete_assoc(&lower) {
-                Err(e) => {
-                    return Err(anyhow!("error: {}", e));
-                }
-                Ok((remainder, result)) => {
-                    assert_eq!(
-                        "", remainder,
-                        "remainder is expected to be empty. NB, input was '{}' and result is: '{}'",
-                        input, result,
-                    );
-                }
-            }
-        }
-        Ok(())
-    }
-
     #[test]
     fn test_complete_title() -> anyhow::Result<()> {
         let cases: Vec<TestCase> = vec![
@@ -643,8 +720,7 @@ mod tests {
                 set! {"black garlic", "garlic"},
             ),
             // TODO add valid qualifiers ("beans, black", set! {"beans, black", "black, beans"}),
-            // --- Phase 2a: trailing qualifiers ---
-            // Pattern 1: trailing e.g. (multi-word base, not handled by general_eg_specifics)
+            // Trailing qualifier patterns
             (
                 "baked goods, e.g., breads, cakes, cookies, muffins",
                 set! {"baked goods"},
@@ -681,8 +757,7 @@ mod tests {
                 "beans, other, e.g., anasazi, fava, green",
                 set! {"beans"},
             ),
-            // --- Phase 2b: trailing simple comma qualifiers ---
-            // Single-word qualifier
+            // Trailing simple comma qualifiers
             (
                 "acorn squash, stuffed",
                 set! {"acorn squash"},
@@ -761,6 +836,98 @@ mod tests {
             (
                 "apples, baked",
                 set! {"apples"},
+            ),
+            // Parenthetical after base ingredient
+            (
+                "allspice (peak: autumn/winter)",
+                set! {"allspice"},
+            ),
+            (
+                "ghee (clarified butter)",
+                set! {"ghee"},
+            ),
+            (
+                "apples (dried and fresh), apple cider, and apple juice",
+                set! {"apples"},
+            ),
+            (
+                "mirepoix (carrots + celery + onions)",
+                set! {"mirepoix"},
+            ),
+            // Plus patterns
+            (
+                "almond milk + almonds + oat flour + oil",
+                set! {"almond milk"},
+            ),
+            (
+                "ricotta + almonds + cinnamon + honey",
+                set! {"ricotta"},
+            ),
+            // Slash patterns (spaced)
+            (
+                "butter / ghee",
+                set! {"butter"},
+            ),
+            (
+                "hot chocolate / hot cocoa",
+                set! {"hot chocolate"},
+            ),
+            // Slash patterns (unspaced)
+            (
+                "preserves/jams",
+                set! {"preserves"},
+            ),
+            (
+                "ices/granitas",
+                set! {"ices"},
+            ),
+            // Colon patterns
+            (
+                "egg dishes: frittatas, omelets, scrambled",
+                set! {"egg dishes"},
+            ),
+            (
+                "pastas: fettuccine, orzo, penne, ravioli, spaghetti",
+                set! {"pastas"},
+            ),
+            // Bracket patterns
+            (
+                "caribbean cuisines [+ cumin + garlic + orange juice + oregano]",
+                set! {"caribbean cuisines"},
+            ),
+            // Em-dash patterns
+            (
+                "squash\u{2014}e.g., acorn, buttercup, butternut",
+                set! {"squash"},
+            ),
+            // Semicolon patterns
+            // "apples, dried or fresh" is parsed as conjunction of qualified "apples, dried" or "fresh"
+            (
+                "apples, dried or fresh; and apple juice",
+                set! {"apples, dried", "dried apples", "fresh"},
+            ),
+            // Trailing conjunction patterns
+            (
+                "fruit and fruit jams and preserves",
+                set! {"fruit", "fruit jams"},
+            ),
+            // In-general or mixed
+            (
+                "berries, in general or mixed",
+                set! {"berries"},
+            ),
+            (
+                "herbs, in general or mixed",
+                set! {"herbs"},
+            ),
+            // 4-word ingredients
+            (
+                "corn on the cob",
+                set! {"corn on the cob"},
+            ),
+            (
+                "mashed potatoes with skins",
+                set! {"mashed potatoes with skins"},
             ),
         ];
         return run_test_cases_on_combinator(

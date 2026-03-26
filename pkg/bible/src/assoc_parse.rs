@@ -19,40 +19,24 @@ pub fn preprocess_assoc(raw: &str) -> String {
     let s = s.trim_start_matches('*').trim_start().to_string();
     // Strip leading parenthesized region qualifiers: "(northern) indian cuisine" → "indian cuisine"
     // Also handles "(central and northern) european cuisines", "(native and north) american cuisines"
-    let s = strip_leading_paren_qualifier(&s);
+    let s = strip_leading_delimited(s, '(', ')');
     // Strip leading bracketed qualifiers: "[eastern] mediterranean cuisines" → "mediterranean cuisines"
-    let s = strip_leading_bracket_qualifier(&s);
+    let s = strip_leading_delimited(s, '[', ']');
     s
 }
 
-/// Strips a leading `(<text>) ` pattern from the string.
+/// Strips a leading `<open>...<close> ` pattern from the string.
 /// E.g. "(northern) indian cuisine" → "indian cuisine"
-fn strip_leading_paren_qualifier(s: &str) -> String {
-    if s.starts_with('(') {
-        if let Some(close) = s.find(')') {
-            let rest = &s[close + 1..];
-            let rest = rest.trim_start();
+fn strip_leading_delimited(s: String, open: char, close: char) -> String {
+    if s.starts_with(open) {
+        if let Some(idx) = s.find(close) {
+            let rest = s[idx + close.len_utf8()..].trim_start();
             if !rest.is_empty() {
                 return rest.to_string();
             }
         }
     }
-    s.to_string()
-}
-
-/// Strips a leading `[<text>] ` pattern from the string.
-/// E.g. "[eastern] mediterranean cuisines" → "mediterranean cuisines"
-fn strip_leading_bracket_qualifier(s: &str) -> String {
-    if s.starts_with('[') {
-        if let Some(close) = s.find(']') {
-            let rest = &s[close + 1..];
-            let rest = rest.trim_start();
-            if !rest.is_empty() {
-                return rest.to_string();
-            }
-        }
-    }
-    s.to_string()
+    s // moved, no clone on passthrough
 }
 
 pub struct AssocParseReport {
@@ -67,17 +51,12 @@ pub struct AssocParseReport {
 
 /// Parses a flat list of pre-stripped association strings and returns a report.
 pub fn parse_assocs(assocs: &[String]) -> AssocParseReport {
-    let results: Vec<(String, Result<Parse>)> = assocs
-        .iter()
-        .map(|s| (s.clone(), parse_assoc_html(s)))
-        .collect();
-
     let mut errors = Vec::new();
     let mut successes = Vec::new();
 
-    for (input, result) in results {
-        match result {
-            Ok(parse) => successes.push((input, parse)),
+    for s in assocs {
+        match parse_assoc_html(s) {
+            Ok(parse) => successes.push((s.clone(), parse)),
             Err(e) => errors.push(e.to_string()),
         }
     }
@@ -180,19 +159,6 @@ mod tests {
         flavor_common::debug_write_sorted(
             &report.errors,
             "etl/assocs.parsed.err.txt",
-        )
-        .unwrap();
-
-        // Write successes for reference
-        let oks: Vec<String> = report
-            .successes
-            .iter()
-            .map(|(_, p)| p.names().iter().sorted().join(" | "))
-            .unique()
-            .collect();
-        flavor_common::debug_write_sorted(
-            &oks,
-            "etl/assocs.parsed.ok.txt",
         )
         .unwrap();
 
