@@ -351,6 +351,21 @@ extension MyStuffTableView: UITableViewDelegate {
         deselectRow(at: indexPath, animated: true)
     }
 
+    func tableView(_ tableView: UITableView, trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
+        guard let item = diffableDataSource.itemIdentifier(for: indexPath),
+              case let .collection(collection) = item else {
+            return nil
+        }
+
+        let deleteAction = UIContextualAction(style: .destructive, title: "Delete") { [weak self] _, _, completionHandler in
+            self?.deletePairing(collection, item: item)
+            completionHandler(true)
+        }
+
+        let config = UISwipeActionsConfiguration(actions: [deleteAction])
+        config.performsFirstActionWithFullSwipe = true
+        return config
+    }
 }
 
 fileprivate class MyStuffDataSource: UITableViewDiffableDataSource<Section, Item> {
@@ -365,19 +380,6 @@ fileprivate class MyStuffDataSource: UITableViewDiffableDataSource<Section, Item
         }
     }
 
-    override func tableView(_ tableView: UITableView, canEditRowAt indexPath: IndexPath) -> Bool {
-        guard let item = itemIdentifier(for: indexPath) else { return false }
-        if case .collection = item { return true }
-        return false
-    }
-
-    override func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCell.EditingStyle, forRowAt indexPath: IndexPath) {
-        guard editingStyle == .delete,
-              let item = itemIdentifier(for: indexPath),
-              case let .collection(collection) = item,
-              let table = tableView as? MyStuffTableView else { return }
-        table.deletePairing(collection, item: item)
-    }
 }
 
 fileprivate class InventoryCell: UITableViewCell {
