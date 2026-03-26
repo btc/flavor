@@ -27,6 +27,7 @@ use flavor_common::{
 use crate::combinators::*;
 use crate::ingredient_html::*;
 
+pub mod assoc_parse;
 pub mod combinators;
 mod food_data;
 pub mod ingredient_html;
