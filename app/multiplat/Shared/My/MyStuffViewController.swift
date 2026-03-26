@@ -113,10 +113,7 @@ extension MyStuffViewController: InventoryTableViewDelegate {
     }
 
     private func didSelectGroceryList() {
-        let groceryView = GroceryListView()
-            .environmentObject(store)
-        let vc = UIHostingController(rootView: groceryView)
-        vc.navigationItem.title = "Grocery List"
+        let vc = GroceryListHostingController(store: store)
         pushViewController(vc, withBackButtonTitle: "My Stuff")
     }
 }
@@ -344,5 +341,99 @@ struct Collection: Hashable {
 
     func hash(into hasher: inout Hasher) {
         hasher.combine(id)
+    }
+}
+
+// MARK: - Grocery List Hosting Controller
+
+class GroceryListHostingController: UIViewController {
+
+    private let store: Store
+    private var showingHistory = false
+    private var hostingController: UIHostingController<AnyView>!
+
+    init(store: Store) {
+        self.store = store
+        super.init(nibName: nil, bundle: nil)
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError()
+    }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+
+        navigationItem.title = "Grocery List"
+        updateBarButtons()
+        embedGroceryView()
+    }
+
+    private func embedGroceryView() {
+        let binding = Binding<Bool>(
+            get: { self.showingHistory },
+            set: { self.showingHistory = $0 }
+        )
+        let groceryView = GroceryListView(showingHistory: binding)
+            .environmentObject(store)
+        let hc = UIHostingController(rootView: AnyView(groceryView))
+        addChild(hc)
+        view.addSubview(hc.view)
+        hc.view.translatesAutoresizingMaskIntoConstraints = false
+        NSLayoutConstraint.activate([
+            hc.view.topAnchor.constraint(equalTo: view.topAnchor),
+            hc.view.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            hc.view.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            hc.view.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+        ])
+        hc.didMove(toParent: self)
+        self.hostingController = hc
+    }
+
+    private func updateBarButtons() {
+        let historyImage = showingHistory ? "clock.fill" : "clock"
+        let historyItem = UIBarButtonItem(
+            image: UIImage(systemName: historyImage),
+            primaryAction: UIAction { [weak self] _ in
+                self?.toggleHistory()
+            }
+        )
+
+        let clearItem = UIBarButtonItem(
+            image: UIImage(systemName: "ellipsis.circle"),
+            menu: UIMenu(children: [
+                UIAction(
+                    title: "Clear All",
+                    image: UIImage(systemName: "trash"),
+                    attributes: .destructive
+                ) { [weak self] _ in
+                    self?.clearAll()
+                }
+            ])
+        )
+
+        navigationItem.rightBarButtonItems = [clearItem, historyItem]
+    }
+
+    private func toggleHistory() {
+        showingHistory.toggle()
+        navigationItem.title = showingHistory ? "Recently Purchased" : "Grocery List"
+        updateBarButtons()
+        reloadGroceryView()
+    }
+
+    private func clearAll() {
+        _ = store.inventory.batchUpdate(from: .outOfStock, to: .removed)
+        reloadGroceryView()
+    }
+
+    private func reloadGroceryView() {
+        let binding = Binding<Bool>(
+            get: { self.showingHistory },
+            set: { self.showingHistory = $0 }
+        )
+        let groceryView = GroceryListView(showingHistory: binding)
+            .environmentObject(store)
+        hostingController.rootView = AnyView(groceryView)
     }
 }

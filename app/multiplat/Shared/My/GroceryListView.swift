@@ -8,107 +8,77 @@ import KitchenCommon
 
 struct GroceryListView: View {
     @EnvironmentObject private var store: Store
-    @State private var groceryItems: [Ingredient] = []
-    @State private var recentlyPurchased: [Ingredient] = []
+    @Binding var showingHistory: Bool
+    @State private var items: [Ingredient] = []
     @State private var searchText = ""
     @State private var searchResults: [Ingredient] = []
-    @State private var showingRecentlyPurchased = true
 
     var body: some View {
         List {
-            Section {
-                HStack {
-                    Image(systemName: "magnifyingglass")
-                        .foregroundColor(.secondary)
-                    TextField("Add ingredient to list", text: $searchText)
-                        .autocorrectionDisabled()
-                }
-            }
-
-            if !searchText.isEmpty && !searchResults.isEmpty {
+            if !showingHistory {
                 Section {
-                    ForEach(searchResults, id: \.id) { ingredient in
-                        HStack {
-                            Image(systemName: Config.grocerySymbolAdd)
-                                .foregroundColor(.secondary)
-                                .imageScale(.small)
-                            Text(ingredient.titleNormalized.lowercased())
-                        }
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .contentShape(Rectangle())
-                        .onTapGesture {
-                            addToGroceryList(ingredient)
-                            searchText = ""
-                        }
+                    HStack {
+                        Image(systemName: "magnifyingglass")
+                            .foregroundColor(.secondary)
+                        TextField("Add ingredient to list", text: $searchText)
+                            .autocorrectionDisabled()
                     }
-                } header: {
-                    Text("Search Results")
                 }
-            }
 
-            if !recentlyPurchased.isEmpty {
-                Section(
-                    isExpanded: $showingRecentlyPurchased,
-                    content: {
-                        ForEach(recentlyPurchased, id: \.id) { ingredient in
+                if !searchText.isEmpty && !searchResults.isEmpty {
+                    Section {
+                        ForEach(searchResults, id: \.id) { ingredient in
                             HStack {
-                                Image(systemName: Config.grocerySymbol)
+                                Image(systemName: Config.grocerySymbolAdd)
                                     .foregroundColor(.secondary)
                                     .imageScale(.small)
                                 Text(ingredient.titleNormalized.lowercased())
-                                    .foregroundColor(.secondary)
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .contentShape(Rectangle())
                             .onTapGesture {
-                                undoPurchase(ingredient)
+                                addToGroceryList(ingredient)
+                                searchText = ""
                             }
                         }
-                    },
-                    header: {
-                        Text("Recently Purchased")
+                    } header: {
+                        Text("Search Results")
                     }
-                )
+                }
             }
 
             Section {
-                ForEach(groceryItems, id: \.id) { ingredient in
+                ForEach(items, id: \.id) { ingredient in
                     HStack {
                         Image(systemName: Config.grocerySymbol)
                             .foregroundColor(.secondary)
                             .imageScale(.small)
                         Text(ingredient.titleNormalized.lowercased())
+                            .foregroundColor(showingHistory ? .secondary : .primary)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .contentShape(Rectangle())
                     .onTapGesture {
-                        markAsPurchased(ingredient)
+                        if showingHistory {
+                            undoPurchase(ingredient)
+                        } else {
+                            markAsPurchased(ingredient)
+                        }
                     }
                 }
             } header: {
-                if !groceryItems.isEmpty {
-                    Text("\(groceryItems.count) item\(groceryItems.count == 1 ? "" : "s")")
+                if !items.isEmpty {
+                    Text(showingHistory
+                         ? "\(items.count) recently purchased"
+                         : "\(items.count) item\(items.count == 1 ? "" : "s")")
                 }
             }
         }
         .listStyle(.plain)
-        .toolbar {
-            ToolbarItem(placement: .primaryAction) {
-                Menu {
-                    Section {
-                        SwiftUI.Button(role: .destructive) {
-                            clearAll()
-                        } label: {
-                            Label("Clear All", systemImage: "trash")
-                        }
-                        .disabled(groceryItems.isEmpty)
-                    }
-                } label: {
-                    Image(systemName: "ellipsis.circle")
-                }
-            }
-        }
         .onAppear {
+            reload()
+        }
+        .onChange(of: showingHistory) { _ in
             reload()
         }
         .onChange(of: searchText) { newValue in
@@ -120,12 +90,12 @@ struct GroceryListView: View {
         }
     }
 
-    private func reload() {
-        groceryItems = store.inventory.items(in: .outOfStock)
-        recentlyPurchased = store.inventory.recentlyChanged(
-            to: .available,
-            within: 30 * 60
-        )
+    func reload() {
+        if showingHistory {
+            items = store.inventory.recentlyChanged(to: .available, within: 30 * 60)
+        } else {
+            items = store.inventory.items(in: .outOfStock)
+        }
     }
 
     private func markAsPurchased(_ ingredient: Ingredient) {
@@ -142,18 +112,13 @@ struct GroceryListView: View {
         _ = store.inventory.remove(ingredient: ingredient.id, justOutOfStock: true)
         reload()
     }
-
-    private func clearAll() {
-        _ = store.inventory.batchUpdate(from: .outOfStock, to: .removed)
-        reload()
-    }
 }
 
 #if DEBUG
 struct GroceryListView_Previews: PreviewProvider {
     static var previews: some View {
         NavigationView {
-            GroceryListView()
+            GroceryListView(showingHistory: .constant(false))
                 .environmentObject(try! Store())
         }
     }
