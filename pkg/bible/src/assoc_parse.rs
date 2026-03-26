@@ -58,7 +58,7 @@ pub fn parse_assocs(assocs: &[String]) -> AssocParseReport {
 
 /// Initial ratchet value. Decrease this as combinator coverage improves.
 /// When this reaches 0, all association strings parse successfully.
-pub const KNOWN_ASSOC_ERROR_COUNT: usize = 2320;
+pub const KNOWN_ASSOC_ERROR_COUNT: usize = 303;
 
 /// Parses all association strings from the real ebook data.
 /// Bypasses the ETL cache — always re-parses from source.

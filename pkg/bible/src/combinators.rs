@@ -15,7 +15,7 @@ use nom::branch::alt;
 use nom::bytes::complete::tag;
 use nom::bytes::complete::take_while;
 use nom::character::complete::multispace1;
-use nom::combinator::{all_consuming, map, recognize};
+use nom::combinator::{all_consuming, map, opt, recognize, rest};
 use nom::error::{ErrorKind, ParseError};
 use nom::multi::separated_list1;
 use nom::sequence::{
@@ -176,10 +176,80 @@ fn complete_title(i: &str) -> IResult<&str, Parse> {
     Ok((remainder, output))
 }
 
+/// Matches trailing qualifier noise that follows a base ingredient:
+/// `, e.g., <rest>` | `, esp. <rest>` | `, i.e., <rest>`
+/// Also handles `, other, e.g., <rest>` and `, other, <rest>`.
+/// Also handles optional trailing comma after the list.
+/// The matched text is discarded — only the base ingredient matters.
+fn trailing_qualifier(i: &str) -> IResult<&str, &str> {
+    let (i, _) = alt((
+        // ", other, e.g., ..." or ", other, esp. ..."
+        recognize(tuple((
+            tag(", other, "),
+            alt((tag("e.g., "), tag("esp. "), tag("i.e., "))),
+        ))),
+        // ", esp. <qualifier>, e.g., ..." (esp before e.g.)
+        recognize(tuple((
+            tag(", esp. "),
+            take_while(|c: char| c != ','),
+            tag(", e.g., "),
+        ))),
+        // simple trailing qualifiers
+        tag(", e.g., "),
+        tag(", esp. "),
+        tag(", i.e., "),
+        // ", other, <rest>" without e.g.
+        tag(", other, "),
+    ))(i)?;
+    // consume everything remaining
+    rest(i)
+}
+
+/// Matches a trailing simple comma qualifier: `, <rest>`.
+/// This is a greedy fallback — it consumes everything after the first `, `.
+/// It should only be tried after all more specific patterns have failed.
+/// Does NOT match if the text after `, ` starts with keywords already handled
+/// by `trailing_qualifier` (e.g., esp., i.e.) — those patterns are tried first
+/// in `complete_assoc`, so this is a safe fallback.
+fn trailing_simple_qualifier(i: &str) -> IResult<&str, &str> {
+    let (i, _) = tag(", ")(i)?;
+    // Must have at least one character after the comma
+    if i.is_empty() {
+        let e = nom::error::Error {
+            input: i,
+            code: ErrorKind::ParseTo,
+        };
+        return Err(nom::Err::Error(e));
+    }
+    rest(i)
+}
+
 fn complete_assoc(i: &str) -> IResult<&str, Parse> {
     let (remainder, output) = alt((
         all_consuming(fallback), // why need to be first?
         all_consuming(general_eg_specifics),
+        // --- Trailing qualifier branches (Phase 2a) ---
+        // leftside + parens + trailing qualifier
+        all_consuming(map(
+            terminated(
+                map(
+                    separated_pair(
+                        leftside,
+                        multispace1,
+                        delimited(tag("("), parenthesized, tag(")")),
+                    ),
+                    Parse::from,
+                ),
+                preceded(opt(tag(",")), trailing_qualifier),
+            ),
+            |base| base,
+        )),
+        // leftside + trailing qualifier (handles e.g., esp., i.e.)
+        all_consuming(map(
+            terminated(leftside, trailing_qualifier),
+            |base| base,
+        )),
+        // --- End Phase 2a ---
         all_consuming(map(
             separated_pair(
                 leftside,
@@ -189,6 +259,12 @@ fn complete_assoc(i: &str) -> IResult<&str, Parse> {
             Parse::from,
         )),
         all_consuming(leftside),
+        // --- Phase 2b: trailing simple comma qualifiers ---
+        // leftside + ", <anything>" — greedy fallback, must be last
+        all_consuming(map(
+            terminated(leftside, trailing_simple_qualifier),
+            |base| base,
+        )),
     ))(i)?;
 
     Ok((remainder, output))
@@ -567,6 +643,125 @@ mod tests {
                 set! {"black garlic", "garlic"},
             ),
             // TODO add valid qualifiers ("beans, black", set! {"beans, black", "black, beans"}),
+            // --- Phase 2a: trailing qualifiers ---
+            // Pattern 1: trailing e.g. (multi-word base, not handled by general_eg_specifics)
+            (
+                "baked goods, e.g., breads, cakes, cookies, muffins",
+                set! {"baked goods"},
+            ),
+            (
+                "cheese, e.g., blue, feta, goat, ricotta salata",
+                set! {"cheese"},
+            ),
+            // Pattern 2: trailing esp.
+            (
+                "bell peppers, esp. red",
+                set! {"bell peppers"},
+            ),
+            (
+                "nuts, esp. almonds, cashews, peanuts, pecans, pine nuts",
+                set! {"nuts"},
+            ),
+            // Pattern 3: trailing i.e.
+            (
+                "dals, i.e., indian stewed lentils",
+                set! {"dals"},
+            ),
+            (
+                "mirin, i.e., rice wine",
+                set! {"mirin"},
+            ),
+            // Compound: esp. before e.g.
+            (
+                "baked goods, esp. italian, e.g., cakes, cookies, piecrusts",
+                set! {"baked goods"},
+            ),
+            // "other" noise before e.g.
+            (
+                "beans, other, e.g., anasazi, fava, green",
+                set! {"beans"},
+            ),
+            // --- Phase 2b: trailing simple comma qualifiers ---
+            // Single-word qualifier
+            (
+                "acorn squash, stuffed",
+                set! {"acorn squash"},
+            ),
+            (
+                "beans, dried",
+                set! {"beans"},
+            ),
+            (
+                "beans, green",
+                set! {"beans"},
+            ),
+            (
+                "asparagus, green",
+                set! {"asparagus"},
+            ),
+            (
+                "basil, thai",
+                set! {"basil"},
+            ),
+            (
+                "bacon, tempeh",
+                set! {"bacon"},
+            ),
+            (
+                "artichokes, jerusalem",
+                set! {"artichokes"},
+            ),
+            // Multi-word qualifier
+            (
+                "beans, fermented black",
+                set! {"beans"},
+            ),
+            (
+                "bean pastes, fermented",
+                set! {"bean pastes"},
+            ),
+            (
+                "breads, whole-grain",
+                set! {"breads"},
+            ),
+            (
+                "wine, dry white",
+                set! {"wine"},
+            ),
+            // Qualifier + e.g. chain
+            (
+                "beans, dried, e.g., black, kidney, pinto",
+                set! {"beans"},
+            ),
+            (
+                "apples, tart, e.g., granny smith, winesap",
+                set! {"apples"},
+            ),
+            (
+                "baked goods, multigrain, e.g., breads, muffins",
+                set! {"baked goods"},
+            ),
+            (
+                "bagel, whole grain, e.g., with nut butter",
+                set! {"bagel"},
+            ),
+            // Comma-separated compound lists (extract first item at minimum)
+            (
+                "apples, apple cider, apple juice",
+                set! {"apples"},
+            ),
+            (
+                "apples, apple cider and apple juice",
+                set! {"apples"},
+            ),
+            (
+                "apples, apple cider, or apple juice",
+                set! {"apples"},
+            ),
+            (
+                "apples, baked",
+                set! {"apples"},
+            ),
         ];
         return run_test_cases_on_combinator(
             complete_assoc,
