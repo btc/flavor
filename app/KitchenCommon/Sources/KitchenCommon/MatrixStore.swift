@@ -63,6 +63,53 @@ public class MatrixStore: NSObject {
         pairings([gid]).first?.ids.sorted(by: titleComparator) ?? []
     }
 
+    /// Given a list of inventory GIDs, find all maximal cliques within the
+    /// inventory-induced subgraph. Returns cliques sorted by size (largest
+    /// first), then alphabetically by display string within same size.
+    /// Each inner array contains the GIDs of one clique, with ingredients
+    /// sorted alphabetically by name.
+    static public func findInventoryCliques(_ inventoryGIDs: [GID]) -> [[GID]] {
+        let inventorySet = Set(inventoryGIDs)
+        guard inventorySet.count >= 2 else {
+            return []
+        }
+
+        // Build subgraph from matrix
+        let graph = Graph<GID>()
+        let count = Int(Protos.count)
+        let inventory = Array(inventorySet)
+        for i in 0..<inventory.count {
+            for j in (i+1)..<inventory.count {
+                let a = inventory[i]
+                let b = inventory[j]
+                if Protos.matrix[Int(a) * count + Int(b)] == 1.0 {
+                    graph.addEdge(u: a, v: b)
+                }
+            }
+        }
+
+        // Find all maximal cliques
+        let rawCliques = graph.findCliques()
+
+        // Sort ingredients within each clique alphabetically by name
+        let named: [([GID], String)] = rawCliques.map { clique in
+            let sorted = clique.sorted { a, b in
+                normalizedTitle(of: a) < normalizedTitle(of: b)
+            }
+            let display = sorted.map { normalizedTitle(of: $0) }.joined(separator: ", ")
+            return (sorted, display)
+        }
+
+        // Sort cliques: by size descending, then alphabetically
+        let sorted = named.sorted { a, b in
+            if a.0.count != b.0.count {
+                return a.0.count > b.0.count
+            }
+            return a.1 < b.1
+        }
+
+        return sorted.map { $0.0 }
+    }
 
     static func cliques(forSelection s: Selection, withAnLeastNMatches threshold: Int) -> Result {
 

@@ -61,4 +61,65 @@ class MatrixStoreTests: XCTestCase {
                                        withAnLeastNMatches: 2)
         }
     }
+
+    func testFindInventoryCliques() throws {
+        // Ingredients 0-10 are known to have pairings in the matrix.
+        // Use a small inventory subset and verify we get cliques back.
+        let inventoryGIDs: [GID] = Array(0...20)
+        let cliques = MatrixStore.findInventoryCliques(inventoryGIDs)
+
+        // Should return non-empty cliques
+        XCTAssertFalse(cliques.isEmpty)
+
+        // Each clique should have at least 2 ingredients
+        for clique in cliques {
+            XCTAssertGreaterThanOrEqual(clique.count, 2)
+        }
+
+        // Each clique should be a valid clique: all pairs must exist in the matrix
+        let count = Int(Protos.count)
+        for clique in cliques {
+            for i in 0..<clique.count {
+                for j in (i+1)..<clique.count {
+                    let a = Int(clique[i])
+                    let b = Int(clique[j])
+                    XCTAssertEqual(Protos.matrix[a * count + b], 1.0,
+                        "Ingredients \(a) and \(b) should be paired in clique \(clique)")
+                }
+            }
+        }
+
+        // Cliques should be sorted by size descending
+        for i in 0..<(cliques.count - 1) {
+            XCTAssertGreaterThanOrEqual(cliques[i].count, cliques[i+1].count)
+        }
+
+        // Within same size, should be sorted alphabetically by display string
+        for i in 0..<(cliques.count - 1) {
+            if cliques[i].count == cliques[i+1].count {
+                let displayA = cliques[i].map { MatrixStore.normalizedTitle(of: $0) }.joined(separator: ", ")
+                let displayB = cliques[i+1].map { MatrixStore.normalizedTitle(of: $0) }.joined(separator: ", ")
+                XCTAssertLessThanOrEqual(displayA, displayB,
+                    "Cliques of same size should be alphabetically ordered: '\(displayA)' vs '\(displayB)'")
+            }
+        }
+    }
+
+    func testFindInventoryCliquesEmpty() throws {
+        let cliques = MatrixStore.findInventoryCliques([])
+        XCTAssertTrue(cliques.isEmpty)
+    }
+
+    func testFindInventoryCliquesSingleIngredient() throws {
+        let cliques = MatrixStore.findInventoryCliques([0])
+        XCTAssertTrue(cliques.isEmpty)
+    }
+
+    func testFindInventoryCliquesBenchmark() throws {
+        // Simulate ~100 ingredient inventory
+        let inventoryGIDs: [GID] = Array(0...99)
+        measure {
+            let _ = MatrixStore.findInventoryCliques(inventoryGIDs)
+        }
+    }
 }
