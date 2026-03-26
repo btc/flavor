@@ -75,6 +75,11 @@ class InventoryViewController: UIViewController {
         view.addSubview(table)
     }
 
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        ChatContextStore.shared.activeContext = .inventory(available: store.inventory.available())
+    }
+
     override func viewDidLayoutSubviews() {
         table.snp.makeConstraints { (make) -> Void in
             make.edges.equalTo(view)
@@ -88,8 +93,11 @@ extension InventoryViewController: InventoryTableViewDelegate {
         case let .action(action):
             switch action {
             case .recipes:
-                hideAllAllToasts() // a convenience measure for better ux
+                hideAllAllToasts()
                 didSelectRecipes()
+            case .cliques:
+                hideAllAllToasts()
+                didSelectCliques()
             default:
                 toast("\(action.toastName) Coming Soon")
             }
@@ -98,18 +106,40 @@ extension InventoryViewController: InventoryTableViewDelegate {
         }
     }
 
+    private func didSelectCliques() {
+        let inventoryGIDs = store.inventory.IdsOfAvailable()
+        let vc = CliquesViewController(store: store, inventoryGIDs: inventoryGIDs)
+        pushViewController(vc, withBackButtonTitle: "Inventory")
+    }
+
     private func didSelectRecipes() {
-        let ingredients: [GID] = store.inventory.IdsOfAvailable()
-        let swiftUI = RecipeList(ingredients: ingredients)
-            .onRecipeSelected {
-                let r = RecipeIndex.recipe($0)
-                if let url = r.url {
-                    let config = SFSafariViewController.Configuration()
-                    config.barCollapsingEnabled = true
-                    let vc = SFSafariViewController(url: url, configuration: config)
-                    self.nearestViewController?
-                        .present(vc, animated: true)
+        let inventoryGIDs: [GID] = store.inventory.IdsOfAvailable()
+        let swiftUI = RecipeList(ingredients: inventoryGIDs)
+            .onRecipeSelected { [weak self] rid in
+                guard let self = self else { return }
+                let r = RecipeIndex.recipe(rid)
+                let previewVC = RecipePreviewViewController(
+                    recipe: r,
+                    store: self.store,
+                    selection: Set(inventoryGIDs),
+                    onViewFullRecipe: { [weak self] in
+                        guard let url = r.url else { return }
+                        let config = SFSafariViewController.Configuration()
+                        config.barCollapsingEnabled = true
+                        let safari = SFSafariViewController(url: url, configuration: config)
+                        self?.navigationController?.topViewController?.present(safari, animated: true)
+                    },
+                    onToggleSelection: { _ in }
+                )
+                if let sheet = previewVC.sheetPresentationController {
+                    let threeQuarter = UISheetPresentationController.Detent.custom { context in
+                        context.maximumDetentValue * 0.75
+                    }
+                    sheet.detents = [threeQuarter, .large()]
+                    sheet.prefersGrabberVisible = true
+                    sheet.prefersScrollingExpandsWhenScrolledToEdge = true
                 }
+                self.navigationController?.topViewController?.present(previewVC, animated: true)
             }
         let vc = UIHostingController(rootView: swiftUI)
         pushViewController(vc, withBackButtonTitle: "Inventory")
@@ -273,7 +303,7 @@ fileprivate class InventoryActionCell: UITableViewCell {
     }
 
     var isImplemented: Bool {
-        item == .recipes
+        item == .recipes || item == .cliques
     }
 
     var secondaryText: String? {

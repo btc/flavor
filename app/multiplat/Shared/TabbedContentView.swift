@@ -28,6 +28,9 @@ struct TabbedContentView: View {
                 }
                 .tag(3)
         }
+        .onChange(of: selected) {
+            ChatContextStore.shared.activeContext = .general
+        }
     }
 }
 

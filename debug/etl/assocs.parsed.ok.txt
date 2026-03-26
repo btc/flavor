@@ -2,6 +2,7 @@ acacia honey | clover honey | honey, acacia | honey, clover
 achiote
 achiote oils | almond oils | oils, achiote | oils, almond | oils, olive | oils, vegetable | olive oils | vegetable oils
 achiote seeds
+acorn squash
 acorn squash | buttercup squash | butternut squash | delicata squash | spaghetti squash | squash, acorn | squash, buttercup | squash, butternut | squash, delicata | squash, spaghetti
 acorn squash | butternut squash | kabocha squash | squash, acorn | squash, butternut | squash, kabocha | squash, summer | summer squash
 acorn squash | butternut squash | squash, acorn | squash, butternut | squash, yellow | yellow squash
@@ -14,6 +15,7 @@ adzuki beans | beans, adzuki | beans, black | beans, cannellini | beans, green |
 adzuki beans | beans, adzuki | beans, black | beans, fava | beans, green | beans, kidney | beans, lima | beans, navy | beans, pinto | beans, white | black beans | fava beans | green beans | kidney beans | lima beans | navy beans | pinto beans | white beans
 adzuki beans | beans, adzuki | beans, black | beans, green | beans, pinto | black beans | green beans | pinto beans
 adzuki beans | beans, adzuki | beans, black | beans, soy | black beans | soy beans
+adzuki beans | beans, adzuki | beans, cannellini | beans, dried | beans, lima | cannellini beans | dried beans | lima beans
 adzuki beans | beans, adzuki | beans, cranberry | beans, green | beans, kidney | beans, mung | beans, red | beans, white | cranberry beans | green beans | kidney beans | mung beans | red beans | white beans
 adzuki beans | beans, adzuki | beans, cranberry | beans, green | beans, kidney | beans, mung | cranberry beans | green beans | kidney beans | mung beans
 adzuki beans | beans, adzuki | beans, lima | beans, pinto | beans, white | lima beans | pinto beans | white beans
@@ -21,6 +23,7 @@ african cuisine
 african cuisines
 agar-agar
 agave nectar
+aged foods
 agua fresca
 aioli
 ale | beer
@@ -28,6 +31,7 @@ ales beverages | beers beverages | beverages, ales | beverages, beers | beverage
 alfalfa sprouts | sprouts, alfalfa
 alfredo sauces | cream sauces | pasta sauces | sauces, alfredo | sauces, cream | sauces, pasta
 allspice
+almond butter
 almond butter | almonds
 almond liqueurs | liqueurs, almond
 almond milk
@@ -133,6 +137,7 @@ argula
 armagnac
 arrowroot
 arrowroot powder
+artichoke
 artichoke dips | bean dips | dips, artichoke | dips, bean | dips, lentil | dips, spinach | lentil dips | spinach dips
 artichoke hearts
 artichoke hearts | artichokes
@@ -201,6 +206,7 @@ asparagus, green | asparagus, white | green asparagus | white asparagus
 aspics
 australian cuisine
 austrian cuisine
+avgolemono soups | lentil soups | soups, avgolemono | soups, lentil
 avgolemono soups | soups, avgolemono
 avocado
 avocado oil | canola oil | grapeseed oil | oil, avocado | oil, canola | oil, grapeseed | oil, olive | olive oil
@@ -211,6 +217,7 @@ avocado salads | carrot salads | fruit salads | green salads | salads, avocado |
 avocado soups | cold soups | soups, avocado | soups, cold
 avocado soups | cold soups | soups, avocado | soups, cold | soups, tortilla | tortilla soups
 avocadoes
+avocadolt sandwiches | blt sandwiches | sandwiches, avocadolt | sandwiches, blt
 avocados
 baba ghanoush
 baby greens | beet greens | bitter greens | collard greens | dandelion greens | greens, baby | greens, beet | greens, bitter | greens, collard | greens, dandelion | greens, mesclun | greens, mixed | greens, mustard | mesclun greens | mixed greens | mustard greens
@@ -220,7 +227,10 @@ baby greens | greens, baby | greens, other | greens, salad | other greens | sala
 baby greens | greens, baby | greens, salad | salad greens
 baby kale | kale, baby
 baby vegetables | sautéed vegetables | vegetables, baby | vegetables, sautéed
+bacon
+bagel
 bagels
+bagels, whole grain | whole grain bagels
 baked apples
 baked baby pumpkins
 baked bananas | bananas, baked | bananas, frozen-and-blended | frozen-and-blended bananas
@@ -228,9 +238,12 @@ baked beans
 baked beans | beans, baked
 baked dishes
 baked eggs | deviled eggs | eggs, baked | eggs, deviled | eggs, hard-boiled | eggs, scrambled | hard-boiled eggs | scrambled eggs
+baked fries
+baked fries | fries, baked
 baked goods
 baked pastas | pastas, baked | pastas, penne | penne pastas
 baked potatoes
+baked potatoes | fried potatoes | potatoes, baked | potatoes, fried
 baked potatoes | fried potatoes | potatoes, baked | potatoes, fried | potatoes, steamed | steamed potatoes
 baked potatoes | mashed potatoes | potatoes, baked | potatoes, mashed
 baked potatoes | potatoes, baked
@@ -276,7 +289,9 @@ barbecue sauces | jerk sauces | mole sauces | sauces, barbecue | sauces, jerk | 
 barbecue sauces | nut sauces | sauces, barbecue | sauces, nut
 barbecue sauces | peanut sauces | sauces, barbecue | sauces, peanut
 barbecue sauces | sauces, barbecue
+barbecue sauces | sauces, barbecue | sauces, sweet-and-sour | sauces, tomato | sweet-and-sour sauces | tomato sauces
 barley
+barley grains | bulgur grains | couscous grains | farro grains | grains, barley | grains, bulgur | grains, couscous | grains, farro | grains, millet | grains, quinoa | millet grains | quinoa grains
 barley grains | bulgur grains | grains, barley | grains, bulgur | grains, quinoa | quinoa grains
 barley grains | couscous grains | grains, barley | grains, couscous
 barley grains | grains, barley
@@ -316,6 +331,7 @@ bean cakes
 bean dips | chickpea dips | dips, bean | dips, chickpea
 bean dips | dips, bean
 bean paste
+bean pastes
 bean salads | caesar salads | grain salads | salads, bean | salads, caesar | salads, grain
 bean salads | caesar salads | green salads | mushroom salads | salads, bean | salads, caesar | salads, green | salads, mushroom
 bean salads | chickpea salads | niçoise salads | salads, bean | salads, chickpea | salads, niçoise | salads, tomato | tomato salads
@@ -399,6 +415,7 @@ beans, borlotti | beans, lima | beans, red | borlotti beans | lima beans | red b
 beans, borlotti | beans, white | borlotti beans | white beans
 beans, broad | beans, white | broad beans | white beans
 beans, cannellini | beans, dried | beans, fava | beans, green | beans, white | cannellini beans | dried beans | fava beans | green beans | white beans
+beans, cannellini | beans, fava | beans, flageolet | beans, green | beans, white | cannellini beans | fava beans | flageolet beans | green beans | white beans
 beans, cannellini | beans, fava | beans, green | beans, white | cannellini beans | fava beans | green beans | white beans
 beans, cannellini | beans, fava | beans, white | cannellini beans | fava beans | white beans
 beans, cannellini | beans, green | beans, white | cannellini beans | green beans | white beans
@@ -456,6 +473,7 @@ beet greens | greens, beet | greens, leafy | greens, mizuna | leafy greens | miz
 beet greens | greens, beet | greens, salad | salad greens
 beet juice | beets
 beet risottos | risottos, beet
+beet salads | carrot salads | green salads | salads, beet | salads, carrot | salads, green
 beet salads | salads, beet
 beet soups | borscht soups | chickpea soups | soups, beet | soups, borscht | soups, chickpea
 beet soups | borscht soups | soups, beet | soups, borscht
@@ -467,11 +485,13 @@ beets, roasted | roasted beets
 beets, yellow | yellow beets
 belgian endive | curly endive | endive, belgian | endive, curly
 belgian endive | endive, belgian
+bell pepper
 bell peppers
 beluga lentils | lentils, beluga
 berbere
 bermuda onions | onions, bermuda | onions, red | red onions
 berries
+berries, blackberries | berries, blueberries | berries, gooseberries | berries, raspberries | berries, strawberries | blackberries berries | blueberries berries | gooseberries berries | raspberries berries | strawberries berries
 berries, blackberries | berries, blueberries | berries, raspberries | berries, strawberries | blackberries berries | blueberries berries | raspberries berries | strawberries berries
 berries, blackberries | berries, blueberries | berries, raspberries | blackberries berries | blueberries berries | raspberries berries
 berries, blackberries | berries, blueberries | berries, strawberries | blackberries berries | blueberries berries | strawberries berries
@@ -512,6 +532,7 @@ bibimbap
 biryani
 biryanis
 biscuits
+biscuits with sausage | gravy
 bisque soups | carrot soups | mushroom soups | pea soups | potato soups | soups, bisque | soups, carrot | soups, mushroom | soups, pea | soups, potato | soups, tomato | tomato soups
 bisques | soups
 bitter chocolate | chocolate, bitter | chocolate, dark | dark chocolate
@@ -527,6 +548,7 @@ bitter greens | greens, bitter | greens, watercress | watercress greens
 bitter melon | melon, bitter
 bitters
 black bean cakes
+black bean paste
 black cardamom | cardamom, black | cardamom, green | green cardamom
 black currants | currants, black
 black garlic | garlic
@@ -568,10 +590,12 @@ black walnuts | walnuts, black
 black-eyed peas
 blackberries
 blintzes
+blood orange | orange
 blood orange | orange, blood | orange, sections | sections orange
 blood oranges | oranges
 blood oranges | oranges, blood
 bloody marys
+blts sandwiches | sandwiches, blts
 blue cheese | brie cheese | cheddar cheese | cheese, blue | cheese, brie | cheese, cheddar | cheese, cream | cheese, goat | cheese, gorgonzola | cheese, gouda | cheese, gruyère | cheese, parmesan | cheese, stilton | cheese, swiss | cream cheese | goat cheese | gorgonzola cheese | gouda cheese | gruyère cheese | parmesan cheese | stilton cheese | swiss cheese
 blue cheese | brie cheese | cheese, blue | cheese, brie | cheese, cream | cheese, feta | cheese, goat | cheese, ricotta | cream cheese | feta cheese | goat cheese | ricotta cheese
 blue cheese | brie cheese | cheese, blue | cheese, brie | cheese, goat | cheese, gorgonzola | goat cheese | gorgonzola cheese
@@ -594,6 +618,7 @@ blue cheese | cheese, blue | cheese, cottage | cottage cheese
 blue cheese | cheese, blue | cheese, cream | cheese, emmental | cheese, feta | cheese, fontina | cheese, goat | cheese, gruyère | cheese, mozzarella | cheese, parmesan | cheese, pecorino | cheese, ricotta | cheese, romano | cheese, soft | cheese, swiss | cheese, vegan | cream cheese | emmental cheese | feta cheese | fontina cheese | goat cheese | gruyère cheese | mozzarella cheese | parmesan cheese | pecorino cheese | ricotta cheese | romano cheese | soft cheese | swiss cheese | vegan cheese
 blue cheese | cheese, blue | cheese, cream | cheese, feta | cheese, goat | cheese, gorgonzola | cheese, manchego | cheese, parmesan | cheese, ricotta | cream cheese | feta cheese | goat cheese | gorgonzola cheese | manchego cheese | parmesan cheese | ricotta cheese
 blue cheese | cheese, blue | cheese, cream | cheese, feta | cheese, halloumi | cheese, parmesan | cream cheese | feta cheese | halloumi cheese | parmesan cheese
+blue cheese | cheese, blue | cheese, cream | cheese, goat | cheese, gruyère | cheese, parmesan | cream cheese | goat cheese | gruyère cheese | parmesan cheese
 blue cheese | cheese, blue | cheese, cream | cheese, goat | cheese, manchego | cheese, ricotta | cheese, romano | cheese, stilton | cream cheese | goat cheese | manchego cheese | ricotta cheese | romano cheese | stilton cheese
 blue cheese | cheese, blue | cheese, cream | cheese, goat | cheese, pecorino | cheese, ricotta | cream cheese | goat cheese | pecorino cheese | ricotta cheese
 blue cheese | cheese, blue | cheese, cream | cheese, goat | cheese, ricotta | cream cheese | goat cheese | ricotta cheese
@@ -623,7 +648,9 @@ boiled potatoes
 boiled potatoes | potatoes, boiled
 boiled vegetables | vegetables, boiled
 bok choy
+bolognese sauces | sauces, bolognese
 bomba rice | rice, bomba
+bonito flakes
 borage
 borscht soups | cabbage soups | soups, borscht | soups, cabbage
 borscht soups | soups, borscht
@@ -635,6 +662,7 @@ bouquet garni
 bouquets garnis
 bourbon
 bourbon spirits | brandy spirits | cognac spirits | cointreau spirits | kirsch spirits | spirits, bourbon | spirits, brandy | spirits, cognac | spirits, cointreau | spirits, kirsch
+bowls
 bowtie pastas | cannelloni pastas | orzo pastas | pappardelle pastas | pastas, bowtie | pastas, cannelloni | pastas, orzo | pastas, pappardelle
 bragg liquid aminos
 braised cabbage | cabbage, braised
@@ -644,6 +672,7 @@ braised kale | kale, braised
 braised vegetables | root vegetables | vegetables, braised | vegetables, root
 bran
 bran, oat | bran, wheat | oat bran | wheat bran
+brandade
 brandy
 brandy, pear | pear brandy
 brazil nuts
@@ -651,8 +680,11 @@ brazil nuts | cashew nuts | hazelnuts nuts | macadamia nuts | nuts, brazil | nut
 brazilian cuisine
 bread
 bread crumbs
+bread crumbs | bread stuffings
 bread crumbs | croutons
 bread dumplings | dumplings, bread
+bread pudding
+bread puddings
 bread puddings | puddings, bread
 bread puddings | puddings, bread | puddings, rice | rice puddings
 bread rye | rye, bread
@@ -671,6 +703,7 @@ bread, sourdough | sourdough bread
 bread, whole-grain | whole-grain bread
 bread, whole-wheat | whole-wheat bread
 breadcrumbs
+breading
 breadings
 breads
 breads crusts | crusts, breads | crusts, pizzas | pizzas crusts
@@ -683,11 +716,13 @@ breads, pita | pita breads
 breads, pumpernickel | breads, rye | pumpernickel breads | rye breads
 breads, rye | rye breads
 breakfast cereals | cereals, breakfast
+breakfast dishes
 brie cheese | cheddar cheese | cheese, brie | cheese, cheddar | cheese, feta | cheese, fontina | cheese, gruyère | cheese, parmesan | cheese, ricotta | feta cheese | fontina cheese | gruyère cheese | parmesan cheese | ricotta cheese
 brie cheese | cheese, brie | cheese, cream | cheese, goat | cheese, ricotta | cream cheese | goat cheese | ricotta cheese
 brie cheese | cheese, brie | cheese, goat | cheese, ricotta | goat cheese | ricotta cheese
 british cuisine
 broccoli
+broccoli cabbage
 broccoli de cicco | broccoli rabe
 broccoli rabe
 broccoli soups | creamy soups | soups, broccoli | soups, creamy
@@ -744,6 +779,7 @@ bulgur grains | grains, bulgur
 bulgur grains | grains, bulgur | grains, rice | rice grains
 bulgur wheat
 bulgur, fine-grain | fine-grain bulgur
+buns
 burdock
 burdock root
 burrata cheese | cheese, burrata | cheese, feta | cheese, parmesan | feta cheese | parmesan cheese
@@ -766,6 +802,7 @@ butter sauces | sauces, butter
 butter sauces | sauces, butter | sauces, tomato | tomato sauces
 butter sesame | oil sesame | paste sesame | sesame, butter | sesame, oil | sesame, paste
 butter | clarified butter
+butter | earth balance butter
 butter | ghee
 butter, flavored | flavored butter
 buttercup squash | kabocha squash | squash, buttercup | squash, kabocha
@@ -779,6 +816,7 @@ butternut squash | squash, butternut | squash, summer | summer squash
 butternut squash | squash, butternut | squash, winter | winter squash
 butterscotch
 button mushrooms | chanterelle mushrooms | cremini mushrooms | morels mushrooms | mushrooms, button | mushrooms, chanterelle | mushrooms, cremini | mushrooms, morels | mushrooms, oyster | mushrooms, porcini | mushrooms, shiitake | mushrooms, wild | oyster mushrooms | porcini mushrooms | shiitake mushrooms | wild mushrooms
+button mushrooms | chanterelle mushrooms | cremini mushrooms | mushrooms, button | mushrooms, chanterelle | mushrooms, cremini | mushrooms, porcini | mushrooms, portabello | mushrooms, shiitake | mushrooms, wild | porcini mushrooms | portabello mushrooms | shiitake mushrooms | wild mushrooms
 button mushrooms | chanterelle mushrooms | mushrooms, button | mushrooms, chanterelle | mushrooms, oyster | mushrooms, porcini | oyster mushrooms | porcini mushrooms
 button mushrooms | enoki mushrooms | mushrooms, button | mushrooms, enoki | mushrooms, oyster | mushrooms, shiitake | oyster mushrooms | shiitake mushrooms
 button mushrooms | enoki mushrooms | mushrooms, button | mushrooms, enoki | mushrooms, portobello | portobello mushrooms
@@ -844,7 +882,9 @@ campari
 canapes
 candied walnuts | toasted walnuts | walnuts, candied | walnuts, toasted
 candies
+candies | confections
 candy
+cane juice
 canela
 cannelloni pasta | gnocchi pasta | gnudi pasta | lasagna pasta | manicotti pasta | pasta, cannelloni | pasta, gnocchi | pasta, gnudi | pasta, lasagna | pasta, manicotti | pasta, ravioli | pasta, shells | ravioli pasta | shells pasta
 cannelloni pastas | farfalle pastas | fusilli pastas | gnocchi pastas | lasagna pastas | orecchiette pastas | pastas, cannelloni | pastas, farfalle | pastas, fusilli | pastas, gnocchi | pastas, lasagna | pastas, orecchiette | pastas, penne | pastas, ravioli | pastas, tortellini | penne pastas | ravioli pastas | tortellini pastas
@@ -882,8 +922,10 @@ canola oil | oil, canola | oil, olive | olive oil
 canola oil | oil, canola | oil, peanut | oil, sesame | peanut oil | sesame oil
 canola oil | oil, canola | oil, peanut | oil, vegetable | peanut oil | vegetable oil
 canola oil | oil, canola | oil, sesame | sesame oil
+canola oils | corn oils | grapeseed oils | oils, canola | oils, corn | oils, grapeseed | oils, olive | oils, sesame | olive oils | sesame oils
 canola oils | corn oils | oils, canola | oils, corn | oils, olive | oils, peanut | oils, vegetable | olive oils | peanut oils | vegetable oils
 canola oils | grapeseed oils | oils, canola | oils, grapeseed | oils, olive | oils, peanut | oils, sesame | oils, vegetable | oils, walnut | olive oils | peanut oils | sesame oils | vegetable oils | walnut oils
+canola oils | oils, canola | oils, olive | oils, peanut | oils, safflower | oils, sesame | oils, sunflower | olive oils | peanut oils | safflower oils | sesame oils | sunflower oils
 canola oils | oils, canola | oils, olive | oils, sesame | olive oils | sesame oils
 cantaloupe melon | honeydew melon | melon, cantaloupe | melon, honeydew
 cantaloupe melon | melon, cantaloupe
@@ -916,6 +958,7 @@ caribbean cuisine
 caribbean cuisines
 carnitas
 carob
+carpaccio
 carrot greens | collard greens | greens, carrot | greens, collard | greens, salad | salad greens
 carrot juice | carrots
 carrot juices | juices, carrot
@@ -941,6 +984,7 @@ cashews, raw | raw cashews
 cassava
 casseroles
 casseroles, rice | rice casseroles
+cassoulet
 cassoulets
 castelmagno cheese | cheese, castelmagno
 cauliflower
@@ -964,7 +1008,9 @@ celery | celery root | celery seeds
 celery | celery seeds
 central american cuisine
 central american cuisines
+cereal
 cereal, cold | cold cereal
+cereals
 cereals, muesli | muesli cereals
 ceylon cinnamon | cinnamon, ceylon
 chaat masala
@@ -1018,6 +1064,8 @@ cheddar cheese | cheese, cheddar | cheese, parmesan | parmesan cheese
 cheddar cheese | cheese, cheddar | cheese, swiss | swiss cheese
 cheese
 cheese dips | dips, cheese
+cheese dishes
+cheese plates
 cheese quesadillas | quesadillas, cheese
 cheese sandwiches | panini sandwiches | sandwiches, cheese | sandwiches, panini
 cheese sandwiches | sandwiches, cheese
@@ -1026,6 +1074,7 @@ cheese sauces | cream sauces | sauces, cheese | sauces, cream
 cheese sauces | sauces, cheese
 cheese sauces | sauces, cheese | sauces, tomato | sauces, yogurt | tomato sauces | yogurt sauces
 cheese tarts | potato tarts | tarts, cheese | tarts, potato
+cheese | cheese dishes
 cheese | fruit
 cheese | macaroni
 cheese, chèvre | cheese, feta | cheese, goat | cheese, mozzarella | cheese, parmesan | cheese, ricotta | chèvre cheese | feta cheese | goat cheese | mozzarella cheese | parmesan cheese | ricotta cheese
@@ -1106,6 +1155,7 @@ cheese, ricotta | ricotta cheese
 cheese, roquefort | roquefort cheese
 cheese, swiss | swiss cheese
 cheese, white | white cheese
+cheese-y sauces | sauces, cheese-y
 cheesecake
 cheesecake desserts | custards desserts | desserts, cheesecake | desserts, custards | desserts, puddings | puddings desserts
 cheesecake desserts | desserts, cheesecake
@@ -1113,6 +1163,7 @@ cheesecake desserts | desserts, cheesecake | desserts, mousses | mousses dessert
 cheesecake desserts | desserts, cheesecake | desserts, puddings | puddings desserts
 cheesecakes
 cheesecakes desserts | desserts, cheesecakes | desserts, pies | pies desserts
+cheeses
 cheeses, feta | cheeses, soft | cheeses, white | feta cheeses | soft cheeses | white cheeses
 cheeses, manchego | manchego cheeses
 cheeses, soft | soft cheeses
@@ -1133,11 +1184,13 @@ cherry tomatoes | red tomatoes | tomatoes, cherry | tomatoes, red | tomatoes, ye
 cherry tomatoes | tomatoes, cherry
 chervil
 chervil herbs | chives herbs | herbs, chervil | herbs, chives | herbs, sage | herbs, thyme | sage herbs | thyme herbs
+chestnut honey | eucalyptus honey | honey, chestnut | honey, eucalyptus | honey, lavender | lavender honey
 chestnut honey | honey, chestnut
 chestnut soups | soups, chestnut | soups, vegetable | vegetable soups
 chestnut-lentil pâtés | pâtés, chestnut-lentil
 chestnuts
 chia seeds
+chicken nuggets
 chickpea salads | cucumber salads | fattoush salads | salads, chickpea | salads, cucumber | salads, fattoush | salads, tomato | tomato salads
 chickpea soups | gazpacho soups | soups, chickpea | soups, gazpacho | soups, tortilla | tortilla soups
 chickpea spreads | spreads, chickpea
@@ -1243,9 +1296,11 @@ chocolate, dark | dark chocolate
 chocolate, milk | milk chocolate
 chocolate, white | white chocolate
 chopped salads | cucumber salads | greek salads | green salads | pasta salads | salads, chopped | salads, cucumber | salads, greek | salads, green | salads, pasta
+chorizo sausage | italian sausage | sausage, chorizo | sausage, italian
 choucroute
 chow mein
 chowders
+chowders | soups
 chowders, corn | corn chowders
 chutneys
 cider
@@ -1259,6 +1314,8 @@ cipollini onions | onions, cipollini
 cippolini onions | onions, cippolini
 cippolini onions | onions, cippolini | onions, red | onions, spring | red onions | spring onions
 citrus
+citrus fruit
+citrus fruit | fruit, citrus
 citrus fruits
 citrus juices
 citrus salads | grain salads | green salads | salads, citrus | salads, grain | salads, green | salads, three-bean | three-bean salads
@@ -1279,6 +1336,7 @@ citrus, lemon | citrus, lime | lemon citrus | lime citrus
 citrus, lemon | citrus, orange | lemon citrus | orange citrus
 citrus, orange | orange citrus
 citrus, zest | zest citrus
+clafoutis
 clafoutis desserts | cobblers desserts | crisps desserts | crumbles desserts | desserts, clafoutis | desserts, cobblers | desserts, crisps | desserts, crumbles
 clear soups | cream soups | soups, clear | soups, cream
 clear soups | miso soups | soups, clear | soups, miso
@@ -1292,6 +1350,7 @@ cobblers desserts | crisps desserts | crumbles desserts | desserts, cobblers | d
 cobblers desserts | crisps desserts | crumbles desserts | desserts, cobblers | desserts, crisps | desserts, crumbles | desserts, melba | desserts, pies | melba desserts | pies desserts
 cobblers desserts | crisps desserts | crumbles desserts | desserts, cobblers | desserts, crisps | desserts, crumbles | desserts, pies | desserts, tarts | pies desserts | tarts desserts
 cobblers desserts | desserts, cobblers
+cocktails
 cocktails drinks | drinks, cocktails
 cocktails drinks | drinks, cocktails | drinks, juices | drinks, punches | juices drinks | punches drinks
 cocktails drinks | drinks, cocktails | drinks, lemonade | lemonade drinks
@@ -1330,6 +1389,7 @@ coconut | coconut oil
 coconut | coconut water
 coconut, oil | coconut, sugar | oil coconut | sugar coconut
 coffee
+coffee | coffee drinks
 coffee | espresso
 coffee-based drinks | drinks, coffee-based
 cognac
@@ -1349,6 +1409,7 @@ collard greens | greens, collard | greens, mustard | greens, salad | greens, win
 collard greens | greens, collard | greens, mustard | greens, salad | mustard greens | salad greens
 collard greens | greens, collard | greens, mustard | mustard greens
 collard greens | greens, collard | greens, turnip | turnip greens
+collard wraps
 compotes
 compotes, fruit | fruit compotes
 condiments
@@ -1387,6 +1448,7 @@ couscous
 couscous | israeli couscous
 couscous, israeli | couscous, whole-wheat | israeli couscous | whole-wheat couscous
 couscous, israeli | israeli couscous
+crabcakes
 cranberries
 cranberries | cranberry juice
 cranberries, dried | cranberries, fresh | cranberries, juice | dried cranberries | fresh cranberries | juice cranberries
@@ -1398,6 +1460,7 @@ cranberry relishes | relishes, cranberry
 cranberry sauces | sauces, cranberry
 cranberry-maple granola | granola, cranberry-maple
 cream
+cream cheese
 cream of tartar
 cream sauces | mole sauces | sauces, cream | sauces, mole | sauces, tomato | tomato sauces
 cream sauces | sauces, cream
@@ -1418,6 +1481,7 @@ cream, sour | sour cream
 cream, whipped | whipped cream
 cream-based sauces | sauces, cream-based
 creamed spinach
+creams
 creamy desserts | custards desserts | desserts, creamy | desserts, custards | desserts, flans | desserts, mousses | desserts, pies | flans desserts | mousses desserts | pies desserts
 creamy desserts | desserts, creamy
 creamy dressings | dressings, creamy
@@ -1425,8 +1489,10 @@ creamy sauces | mustard sauces | sauces, creamy | sauces, mustard
 creamy sauces | pasta sauces | sauces, creamy | sauces, pasta
 creamy sauces | sauces, creamy
 creamy soups | minestrone soups | potato soups | soups, creamy | soups, minestrone | soups, potato | soups, turnip | turnip soups
+creamy soups | miso soups | soups, creamy | soups, miso
 creamy soups | potato soups | soups, creamy | soups, potato
 creamy soups | potato soups | soups, creamy | soups, potato | soups, vegetable | vegetable soups
+creamy soups | soups, creamy
 crema
 cremini mushrooms | mushrooms, cremini
 cremini mushrooms | mushrooms, cremini | mushrooms, oyster | mushrooms, portobello | mushrooms, shiitake | oyster mushrooms | portobello mushrooms | shiitake mushrooms
@@ -1439,6 +1505,7 @@ crepes desserts | crisps desserts | crumbles desserts | custards desserts | dess
 crepes | pancakes
 cress, land | land cress
 cress, pepper | pepper cress
+crisp
 crisps
 crisps desserts | crumbles desserts | custards desserts | desserts, crisps | desserts, crumbles | desserts, custards
 crisps desserts | custards desserts | desserts, crisps | desserts, custards
@@ -1450,8 +1517,10 @@ croquettes
 crosnes
 crostini
 croutons
+croutons, pumpernickel | croutons, rye | pumpernickel croutons | rye croutons
 croutons, whole-grain | whole-grain croutons
 crudités
+crumbles
 crumbles desserts | desserts, crumbles
 crusts
 crème anglaise | crème fraîche
@@ -1475,6 +1544,7 @@ currants, red | red currants
 curried potatoes | mashed potatoes | potatoes, curried | potatoes, mashed
 curries
 curries | curry
+curries | curry leaves
 curries | curry leaves | curry powder
 curries | curry leaves | curry powder | curry spices
 curries | curry paste | curry powder
@@ -1487,14 +1557,18 @@ curries, indian | curries, thai | indian curries | thai curries
 curries, indian | indian curries
 curries, thai | thai curries
 curry
+curry leaf | curry powder
 curry leaves
 curry leaves | curry powder
 curry leaves | curry powder | curry spices
+curry paste
 curry paste | curry spices
+curry paste | powder | spices
 curry powder
 curry powder | curry spices
 curry powder | spices
 curry soups | soups, curry
+curry spices
 curry, paste | curry, powder | curry, spices | paste curry | powder curry | spices curry
 curry, powder | curry, spices | powder curry | spices curry
 custard
@@ -1502,6 +1576,7 @@ custards
 custards desserts | desserts, custards
 custards desserts | desserts, custards | desserts, mousses | desserts, puddings | mousses desserts | puddings desserts
 custards desserts | desserts, custards | desserts, pies | desserts, puddings | pies desserts | puddings desserts
+custards eggs | eggs, custards | eggs, frittatas | eggs, omelets | eggs, quiches | eggs, scrambled | frittatas eggs | omelets eggs | quiches eggs | scrambled eggs
 custards eggs | eggs, custards | eggs, hard-boiled | eggs, omelets | eggs, quiches | hard-boiled eggs | omelets eggs | quiches eggs
 custards eggs | eggs, custards | eggs, omelets | eggs, quiches | omelets eggs | quiches eggs
 custards eggs | eggs, custards | eggs, quiches | eggs, scrambled | quiches eggs | scrambled eggs
@@ -1511,6 +1586,7 @@ cyprian cuisine
 czech cuisine
 daikon
 daikon sprouts | sprouts, daikon
+dairy products
 dals
 dandelion greens | greens, dandelion
 dandelion greens | greens, dandelion | greens, salad | greens, stronger | salad greens | stronger greens
@@ -1567,10 +1643,12 @@ dips, hummus | hummus dips
 dips, spinach | spinach dips
 dolmas
 dominican cuisine
+dosai
 dosas
 doughnuts
 dressings
 dried figs | figs, dried
+dried fruit
 dried fruit | fresh fruit | fruit, dried | fruit, fresh
 dried fruit | fruit, dried
 dried fruit | fruit, dried | fruit, juice | juice fruit
@@ -1621,7 +1699,9 @@ egg salads | green salads | potato salads | salads, egg | salads, green | salads
 egg salads | green salads | salads, egg | salads, green
 egg salads | pasta salads | potato salads | salads, egg | salads, pasta | salads, potato | salads, vegetable | vegetable salads
 egg salads | potato salads | salads, egg | salads, potato
+egg salads | potato salads | salads, egg | salads, potato | salads, tofu | tofu salads
 egg salads | salads, egg
+egg whites | eggs
 egg yolks | eggs
 eggplant
 eggplant parmesan
@@ -1686,6 +1766,7 @@ english cuisine
 english peas | peas, english
 enoki mushrooms | lobster mushrooms | mushrooms, enoki | mushrooms, lobster
 enoki mushrooms | mushrooms, enoki
+enoki mushrooms | mushrooms, enoki | mushrooms, oyster | mushrooms, portobello | mushrooms, shiitake | oyster mushrooms | portobello mushrooms | shiitake mushrooms
 enoki mushrooms | mushrooms, enoki | mushrooms, portobello | mushrooms, shiitake | mushrooms, wild | portobello mushrooms | shiitake mushrooms | wild mushrooms
 enoki mushrooms | mushrooms, enoki | mushrooms, shiitake | mushrooms, wild | shiitake mushrooms | wild mushrooms
 enoki mushrooms | mushrooms, enoki | mushrooms, shiitake | shiitake mushrooms
@@ -1742,6 +1823,7 @@ fettuccine pasta | pasta, fettuccine | pasta, spaghetti | spaghetti pasta
 fettuccine pastas | fusilli pastas | pastas, fettuccine | pastas, fusilli | pastas, penne | penne pastas
 fettuccine pastas | gnocchi pastas | lasagna pastas | pastas, fettuccine | pastas, gnocchi | pastas, lasagna
 fettuccine pastas | gnocchi pastas | linguini pastas | pappardelle pastas | pastas, fettuccine | pastas, gnocchi | pastas, linguini | pastas, pappardelle
+fettuccine pastas | gnocchi pastas | pastas, fettuccine | pastas, gnocchi
 fettuccine pastas | lasagna pastas | linguini pastas | pastas, fettuccine | pastas, lasagna | pastas, linguini
 fettuccine pastas | linguini pastas | pastas, fettuccine | pastas, linguini
 fettuccine pastas | linguini pastas | pastas, fettuccine | pastas, linguini | pastas, penne | pastas, spaghetti | penne pastas | spaghetti pastas
@@ -1757,6 +1839,7 @@ fingerling potatoes | potatoes, fingerling
 firm tofu | silken tofu | smoked tofu | tofu, firm | tofu, silken | tofu, smoked
 firm tofu | smoked tofu | tofu, firm | tofu, smoked
 firm tofu | tofu, firm
+fish pâtés | pâtés, fish
 five-spice powder
 flat-leaf parsley | parsley, flat-leaf
 flavor affinities
@@ -1769,7 +1852,10 @@ flaxseed oil | oil, flaxseed | oil, olive | oil, peanut | oil, walnut | olive oi
 flaxseed oil | oil, flaxseed | oil, olive | olive oil
 flaxseed oils | grapeseed oils | hazelnut oils | oils, flaxseed | oils, grapeseed | oils, hazelnut | oils, olive | oils, peanut | oils, sesame | oils, sunflower | oils, walnut | olive oils | peanut oils | sesame oils | sunflower oils | walnut oils
 flaxseed | flaxseed oil
+flour
+flours
 flours, lentil | flours, rice | lentil flours | rice flours
+flowers
 focaccia
 fondues
 fonduta
@@ -1792,6 +1878,7 @@ fried dishes
 fried foods
 fried rice
 fried rice | rice
+fries
 frijoles, refritos | refritos frijoles
 frisée
 frisée salads | green salads | salads, frisée | salads, green
@@ -1830,8 +1917,10 @@ fruit salads | salads, fruit | salads, vegetable | vegetable salads
 fruit salsas | salsas, fruit | salsas, tomato | tomato salsas
 fruit sauces | moles sauces | salsas sauces | sauces, fruit | sauces, moles | sauces, salsas
 fruit sauces | sauces, fruit
+fruit sauces | sauces, fruit | sauces, sweet-and-sour | sweet-and-sour sauces
 fruit smoothies | smoothies, fruit
 fruit soups | gazpacho soups | soups, fruit | soups, gazpacho
+fruit soups | gazpacho soups | soups, fruit | soups, gazpacho | soups, watermelon | watermelon soups
 fruit soups | soups, fruit
 fruit soups | soups, fruit | soups, tomato | tomato soups
 fruit tarts | tarts, fruit
@@ -1850,6 +1939,7 @@ galangal
 garam masala
 garlic
 garlic chives
+garlic grains
 garlic scapes
 garlic shoots | pea shoots | shoots, garlic | shoots, pea
 garlic soups | leek soups | potato soups | soups, garlic | soups, leek | soups, potato
@@ -1898,6 +1988,7 @@ golden raisins | raisins, golden
 gomashio
 gorditas
 goulash
+graham cracker
 graham cracker crumbs
 graham crackers
 grain salads | green salads | potato salads | salads, grain | salads, green | salads, potato
@@ -1933,6 +2024,7 @@ grapefruit, juice | grapefruit, zest | juice grapefruit | zest grapefruit
 grapefruit, juice | juice grapefruit
 grapes
 grapes, red | red grapes
+grapes, white | white grapes
 grapeseed oil | hazelnut oil | nut oil | oil, grapeseed | oil, hazelnut | oil, nut | oil, olive | oil, peanut | oil, sesame | oil, walnut | olive oil | peanut oil | sesame oil | walnut oil
 grapeseed oil | hazelnut oil | nut oil | oil, grapeseed | oil, hazelnut | oil, nut | oil, olive | oil, peanut | oil, sesame | olive oil | peanut oil | sesame oil
 grapeseed oil | hazelnut oil | nut oil | oil, grapeseed | oil, hazelnut | oil, nut | oil, olive | oil, walnut | olive oil | walnut oil
@@ -2015,6 +2107,7 @@ green tea | tea, green
 green teas | herbal teas | teas, green | teas, herbal
 green teas | mint teas | moroccan teas | teas, green | teas, mint | teas, moroccan
 green tomatoes | sun-dried tomatoes | tomatoes, green | tomatoes, sun-dried
+green tomatoes | sundried | tomatoes, green
 green tomatoes | tomatoes, green
 green vegetables | roasted vegetables | vegetables, green | vegetables, roasted
 green vegetables | vegetables, green
@@ -2082,6 +2175,7 @@ hemp seeds | poppy seeds | seeds, hemp | seeds, poppy | seeds, sesame | seeds, s
 hemp seeds | pumpkin seeds | seeds, hemp | seeds, pumpkin
 hemp seeds | pumpkin seeds | seeds, hemp | seeds, pumpkin | seeds, sesame | sesame seeds
 hemp seeds | seeds, hemp | seeds, sesame | sesame seeds
+herbamare
 herbes de provence
 herbes de provence | herbs
 herbs
@@ -2101,6 +2195,7 @@ hoppin’ john
 horchata
 horseradish
 hot dishes
+hot dogs
 hot paprika | paprika, hot | paprika, smoked | paprika, sweet | smoked paprika | sweet paprika
 hot paprika | paprika, hot | paprika, smoked | smoked paprika
 hot paprika | paprika, hot | paprika, sweet | sweet paprika
@@ -2124,7 +2219,9 @@ iceberg lettuce | lettuce, iceberg
 iceberg lettuce | lettuce, iceberg | lettuce, romaine | romaine lettuce
 ices
 icicle radishes | radishes, icicle
+icing
 icings
+icy desserts
 indian cuisine
 indian cuisines
 indian stews | stews, indian
@@ -2151,7 +2248,9 @@ jasmine rice | rice, jasmine
 jasmine rice | rice, jasmine | rice, sticky | sticky rice
 jellies
 jerk dishes
+jerky
 johnnycakes
+juice
 juice lemon | lemon, juice
 juice lemon | lemon, juice | lemon, oil | lemon, preserved | lemon, zest | oil lemon | preserved lemon | zest lemon
 juice lemon | lemon, juice | lemon, preserved | lemon, zest | preserved lemon | zest lemon
@@ -2196,6 +2295,7 @@ ketchup
 key limes | limes
 khichuri
 kibbe
+kibbeh
 kimchi
 kinpira
 kinpira | tempura
@@ -2220,6 +2320,7 @@ kuzu
 lamb’s lettuce
 lamb’s quarters
 lamb’s-quarter
+lasagna
 lasagna pasta | linguini pasta | orzo pasta | pasta, lasagna | pasta, linguini | pasta, orzo | pasta, penne | pasta, rigatoni | penne pasta | rigatoni pasta
 lasagna pasta | linguini pasta | orzo pasta | pasta, lasagna | pasta, linguini | pasta, orzo | pasta, rigatoni | rigatoni pasta
 lasagna pasta | pasta, lasagna
@@ -2246,6 +2347,7 @@ legumes
 legumes, lentils | lentils legumes
 lemon
 lemon curd
+lemon herbs
 lemon juice
 lemon thyme
 lemon thyme | thyme
@@ -2254,7 +2356,9 @@ lemon, zest | zest lemon
 lemonades
 lemongrass
 lemons
+lemons | meyer lemons
 lemons, meyer | meyer lemons
+lemony herbs
 lentil salads | salads, lentil
 lentil salads | salads, lentil | salads, vegetable | vegetable salads
 lentil soups | minestrone soups | soups, lentil | soups, minestrone | soups, winter | winter soups
@@ -2296,6 +2400,7 @@ linguini pastas | orzo pastas | pastas, linguini | pastas, orzo | pastas, spaghe
 linguini pastas | pastas, linguini
 linguini pastas | pastas, linguini | pastas, ravioli | pastas, spaghetti | ravioli pastas | spaghetti pastas
 linguini pastas | pastas, linguini | pastas, spaghetti | spaghetti pastas
+liqueur
 liqueurs
 liqueurs, nut | nut liqueurs
 liquid smoke
@@ -2306,12 +2411,14 @@ long-grain rice | rice, long-grain
 long-grain rice | rice, long-grain | rice, wild | wild rice
 loquats
 lotus root
+louisiana cuisine
 lovage
 low-fat dishes
 low-fat yogurt | yogurt, low-fat
 low-salt dishes
 low-sodium tamari | tamari, low-sodium
 lychees
+ma po tofu
 mac-n-cheese pastas | pastas, mac-n-cheese
 maca
 macadamia nuts
@@ -2331,6 +2438,7 @@ maitake mushrooms | mushrooms, maitake | mushrooms, oyster | mushrooms, shiitake
 maitake mushrooms | mushrooms, maitake | mushrooms, oyster | oyster mushrooms
 malaysian cuisine
 malt
+mandarin oranges | oranges
 mandarins oranges | oranges, mandarins | oranges, tangerines | tangerines oranges
 mango
 mango juice | mangoes
@@ -2352,7 +2460,9 @@ marsala wine | red wine | white wine | wine, marsala | wine, red | wine, white
 marsala wine | wine, marsala
 marshmallows
 masa
+masa harina
 mascarpone
+mashed cauliflower
 mashed potatoes
 mashed potatoes | potatoes, mashed
 matsutake mushrooms | mushrooms, matsutake | mushrooms, wild | wild mushrooms
@@ -2362,6 +2472,11 @@ mayonnaise | vegenaise
 mayonnaise, vegan | vegan mayonnaise
 mayonnaises
 mayonnaises sauces | mignonettes sauces | sauces, mayonnaises | sauces, mignonettes
+meat loaf
+meat sauce | meatballs
+meatballs
+meatballs | meatloaf
+meatloaf
 mediterranean cuisine
 mediterranean cuisines
 mediterrean cuisines
@@ -2403,8 +2518,11 @@ mixed nuts | nuts, mixed
 mixed vegetables | vegetables, mixed
 mixes | trail bars
 mizuna
+mizuna noodles
 mocha
 mochi
+mock duck
+mock seafood salad
 mojitos
 molasses
 molasses pomegranate | pomegranate, molasses | pomegranate, seeds | seeds pomegranate
@@ -2490,6 +2608,7 @@ native american cuisine
 natto
 nectarines
 neopolitan pizza | pizza, neopolitan
+nests
 nettles
 new potatoes | potatoes
 new potatoes | potatoes, new
@@ -2519,6 +2638,11 @@ north african cuisine
 north african cuisines
 north american cuisines
 northern european cuisines
+nut butter
+nut butters
+nut butters | nut milks | nuts
+nut butters | nuts
+nut oil | oil, nut
 nut oil | oil, nut | oil, olive | oil, sesame | oil, walnut | olive oil | sesame oil | walnut oil
 nut oil | oil, nut | oil, olive | oil, sesame | olive oil | sesame oil
 nut oil | oil, nut | oil, olive | oil, truffle | olive oil | truffle oil
@@ -2580,6 +2704,7 @@ oil, sesame | oil, vegetable | sesame oil | vegetable oil
 oil, sesame | sesame oil
 oil, sunflower | sunflower oil
 oil, vegetable | vegetable oil
+oils
 oils, olive | oils, peanut | oils, sesame | oils, sunflower | olive oils | peanut oils | sesame oils | sunflower oils
 oils, olive | oils, peanut | oils, sesame | oils, vegetable | olive oils | peanut oils | sesame oils | vegetable oils
 oils, olive | oils, peanut | oils, sunflower | olive oils | peanut oils | sunflower oils
@@ -2612,6 +2737,7 @@ onions, red | onions, spring | onions, sweet | onions, white | onions, yellow | 
 onions, red | onions, spring | red onions | spring onions
 onions, red | onions, sweet | onions, white | red onions | sweet onions | white onions
 onions, red | onions, sweet | onions, yellow | red onions | sweet onions | yellow onions
+onions, red | onions, sweet | red onions | sweet onions
 onions, red | onions, white | onions, yellow | red onions | white onions | yellow onions
 onions, red | onions, white | red onions | white onions
 onions, red | onions, yellow | red onions | yellow onions
@@ -2634,10 +2760,12 @@ orange liqueur | oranges
 orange | orange juice
 orange, zest | zest orange
 oranges
+oranges | sour oranges
 orecchiette pastas | pastas, orecchiette | pastas, spaghetti | spaghetti pastas
 oregano
 orzo pasta | pasta, orzo
 orzo pastas | pastas, orzo
+oyster sauce
 pacific rim cuisines
 pad thai
 paella
@@ -2648,6 +2776,7 @@ pancakes
 pancakes | waffles
 panini sandwiches | sandwiches, panini
 panko
+panna cotta
 papalo
 papaya
 papaya, red | red papaya
@@ -2666,6 +2795,7 @@ parnsips
 parsley
 parsley root
 parsley | parsley root
+parsnip purees | potato purees | purees, parsnip | purees, potato
 parsnip salads | salads, parsnip | salads, vegetable | vegetable salads
 parsnips
 passion fruit
@@ -2686,6 +2816,7 @@ pastas, primavera | primavera pastas
 pastas, ravioli | ravioli pastas
 pastas, spaghetti | spaghetti pastas
 pastas, ziti | ziti pastas
+paste
 paste sesame | sauce sesame | seeds sesame | sesame, paste | sesame, sauce | sesame, seeds
 paste sesame | seeds sesame | sesame, paste | sesame, seeds
 paste tamarind | tamarind, paste
@@ -2693,11 +2824,13 @@ paste tomatoes | sauce tomatoes | sun-dried tomatoes | tomatoes, paste | tomatoe
 pastes
 pastries
 patties
+pattypan squash
 pea shoots
 pea shoots | shoots, pea
 pea soups | soups, pea | soups, spinach | soups, vegetable | spinach soups | vegetable soups
 peach juice | peaches
 peaches
+peanut
 peanut butter
 peanut butter | peanut sauce | peanuts
 peanut butter | peanuts
@@ -2728,12 +2861,16 @@ persimmons
 peruvian cuisine
 pesto
 pestos
+pho
 phyllo dough
 phyllo triangles
+piccata
+pickled cabbage
 pickled dishes
 pickled foods
 pickled ginger
 pickled peppers
+pickled vegetables
 pickled vegetables | pickles
 pickles
 picnics
@@ -2741,6 +2878,7 @@ pie crusts
 pie fillings
 piecrusts
 pies
+pies | tarts
 pilaf
 pilafs
 pimento
@@ -2831,6 +2969,7 @@ punch
 purees
 purslane
 pâtés
+pâtés, walnut-mushroom | walnut-mushroom pâtés
 quatre épices
 quatres épices
 quesadillas
@@ -2876,6 +3015,9 @@ red wine | wine, red
 refried beans
 relishes
 remoulades
+reuben sandwiches | sandwiches, reuben
+reuben sandwiches | sandwiches, reuben | sandwiches, sausage | sausage sandwiches
+reuben sandwiches | sandwiches, reuben | sandwiches, tblt | sandwiches, wraps | tblt sandwiches | wraps sandwiches
 rhubarb
 rhubarb soups | soups, rhubarb | soups, strawberry | soups, sweet-and-sour | strawberry soups | sweet-and-sour soups
 rice
@@ -2900,7 +3042,9 @@ rice, sushi | sushi rice
 rice, sweet | sweet rice
 rice, wild | wild rice
 rice-based soups | soups, rice-based
+rices
 richer soups | soups, richer
+ricotta
 riesling wine | wine, riesling
 ripe foods
 risotto
@@ -2919,6 +3063,7 @@ romesco sauce
 romesco sauces | sauces, romesco
 romesco sauces | sauces, romesco | sauces, tahini | tahini sauces
 romesco sauces | sauces, romesco | sauces, tomato | sauces, yogurt | tomato sauces | yogurt sauces
+root vegetables
 root vegetables | steamed vegetables | vegetables, root | vegetables, steamed
 root vegetables | stir-fried vegetables | vegetables, root | vegetables, stir-fried
 root vegetables | vegetables, root
@@ -2940,6 +3085,8 @@ rémoulades
 saffron
 sage
 sake
+salad
+salad dressing
 salad dressings
 salad dressings | salads
 salads
@@ -2976,6 +3123,7 @@ sauces, tomato | tomato sauces
 sauces, white | white sauces
 sauerkraut
 sausage
+sausages
 sautéed dishes
 sautéed vegetables | vegetables, sautéed
 savory
@@ -3011,6 +3159,7 @@ sherry wine | wine, sherry
 shiso
 shiso leaf
 shiso leaves
+shoots
 shortcakes
 silken tofu | smoked tofu | soft tofu | tofu, silken | tofu, smoked | tofu, soft
 silken tofu | tofu, silken
@@ -3018,12 +3167,15 @@ singapore cuisine
 skewers
 skordalia
 slaws
+sloppy joes
 slovenian cuisine
 slow-cooked
 slow-cooked dishes
+smoke
 smoked tempeh | tempeh, smoked
 smoked tofu
 smoked tofu | tofu, smoked
+smoky-flavored foods
 smoothies
 snacks
 snap peas
@@ -3054,10 +3206,12 @@ soy sauce
 soy sauce | tamari
 soybeans
 spaghetti
+spaghetti squash pasta
 spaghetti squash | squash, spaghetti
 spaghetti squash | squash, spaghetti | squash, summer | squash, winter | squash, yellow | summer squash | winter squash | yellow squash
 spaghetti squash | squash, spaghetti | squash, summer | squash, winter | summer squash | winter squash
 spaghetti squash | squash, spaghetti | squash, summer | summer squash
+spaghetti | wheatballs
 spanakopita
 spanish cuisine
 sparkling wine | sweet wine | wine, sparkling | wine, sweet
@@ -3089,6 +3243,7 @@ sriracha sauce
 star anise
 star fruit
 starfruit
+steaks
 steamed dishes
 steamed vegetables | vegetables, steamed
 stevia
@@ -3096,9 +3251,11 @@ stews
 stews, tagines | tagines stews
 stews, vegetable | vegetable stews
 stir-fries
+stock
 stock, vegetable | vegetable stock
 stocks
 stocks, vegetable | vegetable stocks
+stone fruits
 strawberries
 strudels
 stuffed ancho chiles
@@ -3108,6 +3265,7 @@ stuffed bell peppers | stuffed eggplant
 stuffed bitter melon
 stuffed cabbage
 stuffed celery
+stuffed chard
 stuffed chayotes
 stuffed chiles
 stuffed collard greens
@@ -3117,14 +3275,19 @@ stuffed figs
 stuffed grape leaves
 stuffed mini-pumpkins
 stuffed mushrooms
+stuffed mushrooms | vegetables
 stuffed onions
 stuffed peppers
 stuffed peppers | zucchini
+stuffed piquillo peppers
 stuffed shishito peppers
 stuffed tomatoes
 stuffed tomatoes | tomatoes, stuffed
+stuffed vegetables
+stuffed zucchini blossoms
 stuffed zucchini | zucchini
 stuffings
+sucanat
 sucanat | sugar
 succotash
 sugar
@@ -3142,14 +3305,19 @@ sun-dried | tomatoes
 sunchokes
 sunflower seeds
 sushi
+sushi rolls
 swedish cuisine
 sweet potato
 sweet potatoes
 sweet wine | white wine | wine, sweet | wine, white
+sweetener
+sweeteners
+sweets
 swiss cuisine
 syrian cuisine
 syrups
 tabbouleh
+tabboulehs
 tacos
 tagines
 tahini
@@ -3166,8 +3334,10 @@ tapioca
 taro leaves
 tarragon
 tartar sauce
+tartares
 tarts
 tatsoi
+tea
 teas
 tempeh
 tempeh bacon
@@ -3177,17 +3347,20 @@ teriyaki
 teriyaki sauce
 terrines
 tex-mex cuisine
+texas caviar
 texas cuisine
 thai basil
 thai chili paste
 thai cuisine
 thyme
 tiramisu
+toast
 todok
 toffee
 tofu
 tofu scramble
 tofu scrambles
+tofu skin noodles
 tofu | tofu paste
 tofu | tofu skin
 tomatillos
@@ -3204,10 +3377,12 @@ tomato sauces | tomatoes
 tomatoes
 tonic water
 toppings
+tortilla
 tortilla chips
 tortilla chips | tortillas
 tortillas
 tortillas, whole-grain | whole-grain tortillas
+tostada
 tostadas
 tostones
 trail bars
@@ -3222,6 +3397,7 @@ turnip
 turnips
 tuscan cuisine
 tzatziki sauce
+udon nori rolls
 umeboshi paste
 umeboshi plum
 umeboshi plum paste
@@ -3229,6 +3405,7 @@ umeboshi plum sauce
 umeboshi vinegar | vinegar, umeboshi
 umeboshi | umeboshi paste
 vanilla
+varnishkes
 vegan yogurt | yogurt, vegan
 vegetable juices | vegetables
 vegetables
@@ -3253,17 +3430,21 @@ water
 water chestnuts
 watercress
 watermelon
+waters
 west indies cuisine
 wheat
 wheat berries
+wheat berry risotto
 wheat germ
 whey
+whipped cream
 whiskey
 white wine
 white wine | wine, white
 wild rice
 wine
 won tons
+worcestershire sauce
 wraps
 yams
 yogurt
@@ -3271,6 +3452,7 @@ yuca
 yuzu
 yuzu | yuzu juice
 za’atar
+zest
 zucchini
 zucchini blossoms
 zucchini | zucchini blossoms

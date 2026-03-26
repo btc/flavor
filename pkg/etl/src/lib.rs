@@ -25,7 +25,7 @@ use rayon::prelude::*;
 use scraper::{ElementRef, Html};
 use serde_json::json;
 
-use bible::{book_path, combinators::{parse_assoc_html, Parse}, file_paths_sorted, get_titles_verbatim, normalize_titles, DEBUG_UNUSED_FILES, IngredientID};
+use bible::{assoc_parse::preprocess_assoc, book_path, combinators::{parse_assoc_html, Parse}, file_paths_sorted, get_titles_verbatim, normalize_titles, DEBUG_UNUSED_FILES, IngredientID};
 use flavor_common::{
     filter_oks, from_repo_root, graph, read_paths_to_strings,
     relative_to_repo_root, strip_tags, swap, zipcopy,
@@ -145,7 +145,7 @@ pub fn run() -> Result<()> {
     assert_eq!(num_assocs, num_assocs_found);
 
     let preprocess_assoc_for_parsing =
-        |assoc: &str| strip_tags(assoc).to_lowercase();
+        |assoc: &str| preprocess_assoc(assoc);
     let assocs_raw_stripped: Vec<Vec<String>> = htmls
         .iter()
         .map(|html| {

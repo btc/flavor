@@ -8,6 +8,7 @@ edition = "2018"
 
 [dependencies]
 anyhow = "*"
+log = "0.4"
 flavor-common = { path = "../flavor-common" }
 scraper = "*"
 thiserror = "1.0.24"

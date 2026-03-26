@@ -75,6 +75,48 @@ public class InventoryStore {
         return ids
     }
 
+    public func items(in state: SQL.Entries.State) -> [Ingredient] {
+        let ids = inventory
+            .filter { (_, v) in v == state }
+            .map { (k, _) in k }
+        return MatrixStore.ingredients(ids)
+            .sorted { $0.titleNormalized.lowercased() < $1.titleNormalized.lowercased() }
+    }
+
+    public func recentlyChanged(to state: SQL.Entries.State,
+                                within duration: TimeInterval) -> [Ingredient] {
+        do {
+            let ids = try db.recentlyChangedEntries(
+                forList: SQL.idOfInventoryList,
+                to: state,
+                within: duration
+            )
+            return MatrixStore.ingredients(ids)
+                .sorted { $0.titleNormalized.lowercased() < $1.titleNormalized.lowercased() }
+        } catch {
+            return []
+        }
+    }
+
+    public func batchUpdate(from: SQL.Entries.State, to: SQL.Entries.State) -> Bool {
+        do {
+            try db.batchUpdateEntries(
+                forList: SQL.idOfInventoryList,
+                from: from,
+                to: to
+            )
+            // Update in-memory cache
+            for (gid, state) in inventory {
+                if state == from {
+                    inventory[gid] = to
+                }
+            }
+            return true
+        } catch {
+            return false
+        }
+    }
+
     public func toggle(ingredient: GID) -> Bool {
         if contains(ingredient: ingredient) {
             return remove(ingredient: ingredient)
@@ -96,7 +138,7 @@ public class InventoryStore {
     public func remove(ingredient: GID, justOutOfStock: Bool = true) -> Bool {
         do {
             try db.updateEntry(list: SQL.idOfInventoryList, ingredient: ingredient, state: justOutOfStock ? .outOfStock : .removed)
-            inventory[ingredient] = .outOfStock
+            inventory[ingredient] = justOutOfStock ? .outOfStock : .removed
             return true
         } catch {
             return false

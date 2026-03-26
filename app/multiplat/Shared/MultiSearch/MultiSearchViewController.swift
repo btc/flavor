@@ -26,22 +26,16 @@ class MultiSearchViewController: UIViewController {
         return v
     }()
 
-    private lazy var shareButton: UIButton = {
-        let image = UIImage(systemName: "square.and.arrow.up")
-        let v = UIButton(primaryAction: UIAction(title: "", image: image) {
-            [weak self] _ in
+    private lazy var shareBarItem: UIBarButtonItem = {
+        UIBarButtonItem(image: UIImage(systemName: "square.and.arrow.up"), primaryAction: UIAction { [weak self] _ in
             self?.sharePairings()
         })
-        return v
     }()
 
-    private lazy var saveButton: UIButton = {
-        let image = UIImage(systemName: Config.collectionsSymbol)
-        let v = UIButton(primaryAction: UIAction(title: "", image: image) {
-            [weak self] _ in
+    private lazy var saveBarItem: UIBarButtonItem = {
+        UIBarButtonItem(image: UIImage(systemName: Config.collectionsSymbol), primaryAction: UIAction { [weak self] _ in
             self?.saveSelection()
         })
-        return v
     }()
 
     init(store: Store) {
@@ -54,6 +48,11 @@ class MultiSearchViewController: UIViewController {
         fatalError("init(coder:) has not been implemented")
     }
 
+    func select(ingredients gids: [GID]) {
+        for gid in gids {
+            coordinator.toggleSelection(gid)
+        }
+    }
     // TODO subscribe to state changes
     @inline(__always)
     var mode: Coordinator.Mode {
@@ -67,11 +66,20 @@ class MultiSearchViewController: UIViewController {
 
         
         view.addSubview(contentView)
-        
+        contentView.snp.makeConstraints { (make) -> Void in
+            make.edges.equalTo(view)
+        }
+
         setupNavigation()
 
         coordinator.manage(view: contentView)
         coordinator.observer = self
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        let ingredients = coordinator.selectedIngredients
+        ChatContextStore.shared.activeContext = .search(selected: ingredients)
     }
 
     private func setupNavigation() {
@@ -98,20 +106,16 @@ class MultiSearchViewController: UIViewController {
         navigationItem.searchController = searchController
         navigationItem.hidesSearchBarWhenScrolling = false
         navigationItem.largeTitleDisplayMode = .always
-        navigationItem.leftBarButtonItems = [
-            UIBarButtonItem(customView: shareButton)
-        ]
+        let hasSelection = !coordinator.selection.isEmpty
+        shareBarItem.isEnabled = hasSelection
+        saveBarItem.isEnabled = hasSelection
         navigationItem.rightBarButtonItems = [
-            UIBarButtonItem(customView: saveButton)
+            saveBarItem,
+            shareBarItem
         ]
         navigationController?.navigationBar.prefersLargeTitles = true
     }
     
-    override func viewDidLayoutSubviews() {
-        contentView.snp.makeConstraints { (make) -> Void in
-            make.edges.equalTo(view)
-        }
-    }
 
     // MARK: - INVENTORY
 
@@ -193,14 +197,10 @@ extension MultiSearchViewController: CoordinatorObserver {
             if success {
                 self.toast("Saved Pairing")
             } else {
-                self.toast("Error Saving the Pairing")
+                self.toast("Pairing already saved")
             }
         }
         // TODO animate
-    }
-
-    func changeTabBar(hidden: Bool) {
-        changeTabBarAnish(hidden: hidden)
     }
 
     func shareRecipe(_ r: Recipe) {
@@ -225,7 +225,9 @@ extension MultiSearchViewController: CoordinatorObserver {
     func coordinatorChanged() {
         // TODO use combine for this?
         title = coordinator.navigationTitle
-        shareButton.isHidden = coordinator.selection.isEmpty
+        let hasSelection = !coordinator.selection.isEmpty
+        shareBarItem.isEnabled = hasSelection
+        saveBarItem.isEnabled = hasSelection
     }
 
     func inventoryChanged() {
@@ -243,14 +245,32 @@ extension MultiSearchViewController: CoordinatorObserver {
     }
 
     func recipeSelected(r: Recipe) {
-        if let url = r.url {
-            let config = SFSafariViewController.Configuration()
-            config.barCollapsingEnabled = true
-            let vc = SFSafariViewController(url: url, configuration: config)
-            present(vc, animated: true) {
-                if let indexPath = self.coordinator.dataSource?.indexPath(for: .recipe(r)) {
-                    self.contentView.deselectRow(at: indexPath, animated: true)
-                }
+        let vc = RecipePreviewViewController(
+            recipe: r,
+            store: coordinator.store,
+            selection: Set(coordinator.selection.gids),
+            onViewFullRecipe: { [weak self] in
+                guard let self = self, let url = r.url else { return }
+                let config = SFSafariViewController.Configuration()
+                config.barCollapsingEnabled = true
+                let vc = SFSafariViewController(url: url, configuration: config)
+                self.present(vc, animated: true)
+            },
+            onToggleSelection: { [weak self] gid in
+                self?.coordinator.toggleSelection(gid)
+            }
+        )
+        if let sheet = vc.sheetPresentationController {
+            let threeQuarter = UISheetPresentationController.Detent.custom { context in
+                context.maximumDetentValue * 0.75
+            }
+            sheet.detents = [threeQuarter, .large()]
+            sheet.prefersGrabberVisible = true
+            sheet.prefersScrollingExpandsWhenScrolledToEdge = true
+        }
+        present(vc, animated: true) {
+            if let indexPath = self.coordinator.dataSource?.indexPath(for: .recipe(r)) {
+                self.contentView.deselectRow(at: indexPath, animated: true)
             }
         }
     }
@@ -323,10 +343,6 @@ class Coordinator: SwipyCellDelegate {
 
     // MARK: - DataSource
 
-    func changeTabBar(hidden: Bool) {
-        observer?.changeTabBar(hidden: hidden)
-    }
-
     func clearSelection() {
         selection.clear()
     }
@@ -341,6 +357,14 @@ class Coordinator: SwipyCellDelegate {
 
     func shareRecipe(_ recipe: Recipe) {
         observer?.shareRecipe(recipe)
+    }
+
+    func toggleSelection(_ gid: GID) {
+        if selection.contains(gid) {
+            selection.remove(gid)
+        } else {
+            selection.insert(gid)
+        }
     }
 
     func didSelect(item: TableItem) {
@@ -365,9 +389,10 @@ class Coordinator: SwipyCellDelegate {
 
     func toggleInventory(_ g: Ingredient) {
         DispatchQueue.main.async {
-            guard self.store.inventory.toggle(ingredient: g.id) else {
-                self.notificationFeedback.notificationOccurred(.error)
-                return
+            if self.store.inventory.contains(ingredient: g.id, state: .available) {
+                _ = self.store.inventory.remove(ingredient: g.id, justOutOfStock: false)
+            } else {
+                _ = self.store.inventory.add(ingredient: g.id)
             }
             self.didUpdateInventory(ingredients: [g.id])
         }
@@ -379,6 +404,17 @@ class Coordinator: SwipyCellDelegate {
                 _ = self.store.inventory.add(ingredient: s)
             }
             self.didUpdateInventory(ingredients: self.selection.gids)
+        }
+    }
+
+    func toggleGroceryList(_ g: Ingredient) {
+        DispatchQueue.main.async {
+            if self.store.inventory.contains(ingredient: g.id, state: .outOfStock) {
+                _ = self.store.inventory.remove(ingredient: g.id, justOutOfStock: false)
+            } else {
+                _ = self.store.inventory.remove(ingredient: g.id, justOutOfStock: true)
+            }
+            self.didUpdateInventory(ingredients: [g.id])
         }
     }
 
@@ -484,7 +520,15 @@ class Coordinator: SwipyCellDelegate {
         guard case let .ingredient(g) = cell.item else {
             return
         }
-        self.toggleInventory(g)
+
+        switch state {
+        case .state(_, .left):
+            self.toggleInventory(g)
+        case .state(_, .right):
+            self.toggleGroceryList(g)
+        default:
+            break
+        }
     }
 
     func swipyCellDidStartSwiping(_ cell: SwipyCell) {
@@ -537,6 +581,14 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, U
 
         tableView.reloadSectionIndexTitles()
 
+        for (sectionIndex, sectionId) in snapshot.sectionIdentifiers.enumerated() {
+            if let header = tableView.headerView(forSection: sectionIndex) as? TableHeaderView {
+                var newConfig = header.defaultContentConfiguration()
+                newConfig.text = viewModel.titleForHeader(inSection: sectionId)
+                header.contentConfiguration = newConfig
+            }
+        }
+
         // TODO: this is a fix for the view appearing weird when scrolling to top
         // FIXME: this is weird when recipes present
 
@@ -563,12 +615,6 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, U
     }
 
     // MARK: - DataSource
-
-    override func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
-        // TODO: set title in the TableHeaderView?
-        let s = snapshot().sectionIdentifiers[section]
-        return viewModel.titleForHeader(inSection: s)
-    }
 
     func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
         if coordinator.selection.isEmpty {
@@ -599,15 +645,6 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, U
     // TODO(btc): want the header to refresh but want the section to be the same
     // what is manual way to accomplish?
     // MARK: - Delegate
-//
-//    func scrollViewDidEndDragging(_ scrollView: UIScrollView, willDecelerate decelerate: Bool) {
-//        coordinator.changeTabBar(hidden: scrollView.shouldHideTabBar())
-//    }
-
-    func scrollViewDidEndDragging(_ scrollView: UIScrollView, willDecelerate decelerate: Bool) {
-        coordinator.changeTabBar(hidden: scrollView.shouldHideTabBar())
-    }
-
     func tableView(_ tableView: UITableView, willDisplayHeaderView view: UIView, forSection section: Int) {
         style(tableViewHeader: view)
     }
@@ -657,9 +694,10 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, U
     func contextMenuConfigurationFor(ingredient g: Ingredient, at indexPath: IndexPath) -> UIContextMenuConfiguration? {
         return UIContextMenuConfiguration(identifier: nil, previewProvider: nil) { _ in
 
-            let inInventory = self.coordinator.store.inventory.contains(ingredient: g.id)
+            let inInventory = self.coordinator.store.inventory.contains(ingredient: g.id, state: .available)
+            let inGroceryList = self.coordinator.store.inventory.contains(ingredient: g.id, state: .outOfStock)
             let inSelection = self.coordinator.selection.contains(g.id)
-            
+
             return UIMenu(title: "", children: [
                 UIAction(
                     title: NSLocalizedString(inInventory
@@ -668,28 +706,33 @@ class TableDataSource: UITableViewDiffableDataSource<TableSection, TableItem>, U
                                     ? Config.inventorySymbolRemove : Config.inventorySymbolAdd)
                 ) { _ in
                     self.coordinator.toggleInventory(g)
-                   
                 },
                 UIAction(
-                        title: NSLocalizedString(inSelection
-                                                    ? "Remove from Selection" : "Add to Selection", comment: ""),
-                                image: UIImage(systemName: inSelection
-                                                ? "minus.circle.fill" : "plus.circle.fill")
-                        )  { _ in
-                            guard let item = self.itemIdentifier(for: indexPath) else {
-                                return
-                            }
-                            if inSelection {
-                                // Item is already in the selection, so remove it
-                                self.coordinator.didDeselect(item: item)
-                            } else {
-                                // Item is not in the selection, so add it
-                                self.coordinator.didSelect(item: item)
-                            }
-                        }
-                    ])
+                    title: NSLocalizedString(inGroceryList
+                                                ? "Remove from Grocery List" : "Add to Grocery List", comment: ""),
+                    image: UIImage(systemName: inGroceryList
+                                    ? Config.grocerySymbol : Config.grocerySymbolAdd)
+                ) { _ in
+                    self.coordinator.toggleGroceryList(g)
+                },
+                UIAction(
+                    title: NSLocalizedString(inSelection
+                                                ? "Remove from Selection" : "Add to Selection", comment: ""),
+                    image: UIImage(systemName: inSelection
+                                    ? "minus.circle.fill" : "plus.circle.fill")
+                ) { _ in
+                    guard let item = self.itemIdentifier(for: indexPath) else {
+                        return
+                    }
+                    if inSelection {
+                        self.coordinator.didDeselect(item: item)
+                    } else {
+                        self.coordinator.didSelect(item: item)
+                    }
                 }
-            }
+            ])
+        }
+    }
 
     func contextMenuConfigurationFor(recipe: Recipe) -> UIContextMenuConfiguration? {
         return UIContextMenuConfiguration(identifier: nil, previewProvider: nil) { _ in

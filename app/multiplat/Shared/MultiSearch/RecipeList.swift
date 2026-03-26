@@ -9,18 +9,17 @@ import SwiftUI
 import KitchenCommon
 import URLImage
 import UIKit
-import URLImageStore
 
 // TODO remove better Safari dependency. it's unused.
 
 struct RecipeList: View {
 
     let ingredients: [GID]
-    
+
     @State private var pinned: Set<GID> = []
-    
+
     @State private var showFilters: Bool = false
-    
+
     var recipeSelected: ((RID) -> Void)?
     
     var isSingle: Bool {
@@ -37,38 +36,40 @@ struct RecipeList: View {
     }
     
     var body: some View {
-        
-        List {
-            Section(header: "NYT COOKING") {
-                ForEach(
-                    RecipeIndex.search(
-                        ingredients: Set(ingredients),
-                        limit: Config.numRecipesInRecipeList,
-                        pinned: pinned), id: \.self) {
-                    
-                    recipeID in
-                    
-                    RecipeView(id: recipeID, ingredients: Set(ingredients))
-                        .onTapGesture {
-                            recipeSelected?(recipeID)
-                        }
+
+        Group {
+            List {
+                Section(header: "NYT COOKING") {
+                    ForEach(
+                        RecipeIndex.search(
+                            ingredients: Set(ingredients),
+                            limit: Config.numRecipesInRecipeList,
+                            pinned: pinned), id: \.self) {
+
+                        recipeID in
+
+                        RecipeView(id: recipeID, ingredients: Set(ingredients))
+                            .onTapGesture {
+                                recipeSelected?(recipeID)
+                            }
+                    }
                 }
             }
-        }
-        .navigationTitle("RECIPES")
-        .if(!isSingle) { view in
-            view.navigationBarItems(
-                trailing: Button(filterButtonText) {
-                    showFilters.toggle()
-                }
-            )
-        }
-        .sheet(isPresented: $showFilters) {
-            Filters(
-                ingredients: ingredients,
-                pinned: $pinned,
-                recipes: recipes,
-                showFilters: $showFilters)
+            .navigationTitle("RECIPES")
+            .if(!isSingle) { view in
+                view.navigationBarItems(
+                    trailing: Button(filterButtonText) {
+                        showFilters.toggle()
+                    }
+                )
+            }
+            .sheet(isPresented: $showFilters) {
+                Filters(
+                    ingredients: ingredients,
+                    pinned: $pinned,
+                    recipes: recipes,
+                    showFilters: $showFilters)
+            }
         }
     }
     
@@ -84,6 +85,7 @@ struct RecipeList: View {
         copy.recipeSelected = action
         return copy
     }
+
 }
 
 fileprivate struct Flavor: View {
@@ -179,10 +181,10 @@ fileprivate struct Filters: View {
             feedback.prepare()
             selectionFeedback.prepare()
         }
-        .onChange(of: recipes) { [recipes] newValue in
+        .onChange(of: recipes) { oldValue, newValue in
             if newValue.isEmpty {
                 feedback.notificationOccurred(.error)
-            } else if !newValue.isEmpty && recipes.isEmpty {
+            } else if !newValue.isEmpty && oldValue.isEmpty {
                 feedback.notificationOccurred(.success)
             } else {
                 selectionFeedback.selectionChanged()

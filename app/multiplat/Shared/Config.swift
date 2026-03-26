@@ -18,6 +18,9 @@ struct Config {
     static let inventorySymbolRemove = "bag.badge.minus"
     static let inventorySymbolAdd = "bag.badge.plus"
     static let inventorySymbolFill = "bag.fill"
+    static let grocerySymbol = "cart"
+    static let grocerySymbolAdd = "cart.badge.plus"
+    static let grocerySymbolFill = "cart.fill"
     static let secondaryTextColor: Color = .secondaryLabel
     static let secondaryTextUIColor: UIColor = .secondaryLabel
     struct Multi {
@@ -27,6 +30,10 @@ struct Config {
         static let actionHeaderHeight: CGFloat = 40
         static let standardHeaderHeight: CGFloat = 40
         static let numRecipesOnHome = 2
+    }
+    struct Cliques {
+        static let modeKey = "CliquesViewMode"
+        static let recipeCountKey = "CliquesRecipeCount"
     }
     static let numRecipesInRecipeList = 100
     static let recipeImageMaxWidth: CGFloat = 80
