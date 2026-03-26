@@ -42,6 +42,7 @@ struct FlavorApp: App {
 
         bubble.onTap = {
             guard ClaudeAPIService.hasAPIKey() else {
+                bubble.hideBubble()
                 if let topVC = windowScene.windows
                     .first(where: \.isKeyWindow)?
                     .rootViewController?
@@ -54,6 +55,7 @@ struct FlavorApp: App {
                         preferredStyle: .alert
                     )
                     alert.addAction(UIAlertAction(title: "Open Settings", style: .default) { _ in
+                        bubble.showBubble()
                         if let tabVC = windowScene.windows
                             .first(where: \.isKeyWindow)?
                             .rootViewController as? UITabBarController ??
@@ -65,7 +67,9 @@ struct FlavorApp: App {
                             }
                         }
                     })
-                    alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+                    alert.addAction(UIAlertAction(title: "Cancel", style: .cancel) { _ in
+                        bubble.showBubble()
+                    })
                     topVC.present(alert, animated: true)
                 }
                 return
