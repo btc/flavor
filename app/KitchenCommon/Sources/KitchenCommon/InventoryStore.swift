@@ -96,7 +96,7 @@ public class InventoryStore {
     public func remove(ingredient: GID, justOutOfStock: Bool = true) -> Bool {
         do {
             try db.updateEntry(list: SQL.idOfInventoryList, ingredient: ingredient, state: justOutOfStock ? .outOfStock : .removed)
-            inventory[ingredient] = .outOfStock
+            inventory[ingredient] = justOutOfStock ? .outOfStock : .removed
             return true
         } catch {
             return false
